@@ -221,6 +221,25 @@ body {
   cursor: not-allowed;
 }
 
+/* Blink: every active button gently glows to invite a tap (stops on hover/focus) */
+.svg-btn:not(.is-disabled) rect {
+  stroke: #fff;
+  stroke-width: 0;
+  animation: btn-blink 1.4s ease-in-out infinite;
+}
+
+.svg-btn:not(.is-disabled):hover rect,
+.svg-btn:not(.is-disabled):focus-visible rect {
+  animation: none;
+}
+
+@keyframes btn-blink {
+  50% {
+    stroke-width: 6;
+    filter: brightness(1.18);
+  }
+}
+
 .svg-btn:focus,
 .option:focus,
 .field:focus,
@@ -311,6 +330,7 @@ body {
 .feedback {
   font-size: 28px;
   font-style: italic;
+  font-weight: 700;
   line-height: 34px;
   color: var(--fb-red);
 }

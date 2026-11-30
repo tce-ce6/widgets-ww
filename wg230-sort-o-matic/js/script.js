@@ -26,11 +26,9 @@
   const cue = $('cue');
   const fx = $('fx');
   const card = $('card');
-  const help = $('help');
 
   const state = { round: null, queue: [], index: 0, right: 0, ready: false, token: 0 };
   const pose = { x: -200, y: -200, size: 100, rot: 0, squash: 1 };
-  let helpReturn = null;
 
   /** Fits the fixed 1920x1080 stage inside the window, centred. */
   function fitStage() {
@@ -560,18 +558,6 @@
     $('tiles').firstElementChild.focus({ preventScroll: true });
   }
 
-  /* ---------- how to use ---------- */
-  function openHelp(event) {
-    helpReturn = event.currentTarget;
-    help.hidden = false;
-    $('helpClose').focus({ preventScroll: true });
-  }
-
-  function closeHelp() {
-    help.hidden = true;
-    if (helpReturn) helpReturn.focus({ preventScroll: true });
-  }
-
   /** Loads every picture up front, so nothing pops in when an item arrives. */
   function preload() {
     items.forEach((item) => {
@@ -584,15 +570,10 @@
 
   renderTiles();
   renderTabs();
-  document.querySelectorAll('[data-help]').forEach((btn) => btn.addEventListener('click', openHelp));
-  $('helpClose').addEventListener('click', closeHelp);
   $('nextBtn').addEventListener('click', next);
   $('resetBtn').addEventListener('click', () => startRound(state.round));
   $('homeBtn').addEventListener('click', goHome);
   window.addEventListener('resize', fitStage);
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !help.hidden) closeHelp();
-  });
 
   fitStage();
   preload();
