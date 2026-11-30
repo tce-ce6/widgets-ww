@@ -11,3 +11,5 @@ refs/
 *.tar.bz2
 *.docx
 .vscode/
+# Arth platform lives in its own repo
+earth/

@@ -60,7 +60,7 @@
       order: '"Prisoners across India who have been held beyond the maximum sentence for their alleged crime shall be released immediately."',
       outcome: 'The petition reached every state. Most prisoners walked free. But some states were slow to act — a few prisoners remained inside.',
       possible: 'She could speak for every prisoner in India. Not just the ones she had met.',
-      extra: 'This is what Pushpa Kapila Hingorani actually asked for. This is what the court ordered. This became one of the most important PIL cases in Indian history.',
+      extra: 'This is what Pushpa Kapila Hingorani actually asked for. The court ordered it. This became one of the most important PIL cases in Indian history.',
       celebrate: true
     },
     BB: {
@@ -75,7 +75,7 @@
   const STATEMENTS = [
     { y: 224, text: 'Before PIL only the person directly affected could approach the court.', correct: true },
     { y: 358, text: 'PIL allows any citizen to approach the Supreme Court or a High Court for a public cause.', correct: true },
-    { y: 492, text: 'Pushpa Kapila Hingorani was a prisoner who filed a PIL for herself.', correct: false },
+    { y: 492, text: 'Pushpa Kapila Hingorani could file a PIL because she was a lawyer.', correct: false },
     { y: 625, text: 'The scope of a petition determines who receives justice.', correct: true },
     { y: 759, text: 'PIL can be filed only by lawyers.', correct: false }
   ];
@@ -308,7 +308,7 @@
     pick = { 1: null, 2: null };
     buildGrid();
     $('#cell-counter').textContent = '40,000';
-    $('#cell-label').textContent = 'People in Indian jails whose trials have not yet begun.';
+    $('#cell-label').textContent = 'undertrial prisoners in Indian jails.';
     $('#s5-form').classList.remove('hidden');
     $('#s5-result').classList.add('hidden');
     renderFields();
