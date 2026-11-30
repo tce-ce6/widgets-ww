@@ -650,7 +650,26 @@ function snapshot(id, size) {
   const WRONG = 'Not really! Observe the dissections carefully and try again.';
   const POOLS = { radial: [], bilateral: [], asym: [] };
   Object.keys(ORGS).forEach(id => { if (!ORGS[id].extra) POOLS[ORGS[id].type].push(id); });
-  const FIRST_SET = ['starfish', 'butterfly', 'urchin', 'amoeba'];
+  // A set: one organism of each type plus one more (any type), in random order,
+  // using none of the organisms in `exclude`.
+  function pickSet(exclude) {
+    const pick = a => a[Math.floor(Math.random() * a.length)];
+    const avail = t => POOLS[t].filter(x => !exclude.includes(x));
+    const ns = [pick(avail('radial')), pick(avail('bilateral')), pick(avail('asym'))];
+    ns.push(pick(Object.keys(POOLS).flatMap(avail).filter(x => !ns.includes(x))));
+    for (let i = ns.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ns[i], ns[j]] = [ns[j], ns[i]]; }
+    return ns;
+  }
+  // Opening set: random each time the widget opens, and never sharing an organism
+  // with the previous opening set (remembered in localStorage), so it always changes.
+  const FIRST_SET_KEY = 'wg257-last-opening-set';
+  const FIRST_SET = (() => {
+    let last = [];
+    try { last = (JSON.parse(localStorage.getItem(FIRST_SET_KEY)) || []).filter(id => ORGS[id]); } catch (e) { /* storage blocked */ }
+    const s = pickSet(last);
+    try { localStorage.setItem(FIRST_SET_KEY, JSON.stringify(s)); } catch (e) { /* storage blocked */ }
+    return s;
+  })();
   const halvesMatch = (id, deg) => { const m = ORGS[id].mirror; return m > 0 && deg % m === 0; };
 
   const ICON_OK = '<svg viewBox="0 0 25 25" aria-hidden="true"><circle cx="12.5" cy="12.5" r="12" fill="#fff" stroke="currentColor"/><path d="M7.5 12.8l3.4 3.4 6.8-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -1056,16 +1075,8 @@ function snapshot(id, size) {
     $('#newSetBtn').classList.remove('pulse');
     syncControls();
   }
-  // A new set: one organism of each type plus one more, none from the current set.
-  function pickNewSet() {
-    const pick = a => a[Math.floor(Math.random() * a.length)];
-    const avail = t => POOLS[t].filter(x => !set.includes(x));
-    const ns = [pick(avail('radial')), pick(avail('bilateral')), pick(avail('asym'))];
-    ns.push(pick(Object.keys(POOLS).flatMap(avail).filter(x => !ns.includes(x))));
-    for (let i = ns.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ns[i], ns[j]] = [ns[j], ns[i]]; }
-    return ns;
-  }
-  $('#newSetBtn').addEventListener('click', () => resetSet(pickNewSet()));
+  // A new set: none from the current set.
+  $('#newSetBtn').addEventListener('click', () => resetSet(pickSet(set)));
   $('#restartBtn').addEventListener('click', () => resetSet(null));
 
   /* ---------- Insights ---------- */

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imagery Sense-Sorter</title>
+
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body id="iss-widget">
+  <div class="container" id="container" data-screen="welcome">
+    <div class="mainContainerOuter" id="outer">
+      <!-- Stage: 1920 x 1080, same coordinates as the XD (refeerence/en_eng_10_wg240.xd).
+           script.js scales it to fit. -->
+      <main id="stage">
+        <div class="stage-bg" aria-hidden="true"></div>
+
+        <div class="wdgetTitle">
+          <h2>Imagery Sense-Sorter</h2>
+          <span id="versionId" class="versionText">b4_wg240_261130_01</span>
+        </div>
+
+        <!-- ============ Welcome (XD Web 1920 - 1) ============ -->
+        <section class="screen show" id="screen-welcome" aria-label="Welcome">
+          <h1 class="sr-only">Test Your Senses! The Imagery Sense-Sorter</h1>
+          <button class="pill open-btn" id="openBtn" type="button">OPEN THE BOOK</button>
+        </section>
+
+        <!-- ============ Book opening (refeerence images scr01 / scr02) ============ -->
+        <section class="screen" id="screen-intro" aria-hidden="true">
+          <img class="intro-img" id="bookClosed" src="./assets/images/book-closed.svg" alt="">
+          <img class="intro-img" id="bookOpen" src="./assets/images/book-open.svg" alt="">
+        </section>
+
+        <!-- ============ Activity (XD Web 1920 - 2, 5, 6, 7, 13) ============ -->
+        <section class="screen" id="screen-play" aria-label="Sort the quotes">
+          <div class="progress" aria-hidden="true"><i id="barFill"></i></div>
+
+          <div class="streak" id="streak" data-level="0" aria-live="polite" aria-label="Streak 0">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+            <span class="streak-num" id="streakNum">0</span>
+            <span class="streak-label">streak</span>
+          </div>
+
+          <!-- Left page: the quote -->
+          <div class="quote-page">
+            <blockquote class="quote" id="quote">
+              <p class="quote-text" id="quoteText"></p>
+              <footer class="quote-src" id="quoteSrc"></footer>
+            </blockquote>
+          </div>
+
+          <!-- Right page: question, senses, feedback -->
+          <div class="answer-page">
+            <div class="ask-row">
+              <p class="itext">Which sense does this line appeal to?</p>
+              <p class="hint" id="hint" aria-hidden="true">
+                <span>Tap the sense that fits</span>
+                <svg viewBox="0 0 24 24"><path d="M12 5v14" /><path d="m6 13 6 6 6-6" /></svg>
+              </p>
+            </div>
+
+            <div class="choices" id="choices" role="group" aria-label="Senses">
+              <button class="choice" data-sense="visual" type="button" aria-label="Visual, sight (key 1)">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z" /><circle cx="12" cy="12" r="3" /></svg>
+                <span class="choice-txt"><span class="sub">Sight</span><span class="lbl">Visual</span></span>
+              </button>
+              <button class="choice" data-sense="auditory" type="button" aria-label="Auditory, sound (key 2)">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h3l4 4V5L7 9H4a1 1 0 0 0-1 1Z" /><path d="M16 8a5 5 0 0 1 0 8" /><path d="M19 5a9 9 0 0 1 0 14" /></svg>
+                <span class="choice-txt"><span class="sub">Sound</span><span class="lbl">Auditory</span></span>
+              </button>
+              <button class="choice" data-sense="tactile" type="button" aria-label="Tactile, touch (key 3)">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0" /><path d="M14 10V4a2 2 0 0 0-4 0v2" /><path d="M10 10.5V6a2 2 0 0 0-4 0v8" /><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" /></svg>
+                <span class="choice-txt"><span class="sub">Touch</span><span class="lbl">Tactile</span></span>
+              </button>
+            </div>
+
+            <div class="feedback" id="feedback" role="status" aria-live="polite" hidden>
+              <p class="fb-head" id="fbHead"></p>
+              <p class="fb-msg" id="fbMsg"></p>
+            </div>
+
+            <div class="actions">
+              <button class="pill action-btn" id="retryBtn" type="button" hidden>Try again</button>
+              <button class="pill action-btn" id="nextBtn" type="button" hidden>Next</button>
+              <div class="cheer" id="cheer" aria-hidden="true">
+                <div class="cheer-fx" id="cheerFx"></div>
+                <p class="cheer-word" id="cheerWord"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Set complete (XD Web 1920 - 12) ============ -->
+        <section class="screen" id="screen-done" aria-labelledby="doneTitle">
+          <div class="done-card">
+            <h2 class="done-title" id="doneTitle" tabindex="-1"></h2>
+            <p class="done-sub" id="doneSub"></p>
+            <p class="done-note" id="doneNote"></p>
+          </div>
+          <div class="done-fx" id="doneFx" aria-hidden="true"></div>
+          <div class="done-stars" id="doneStars" aria-hidden="true"></div>
+          <button class="pill done-btn" id="doneBtn" type="button">Next set</button>
+        </section>
+
+        <!-- ============ All four sets done (XD Web 1920 - 14) ============ -->
+        <section class="screen" id="screen-final" aria-labelledby="finalTitle">
+          <div class="final-dim" aria-hidden="true"></div>
+          <div class="final-card">
+            <h2 class="final-title" id="finalTitle" tabindex="-1">All four sets done!</h2>
+            <p class="final-sub" id="finalSub"></p>
+            <p class="final-note" id="finalNote"></p>
+          </div>
+          <div class="final-stars" id="finalStars" aria-hidden="true"></div>
+          <div class="final-fx" id="finalFx" aria-hidden="true"></div>
+          <button class="pill final-btn" id="againBtn" type="button">Play Again</button>
+        </section>
+
+        <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
+
+        <button id="help-btn" type="button" aria-label="Help: how to use this activity">
+          <span class="q" aria-hidden="true">?</span><span>Help</span>
+        </button>
+      </main>
+    </div>
+  </div>
+
+  <!-- How to use tour (opened by the Help button; js/how-to-play.js) -->
+  <div id="tour" class="tour" aria-hidden="true">
+    <div id="tourSpot" class="tour-spot"></div>
+    <div id="tourDemo" class="tour-demo"></div>
+    <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <button id="tourSkip" class="tour-skip" type="button" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+      <div id="tourCount" class="tour-count"></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="tour-nav">
+        <div id="tourDots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tourBack" class="tour-btn tour-btn--ghost" type="button">Back</button>
+          <button id="tourNext" class="tour-btn" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/lottie.min.js"></script>
+  <script src="./js/lottie-data.js"></script>
+  <script src="./js/content-data.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
+</body>
+
+</html>
