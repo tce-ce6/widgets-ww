@@ -273,7 +273,7 @@
       "author": "tce-ashishg"
     },
     "wg234-taali-ya-farar-gujrati": {
-      "updatedAt": "2026-11-27T14:52:03+05:30",
+      "updatedAt": "2026-11-30T17:53:14+05:30",
       "author": "tce-ashishg"
     },
     "wg236-road-signs": {
@@ -291,6 +291,10 @@
     "wg239-simple-or-compound-leaves": {
       "updatedAt": "2026-11-18T18:20:46+05:30",
       "author": "tce-nitinc"
+    },
+    "wg240-imagery-sense-sorter": {
+      "updatedAt": "2026-11-30T17:53:14+05:30",
+      "author": "tce-ashishg"
     },
     "wg242-picture-stories": {
       "updatedAt": "2026-11-16T16:15:39+05:30",
@@ -325,7 +329,7 @@
       "author": "tce-nitinc"
     },
     "wg257-exploring-the-body-symmetry-of-organisms": {
-      "updatedAt": "2026-11-27T14:52:03+05:30",
+      "updatedAt": "2026-11-30T17:53:14+05:30",
       "author": "tce-ashishg"
     },
     "wg287-sabad-bhandar-gujrati": {
@@ -342,6 +346,16 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-11-30T17:53:14+05:30",
+      "author": "tce-ashishg",
+      "message": "wg240 started",
+      "widgets": [
+        234,
+        240,
+        257
+      ]
+    },
     {
       "date": "2026-11-30T14:42:35+05:30",
       "author": "tce-ashishg",
@@ -608,15 +622,6 @@
       "widgets": [
         213,
         214
-      ]
-    },
-    {
-      "date": "2026-11-19T16:05:59+05:30",
-      "author": "tce-nitinc",
-      "message": "wg 213 fixes",
-      "widgets": [
-        210,
-        213
       ]
     }
   ]
