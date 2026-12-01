@@ -49,7 +49,7 @@ body {
   justify-content: flex-start;   /* stage (and its title) starts at the top of the window */
   /* Background fills the whole window, so there are no bars at the sides
      when the window is not 16:9; the 1920x1080 stage sits centred on it. */
-  background: #4f12a5 url("../assets/images/bg.svg") center / cover no-repeat;
+  background: #4f12a5 url("../assets/images/bg.png") center / cover no-repeat;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }

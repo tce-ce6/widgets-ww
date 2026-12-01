@@ -111,6 +111,7 @@
   function show(id) {
     $$('.screen').forEach((s) => s.classList.toggle('show', s.id === id));
     $('#startover').hidden = id === 'stage-intro';
+    $('#help-btn').hidden = id === 'stage-intro';
   }
 
   /* ============ COMPARISON TABLE ============ */
@@ -137,7 +138,15 @@
   const clearAwaiting = () => $$('.ans.awaiting').forEach((a) => a.classList.remove('awaiting'));
 
   function renderCell() {
-    if (qi >= queue.length) { completeBuild(); return; }
+    if (qi >= queue.length) {
+      clearAwaiting();
+      $('#build-skip').disabled = true;
+      $('#build-reveal').disabled = true;
+      askOpts.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+      $('#build-end').disabled = false;
+      return;
+    }
+    $('#build-end').disabled = true;
     const cur = queue[qi];
     clearAwaiting();
     ansEl(cur.f, cur.sys).classList.add('awaiting');
@@ -186,11 +195,13 @@
     $('#build-complete-body').hidden = false;
     $('#build-skip').disabled = true;
     $('#build-reveal').disabled = true;
+    $('#build-end').hidden = true;
   }
 
   $('#build-skip').addEventListener('click', () => { qi++; renderCell(); });
   $('#build-reveal').addEventListener('click', () => { if (qi < queue.length) { fillCell(queue[qi]); qi++; renderCell(); } });
   $('#build-restart').addEventListener('click', () => resetBuild());
+  $('#build-end').addEventListener('click', completeBuild);
 
   function resetBuild() {
     FEATURES.forEach((f) => SYSTEMS.forEach((sys) => {
@@ -204,11 +215,14 @@
     $('#build-complete-body').hidden = true;
     $('#build-skip').disabled = false;
     $('#build-reveal').disabled = false;
+    $('#build-end').disabled = true;
+    $('#build-end').hidden = false;
     renderCell();
   }
 
   /* ============ SITUATIONS ============ */
   let sIndex = 0;
+  let situationOrder = [];
   const sitStory = $('#sit-story');
   const sitOpts = $('#sit-opts');
   const sitReveal = $('#sit-reveal');
@@ -224,11 +238,13 @@
       $('#apply-next').disabled = true;
       return;
     }
-    const s = SITUATIONS[sIndex];
+    const item = situationOrder[sIndex];
+    const s = item.situation;
     sitCount.textContent = `Situation ${sIndex + 1} of ${SITUATIONS.length}`;
     sitStory.textContent = s.story;
-    $('#sit-art').src = `./assets/images/sit${sIndex + 1}.svg`;
+    $('#sit-art').src = `./assets/images/sit${item.imageIndex}.svg`;
     sitReveal.hidden = true;
+    $('#apply-reveal').disabled = false;
     sitOpts.innerHTML = '';
     SYSTEMS.forEach((sys) => {
       const b = document.createElement('button');
@@ -240,29 +256,49 @@
     });
   }
 
-  function revealSituation(s, chosen) {
-    $$('#sit-opts button').forEach((b) => {
-      b.disabled = true;
-      b.classList.toggle('right', b.dataset.sys === s.answer);
-      b.classList.toggle('wrong', b.dataset.sys === chosen && chosen !== s.answer);
-    });
+  function revealSituation(s, chosen, revealedByButton = false) {
     const correct = chosen === s.answer;
     sitReveal.hidden = false;
     sitReveal.classList.toggle('bad', !correct);
-    $('#rv-name').textContent = `${correct ? 'Yes. ' : 'The system here is '}${sysName[s.answer]} economy.`;
+    if (!correct) {
+      $$('#sit-opts button').forEach((b) => {
+        const isChosen = b.dataset.sys === chosen;
+        b.classList.toggle('wrong', isChosen);
+        if (isChosen) b.disabled = true;
+      });
+      $('#rv-name').textContent = 'Not quite. Try another answer or reveal the answer.';
+      $('#rv-why').textContent = '';
+      return;
+    }
+
+    $$('#sit-opts button').forEach((b) => {
+      b.disabled = true;
+      b.classList.toggle('right', b.dataset.sys === s.answer);
+      b.classList.remove('wrong');
+    });
+    $('#apply-reveal').disabled = true;
+    $('#rv-name').textContent = `${revealedByButton ? '' : 'Yes! '}${sysName[s.answer]} economy`;
     $('#rv-why').textContent = s.why;
   }
 
   $('#apply-next').addEventListener('click', () => {
     if (sIndex >= SITUATIONS.length) return;
-    if (!sitReveal.hidden) { sIndex++; renderSituation(); } else { sitCount.textContent = 'Choose a system first, or use Skip.'; }
+    sIndex++;
+    renderSituation();
   });
   $('#apply-skip').addEventListener('click', () => { sIndex++; renderSituation(); });
-  $('#apply-reveal').addEventListener('click', () => { const s = SITUATIONS[sIndex]; if (s) revealSituation(s, s.answer); });
+  $('#apply-reveal').addEventListener('click', () => {
+    const item = situationOrder[sIndex];
+    if (item) revealSituation(item.situation, item.situation.answer, true);
+  });
   $('#apply-restart').addEventListener('click', () => resetApply());
 
   function resetApply() {
     sIndex = 0;
+    situationOrder = shuffle(SITUATIONS.map((situation, index) => ({
+      situation,
+      imageIndex: index + 1
+    })));
     $('#apply-body').hidden = false;
     $('#apply-done-body').hidden = true;
     $('#apply-skip').disabled = false;

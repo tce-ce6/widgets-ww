@@ -162,12 +162,12 @@ body {
 
 .pill {
   position: absolute;
-  height: 63px;
+  height: 70px;
   padding: 0 31px !important;
-  border-radius: 31.5px !important;
+  border-radius: 35px !important;
   font-size: 30px !important;
   font-weight: 700 !important;
-  line-height: 63px;
+  line-height: 70px;
   white-space: nowrap;
   transition: transform .08s, filter .15s, opacity .15s;
 }
@@ -189,6 +189,7 @@ body {
 .pill.restart { background: var(--restart) !important; }
 .pill.reveal { background: var(--reveal) !important; }
 .pill.skip { background: var(--skip) !important; }
+.pill.end { background: var(--next) !important; }
 .pill.next { background: var(--next) !important; }
 
 .pill.go {
@@ -245,8 +246,8 @@ button:focus-visible,
 
 #help-btn {
   position: absolute;
-  left: 30px;
-  top: 22px;
+  left: 300px;
+  top: 995px;
   width: 180px;
   height: 70px;
   border-radius: 35px !important;
@@ -602,6 +603,7 @@ button:focus-visible,
 .build-foot .restart { left: 656px; }
 .build-foot .reveal { left: 844px; }
 .build-foot .skip { left: 1122px; }
+.build-foot .end { left: 1310px; }
 
 /* ---------------------------------------------------------------------- */
 /* Completion panels (design #complete_screen, #final_screen)              */
@@ -796,7 +798,20 @@ button:focus-visible,
 }
 
 #sit-reveal.bad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   background: var(--error);
+  padding: 26px 40px;
+}
+
+#sit-reveal.bad #rv-name {
+  margin: 0 !important;
+}
+
+#sit-reveal.bad #rv-why:empty {
+  display: none;
 }
 
 #rv-name {

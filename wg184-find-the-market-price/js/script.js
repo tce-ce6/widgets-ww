@@ -11,9 +11,6 @@
   const EQ_GAP = 0.75;
   const SHIFT_MS = 700;
   const GLIDE_MS = 600;
-  const SETTLE_TICK_MS = 260;
-  const SETTLE_RATE = 0.08;
-
   /* Plot area on the stage, and its economic scale. */
   const PLOT = { left: 983, right: 1671, top: 237, bottom: 635 };
   const P_MAX = 100;
@@ -38,7 +35,6 @@
   const chart = $('chart');
   const slider = $('priceSlider');
   const openBtn = $('openBtn');
-  const settleBtn = $('settleBtn');
   const toExplainBtn = $('toExplainBtn');
   const toNewsBtn = $('toNewsBtn');
   const nextBtn = $('nextBtn');
@@ -60,7 +56,6 @@
   let days = 0;
   let cardIndex = 0;
   let busy = false;
-  let settleTimer = 0;
   let fpBusy = false;
   /* Bumped on Reset, so that animations still running stop touching the screen. */
   let runId = 0;
@@ -322,7 +317,7 @@
   /* ---------- find it ---------- */
   function startFind() {
     showPhase('find');
-    hideAll(dayNote, wideNote, settleBtn, toExplainBtn, toNewsBtn, nextBtn, printing, priceCard, shiftFb, $('explainFb'));
+    hideAll(dayNote, wideNote, toExplainBtn, toNewsBtn, nextBtn, printing, priceCard, shiftFb, $('explainFb'));
     board.classList.remove('is-cleared');
     openBtn.hidden = false;
     openBtn.disabled = true;
@@ -350,43 +345,15 @@
     showNote(wideNote, 'no', find[kind](days, price, qd(price), qs(price), Math.abs(gap)));
   }
 
-  /** The E mark and the settle button are the reward, so neither exists before this moment. */
+  /** The E mark is the reward, so it does not exist before this moment. */
   function clearMarket() {
     showNote(dayNote, 'ok', find.cleared(days, price, qd(price), qs(price)));
     placeBaseMark(price, qd(price));
     hideAll(wideNote, openBtn, $('sliderCard'));
     board.classList.add('is-cleared');
-    settleBtn.hidden = false;
-    settleBtn.disabled = false;
     toExplainBtn.hidden = false;
     toExplainBtn.disabled = false;
     toExplainBtn.focus({ preventScroll: true });
-  }
-
-  /** Starts the price far from the crossing and moves it by the excess, wherever the crossing lies. */
-  function settle() {
-    settleBtn.disabled = true;
-    toExplainBtn.disabled = true;
-    wideNote.hidden = true;
-    const rest = eqPrice();
-    const finish = () => {
-      window.clearInterval(settleTimer);
-      setPrice(rest);
-      showNote(wideNote, 'info', find.settled(rest));
-      settleBtn.disabled = false;
-      toExplainBtn.disabled = false;
-      toExplainBtn.focus({ preventScroll: true });
-    };
-    if (reduceMotion) {
-      finish();
-      return;
-    }
-    setPrice(price >= rest ? 30 : 95);
-    settleTimer = window.setInterval(() => {
-      const next = price + SETTLE_RATE * gapAt(price);
-      if (Math.abs(gapAt(next)) < CLEAR_GAP) finish();
-      else setPrice(next);
-    }, SETTLE_TICK_MS);
   }
 
   /* ---------- buttons for the questions ---------- */
@@ -418,9 +385,8 @@
 
   /* ---------- explain ---------- */
   function startExplain() {
-    window.clearInterval(settleTimer);
     showPhase('explain');
-    hideAll(dayNote, wideNote, openBtn, settleBtn, toExplainBtn, $('explainFb'));
+    hideAll(dayNote, wideNote, openBtn, toExplainBtn, $('explainFb'));
     setPrice(eqPrice());
     const holder = $('explainOpts');
     resetOptions(holder);
@@ -500,11 +466,13 @@
     btn.classList.add('is-right');
     lockOptions($('priceOpts'));
     showNote(priceFb, 'ok', news.rightCall);
+    $('printingText').textContent = 'Locked in. Printing the graph...';
     printing.hidden = false;
     busy = true;
     animateShift(card.toDemand, card.toSupply, () => {
       placePrime(card.newEq.p, card.newEq.q);
       animatePrice(card.newEq.p, () => {
+        $('printingText').textContent = 'Locked in. Graph updated';
         showNote(wideNote, 'ok', card.reveal);
         nextBtn.textContent = cardIndex < news.cards.length - 1 ? news.nextText : news.lastText;
         nextBtn.hidden = false;
@@ -573,7 +541,6 @@
   /* ---------- start and reset ---------- */
   function resetMarket() {
     runId += 1;
-    window.clearInterval(settleTimer);
     busy = false;
     fpBusy = false;
     days = 0;
@@ -606,7 +573,6 @@
   $('resetBtn').addEventListener('click', reset);
   slider.addEventListener('input', testPrice);
   openBtn.addEventListener('click', runDay);
-  settleBtn.addEventListener('click', settle);
   toExplainBtn.addEventListener('click', startExplain);
   toNewsBtn.addEventListener('click', startNews);
   nextBtn.addEventListener('click', nextCard);
