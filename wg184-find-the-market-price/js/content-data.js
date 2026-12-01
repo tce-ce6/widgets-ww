@@ -12,7 +12,6 @@ window.MARKET_PRICE_CONTENT = {
     cleared: (day, p, qd, qs) => `Day ${day}: the market clears at ₹${p}. Qd = ${qd} and Qs = ${qs}. No excess demand, no excess supply, and no pressure on the price to move.`,
     short: (day, p, qd, qs, gap) => `Day ${day}: Qs < Qd at ₹${p} (Qd = ${qd}, Qs = ${qs}). Excess demand of ${gap}. Buyers competing for scarce plates would bid the price up. Try a higher price tomorrow.`,
     surplus: (day, p, qd, qs, gap) => `Day ${day}: Qs > Qd at ₹${p} (Qs = ${qs}, Qd = ${qd}). Excess supply of ${gap}. Sellers left with unsold momos would cut the price. Try a lower price tomorrow.`,
-    settled: (p) => `Watch what happened: wherever the price starts, excess demand pulls it up and excess supply pushes it down, until it comes to rest at ₹${p}, where Qs = Qd. That is why economists call it equilibrium.`,
   },
 
   explain: {
