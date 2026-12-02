@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Preservation Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tile:#DCEEE8; --tile-line:#CBE4DC;
+  --ink:#173F3B; --ink-soft:#46675F;
+  --card:#FFFFFF; --card-line:#B5D3CA;
+  --turmeric:#E8A317; --turmeric-ink:#2E2100; --turmeric-soft:#FCEBC2;
+  --chilli:#C2412D; --chilli-soft:#F9DDD6;
+  --leaf:#2E8B4E; --leaf-soft:#D5EFDC;
+  --focus:#1F5FD1;
+  --r-lg:22px; --r-md:14px;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --tile:#10302C; --tile-line:#163A35;
+    --ink:#E4F3EF; --ink-soft:#A8C7C0;
+    --card:#1A3934; --card-line:#2D5751;
+    --turmeric:#F0B43A; --turmeric-ink:#261B00; --turmeric-soft:#4A3912;
+    --chilli:#F07A63; --chilli-soft:#4C2720;
+    --leaf:#5CC27F; --leaf-soft:#1D4A31;
+    --focus:#7FB2FF;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --tile:#10302C; --tile-line:#163A35;
+  --ink:#E4F3EF; --ink-soft:#A8C7C0;
+  --card:#1A3934; --card-line:#2D5751;
+  --turmeric:#F0B43A; --turmeric-ink:#261B00; --turmeric-soft:#4A3912;
+  --chilli:#F07A63; --chilli-soft:#4C2720;
+  --leaf:#5CC27F; --leaf-soft:#1D4A31;
+  --focus:#7FB2FF;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;min-height:100%;
+  font-family:"Baloo 2","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  font-size:18px;line-height:1.45;color:var(--ink);
+  background-color:var(--tile);
+  background-image:linear-gradient(var(--tile-line) 2px,transparent 2px),linear-gradient(90deg,var(--tile-line) 2px,transparent 2px);
+  background-size:56px 56px;
+}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+svg{max-width:100%}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+[hidden]{display:none !important}
+
+.btn{min-height:56px;padding:8px 24px;border-radius:999px;border:2px solid var(--ink);background:var(--card);font-weight:700;font-size:18px;cursor:pointer;touch-action:manipulation}
+.btn:hover{background:var(--leaf-soft)}
+.btn.primary{background:var(--turmeric);color:var(--turmeric-ink);border-color:var(--turmeric-ink)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.big{font-size:22px;min-height:64px;padding:10px 36px}
+
+/* Start */
+.start-card{max-width:720px;margin:24px auto;background:var(--card);border:3px solid var(--ink);border-radius:28px;padding:24px 28px 32px;text-align:center}
+.hero{display:flex;justify-content:center;gap:4px;margin-bottom:4px}
+.hero svg{width:150px;height:auto}
+.title{font-size:clamp(40px,8vw,64px);line-height:1;font-weight:800;letter-spacing:-.01em;margin:4px 0 12px}
+.lead{max-width:34em;margin:0 auto 12px}
+.how{list-style:none;padding:0;margin:4px auto 22px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.how li{display:flex;align-items:center;gap:8px;padding:6px 16px 6px 6px;border-radius:999px;background:var(--leaf-soft);font-weight:600}
+.how li span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--turmeric);color:var(--turmeric-ink);font-weight:800}
+.goal{font-weight:700;margin:4px 0 20px}
+
+/* Lab */
+.lab-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;background:var(--card);border:3px solid var(--ink);border-radius:var(--r-lg);padding:10px 16px;margin-bottom:16px}
+.brand{font-size:30px;font-weight:800;margin:0;line-height:1.1}
+.saved{flex:1;min-width:200px}
+.saved p{margin:0;font-weight:600}
+.saved-dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.saved-dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--leaf)}
+.saved-dots i.on{background:var(--leaf)}
+.lab-head .btn{min-height:48px;padding:6px 18px;font-size:17px}
+
+.step{background:var(--card);border:2px solid var(--card-line);border-radius:var(--r-lg);padding:12px 16px 16px;margin-bottom:14px}
+.step h2{display:flex;align-items:center;gap:10px;font-size:22px;margin:0 0 10px;line-height:1.2}
+.step h2 .num{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--turmeric);color:var(--turmeric-ink);font-size:19px;font-weight:800;flex:none}
+.hint{margin:0;color:var(--ink-soft)}
+.question{margin:0 0 12px;padding:10px 16px;border-radius:var(--r-md);background:var(--turmeric-soft);border:2px solid var(--turmeric);font-size:21px;font-weight:700;line-height:1.3;max-width:640px}
+@media (max-width:640px){.question{font-size:18px}}
+
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}
+.food-btn,.opt-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 6px;background:var(--card);border:2px solid var(--card-line);border-radius:var(--r-md);cursor:pointer;font-weight:600;line-height:1.15;text-align:center;touch-action:manipulation}
+.food-btn{min-height:104px;font-size:16px}
+.food-btn svg{width:58px;height:58px}
+.food-btn:hover,.opt-btn:hover:not(:disabled){border-color:var(--ink)}
+.food-btn[aria-pressed="true"]{border-color:var(--ink);background:var(--turmeric-soft);box-shadow:0 0 0 3px var(--turmeric)}
+.tick{position:absolute;top:5px;right:5px;width:24px;height:24px;border-radius:50%;background:var(--leaf);color:#fff;font-size:14px;line-height:24px;font-weight:800}
+
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:640px}
+.opt-btn{min-height:112px;font-size:19px}
+.opt-btn svg{width:52px;height:52px}
+.opt-btn:disabled{cursor:default}
+.opt-btn.wrong{background:var(--chilli-soft);border-color:var(--chilli);opacity:.75}
+.opt-btn.right{background:var(--leaf-soft);border-color:var(--leaf);box-shadow:0 0 0 3px var(--leaf)}
+.opt-btn .mark{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;color:#fff;font-size:15px;line-height:26px;font-weight:800}
+.opt-btn.wrong .mark{background:var(--chilli)}
+.opt-btn.right .mark{background:var(--leaf)}
+
+.when{display:table;margin:0 auto 10px;font-size:20px;padding:2px 16px;border-radius:999px;background:var(--tile);border:2px solid var(--card-line);font-weight:700}
+.bench{display:flex;justify-content:center}
+.bench .jar-card{width:100%;max-width:380px}
+.jar-card{margin:0;background:var(--tile);border:2px solid var(--card-line);border-radius:var(--r-lg);padding:10px 10px 14px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.jar-card figcaption{font-weight:700;font-size:20px}
+.jar-card .sub{font-size:15px;color:var(--ink-soft);margin-top:-4px}
+.jar{width:100%;display:flex;justify-content:center}
+.jar svg{width:100%;max-width:230px;height:auto}
+.status{margin:6px 0 0;padding:3px 16px;border-radius:999px;font-weight:700;font-size:17px;background:var(--leaf-soft);border:2px solid var(--leaf)}
+.status.s2,.status.s3{background:var(--chilli-soft);border-color:var(--chilli)}
+.status.idle{background:transparent;border-color:var(--card-line);color:var(--ink-soft)}
+
+.feedback{margin-top:16px;background:var(--card);border:3px solid var(--ink);border-radius:var(--r-lg);padding:14px 20px 16px}
+.feedback.ok{border-color:var(--leaf);background:var(--leaf-soft)}
+.feedback.no{border-color:var(--chilli);background:var(--chilli-soft)}
+.feedback h3{margin:0 0 4px;font-size:24px;line-height:1.2}
+.feedback p{margin:4px 0;max-width:42em}
+.feedback .btn{margin-top:10px}
+.saved-note{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;background:var(--card);border:3px solid var(--ink);border-radius:var(--r-lg);padding:10px 20px;font-size:19px;font-weight:700}
+.saved-note p{margin:0}
+.saved-note .btn{min-height:52px}
+
+/* Done */
+.done-card{max-width:760px;margin:24px auto;background:var(--card);border:3px solid var(--ink);border-radius:28px;padding:24px 28px 28px;text-align:center}
+.badge{width:140px;height:140px;margin:0 auto}
+.done-list{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;text-align:left}
+.done-list li{background:var(--leaf-soft);border-radius:var(--r-md);padding:6px 12px;font-size:16px}
+.done-list b{display:block;font-size:17px}
+.done-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+
+.steam path{animation:rise 1.6s ease-in-out infinite}
+@keyframes rise{0%{opacity:0;transform:translateY(6px)}50%{opacity:.9}100%{opacity:0;transform:translateY(-6px)}}
+.pop{animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:.4}to{transform:none;opacity:1}}
+
+@media (max-width:640px){
+  .app{padding:10px}
+  .brand{font-size:26px}
+  .shelf{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+  .food-btn{min-height:96px;font-size:15px}
+  .food-btn svg{width:50px;height:50px}
+  .opts{gap:8px}
+  .opt-btn{min-height:100px;font-size:16px}
+  .opt-btn svg{width:44px;height:44px}
+  .bench{gap:10px}
+  .jar-card figcaption{font-size:18px}
+  .status{font-size:15px;padding:3px 10px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <section id="screenStart">
+    <div class="start-card">
+      <div class="hero" id="hero" aria-hidden="true"></div>
+      <h1 class="title">Preservation Lab</h1>
+      <p class="lead">Food goes bad when tiny germs grow on it.<br>Different methods of preservation help to preserve different food items.</p>
+      <p class="goal">Your goal is to choose the correct way for preserving each of the given food items!</p>
+      <ol class="how">
+        <li><span>1</span>Pick a food</li>
+        <li><span>2</span>Pick a way to preserve it</li>
+      </ol>
+      <button class="btn primary big" id="btnStart">Start the lab</button>
+    </div>
+  </section>
+
+  <section id="screenLab" hidden>
+    <header class="lab-head">
+      <h1 class="brand">Preservation Lab</h1>
+      <div class="saved">
+        <p id="savedText">Foods saved: 0 of 12</p>
+        <div class="saved-dots" id="savedDots" aria-hidden="true"></div>
+      </div>
+      <button class="btn" id="btnRestart">Restart</button>
+    </header>
+
+    <div class="step">
+      <h2><span class="num">1</span>Pick a food</h2>
+      <div class="shelf" id="shelf" role="group" aria-label="Foods"></div>
+    </div>
+
+    <div class="step" id="stepOpts">
+      <h2><span class="num">2</span><span id="optsTitle">Pick a way to preserve it</span></h2>
+      <p class="hint" id="optsHint">Pick a food first.</p>
+      <p class="question" id="question" hidden></p>
+      <div class="opts" id="opts" role="group" aria-labelledby="question"></div>
+    </div>
+
+    <div class="step">
+      <h2>What happens to the food</h2>
+      <p class="when" id="when" hidden></p>
+      <div class="bench">
+        <figure class="jar-card">
+          <figcaption id="capTreated">Your way</figcaption>
+          <div class="sub" id="subTreated">Pick a food first</div>
+          <div class="jar" id="jarTreated"></div>
+          <p class="status idle" id="statusTreated">Waiting</p>
+        </figure>
+      </div>
+      <div class="feedback" id="feedback" hidden></div>
+      <div class="saved-note" id="savedNote" hidden></div>
+    </div>
+  </section>
+
+  <section id="screenDone" hidden>
+    <div class="done-card">
+      <svg class="badge" viewBox="0 0 140 140" aria-hidden="true">
+        <circle cx="70" cy="70" r="62" fill="#E8A317" stroke="#173F3B" stroke-width="5"/>
+        <circle cx="70" cy="70" r="48" fill="#FFF6DD" stroke="#173F3B" stroke-width="3"/>
+        <rect x="48" y="44" width="44" height="54" rx="9" fill="#D5EFDC" stroke="#173F3B" stroke-width="3"/>
+        <rect x="52" y="36" width="36" height="10" rx="3" fill="#C2412D" stroke="#173F3B" stroke-width="2.5"/>
+        <path d="M58 72l9 9 16-18" fill="none" stroke="#2E8B4E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h1 class="title" tabindex="-1" id="doneTitle">You are a Food Saver!</h1>
+      <p class="lead">You found the right way to keep every food good for as long as it was needed.</p>
+      <ul class="done-list" id="doneList"></ul>
+      <div class="done-btns">
+        <button class="btn" id="btnBack">Back to the lab</button>
+        <button class="btn primary" id="btnAgain">Play again</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="sr-only" id="live" aria-live="polite"></p>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const METHODS = [
+  {id:"pickle",name:"Pickling",how:"Pickling puts food in salt, oil and spices. Germs cannot grow in it."},
+  {id:"sweet",name:"Sweetening",how:"Lots of sugar pulls water out of food. Germs need water to grow."},
+  {id:"fridge",name:"Refrigeration",how:"A refrigerator makes food cool, so germs grow very slowly. Food stays unspoiled for a few days."},
+  {id:"freeze",name:"Freezing",how:"Freezing makes food so cold that germs almost stop growing."},
+  {id:"dry",name:"Drying",how:"Drying takes the water out of food. Without water, germs cannot grow."},
+  {id:"can",name:"Canning",how:"Canning heats food to kill germs, then seals it in a tin so no new germs can get in."},
+  {id:"boil",name:"Boiling",how:"Boiling kills the germs in food. Food stays unspoiled only for a short time, because new germs get in once it cools."},
+  {id:"salt",name:"Salting",how:"Salt pulls water out of food. Germs need water to grow."}
+];
+const METHOD = {}; METHODS.forEach(m => METHOD[m.id] = m);
+
+/* Each food: three options shown in this order; ok = the right one */
+const FOODS = [
+  {id:"milk", name:"Milk", the:"the milk", when:"After 1 day", opts:["sweet", "boil", "salt"], ok:"boil",
+    q:"How can you keep milk from turning sour until tomorrow?", yes:"Boiled milk, kept covered, stays good until the next day."},
+  {id:"rawmango", name:"Raw mango", the:"the mango", when:"After 1 year", opts:["fridge", "pickle", "boil"], ok:"pickle",
+    q:"How can raw mangoes be kept to eat with meals all year?", yes:"Mango pickle (aam ka achaar) stays unspoiled for a year."},
+  {id:"apple", name:"Apples", the:"the apples", when:"After 6 months", opts:["sweet", "salt", "boil"], ok:"sweet",
+    q:"Apples are plenty in winter. How can you keep them to eat for many months?", yes:"Apple jam stays unspoiled for many months."},
+  {id:"rice", name:"Cooked rice", the:"the rice", when:"After 1 day", opts:["salt", "fridge", "sweet"], ok:"fridge",
+    q:"Some rice is left over after lunch. How can you keep it good to eat tomorrow?", yes:"Cooked rice kept in a refrigerator stays good until the next day."},
+  {id:"peas", name:"Green peas", the:"the peas", when:"After 6 months", opts:["freeze", "sweet", "fridge"], ok:"freeze",
+    q:"Green peas grow in winter. How can you keep them to eat in summer too?", yes:"Frozen peas stay unspoiled for many months."},
+  {id:"grapes", name:"Grapes", the:"the grapes", when:"After 1 year", opts:["fridge", "dry", "salt"], ok:"dry",
+    q:"How can grapes be kept to eat all year round?", yes:"Dried grapes become raisins (kishmish), which stay unspoiled for about a year."},
+  {id:"pineapple", name:"Pineapple", the:"the pineapple", when:"After 1 year", opts:["salt", "can", "boil"], ok:"can",
+    q:"How can pineapple slices be kept good for a whole year?", yes:"Pineapple slices sealed in tins stay unspoiled for a year or more."},
+  {id:"fish", name:"Fish", the:"the fish", when:"After 6 months", opts:["boil", "sweet", "salt"], ok:"salt",
+    q:"How can fishermen keep their extra fish good for many months?", yes:"Salted fish stays unspoiled for many months."},
+  {id:"lemon", name:"Lemons", the:"the lemons", when:"After 1 year", opts:["boil", "fridge", "pickle"], ok:"pickle",
+    q:"How can lemons be kept to eat with meals for a whole year?", yes:"Lemon pickle stays unspoiled for a year, even longer."},
+  {id:"strawberry", name:"Strawberries", the:"the strawberries", when:"After 6 months", opts:["fridge", "sweet", "salt"], ok:"sweet",
+    q:"Strawberries spoil in two or three days. How can you enjoy them for many months?", yes:"Strawberry jam stays unspoiled for many months."},
+  {id:"carrot", name:"Fresh carrots", the:"the carrots", when:"After 2 weeks", opts:["boil", "sweet", "fridge"], ok:"fridge",
+    q:"How can fresh carrots be kept crisp and good for two weeks?", yes:"Fresh carrots kept in a refrigerator stay crisp for about two weeks."},
+  {id:"meat", name:"Meat", the:"the meat", when:"After 3 months", opts:["fridge", "freeze", "sweet"], ok:"freeze",
+    q:"How can meat be kept good for a few months?", yes:"Frozen meat stays unspoiled for a few months."},
+  {id:"chilli", name:"Chillies", the:"the chillies", when:"After 1 year", opts:["sweet", "boil", "dry"], ok:"dry",
+    q:"How can chillies be kept to use in cooking for a whole year?", yes:"Sun-dried red chillies stay unspoiled for a year."},
+  {id:"tomato", name:"Tomatoes", the:"the tomatoes", when:"After 6 months", opts:["boil", "can", "fridge"], ok:"can",
+    q:"Tomatoes are cheap in winter. How can you keep tomato puree for many months?", yes:"Tomato puree sealed in tins stays unspoiled for many months."},
+  {id:"prawns", name:"Prawns", the:"the prawns", when:"After 6 months", opts:["sweet", "salt", "boil"], ok:"salt",
+    q:"Lots of prawns are caught in one day. How can they be kept to eat for many months?", yes:"Salted prawns stay unspoiled for many months."},
+  {id:"corn", name:"Sweet corn", the:"the corn", when:"After 3 months", opts:["salt", "freeze", "sweet"], ok:"freeze",
+    q:"How can sweet corn be kept good for a few months?", yes:"Frozen corn stays unspoiled for months."},
+  {id:"methi", name:"Methi leaves", the:"the methi", when:"After 3 months", opts:["salt", "sweet", "dry"], ok:"dry",
+    q:"Fresh methi (fenugreek) leaves wilt in a day or two. How can you keep them to cook with for months?", yes:"Dried methi leaves become kasuri methi, which stays unspoiled for months."}
+];
+const FOOD = {}; FOODS.forEach(f => FOOD[f.id] = f);
+
+/* ---------- Food art (100 x 100 box) ---------- */
+function cornArt(){
+  let k = "";
+  for (let y = 34; y <= 92; y += 7){
+    for (let x = 41; x <= 63; x += 7){
+      const dx = (x - 52) / 15, dy = (y - 63) / 31;
+      if (dx*dx + dy*dy <= 1) k += `<circle cx="${x}" cy="${y}" r="3.2" fill="#F7D64C" stroke="#C99A16" stroke-width="1"/>`;
+    }
+  }
+  return `<g transform="rotate(28 52 63)"><path d="M52 99 Q20 96 28 58 Q40 84 52 99 Z" fill="#7DB04A" stroke="#5E8A30" stroke-width="1.5"/><ellipse cx="52" cy="63" rx="17" ry="34" fill="#F2C230" stroke="#B08812" stroke-width="2"/>${k}<path d="M52 99 Q82 94 74 56 Q64 84 52 99 Z" fill="#8FC255" stroke="#5E8A30" stroke-width="1.5"/></g>`;
+}
+const PEAS = [[20,88],[35,90],[50,91],[65,90],[80,88],[27,75],[42,76],[57,76],[72,75],[35,62],[50,62],[65,62],[42,49],[57,49]];
+const GRAPES = [[30,42],[44,42],[58,42],[72,42],[37,55],[51,55],[65,55],[44,68],[58,68],[51,81]];
+const ART = {
+  milk: `<path d="M6 62 Q50 52 94 62 L90 94 Q50 102 10 94 Z" fill="#FBFAF4" stroke="#CFC8B6" stroke-width="2"/><ellipse cx="50" cy="62" rx="44" ry="8" fill="#FFFFFF" stroke="#CFC8B6" stroke-width="1.5"/><path d="M22 76 Q34 72 46 76" stroke="#E6E0CF" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  milkPowder: `<path d="M8 94 Q28 44 50 40 Q72 44 92 94 Z" fill="#F7F0DC" stroke="#D2C49E" stroke-width="2"/><circle cx="36" cy="80" r="1.6" fill="#D2C49E"/><circle cx="56" cy="66" r="1.6" fill="#D2C49E"/><circle cx="66" cy="84" r="1.6" fill="#D2C49E"/><circle cx="46" cy="58" r="1.6" fill="#D2C49E"/>`,
+  peas: PEAS.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="8" fill="#6BB13D" stroke="#3E7A1F" stroke-width="2"/><circle cx="${x-2.5}" cy="${y-2.5}" r="2.2" fill="#A6D774"/>`).join(""),
+  fish: `<path d="M6 62 Q32 34 66 54 L92 36 L85 62 L92 88 L66 70 Q32 90 6 62 Z" fill="#9DB2BC" stroke="#5E7680" stroke-width="2.5"/><path d="M32 46 Q41 62 32 78" stroke="#748B95" stroke-width="2.5" fill="none"/><circle cx="19" cy="58" r="3.8" fill="#26363C"/><path d="M42 64 h20" stroke="#D3DEE2" stroke-width="3.5" stroke-linecap="round"/><path d="M46 52 l8 -10 l6 12" fill="#88A0AA" stroke="#5E7680" stroke-width="2"/>`,
+  grapes: `<path d="M51 30 L55 16" stroke="#6B4A1E" stroke-width="3.5" stroke-linecap="round"/><path d="M55 22 Q70 12 76 24 Q64 30 55 22 Z" fill="#6FA83A" stroke="#4F7A1F" stroke-width="1.5"/>` + GRAPES.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#7A4C96" stroke="#4C2A63" stroke-width="2"/><circle cx="${x-3}" cy="${y-3}" r="2.4" fill="#B48ACB"/>`).join(""),
+  tomato: [[32,66,22],[70,72,20]].map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#D9402E" stroke="#8E2316" stroke-width="2.5"/><ellipse cx="${x-7}" cy="${y-7}" rx="5" ry="7" fill="#F08070" opacity=".7"/><path d="M${x} ${y-r+2} l-8 -3 l5 6 l-6 4 l9 -2 l0 6 l3 -7 l8 3 l-5 -6 l6 -4 l-9 1 Z" fill="#3E8E2E" stroke="#2A6A20" stroke-width="1"/>`).join(""),
+  bread: ["translate(6,36)","translate(38,30)"].map(t => `<g transform="${t}"><path d="M6 18 Q6 4 20 6 Q30 0 40 6 Q54 4 54 18 L52 60 L8 60 Z" fill="#F3D9A4" stroke="#B3702F" stroke-width="4" stroke-linejoin="round"/><circle cx="22" cy="30" r="1.8" fill="#D8B576"/><circle cx="36" cy="42" r="1.8" fill="#D8B576"/><circle cx="26" cy="48" r="1.8" fill="#D8B576"/></g>`).join(""),
+  chilli: ["M18 44 Q28 82 76 90","M28 34 Q46 72 88 74","M12 60 Q20 90 58 95"].map(d => `<path d="${d}" stroke="#2F7F2C" stroke-width="12" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#46A83E" stroke-width="8" fill="none" stroke-linecap="round"/>`).join("") + `<path d="M18 44 l-6 -10 M28 34 l-4 -11 M12 60 l-8 -6" stroke="#5B7A2A" stroke-width="4" stroke-linecap="round"/>`,
+  corn: cornArt()
+};
+
+ART.mango = ["translate(4,38)","translate(40,30) rotate(18 30 30)"].map(t => `<g transform="${t}"><path d="M30 4 C50 2 60 24 52 42 C45 58 22 60 12 46 C3 32 10 6 30 4 Z" fill="#F5B63A" stroke="#B9771A" stroke-width="2.5"/><path d="M30 5 q2 -6 7 -8" stroke="#6B4A1E" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="40" cy="20" rx="9" ry="7" fill="#E8613A" opacity=".5"/><ellipse cx="22" cy="24" rx="5" ry="9" fill="#FCE08A" opacity=".85"/></g>`).join("");
+ART.pineapple = (function(){
+  let eyes = "";
+  for (let y = 50, row = 0; y <= 92; y += 8, row++){
+    for (let x = 32 + (row % 2) * 4.5; x <= 68; x += 9){
+      const dx = (x - 50) / 19, dy = (y - 71) / 23;
+      if (dx*dx + dy*dy <= 1) eyes += `<path d="M${x-3} ${y-2} l3 3 l3 -3" stroke="#A8701A" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+    }
+  }
+  return `<path d="M50 48 L40 22 L48 34 L50 10 L54 34 L62 20 L58 48 Z" fill="#4E9F3D" stroke="#2F7A2A" stroke-width="2" stroke-linejoin="round"/><ellipse cx="50" cy="71" rx="23" ry="27" fill="#F2B33D" stroke="#A8701A" stroke-width="2.5"/>${eyes}`;
+})();
+ART.carrot = [0,14,28].map(o => `<g transform="translate(0,${o})"><path d="M10 40 L26 28 L92 72 Z" fill="#EE8A22" stroke="#B05E10" stroke-width="2" stroke-linejoin="round"/><path d="M34 40 l4 -4 M48 50 l4 -4 M62 58 l3 -3" stroke="#C86A12" stroke-width="2" stroke-linecap="round"/><path d="M14 34 l-10 -12 M18 31 l-4 -16 M22 29 l2 -14" stroke="#4E9A2E" stroke-width="3.5" stroke-linecap="round"/></g>`).join("");
+ART.dal = `<path d="M8 54 H92 Q88 92 50 94 Q12 92 8 54 Z" fill="#BFC9CE" stroke="#6E7C83" stroke-width="2.5"/><ellipse cx="50" cy="54" rx="42" ry="9" fill="#E9B23A" stroke="#B9831A" stroke-width="2"/>` + [[30,53],[42,57],[56,51],[66,56],[38,50],[72,52],[50,58]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#C98A1E"/>`).join("") + `<path d="M58 50 q6 -6 12 -2 q-6 6 -12 2 z" fill="#4E9F3D"/><path d="M22 66 Q26 84 44 88" stroke="#E2E8EA" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+ART.prawns = ["translate(4,44)","translate(44,30)","translate(28,56) scale(.9)"].map(t => `<g transform="${t}"><path d="M8 30 C 10 8, 46 6, 48 28 C 49 42, 36 48, 28 42" stroke="#B9502F" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M8 30 C 10 8, 46 6, 48 28 C 49 42, 36 48, 28 42" stroke="#F28D63" stroke-width="8.5" fill="none" stroke-linecap="round"/><path d="M18 13 l4 7 M30 9 l1 8 M41 15 l-4 6 M47 28 h-7" stroke="#FBD3BF" stroke-width="2" stroke-linecap="round"/><path d="M28 42 l-9 7 l3 -11 z" fill="#D9663F" stroke="#B9502F" stroke-width="1.5"/><circle cx="9" cy="27" r="2" fill="#26363C"/><path d="M7 30 q-8 -10 -2 -24" stroke="#B9502F" stroke-width="1.5" fill="none"/></g>`).join("");
+ART.guava = `<circle cx="36" cy="64" r="23" fill="#A9CF5B" stroke="#6E9A2E" stroke-width="2.5"/><path d="M36 41 l-4 -6 h8 z" fill="#6B4A1E"/><ellipse cx="28" cy="56" rx="6" ry="9" fill="#CBE38D"/><circle cx="70" cy="76" r="20" fill="#F3A39C" stroke="#7FAE3A" stroke-width="5"/><circle cx="70" cy="76" r="10" fill="#F7C6BE"/>` + [[66,72],[74,73],[70,80],[64,79],[76,80],[70,70]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="1.7" fill="#E7D6A2"/>`).join("");
+ART.potato = [[32,74,22,15,-12],[68,66,20,14,14],[54,88,18,11,0]].map(([x,y,rx,ry,r]) => `<g transform="translate(${x},${y}) rotate(${r})"><ellipse cx="0" cy="0" rx="${rx}" ry="${ry}" fill="#C99A5B" stroke="#8A6230" stroke-width="2.5"/><circle cx="${-rx/3}" cy="-3" r="1.8" fill="#7A5226"/><circle cx="${rx/3}" cy="3" r="1.8" fill="#7A5226"/><circle cx="2" cy="${-ry/2}" r="1.5" fill="#7A5226"/></g>`).join("");
+ART.rawmango = ["translate(4,38)","translate(40,30) rotate(18 30 30)"].map(t => `<g transform="${t}"><path d="M30 4 C50 2 60 24 52 42 C45 58 22 60 12 46 C3 32 10 6 30 4 Z" fill="#86B83C" stroke="#4F7A1F" stroke-width="2.5"/><path d="M30 5 q2 -6 7 -8" stroke="#6B4A1E" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="22" rx="6" ry="11" fill="#B9DC72" opacity=".7"/></g>`).join("");
+ART.lemon = [["translate(32,70) rotate(-16)"],["translate(68,62) rotate(12)"]].map(([t]) => `<g transform="${t}"><ellipse cx="0" cy="0" rx="22" ry="16" fill="#F2D33A" stroke="#B79A12" stroke-width="2.5"/><circle cx="-23" cy="0" r="3.5" fill="#E2BF24" stroke="#B79A12" stroke-width="1.5"/><circle cx="23" cy="0" r="3.5" fill="#E2BF24" stroke="#B79A12" stroke-width="1.5"/><ellipse cx="-7" cy="-6" rx="7" ry="3.5" fill="#FBEA8C"/></g>`).join("");
+ART.apple = [[34,64,21],[68,70,19]].map(([x,y,r]) => `<path d="M${x} ${y-r*0.7} C${x+r*1.15} ${y-r*1.25} ${x+r*1.35} ${y+r*0.6} ${x} ${y+r} C${x-r*1.35} ${y+r*0.6} ${x-r*1.15} ${y-r*1.25} ${x} ${y-r*0.7} Z" fill="#D63B33" stroke="#8E211C" stroke-width="2.5"/><path d="M${x} ${y-r*0.7} q1 -8 5 -11" stroke="#6B4A1E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M${x+3} ${y-r*0.9} q8 -9 15 -4 q-7 8 -15 4 z" fill="#5BA33E"/><ellipse cx="${x-r*0.4}" cy="${y-r*0.1}" rx="${r*0.18}" ry="${r*0.35}" fill="#F08A80" opacity=".8"/>`).join("");
+ART.strawberry = [[30,62,15],[64,58,15],[48,82,14]].map(([x,y,r]) => `<path d="M${x} ${y-r} C${x+r*1.3} ${y-r} ${x+r} ${y+r*0.5} ${x} ${y+r*1.25} C${x-r} ${y+r*0.5} ${x-r*1.3} ${y-r} ${x} ${y-r} Z" fill="#E0393E" stroke="#9E1F24" stroke-width="2"/><path d="M${x-9} ${y-r+1} l5 -6 l4 5 l4 -6 l4 6 l5 -5 l-3 7 z" fill="#4E9F3D" stroke="#2F7A2A" stroke-width="1"/>` + [[-5,-3],[4,-2],[-2,4],[6,5],[-6,7],[1,11]].map(([dx,dy]) => `<ellipse cx="${x+dx}" cy="${y+dy}" rx="1.2" ry="1.8" fill="#F7D64C"/>`).join("")).join("");
+ART.rice = `<path d="M8 60 H92 Q88 94 50 96 Q12 94 8 60 Z" fill="#BFC9CE" stroke="#6E7C83" stroke-width="2.5"/><path d="M12 62 Q18 34 50 30 Q82 34 88 62 Z" fill="#FBFAF4" stroke="#D2CCBB" stroke-width="2"/>` + [[30,52,20],[44,42,-30],[58,40,10],[70,52,40],[38,56,-10],[52,52,60],[64,46,-20],[48,34,30],[24,58,-40],[78,58,15]].map(([x,y,r]) => `<ellipse cx="${x}" cy="${y}" rx="3.2" ry="1.4" fill="#ECE6D4" transform="rotate(${r} ${x} ${y})"/>`).join("") + `<path d="M22 72 Q26 88 44 90" stroke="#E2E8EA" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+ART.meat = `<path d="M12 58 C8 36 34 22 58 28 C82 32 94 52 86 72 C80 88 56 94 38 88 C22 84 14 72 12 58 Z" fill="#C8463F" stroke="#8E2A25" stroke-width="2.5"/><path d="M16 68 C22 84 40 91 58 88" stroke="#F4E3D3" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M30 46 q10 6 20 0 M40 66 q10 -6 22 2 M62 38 q8 6 16 4" stroke="#E5837A" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="66" cy="56" r="8" fill="#F6EFE4" stroke="#C9B9A0" stroke-width="2"/><circle cx="66" cy="56" r="3" fill="#E2D3BC"/>`;
+ART.chilli = ["M18 44 Q28 82 76 90","M28 34 Q46 72 88 74","M12 60 Q20 90 58 95"].map(d => `<path d="${d}" stroke="#9E2418" stroke-width="12" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#D9412F" stroke-width="8" fill="none" stroke-linecap="round"/>`).join("") + `<path d="M18 44 l-6 -10 M28 34 l-4 -11 M12 60 l-8 -6" stroke="#5B7A2A" stroke-width="4" stroke-linecap="round"/>`;
+ART.methi = (function(){
+  const tips = [[26,40],[42,28],[60,30],[76,44],[34,58],[66,58]];
+  let s = tips.map(([x,y]) => `<path d="M50 94 Q${(50+x)/2} ${(94+y)/2+6} ${x} ${y}" stroke="#6E9A3A" stroke-width="2.5" fill="none"/>`).join("");
+  s += tips.map(([x,y]) => [[0,-6],[-6,2],[6,2],[0,4]].map(([dx,dy]) => `<ellipse cx="${x+dx}" cy="${y+dy}" rx="5.5" ry="4.5" fill="#4E9F3D" stroke="#2F7A2A" stroke-width="1.2"/>`).join("")).join("");
+  return s + `<rect x="43" y="82" width="14" height="7" rx="2" fill="#C2412D"/>`;
+})();
+const MILK_ICON = `<path d="M28 12 H72 L65 94 H35 Z" fill="#EAF5F8" stroke="#5F8E9B" stroke-width="3" stroke-linejoin="round"/><path d="M31.5 34 Q50 30 68.5 34 L64 91 H36 Z" fill="#FFFFFF" stroke="#BFB7A2" stroke-width="2"/><path d="M38 40 V84" stroke="#F1EDE2" stroke-width="4" stroke-linecap="round"/>`;
+
+/* ---------- Method icons (48 x 48) ---------- */
+const ICON = {
+  fridge:`<rect x="12" y="4" width="24" height="40" rx="4" fill="#E3EAED" stroke="#4F6067" stroke-width="2.5"/><path d="M12 18h24" stroke="#4F6067" stroke-width="2.5"/><path d="M16 9v5M16 23v8" stroke="#4F6067" stroke-width="2.5" stroke-linecap="round"/><path d="M27 28l3 3M30 28l-3 3" stroke="#5F9BB6" stroke-width="1.8" stroke-linecap="round"/>`,
+  pickle:`<rect x="12" y="15" width="24" height="29" rx="5" fill="#F2CF6A" stroke="#4F6067" stroke-width="2.5"/><rect x="14" y="8" width="20" height="8" rx="2" fill="#C2412D" stroke="#4F6067" stroke-width="2"/><path d="M18 37 q4 -12 12 -15" stroke="#2F7F2C" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="20" cy="25" r="1.7" fill="#C2412D"/><circle cx="30" cy="34" r="1.7" fill="#C2412D"/><circle cx="26" cy="21" r="1.5" fill="#8A5A1E"/>`,
+  freeze:`<g stroke="#2F7FA8" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M24 5V43M7.5 14.5L40.5 33.5M7.5 33.5L40.5 14.5"/><path d="M18 8l6 5 6-5M18 40l6-5 6 5"/></g>`,
+  boil:`<path d="M18 16q-3-4 0-8M26 16q-3-4 0-8M34 16q-3-4 0-8" stroke="#7FA0AA" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M8 22h32v11a9 9 0 0 1-9 9H17a9 9 0 0 1-9-9z" fill="#A7B6BC" stroke="#4F6067" stroke-width="2.5"/><path d="M3 22h42" stroke="#4F6067" stroke-width="3" stroke-linecap="round"/>`,
+  salt:`<path d="M16 19h16l3 24H13z" fill="#F4F6F7" stroke="#4F6067" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 19q0-12 8-12t8 12z" fill="#A7B6BC" stroke="#4F6067" stroke-width="2.5"/><circle cx="21" cy="13" r="1.5" fill="#26363C"/><circle cx="27" cy="13" r="1.5" fill="#26363C"/><circle cx="24" cy="10" r="1.5" fill="#26363C"/>`,
+  sweet:`<rect x="6" y="22" width="18" height="18" rx="2" fill="#FFFFFF" stroke="#4F6067" stroke-width="2.5"/><rect x="24" y="22" width="18" height="18" rx="2" fill="#FFFFFF" stroke="#4F6067" stroke-width="2.5"/><rect x="15" y="6" width="18" height="16" rx="2" fill="#FFFFFF" stroke="#4F6067" stroke-width="2.5"/><path d="M40 6v6M37 9h6" stroke="#E8A317" stroke-width="2.5" stroke-linecap="round"/>`,
+  dry:`<circle cx="24" cy="24" r="9" fill="#F2B526" stroke="#B5800C" stroke-width="2.5"/><g stroke="#E39A12" stroke-width="3.5" stroke-linecap="round"><path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M9.9 38.1l4.2-4.2M33.9 14.1l4.2-4.2"/></g>`,
+  can:`<path d="M10 11v28c0 3 6.3 5 14 5s14-2 14-5V11" fill="#BFC8CC" stroke="#4F6067" stroke-width="2.5"/><ellipse cx="24" cy="11" rx="14" ry="5" fill="#DDE3E6" stroke="#4F6067" stroke-width="2.5"/><path d="M10 19c0 3 6.3 5 14 5s14-2 14-5v12c0 3-6.3 5-14 5s-14-2-14-5z" fill="#E8A317" stroke="#4F6067" stroke-width="2"/>`
+};
+
+/* ---------- Spoilage drawing ---------- */
+const SPOTS = [[35,70,4],[55,62,3],[62,82,5],[44,86,3],[72,70,3.5],[50,74,2.5]];
+const MOULD = [[32,64,8],[58,56,7],[67,80,9],[42,84,7],[77,64,6],[52,72,6]];
+function decayMarks(stage){
+  if (stage < 2) return "";
+  let s = SPOTS.map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#5A4630" opacity=".72"/>`).join("");
+  if (stage >= 3){
+    s += MOULD.map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#E4ECD8" stroke="#8FA67A" stroke-width="1.5" opacity=".95"/><circle cx="${x-2}" cy="${y-1}" r="1.6" fill="#6E8C58"/><circle cx="${x+2}" cy="${y+2}" r="1.3" fill="#6E8C58"/>`).join("");
+    s += [26,48,70].map(x => `<path d="M${x} 44 q-5 -6 0 -12 q5 -6 0 -12" stroke="#7F9A55" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/>`).join("");
+  }
+  return s;
+}
+function colorMatrix(t, b){
+  const S = [[.393,.769,.189],[.349,.686,.168],[.272,.534,.131]];
+  const rows = [];
+  for (let i = 0; i < 3; i++){
+    const r = [];
+    for (let j = 0; j < 3; j++) r.push((((i === j ? 1 : 0) * (1 - t)) + S[i][j] * t) * b);
+    rows.push(r.map(v => v.toFixed(3)).join(" ") + " 0 0");
+  }
+  rows.push("0 0 0 1 0");
+  return rows.join(" ");
+}
+const STAGE_TINT = [[0,1],[.3,.96],[.6,.85],[.85,.72]];
+let uid = 0;
+
+function sceneSVG(foodId, methodId, side, stage, day){
+  const id = "pl" + (++uid);
+  const label = side === "plain" ? "Food left out" : "Food kept by " + (methodId ? METHOD[methodId].name.toLowerCase() : "a method");
+  const open = `<svg viewBox="0 0 160 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">`;
+  // Placeholders
+  if (!foodId || (side === "treated" && !methodId)){
+    const shape = side === "plain"
+      ? `<ellipse cx="80" cy="158" rx="68" ry="13" fill="none" stroke="#8FA9A3" stroke-width="3" stroke-dasharray="8 7"/>`
+      : `<rect x="24" y="40" width="112" height="128" rx="18" fill="none" stroke="#8FA9A3" stroke-width="3" stroke-dasharray="8 7"/>`;
+    return open + shape + `<text x="80" y="118" text-anchor="middle" font-size="54" font-weight="800" fill="#8FA9A3" font-family="Baloo 2, sans-serif">?</text></svg>`;
+  }
+  const isTreated = side === "treated";
+  const m = isTreated ? methodId : null;
+  let art = ART[foodId];
+  let foodT = "translate(30,62)";
+  let baseT = 0, baseB = 1;
+  if (m === "dry"){
+    if (foodId === "milk") art = ART.milkPowder;
+    else { foodT += " translate(50,70) scale(.74) translate(-50,-70)"; baseT = .4; baseB = .9; }
+  }
+  if (m === "boil"){ baseT = .15; foodT = "translate(30,50)"; }
+  if (m === "freeze") foodT = "translate(30,58)";
+  const st = STAGE_TINT[stage];
+  const t = Math.min(1, baseT + st[0]), b = baseB * st[1];
+  const hasF = t > 0 || b < 1;
+  const filt = hasF ? `<defs><filter id="${id}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${colorMatrix(t,b)}"/></filter></defs>` : "";
+  const foodG = `<g transform="${foodT}"><g${hasF ? ` filter="url(#${id})"` : ""}>${art}</g>${decayMarks(stage)}</g>`;
+
+  if (!m){
+    const plate = `<ellipse cx="80" cy="160" rx="70" ry="13" fill="#C7D1D5" stroke="#7E8C93" stroke-width="2"/><ellipse cx="80" cy="157" rx="52" ry="8" fill="#DCE3E6"/>`;
+    return open + filt + plate + foodG + "</svg>";
+  }
+  if (m === "fridge"){
+    const body = `<rect x="16" y="18" width="128" height="156" rx="12" fill="#E3EAED" stroke="#6E7C83" stroke-width="3"/><rect x="26" y="28" width="108" height="136" rx="6" fill="#F7FBFC" stroke="#B9C4C9" stroke-width="2"/><path d="M26 56h108" stroke="#B9C4C9" stroke-width="3"/><rect x="138" y="70" width="4" height="40" rx="2" fill="#9AA8AE"/><circle cx="80" cy="40" r="4" fill="#FCEBC2"/>`;
+    const cool = [44,116].map(x => `<path d="M${x-6} 44 q3 -4 6 0 q3 4 6 0" stroke="#8CC3DA" stroke-width="2" fill="none" stroke-linecap="round"/>`).join("");
+    return open + filt + body + cool + foodG + "</svg>";
+  }
+  if (m === "freeze"){
+    const box = `<rect x="14" y="30" width="132" height="140" rx="12" fill="#D4ECF5" stroke="#5F9BB6" stroke-width="3"/><path d="M14 54h132" stroke="#A9D2E3" stroke-width="2"/>`;
+    const crystals = [[34,46],[120,44],[46,150],[118,138],[80,40],[96,160]].map(([x,y]) => `<path d="M${x} ${y-6}v12M${x-5.2} ${y-3}l10.4 6M${x-5.2} ${y+3}l10.4 -6" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>`).join("");
+    const frost = `<rect x="14" y="30" width="132" height="140" rx="12" fill="#FFFFFF" opacity=".28"/>${crystals}`;
+    return open + filt + box + foodG + frost + "</svg>";
+  }
+  if (m === "boil"){
+    const steam = day === 0 ? `<g class="steam">${[56,80,104].map(x => `<path d="M${x} 46 q-7 -8 0 -16 q7 -8 0 -16" stroke="#9FB6BD" stroke-width="3.5" fill="none" stroke-linecap="round"/>`).join("")}</g>` : "";
+    const bowl = `<path d="M12 116 H148 Q144 170 80 172 Q16 170 12 116 Z" fill="#C3CDD2" stroke="#6E7C83" stroke-width="2.5"/><path d="M14 117 H146" stroke="#E8EEF0" stroke-width="3"/><path d="M30 130 Q34 156 58 162" stroke="#DCE4E7" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    return open + filt + steam + foodG + bowl + "</svg>";
+  }
+  if (m === "can"){
+    const bulge = stage >= 2;
+    const body = bulge
+      ? `<path d="M34 44 Q28 104 34 162 L126 162 Q132 104 126 44 Z" fill="#C5CDD1" stroke="#6E7C83" stroke-width="2.5"/>`
+      : `<rect x="34" y="44" width="92" height="118" fill="#C5CDD1" stroke="#6E7C83" stroke-width="2.5"/>`;
+    const bottom = `<path d="M34 162 Q80 178 126 162" fill="#B3BCC1" stroke="#6E7C83" stroke-width="2.5"/>`;
+    const top = bulge
+      ? `<path d="M34 44 Q80 0 126 44 Q80 56 34 44 Z" fill="#DCE2E5" stroke="#6E7C83" stroke-width="2.5"/>`
+      : `<ellipse cx="80" cy="44" rx="46" ry="10" fill="#DCE2E5" stroke="#6E7C83" stroke-width="2.5"/><ellipse cx="80" cy="44" rx="38" ry="7" fill="none" stroke="#B3BCC1" stroke-width="2"/>`;
+    const labelBand = `<rect x="${bulge ? 31 : 34}" y="74" width="${bulge ? 98 : 92}" height="64" fill="#F0B43A" stroke="#6E7C83" stroke-width="1.5"/><g transform="translate(57,78) scale(.46)"><g${hasF ? ` filter="url(#${id})"` : ""}>${art}</g></g>`;
+    const ribs = `<path d="M36 60h88M36 150h88" stroke="#AEB8BD" stroke-width="2"/>`;
+    let rust = "";
+    if (stage >= 2) rust = [[48,58],[110,64],[104,152],[56,148]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#9A5A2A" opacity=".75"/>`).join("");
+    if (stage >= 3) rust += [62,84,106].map(x => `<path d="M${x} 22 q-5 -6 0 -11 q5 -6 0 -11" stroke="#7F9A55" stroke-width="3" fill="none" stroke-linecap="round"/>`).join("");
+    return open + filt + body + bottom + ribs + labelBand + top + rust + "</svg>";
+  }
+  // Jars: salt, pickle, sweet, dry
+  const lidColor = m === "salt" ? "#8D9AA0" : m === "pickle" ? "#C2412D" : m === "sweet" ? "#E8A317" : "#2E8B4E";
+  const jarBack = `<rect x="24" y="44" width="112" height="124" rx="18" fill="#EAF5F8" stroke="#7FA6B2" stroke-width="3"/>`;
+  let liqBack = "", liqFront = "", extra = "";
+  if (m === "salt"){
+    liqFront = `<path d="M27 120 Q52 110 80 117 Q108 124 133 114 L133 151 Q133 165 119 165 L41 165 Q27 165 27 151 Z" fill="#F8F9F9" stroke="#C9D2D6" stroke-width="1.5"/>`;
+    extra = [[40,126],[58,132],[76,124],[96,130],[114,122],[48,146],[70,150],[92,144],[112,152],[62,112],[100,108],[84,100]].map(([x,y]) => `<rect x="${x}" y="${y}" width="5" height="5" fill="#FFFFFF" stroke="#B9C4C9" stroke-width="1" transform="rotate(20 ${x+2.5} ${y+2.5})"/>`).join("");
+  } else if (m === "pickle"){
+    liqBack = `<rect x="27" y="82" width="106" height="83" rx="15" fill="#E2A62A" opacity=".55"/>`;
+    liqFront = `<rect x="27" y="82" width="106" height="83" rx="15" fill="#E2A62A" opacity=".25"/><path d="M27 84h106" stroke="#C98A14" stroke-width="2"/>`;
+    extra = [[44,150,"#C2412D"],[60,138,"#8A5A1E"],[92,156,"#C2412D"],[112,140,"#E0B33A"],[74,160,"#8A5A1E"],[104,124,"#C2412D"],[50,126,"#E0B33A"],[86,132,"#8A5A1E"],[118,158,"#C2412D"],[38,160,"#8A5A1E"]].map(([x,y,c]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="${c}"/>`).join("");
+  } else if (m === "sweet"){
+    liqBack = `<rect x="27" y="76" width="106" height="89" rx="15" fill="#D9861C" opacity=".42"/>`;
+    liqFront = `<rect x="27" y="76" width="106" height="89" rx="15" fill="#D9861C" opacity=".22"/><path d="M27 78h106" stroke="#C47612" stroke-width="2"/>`;
+    extra = [[48,100],[110,118],[70,150],[100,92]].map(([x,y]) => `<path d="M${x} ${y-6}v12M${x-6} ${y}h12" stroke="#FFF4D6" stroke-width="2.4" stroke-linecap="round"/>`).join("");
+  }
+  const lid = `<rect x="34" y="28" width="92" height="20" rx="6" fill="${lidColor}" stroke="#173F3B" stroke-width="2"/><path d="M40 36h80" stroke="rgba(255,255,255,.35)" stroke-width="2"/>`;
+  const shine = `<path d="M38 60 V152" stroke="#FFFFFF" stroke-width="6" opacity=".55" stroke-linecap="round"/>`;
+  return open + filt + jarBack + liqBack + foodG + liqFront + extra + shine + lid + "</svg>";
+}
+
+
+/* ---------- State ---------- */
+const state = { food:null, pick:null, wrong:{}, solved:{} };
+function resetState(){ state.food = null; state.pick = null; state.solved = {}; state.wrong = {}; FOODS.forEach(f => state.wrong[f.id] = []); }
+resetState();
+const savedCount = () => Object.keys(state.solved).length;
+
+/* ---------- Build shelf ---------- */
+const shelf = $("shelf"), optsEl = $("opts");
+FOODS.forEach(f => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "food-btn"; b.dataset.id = f.id;
+  b.setAttribute("aria-pressed","false");
+  b.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${f.id === "milk" ? MILK_ICON : ART[f.id]}</svg><span>${f.name}</span>`;
+  b.addEventListener("click", () => pickFood(f.id));
+  shelf.appendChild(b);
+});
+$("hero").innerHTML = [["rawmango","pickle"],["peas","freeze"],["corn","can"]].map(([f,m]) => sceneSVG(f, m, "treated", 0, 1)).join("");
+
+function updateSaved(){
+  const n = savedCount();
+  $("savedText").textContent = `Foods saved: ${n} of ${FOODS.length}`;
+  $("savedDots").innerHTML = FOODS.map(f => `<i class="${state.solved[f.id] ? "on" : ""}"></i>`).join("");
+  shelf.querySelectorAll(".food-btn").forEach(b => {
+    const id = b.dataset.id, has = !!state.solved[id];
+    let t = b.querySelector(".tick");
+    if (has && !t){ t = document.createElement("span"); t.className = "tick"; t.textContent = "✓"; t.setAttribute("aria-hidden","true"); b.appendChild(t); }
+    if (!has && t) t.remove();
+    b.setAttribute("aria-label", FOOD[id].name + (has ? ", saved" : ""));
+    b.setAttribute("aria-pressed", String(id === state.food));
+  });
+}
+
+function renderOpts(){
+  const f = state.food ? FOOD[state.food] : null;
+  if (!f){
+    $("optsHint").hidden = false;
+    $("question").hidden = true;
+    optsEl.innerHTML = "";
+    return;
+  }
+  $("question").textContent = f.q;
+  $("question").hidden = false;
+  $("optsHint").hidden = true;
+  const solved = !!state.solved[f.id];
+  optsEl.innerHTML = "";
+  f.opts.forEach(mid => {
+    const m = METHOD[mid];
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "opt-btn"; b.dataset.id = mid;
+    const isWrong = state.wrong[f.id].includes(mid);
+    const isRight = solved && mid === f.ok;
+    if (isWrong) b.classList.add("wrong");
+    if (isRight) b.classList.add("right");
+    b.disabled = solved || isWrong;
+    b.innerHTML = `<svg viewBox="0 0 48 48" aria-hidden="true">${ICON[mid]}</svg><span>${m.name}</span>` +
+      (isWrong ? `<span class="mark" aria-hidden="true">✗</span>` : isRight ? `<span class="mark" aria-hidden="true">✓</span>` : "");
+    b.setAttribute("aria-label", m.name + (isWrong ? ", incorrect" : isRight ? ", correct" : ""));
+    b.addEventListener("click", () => pickMethod(mid));
+    optsEl.appendChild(b);
+  });
+}
+
+function renderBench(){
+  const f = state.food, m = state.pick;
+  const after = !!(f && m);
+  $("when").textContent = after ? FOOD[f].when : "";
+  $("when").hidden = !after;
+  // Chosen way
+  $("capTreated").textContent = m ? METHOD[m].name : "Your way";
+  $("subTreated").textContent = m ? FOOD[f].name + " preserved this way" : (f ? "Pick a way to preserve it" : "Pick a food first");
+  const st = $("statusTreated");
+  if (after){
+    const ok = m === FOOD[f].ok;
+    const tStage = ok ? 0 : 2;
+    $("jarTreated").innerHTML = sceneSVG(f, m, "treated", tStage, 1);
+    st.textContent = ok ? "Still good" : (m === "can" ? "Spoiled: tin is bulging" : "Spoiled");
+    st.className = "status s" + tStage;
+    if (!reduceMotion){ const el = $("jarTreated"); el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+  } else {
+    $("jarTreated").innerHTML = sceneSVG(f, null, "treated", 0, 1);
+    st.textContent = "Waiting"; st.className = "status idle";
+  }
+}
+
+function renderFeedback(){
+  const fb = $("feedback"), note = $("savedNote");
+  const f = state.food ? FOOD[state.food] : null;
+  note.hidden = true;
+  if (!f || !state.pick){ fb.hidden = true; return; }
+  if (state.pick !== f.ok){
+    fb.className = "feedback no";
+    fb.innerHTML = `<h3>That is Incorrect! Try again!</h3>`;
+    $("live").textContent = "That is Incorrect! Try again!";
+  } else {
+    const m = METHOD[f.ok];
+    const n = savedCount(), all = n === FOODS.length;
+    fb.className = "feedback ok";
+    fb.innerHTML = `<h3>Correct!</h3><p>${f.yes}</p><p>${m.how}</p>`;
+    note.innerHTML = all
+      ? `<p>You saved all ${FOODS.length} foods!</p><button class="btn primary" id="btnFinish">See your Food Saver badge</button>`
+      : `<p>${n} of ${FOODS.length} foods saved. Pick another food.</p>`;
+    note.hidden = false;
+    if (all) $("btnFinish").addEventListener("click", showDone);
+    $("live").textContent = `Correct! ${f.yes} ${m.how} ${all ? "You saved all the foods!" : n + " of " + FOODS.length + " foods saved."}`;
+  }
+  fb.hidden = false;
+}
+
+function renderAll(){ updateSaved(); renderOpts(); renderBench(); renderFeedback(); }
+
+function pickFood(id){
+  state.food = id;
+  state.pick = state.solved[id] || null;
+  renderAll();
+  if (!state.pick) $("live").textContent = `${FOOD[id].name}. ${FOOD[id].q} Pick one of three ways.`;
+  const q = $("question");
+  if (!reduceMotion){ q.classList.remove("pop"); void q.offsetWidth; q.classList.add("pop"); }
+  $("stepOpts").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"nearest"});
+}
+function pickMethod(mid){
+  const f = FOOD[state.food];
+  if (!f || state.solved[f.id]) return;
+  state.pick = mid;
+  if (mid === f.ok) state.solved[f.id] = mid;
+  else if (!state.wrong[f.id].includes(mid)) state.wrong[f.id].push(mid);
+  renderAll();
+  // keep keyboard focus on a live control
+  const next = optsEl.querySelector("button:not(:disabled)") || $("savedNote").querySelector("button") || shelf.querySelector(`[data-id="${f.id}"]`);
+  if (next) next.focus();
+  $("feedback").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"nearest"});
+}
+
+/* ---------- Screens ---------- */
+function show(id){
+  ["screenStart","screenLab","screenDone"].forEach(s => $(s).hidden = s !== id);
+  window.scrollTo(0,0);
+}
+function showDone(){
+  $("doneList").innerHTML = FOODS.map(f => `<li><b>${f.name}</b>${METHOD[f.ok].name}</li>`).join("");
+  show("screenDone");
+  $("doneTitle").focus();
+}
+function restart(){
+  resetState();
+  renderAll();
+  show("screenStart");
+  $("btnStart").focus();
+}
+$("btnStart").addEventListener("click", () => { show("screenLab"); renderAll(); shelf.querySelector("button").focus(); });
+$("btnRestart").addEventListener("click", restart);
+$("btnBack").addEventListener("click", () => { show("screenLab"); shelf.querySelector("button").focus(); });
+$("btnAgain").addEventListener("click", restart);
+
+renderAll();
+})();
+</script>
+</body>
+</html>
