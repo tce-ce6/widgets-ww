@@ -316,7 +316,7 @@ body {
 .progress {
   position: absolute;
   left: 1245px;
-  top: 36px;
+  top: 82px;
   width: 643px;
   height: 20px;
   border-radius: 10px;
@@ -332,59 +332,6 @@ body {
   background: var(--orange);
   transition: width .45s ease;
 }
-
-/* Streak (storyboard; flame grows with the streak) */
-.streak {
-  position: absolute;
-  right: 32px;
-  top: 78px;
-  height: 58px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 0 22px 0 16px;
-  border-radius: 29px;
-  background: #3b2a1c;
-  color: #fff6dd;
-}
-
-.streak svg {
-  width: 34px;
-  height: 34px;
-  fill: none;
-  stroke: #9b8f78;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: fill .25s, stroke .25s, filter .25s;
-}
-
-.streak[data-level="1"] svg { fill: #c9a24a; stroke: #c9a24a; }
-.streak[data-level="2"] svg { fill: #f6c863; stroke: #f6c863; filter: drop-shadow(0 0 6px rgb(246 200 99 / 80%)); }
-.streak[data-level="3"] svg { fill: #ff8a3d; stroke: #ff8a3d; filter: drop-shadow(0 0 10px rgb(255 138 61 / 95%)); animation: flicker .7s ease-in-out infinite alternate; }
-
-@keyframes flicker {
-  from { transform: scale(1) rotate(-3deg); }
-  to { transform: scale(1.18) rotate(3deg); }
-}
-
-.streak-num {
-  min-width: 1ch;
-  font-size: 32px;
-  font-weight: 700;
-  text-align: center;
-}
-
-.streak-label {
-  font-size: 18px;
-  font-weight: 500;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: #d9cbad;
-}
-
-.streak[data-anim="bump"] { animation: bump .45s cubic-bezier(.34, 1.56, .64, 1); }
-.streak[data-anim="lose"] { animation: shake .4s ease; }
 
 @keyframes bump {
   0% { transform: scale(1); }
@@ -469,7 +416,7 @@ body {
 .answer-page {
   position: absolute;
   left: 1018px;
-  top: 178px;
+  top: 260px;
   width: 870px;
 }
 
@@ -485,45 +432,6 @@ body {
   font-style: italic;
   line-height: 40px;
   color: var(--ask-ink);
-}
-
-/* Where to click first (storyboard): label + bouncing arrow, buttons ring */
-.hint {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: .03em;
-  text-transform: uppercase;
-  color: var(--ask-ink);
-  opacity: 0;
-  transform: translateY(-4px);
-  transition: opacity .35s ease, transform .35s ease;
-}
-
-.hint svg {
-  width: 26px;
-  height: 26px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.hint.show {
-  opacity: 1;
-  transform: none;
-}
-
-.hint.show svg {
-  animation: nudge .9s ease-in-out infinite;
-}
-
-@keyframes nudge {
-  0%, 100% { transform: translateY(-3px); }
-  50% { transform: translateY(5px); }
 }
 
 /* Sense buttons (XD Group 3197/3205/3206: 276x109, gap 18) */
@@ -574,20 +482,8 @@ body {
   line-height: 31px;
 }
 
-.choice .lbl {
+.choice .sub {
   font-weight: 700;
-}
-
-.choices.nudge .choice:not(:disabled) {
-  animation: ring 1.4s ease-out infinite;
-}
-
-.choices.nudge .choice:nth-child(2):not(:disabled) { animation-delay: .2s; }
-.choices.nudge .choice:nth-child(3):not(:disabled) { animation-delay: .4s; }
-
-@keyframes ring {
-  0% { box-shadow: 0 0 0 0 rgb(207 175 53 / 70%); }
-  70%, 100% { box-shadow: 0 0 0 16px rgb(207 175 53 / 0%); }
 }
 
 #stage .choice:disabled {

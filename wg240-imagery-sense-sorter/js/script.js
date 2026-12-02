@@ -36,16 +36,12 @@
   const quote = $('#quote');
   const quoteText = $('#quoteText');
   const quoteSrc = $('#quoteSrc');
-  const choicesEl = $('#choices');
   const buttons = $$('.choice');
   const feedback = $('#feedback');
   const fbHead = $('#fbHead');
   const fbMsg = $('#fbMsg');
   const retryBtn = $('#retryBtn');
   const nextBtn = $('#nextBtn');
-  const hint = $('#hint');
-  const streakEl = $('#streak');
-  const streakNum = $('#streakNum');
   const barFill = $('#barFill');
   const cheer = $('#cheer');
   const burstLayer = $('#burstLayer');
@@ -60,8 +56,6 @@
   let totalFirstTry = 0;
   let wrongCount = 0;
   let locked = false;
-  let firstEver = true;
-  let hintTimer = null;
   let nextTimer = null;
   let screen = 'welcome';
 
@@ -136,32 +130,6 @@
     }
   }
 
-  /* ---------- hint: where to click first ---------- */
-  function hideHint() {
-    clearTimeout(hintTimer);
-    hint.classList.remove('show');
-    choicesEl.classList.remove('nudge');
-  }
-  function scheduleHint() {
-    hideHint();
-    hintTimer = setTimeout(() => {
-      hint.classList.add('show');
-      choicesEl.classList.add('nudge');
-    }, firstEver ? 500 : 2500);
-  }
-
-  /* ---------- streak ---------- */
-  function updateStreak(anim) {
-    streakNum.textContent = streak;
-    streakEl.dataset.level = streak === 0 ? 0 : streak < 3 ? 1 : streak < 5 ? 2 : 3;
-    streakEl.setAttribute('aria-label', `Streak ${streak}`);
-    if (anim) {
-      streakEl.removeAttribute('data-anim');
-      void streakEl.offsetWidth;
-      streakEl.dataset.anim = anim;
-    }
-  }
-
   /* ---------- the quote ---------- */
   // mode: 'plain' | 'hint' (key words in yellow) | 'ok' (key words in green)
   function renderQuote(mode) {
@@ -218,7 +186,6 @@
     cheer.classList.remove('show');
     stopLottie('cheer');
     barFill.style.width = `${(qIdx / PER_SET) * 100}%`;
-    scheduleHint();
   }
 
   /* ---------- answering ---------- */
@@ -227,9 +194,6 @@
     const q = current();
     const btn = buttons.find((b) => b.dataset.sense === sense);
     if (!btn || btn.disabled) return;
-    hideHint();
-    firstEver = false;
-
     if (sense === q.sense) {
       locked = true;
       btn.classList.add('right');
@@ -249,7 +213,6 @@
         firstTry++;
         totalFirstTry++;
         bestStreak = Math.max(bestStreak, streak);
-        updateStreak('bump');
         word = pick(CHEERS[Math.min(streak, 7)]);
         if (streak >= 5) rain(40);
       } else {
@@ -263,7 +226,7 @@
 
       feedback.className = 'feedback right';
       feedback.hidden = false;
-      fbHead.textContent = `${first ? 'Yes' : 'That’s it'} — ${SENSES[sense].label}`;
+      fbHead.textContent = `${first ? 'Yes' : 'That’s it'}`;
       fbMsg.textContent = q.why;
       retryBtn.hidden = true;
       nextBtn.textContent = qIdx === PER_SET - 1 ? 'Finish set' : 'Next';
@@ -281,7 +244,6 @@
       btn.classList.add('wrong');
       btn.disabled = true;
       streak = 0;
-      updateStreak('lose');
       renderQuote('hint');
       animQuote('shake');
       feedback.className = 'feedback wrong';
@@ -347,7 +309,6 @@
   }
 
   function finishSet() {
-    hideHint();
     clearTimeout(nextTimer);
     stopLottie('cheer');
     barFill.style.width = '100%';
@@ -393,7 +354,6 @@
     streak = 0;
     bestStreak = 0;
     totalFirstTry = 0;
-    updateStreak();
     startSet();
   });
 
@@ -410,7 +370,6 @@
     setTimeout(() => {
       intro.classList.remove('run');
       startSet();
-      rain(50);
       buttons[0].focus({ preventScroll: true });
     }, 2150);
   });
@@ -426,5 +385,4 @@
   // For the Help tour.
   window.SENSE_SORTER = { screen: () => screen, answered: () => locked, wrong: () => wrongCount };
 
-  updateStreak();
 }());
