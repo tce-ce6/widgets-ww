@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&ZeroWidthSpace;Alliteration Adventure&ZeroWidthSpace;</title>
+
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body id="aa-widget">
+  <div class="container" id="container" data-mode="learn" data-screen="line">
+    <div class="mainContainerOuter" id="outer">
+      <!-- Stage: 1920 x 1080, same coordinates as the XD artboard
+           (en_en_7_wg245.xd). script.js scales it to fit. -->
+      <main id="stage">
+        <div class="stage-bg" aria-hidden="true"></div>
+
+        <div class="wdgetTitle">
+          <h2>&ZeroWidthSpace;Alliteration Adventure&ZeroWidthSpace;</h2>
+          <span id="versionId" class="versionText">b4_wg245_261202_01</span>
+        </div>
+
+        <!-- Mode switch (XD learn_tab / challange_tab) -->
+        <div class="modes" role="tablist" aria-label="Choose a mode">
+          <button class="mode" id="tabLearn" role="tab" data-m="learn" aria-selected="true" aria-controls="learn" type="button">Learn</button>
+          <button class="mode" id="tabChallenge" role="tab" data-m="challenge" aria-selected="false" aria-controls="challenge" type="button">Challenge</button>
+        </div>
+
+        <button id="help-btn" type="button" aria-label="Help: how to use this activity">
+          <span class="q" aria-hidden="true">?</span><span>Help</span>
+        </button>
+
+        <!-- Learn progress: same bar as the challenge status_bar in the XD -->
+        <section class="tracker" id="tracker" aria-label="Progress">
+          <div class="timebar" id="lbar" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="lfill"></i></div>
+          <span class="tnum" id="lnum">1/10</span>
+          <p class="pnum" id="count"><span>Line: <b id="lLine">1</b></span><span>Correct: <b id="lCorrect">0</b></span></p>
+        </section>
+
+        <!-- Challenge timer and score (XD status_bar) -->
+        <section class="hud" id="hud" aria-label="Timer and score">
+          <div class="timebar" id="tbar"><i id="tfill"></i></div>
+          <span class="tnum" id="tnum">30 s</span>
+          <p class="pnum" id="pnum"><span>Phrases: <b id="pCount">0</b></span><span>Best: <b id="pBest">0</b></span></p>
+        </section>
+
+        <!-- ================= LEARN ================= -->
+        <section class="mode-panel" id="learn" role="tabpanel" aria-labelledby="tabLearn">
+          <p class="itext" id="learnItext"></p>
+
+          <!-- Spot the alliteration (XD Layer_3: TOS_btns, feedback panels, check / show answer) -->
+          <div class="screen" id="screen-line">
+            <div class="lcard" id="lcard">
+              <div class="line-wrap" id="lineWrap">
+                <div class="words" id="words" role="group" aria-label="Words in the line"></div>
+                <p class="src" id="src"></p>
+              </div>
+              <div class="fb" id="fb" role="status" aria-live="polite" hidden></div>
+              <div class="row" id="actions">
+                <button class="pill btn-check" id="checkBtn" type="button" disabled>Check</button>
+                <button class="pill btn-check" id="retryBtn" type="button" hidden>Try again</button>
+                <button class="pill btn-show" id="showBtn" type="button">Show answer</button>
+                <button class="pill btn-next" id="nextBtn" type="button" hidden>Next line</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Round complete (built from the XD results card) -->
+          <div class="screen" id="screen-learnDone">
+            <div class="result-card" id="learnResult">
+              <div class="result-fx" id="learnFx" aria-hidden="true"><span class="result-emoji" id="learnEmoji"></span></div>
+              <h2 class="result-title" id="learnTitle" tabindex="-1"></h2>
+              <p class="result-sub" id="learnSub"></p>
+              <div class="row">
+                <button class="pill btn-check" id="moreBtn" type="button">Practise more</button>
+                <button class="pill btn-teal" id="toChallengeBtn" type="button">Try the Challenge</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= CHALLENGE ================= -->
+        <section class="mode-panel" id="challenge" role="tabpanel" aria-labelledby="tabChallenge" hidden>
+          <p class="itext" id="chItext"></p>
+
+          <!-- Word Waterfall (XD tos, describe_naming_word_panel, start_over_btn, activity_panel) -->
+          <div class="screen" id="screen-play">
+            <div class="soundcard" id="soundcard" aria-live="polite">
+              <p class="sc-head" id="scHead">Catch any word</p>
+              <p class="sc-sub" id="scSub">Then find a partner with the same first sound.</p>
+            </div>
+            <div class="tray" aria-label="Your phrase">
+              <div class="slot" id="slotA"><span class="slot-w">?</span><small>describing word</small></div>
+              <div class="slot" id="slotN"><span class="slot-w">?</span><small>naming word</small></div>
+            </div>
+            <button class="pill btn-over" id="overBtn" type="button" hidden>Start over</button>
+
+            <div class="arena" id="arena">
+              <div class="cd" id="cd" aria-live="assertive"></div>
+              <div class="fx-phrase" id="fxPhrase" aria-hidden="true"></div>
+              <p class="msg" id="msg" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <!-- Results (XD feedback_panel, tos1, practice button) -->
+          <div class="screen" id="screen-results">
+            <div class="result-card" id="chResult">
+              <div class="result-fx" id="chFx" aria-hidden="true"><span class="result-emoji" id="chEmoji"></span></div>
+              <h2 class="result-title" id="chTitle" tabindex="-1"></h2>
+              <p class="result-sub" id="chSub"></p>
+              <ul class="phrases" id="phrases"></ul>
+              <div class="row">
+                <button class="pill btn-check" id="againBtn" type="button">Practise more</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
+        <div class="confetti-fx" id="confettiFx" aria-hidden="true"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- How to use tour (opened by the Help button; js/how-to-play.js) -->
+  <div id="tour" class="tour" aria-hidden="true">
+    <div id="tourSpot" class="tour-spot"></div>
+    <div id="tourDemo" class="tour-demo"></div>
+    <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <button id="tourSkip" class="tour-skip" type="button" aria-label="Close how to play"><span aria-hidden="true">&times;</span></button>
+      <div id="tourCount" class="tour-count"></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="tour-nav">
+        <div id="tourDots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tourBack" class="tour-btn tour-btn--ghost" type="button">Back</button>
+          <button id="tourNext" class="tour-btn" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/lottie.min.js"></script>
+  <script src="./js/lottie-data.js"></script>
+  <script src="./js/content-data.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
+</body>
+
+</html>
