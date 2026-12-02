@@ -1,0 +1,1410 @@
+/* ==========================================================================
+   wg241 Preservation Lab
+
+   Everything sits on one 1920x1080 stage (#stage). script.js scales the whole
+   stage to fit the window (--s), so every px below is a design px taken from
+   reference/widget assets/AI/en_evs_05_wg241.svg. Pictures are SVGs cut from
+   that file (assets/svg) at the same coordinates; all copy is HTML text.
+   ========================================================================== */
+
+:root {
+  --s: 1;
+  --night: #22364f;          /* window colour around the stage (bg edge) */
+  --title: #ff3939;
+  --chip: #ffff59;
+  --chip-num: #ff5d2c;
+  --insights: #f7901e;
+  --help: #fdcd02;
+  --help-q: #d96f05;
+  --progress: #378898;
+  --dot-on: #79ff00;
+  --dot-off: #127184;
+  --pick-ring: #ff0000;
+  --bad-bg: #ffcbcb;
+  --bad-edge: #ff2a00;
+  --bad-pill: #d63632;
+  --bad-bubble: #ff0600;
+  --bad-dash: #7b0707;
+  --bad-dot: #fe7d7a;
+  --ok-bg: #cdffcb;
+  --ok-edge: #0bb300;
+  --ok-pill: #088900;
+  --ok-dash: #054900;
+  --ok-dot: #24d618;
+  --head-ink: #008040;
+  --note: #efff00;
+  --go: #12fe49;
+  --go-ring: #fff717;
+  --done-title: #68dcff;
+  --done-line: #f7ff1f;
+  --modal-edge: #e2a500;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Page shell                                                              */
+/* ---------------------------------------------------------------------- */
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+#pl-widget {
+  margin: 0;
+}
+
+#pl-widget .container {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background: var(--night);
+  transition: background-color .25s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Insights open: the window around the stage dims with the 80% backdrop */
+#pl-widget .container.has-modal {
+  background: #070b10;
+}
+
+#pl-widget .mainContainerOuter {
+  position: relative;
+  flex: 0 0 auto;
+  width: 1920px;             /* replaced by script.js with 1920 * scale */
+  height: 1080px;
+  min-height: 0;
+  overflow: hidden;
+  background: none;
+}
+
+#stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform: scale(var(--s));
+  transform-origin: 0 0;
+  overflow: hidden;
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  color: #000;
+}
+
+#stage img {
+  display: block;
+  -webkit-user-drag: none;
+}
+
+.stage-bg {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+}
+
+/* global_style.css styles p / h1 / h2 / button for other widgets: undo inside the stage */
+:where(#stage) p,
+:where(#stage) h1,
+:where(#stage) h2,
+:where(#stage) h3 {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+:where(#stage) ul,
+:where(#stage) ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(#stage) button {
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+}
+
+#stage button:disabled {
+  opacity: 1;
+  pointer-events: none;
+  cursor: default;
+}
+
+#stage button:focus-visible,
+#stage [tabindex]:focus-visible {
+  outline: 4px solid var(--go-ring);
+  outline-offset: 4px;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Title (design layer "title": #ff3939 tab 486x90 at 717,0; Roboto Medium 50 white) */
+/* ---------------------------------------------------------------------- */
+
+#pl-widget .wdgetTitle {
+  z-index: 30;
+  pointer-events: none;
+}
+
+#pl-widget .wdgetTitle h2 {
+  width: 486px;
+  height: 90px;
+  padding: 0;
+  margin: 0;
+  font-size: 50px;
+  font-weight: 500;
+  line-height: 88px;
+  text-align: center;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--title);
+  border-radius: 0 0 24px 24px;
+}
+
+#pl-widget .versionText {
+  top: 3px;
+  font-size: 14px;
+  line-height: 18px;
+  color: rgb(255 255 255 / 25%);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Screens and shared buttons                                              */
+/* ---------------------------------------------------------------------- */
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.screen.show {
+  display: block;
+}
+
+.pill {
+  position: absolute;
+  height: 70px;
+  border-radius: 35px !important;
+  font-size: 35px;
+  font-weight: 500;
+  line-height: 70px;
+  white-space: nowrap;
+  transition: transform .1s ease, filter .15s ease;
+}
+
+.pill:hover {
+  filter: brightness(1.07);
+}
+
+.pill:active {
+  transform: translateY(2px);
+}
+
+/* Insights (Group 591: 251x70 at 60,979) — every screen, stays above the backdrop */
+.insights-btn {
+  left: 60px;
+  top: 979px;
+  width: 251px;
+  z-index: 25;
+  background: var(--insights) !important;
+  color: #fff !important;
+  text-align: left;
+  padding-left: 84px !important;
+}
+
+.insights-btn img {
+  position: absolute;
+  left: 24px;
+  top: 5px;
+  width: 60px;
+  height: 60px;
+}
+
+/* Help (Group 3: 176x70 at 343,979) — lab screen only */
+.help-btn {
+  left: 343px;
+  top: 979px;
+  width: 176px;
+  z-index: 6;
+  background: var(--help) !important;
+  color: #000 !important;
+  text-align: left;
+  padding-left: 80px !important;
+  display: none;
+}
+
+.help-btn img {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  width: 51px;
+  height: 51px;
+}
+
+[data-screen="lab"] .help-btn {
+  display: block;
+}
+
+/* Restart (Rectangle 805: white pill at 552,979) */
+.white-pill {
+  background: #fff !important;
+  color: #000 !important;
+}
+
+.restart-btn {
+  left: 552px;
+  top: 979px;
+  width: 189px;
+  font-size: 40px;
+  text-align: center;
+}
+
+/* Start the lab / Play again: pill art from the design, text on top */
+.art-btn {
+  position: absolute;
+  left: 1543px;
+  top: 942px;
+  width: 284px;
+  height: 100px;
+  transition: transform .1s ease, filter .15s ease;
+}
+
+.art-btn img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.art-btn span {
+  position: relative;
+  display: block;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 100px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.art-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+}
+
+.art-btn:active {
+  transform: translateY(2px);
+}
+
+.start-btn,
+.again-btn {
+  animation: pulse 1.8s ease-in-out infinite;
+  border-radius: 50px !important;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(255 247 23 / 60%); }
+  60% { box-shadow: 0 0 0 20px rgb(255 247 23 / 0%); }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Start (design: home_screen)                                             */
+/* ---------------------------------------------------------------------- */
+
+.home-art {
+  position: absolute;
+  left: 112px;
+  top: 104px;
+  width: 1504px;
+  height: 821px;
+}
+
+.home-lines {
+  position: absolute;
+  left: 160px;
+  top: 219px;
+  width: 612px;
+  font-size: 30px;
+  line-height: 39px;
+  text-align: center;
+  color: #fff82a;
+}
+
+.home-lines span {
+  display: block;
+}
+
+.home-goal {
+  position: absolute;
+  left: 304px;
+  top: 759px;
+  width: 1200px;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.17;
+  text-align: center;
+  color: #fff;
+}
+
+.home-step .num,
+.chip .num {
+  position: absolute;
+  width: 67px;
+  height: 67px;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 67px;
+  text-align: center;
+  color: #fff;
+}
+
+.home-step .lbl,
+.chip .lbl {
+  position: absolute;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.17;
+  white-space: nowrap;
+}
+
+.home-step.s1 .num { left: 582px; top: 816px; }
+.home-step.s1 .lbl { left: 663px; top: 830px; }
+.home-step.s2 .num { left: 872px; top: 815px; }
+.home-step.s2 .lbl { left: 955px; top: 830px; }
+
+/* ---------------------------------------------------------------------- */
+/* Lab (design: Layer_4 + activity layers)                                 */
+/* ---------------------------------------------------------------------- */
+
+/* Foods saved (Rectangle 754: 221x45 at 1648,27; dots r4 every 10px at y 63) */
+.progress {
+  position: absolute;
+  left: 1648px;
+  top: 27px;
+  width: 221px;
+  height: 45px;
+  border-radius: 11px;
+  background: var(--progress);
+  color: #fff;
+}
+
+.progress-txt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5px;
+  font-size: 18px;
+  line-height: 22px;
+  text-align: center;
+}
+
+.progress-dots {
+  position: absolute;
+  left: 26px;
+  top: 32px;
+  display: flex;
+  gap: 2px;
+}
+
+.progress-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dot-off);
+  transition: background-color .3s ease, transform .3s ease;
+}
+
+.progress-dots i.on {
+  background: var(--dot-on);
+}
+
+/* Boxes */
+.panel-foods {
+  position: absolute;
+  left: 48px;
+  top: 104px;
+  width: 1824px;
+  height: 518px;
+}
+
+.panel-preserve {
+  position: absolute;
+  left: 46px;
+  top: 646px;
+  width: 1054px;
+  height: 304px;
+}
+
+.chip {
+  position: absolute;
+}
+
+.chip img {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.chip .lbl {
+  font-weight: 700;
+}
+
+.chip-1 { left: 47px; top: 72px; }
+.chip-1 img { width: 305px; height: 67px; }
+.chip-1 .num { left: 0; top: 0; }
+.chip-1 .lbl { left: 89px; top: 14px; }
+
+.chip-2 { left: 46px; top: 612px; }
+.chip-2 img { width: 492px; height: 69px; }
+.chip-2 .num { left: 1px; top: 1px; }
+.chip-2 .lbl { left: 91px; top: 15px; }
+
+/* Food buttons (tile art 204x129, label Roboto 22 at +97) */
+.food {
+  position: absolute;
+  width: 204px;
+  height: 129px;
+  border-radius: 30px !important;
+  transition: transform .12s ease, box-shadow .15s ease;
+}
+
+.food-art {
+  position: absolute;
+  inset: 0;
+  width: 204px;
+  height: 129px;
+}
+
+.food-lbl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 97px;
+  font-size: 22px;
+  line-height: 27px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.food:hover {
+  transform: translateY(-4px);
+}
+
+/* Picked food: 9px red ring (design layer tab_hilight) */
+.food.is-picked {
+  box-shadow: 0 0 0 9px var(--pick-ring);
+}
+
+.food-tick {
+  position: absolute;
+  right: -12px;
+  top: -12px;
+  width: 44px !important;
+  height: 44px;
+  opacity: 0;
+  transform: scale(.4);
+  transition: opacity .25s ease, transform .3s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.food.is-saved .food-tick {
+  opacity: 1;
+  transform: none;
+}
+
+/* Box 2: picked food card (163x211 at 97,705) */
+.pick-card {
+  position: absolute;
+  left: 94px;
+  top: 703px;
+  width: 168px;
+  height: 214px;
+}
+
+.pick-card img {
+  position: absolute;
+  inset: 0;
+  width: 168px;
+  height: 214px;
+}
+
+.pick-card-lbl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 162px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}
+
+.pick-empty {
+  position: absolute;
+  left: 97px;
+  top: 705px;
+  width: 163px;
+  height: 211px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px dashed rgb(255 255 255 / 55%);
+  border-radius: 24px;
+  color: rgb(255 255 255 / 70%);
+  font-size: 96px;
+  font-weight: 700;
+}
+
+.hint {
+  position: absolute;
+  left: 353px;
+  top: 775px;
+  width: 727px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  text-align: center;
+  color: rgb(0 0 0 / 70%);
+}
+
+/* Question (Roboto Bold 25, bottom of the text at y 741; long ones wrap upwards) */
+.question {
+  position: absolute;
+  left: 340px;
+  top: 683px;
+  width: 757px;
+  height: 58px;
+  display: flex !important;
+  align-items: flex-end;
+  justify-content: center;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 29px;
+  text-align: center;
+}
+
+.question[hidden] {
+  display: none !important;
+}
+
+/* The three ways (slots 207x155 at x 379 / 613 / 847, y 768) */
+.opts {
+  position: absolute;
+  left: 379px;
+  top: 768px;
+  width: 675px;
+  height: 155px;
+}
+
+.opt {
+  position: absolute;
+  top: 0;
+  width: 207px;
+  height: 155px;
+  transition: transform .12s ease, opacity .2s ease;
+}
+
+.opt.slot-0 { left: 0; }
+.opt.slot-1 { left: 234px; }
+.opt.slot-2 { left: 468px; }
+
+.opt-art {
+  position: absolute;
+  inset: 0;
+  width: 207px;
+  height: 155px;
+}
+
+.opt-lbl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 113px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 27px;
+  text-align: center;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.opt:hover {
+  transform: translateY(-4px);
+}
+
+.opt:active {
+  transform: translateY(1px);
+}
+
+.opt-mark {
+  position: absolute;
+  left: 166px;
+  top: -12px;
+  width: 58px !important;
+  height: 58px;
+  animation: mark-in .35s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+
+@keyframes mark-in {
+  from { opacity: 0; transform: scale(.3) rotate(-30deg); }
+  to { opacity: 1; transform: none; }
+}
+
+.opt.wrong .opt-art {
+  filter: grayscale(.35) brightness(.92);
+}
+
+.opt.done {
+  opacity: .55;
+}
+
+/* Feedback bubble (design: Rectangle 802-2 / Path 8581; pill, dashed edge,
+   joined to the result box by a bar and dot at y 540) */
+.bubble {
+  position: absolute;
+  right: 795px;              /* right edge at x 1125 */
+  bottom: 498px;             /* bottom edge at y 582 */
+  min-height: 83px;
+  max-width: 795px;
+  padding: 10px 38px;
+  display: flex;
+  align-items: center;
+  border-radius: 42px;
+  border: 4px dashed;
+  color: #fff;
+  z-index: 3;
+}
+
+.bubble[data-state="wrong"] {
+  background: var(--bad-bubble);
+  border-color: var(--bad-dash);
+}
+
+.bubble[data-state="right"] {
+  background: var(--ok-edge);
+  border-color: var(--ok-dash);
+}
+
+.bubble-txt {
+  font-size: 32px;
+  line-height: 40px;
+  text-align: center;
+}
+
+.bubble[data-state="right"] {
+  padding: 6px 34px;
+}
+
+.bubble[data-state="right"] .bubble-txt {
+  font-size: 22px;
+  line-height: 27px;
+}
+
+.bubble-txt span {
+  display: block;
+}
+
+.bubble-link {
+  position: absolute;
+  left: 100%;
+  bottom: 30px;
+  width: 56px;
+  height: 7px;
+  margin-left: -4px;
+}
+
+.bubble-link::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: -8.5px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.bubble[data-state="wrong"] .bubble-link { background: var(--bad-bubble); }
+.bubble[data-state="wrong"] .bubble-link::after { background: var(--bad-dot); }
+.bubble[data-state="right"] .bubble-link { background: var(--ok-edge); }
+.bubble[data-state="right"] .bubble-link::after { background: var(--ok-dot); }
+
+/* What happens to the food (Rectangle 797: 643x449 at 1177,501, 20px edge, r30) */
+.result {
+  position: absolute;
+  left: 1177px;
+  top: 501px;
+  width: 643px;
+  height: 449px;
+  border-radius: 30px;
+  background: #e3f4f7;
+  box-shadow: inset 0 0 0 20px var(--progress);
+  transition: background-color .25s ease, box-shadow .25s ease;
+}
+
+.result[data-state="wrong"] {
+  background: var(--bad-bg);
+  box-shadow: inset 0 0 0 20px var(--bad-edge);
+}
+
+.result[data-state="right"] {
+  background: var(--ok-bg);
+  box-shadow: inset 0 0 0 20px var(--ok-edge);
+}
+
+.result-head {
+  position: absolute;
+  left: 105px;
+  top: -22px;
+  width: 434px;
+  height: 66px;
+  border-radius: 21px;
+  background: #fff;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 66px;
+  text-align: center;
+  color: var(--head-ink);
+}
+
+.result-meta {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  top: 65px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+}
+
+.result[data-state="idle"] .result-meta {
+  display: none;
+}
+
+.result[data-state="right"] .result-meta {
+  left: 22px;
+  right: 22px;
+  top: 47px;
+  gap: 14px;
+}
+
+.result[data-state="right"] .when {
+  font-size: 28px;
+}
+
+.result[data-state="right"] .preserved {
+  font-size: 22px;
+}
+
+.when {
+  font-size: 32px;
+  line-height: 38px;
+  white-space: nowrap;
+}
+
+.meta-sep {
+  width: 2px;
+  height: 41px;
+  background: #c78989;
+}
+
+.status {
+  position: relative;
+  height: 64px;
+  padding: 0 32px 0 75px;
+  border-radius: 32px;
+  font-size: 32px;
+  line-height: 64px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.status img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 64px !important;
+  height: 64px;
+}
+
+.result[data-state="wrong"] .status { background: var(--bad-pill); }
+.result[data-state="right"] .status {
+  position: absolute;
+  left: 292px;
+  top: 154px;
+  background: var(--ok-pill);
+  animation: mark-in .4s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+
+.preserved {
+  font-size: 25px;
+  line-height: 30px;
+  white-space: nowrap;
+}
+
+.result[data-state="wrong"] .preserved {
+  display: none;
+}
+
+/* Scene (310x224 crop at 1340,636; on the right answer the jar moves left and
+   grows, as in the design: 1290,617, 149 wide) */
+.scene {
+  position: absolute;
+  left: 163px;
+  top: 135px;
+  width: 310px;
+  height: 224px;
+  transform-origin: 0 0;
+}
+
+.scene img {
+  width: 310px !important;
+  height: 224px;
+}
+
+.result[data-state="right"] .scene {
+  left: 32px;
+  top: 118px;
+}
+
+.scene-q {
+  display: none;
+}
+
+.result[data-state="idle"] .scene {
+  left: 241px;
+  top: 112px;
+  width: 160px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px dashed #6fa8b3;
+  border-radius: 26px;
+}
+
+#stage .result[data-state="idle"] .scene img {
+  display: none;
+}
+
+.result[data-state="idle"] .scene-q {
+  display: block;
+  font-size: 96px;
+  font-weight: 700;
+  color: #6fa8b3;
+}
+
+.scene-name {
+  position: absolute;
+  left: 167px;
+  top: 364px;
+  width: 300px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 38px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.result[data-state="right"] .scene-name {
+  left: 36px;
+  top: 362px;
+}
+
+.result[data-state="idle"] .scene-name {
+  left: 40px;
+  width: 563px;
+  font-size: 28px;
+  font-weight: 500;
+  color: #1f5f6b;
+}
+
+/* "n of 17 foods saved" band (Rectangle 804: #efff00 at 1269,920, h34) */
+.saved-note {
+  position: absolute;
+  left: 50%;
+  top: 419px;
+  transform: translateX(-50%);
+  padding: 0 12px;
+  background: var(--note);
+  font-size: 25px;
+  line-height: 34px;
+  white-space: nowrap;
+}
+
+/* All 17 saved: See your Food Saver badge (start-button colours) */
+.badge-btn {
+  position: absolute !important;
+  right: 93px;
+  top: 966px;
+  height: 88px;
+  padding: 0 40px !important;
+  border-radius: 44px !important;
+  background: var(--go) !important;
+  border: 7px solid var(--go-ring) !important;
+  font-size: 32px !important;
+  font-weight: 500 !important;
+  color: #000 !important;
+  white-space: nowrap;
+  animation: btn-in .4s ease both, pulse 1.8s ease-in-out .4s infinite;
+}
+
+@keyframes btn-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------------------------------------------------------------------- */
+/* End (design: final_screen)                                              */
+/* ---------------------------------------------------------------------- */
+
+.done-title {
+  position: absolute;
+  left: 441px;
+  top: 108px;
+  width: 1000px;
+  font-size: 52px !important;
+  font-weight: 500;
+  line-height: 1.17;
+  text-align: center;
+  color: var(--done-title) !important;
+  outline: none !important;
+  animation: card-in .5s cubic-bezier(.34, 1.4, .64, 1) both;
+}
+
+.done-line {
+  position: absolute;
+  left: 421px;
+  top: 173px;
+  width: 1100px;
+  font-size: 30px;
+  line-height: 1.17;
+  letter-spacing: -.4px;
+  text-align: center;
+  color: var(--done-line);
+}
+
+.final-art {
+  position: absolute;
+  left: 266px;
+  top: 233px;
+  width: 1106px;
+  height: 732px;
+}
+
+/* 17 rows on the notebook lines: names at x 736.5 (bold), ways at 1042.5 */
+.done-list {
+  position: absolute;
+  left: 736px;
+  top: 307px;
+  width: 540px;
+}
+
+.done-list li {
+  display: flex;
+  height: 35px;
+  font-size: 25px;
+  line-height: 35px;
+  animation: card-in .35s ease both;
+}
+
+.done-list b {
+  width: 306px;
+  font-weight: 700;
+}
+
+.done-list li:nth-child(n) { animation-delay: calc(var(--i, 0) * 40ms); }
+
+/* ---------------------------------------------------------------------- */
+/* Insights modal (design layer "insight")                                 */
+/* ---------------------------------------------------------------------- */
+
+.modal-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: rgb(0 0 0 / 80%);
+}
+
+.modal {
+  position: absolute;
+  left: 49px;
+  top: 92px;
+  width: 1823px;
+  height: 923px;
+  z-index: 21;
+  background: #fff;
+  border: 6px solid var(--modal-edge);
+  border-radius: 16px;
+}
+
+.modal-body {
+  position: absolute;
+  inset: 0;
+  padding: 44px 40px 30px 30px;
+  overflow: auto;
+  font-size: 30px;
+  line-height: 39px;
+  outline: none;
+}
+
+.modal-body p {
+  margin-bottom: 37px !important;
+  max-width: 1600px;
+}
+
+.modal-body h3 {
+  margin-bottom: 22px !important;
+  font-size: 32px !important;
+  font-weight: 700;
+}
+
+.modal-body li {
+  position: relative;
+  padding-left: 40px;
+  margin-bottom: 26px;
+}
+
+.modal-body li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 13px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--modal-edge);
+}
+
+.modal-body b {
+  font-weight: 700;
+}
+
+/* design 1798,50 = inside the modal box (49,92 + 6px edge) */
+.close-btn {
+  position: absolute !important;
+  left: 1743px;
+  top: -48px;
+  width: 88px;
+  height: 88px;
+  z-index: 22;
+  border-radius: 50% !important;
+  transition: transform .12s ease;
+}
+
+.close-btn img {
+  width: 88px;
+  height: 88px;
+}
+
+.close-btn:hover {
+  transform: rotate(90deg);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Motion                                                                  */
+/* ---------------------------------------------------------------------- */
+
+.pop {
+  animation: card-in .35s cubic-bezier(.34, 1.4, .64, 1) both;
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(14px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+
+.bump {
+  animation: bump .45s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+@keyframes bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.1) rotate(-2deg); }
+  100% { transform: scale(1); }
+}
+
+.shake {
+  animation: shake .4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.burst-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.burst-layer i {
+  position: absolute;
+  width: 14px;
+  height: 20px;
+  border-radius: 3px;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Help tour (same pattern as wg240 / wg202), wg241 colours                */
+/* ---------------------------------------------------------------------- */
+
+.tour {
+  --u: min(calc(100vw / 1920), calc(100vh / 1080));
+  --tour-main: #005a68;
+  --tour-accent: #ff3939;
+  --tour-ring: #fff717;
+  --tour-go: #f7901e;
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  font-family: "Roboto", sans-serif;
+}
+
+.tour.is-open {
+  display: block;
+  animation: tour-fade .3s ease both;
+}
+
+@keyframes tour-fade {
+  from { opacity: 0; }
+}
+
+.tour-spot {
+  position: fixed;
+  border-radius: 14px;
+  pointer-events: none;
+  box-shadow: 0 0 0 200vmax rgb(8 16 28 / 78%);
+  outline: 3px solid var(--tour-ring);
+  outline-offset: 3px;
+  transition: left .45s cubic-bezier(.4, 0, .2, 1), top .45s cubic-bezier(.4, 0, .2, 1),
+              width .45s cubic-bezier(.4, 0, .2, 1), height .45s cubic-bezier(.4, 0, .2, 1);
+}
+
+.tour-spot[hidden] {
+  display: none;
+}
+
+.tour.no-anim .tour-spot,
+.tour.no-anim .tour-card {
+  transition: none;
+}
+
+.tour-demo {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tour-card {
+  position: fixed;
+  z-index: 3;
+  width: min(max(320px, calc(640 * var(--u))), calc(100vw - 24px));
+  background: #fff;
+  color: #000;
+  border: 4px solid var(--tour-main);
+  border-radius: 18px;
+  padding: max(14px, calc(26 * var(--u))) max(18px, calc(32 * var(--u))) max(12px, calc(22 * var(--u)));
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .5);
+  transition: left .45s cubic-bezier(.4, 0, .2, 1), top .45s cubic-bezier(.4, 0, .2, 1);
+}
+
+.tour-count {
+  font-size: max(12px, calc(22 * var(--u)));
+  font-weight: 700;
+  color: var(--tour-accent);
+}
+
+.tour-card h2 {
+  margin: 4px 0 6px;
+  font-size: max(20px, calc(40 * var(--u)));
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--tour-main);
+}
+
+.tour-card p {
+  margin: 0;
+  font-size: max(15px, calc(30 * var(--u)));
+  line-height: 1.5;
+  color: #000;
+}
+
+.tour-card p b {
+  color: var(--tour-accent);
+}
+
+.tour-card.enter .tour-count,
+.tour-card.enter h2,
+.tour-card.enter p {
+  animation: tour-rise .45s ease both;
+}
+
+.tour-card.enter h2 { animation-delay: .07s; }
+.tour-card.enter p { animation-delay: .15s; }
+
+@keyframes tour-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.tour-skip {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: max(36px, calc(56 * var(--u)));
+  height: max(36px, calc(56 * var(--u)));
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #4caf50;
+  color: #fff;
+  border: 3px solid #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .4);
+  cursor: pointer;
+  font-size: max(24px, calc(38 * var(--u)));
+  line-height: 1;
+}
+
+.tour-skip span {
+  display: block;
+  margin-top: -2px;
+}
+
+.tour-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: max(14px, calc(24 * var(--u)));
+  gap: 10px;
+}
+
+.tour-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.tour-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #bcd9de;
+  transition: background .2s, width .2s;
+}
+
+.tour-dots i.on {
+  background: var(--tour-main);
+  width: 20px;
+  border-radius: 4px;
+}
+
+.tour-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.tour-btn {
+  font-family: inherit;
+  font-size: max(14px, calc(28 * var(--u)));
+  font-weight: 700;
+  padding: max(6px, calc(10 * var(--u))) max(14px, calc(26 * var(--u)));
+  border-radius: 999px;
+  cursor: pointer;
+  background: var(--tour-go);
+  color: #fff;
+  border: 2px solid var(--tour-go);
+}
+
+.tour-btn--ghost {
+  background: transparent;
+  color: var(--tour-main);
+  border-color: var(--tour-main);
+}
+
+.tour-btn[hidden] {
+  display: none;
+}
+
+.tour :focus-visible {
+  outline: 3px solid var(--tour-go);
+  outline-offset: 2px;
+}
+
+.tour-hand {
+  position: fixed;
+  z-index: 5;
+  width: 0;
+  height: 0;
+}
+
+.tour-hand svg {
+  position: absolute;
+  left: -8px;
+  top: -4px;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .45));
+  transition: transform .15s;
+}
+
+.tour-hand.is-press svg {
+  transform: scale(.85);
+}
+
+.tour-ripple {
+  position: fixed;
+  z-index: 4;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  border: 3px solid var(--tour-ring);
+  animation: tour-ripple .7s ease-out forwards;
+}
+
+@keyframes tour-ripple {
+  to { transform: scale(4); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

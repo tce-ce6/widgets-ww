@@ -342,8 +342,9 @@ body {
   min-height: 0;
 }
 
+/* Stage (and its title) starts at the top of the window, as in the other widgets */
 .container {
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .mainContainer {

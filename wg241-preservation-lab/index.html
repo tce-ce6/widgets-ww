@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&ZeroWidthSpace;Preservation Lab&ZeroWidthSpace;</title>
+
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body id="pl-widget">
+  <div class="container" id="container" data-screen="home">
+    <div class="mainContainerOuter" id="outer">
+      <!-- Stage: 1920 x 1080, same coordinates as the design
+           (reference/widget assets/AI/en_evs_05_wg241.svg). script.js scales it to fit.
+           Every picture is an SVG cut from that file (assets/svg); all copy is HTML. -->
+      <main id="stage">
+        <img class="stage-bg" src="./assets/svg/bg-lab.svg" alt="">
+
+        <div class="wdgetTitle">
+          <h2>&ZeroWidthSpace;Preservation Lab&ZeroWidthSpace;</h2>
+          <span id="versionId" class="versionText">b4_wg241_261202_01</span>
+        </div>
+
+        <!-- ============ Start (design layer: home_screen + start) ============ -->
+        <section class="screen show" id="screen-home" aria-labelledby="homeTitle">
+          <h1 class="sr-only" id="homeTitle">Preservation Lab</h1>
+          <img class="home-art" src="./assets/svg/home-art.svg" alt="">
+          <p class="home-lines" data-copy="home.lines"></p>
+          <p class="home-goal" data-copy="home.goal"></p>
+          <ol class="home-steps">
+            <li class="home-step s1"><span class="num" aria-hidden="true">1</span><span class="lbl" data-copy="home.step1"></span></li>
+            <li class="home-step s2"><span class="num" aria-hidden="true">2</span><span class="lbl" data-copy="home.step2"></span></li>
+          </ol>
+          <button class="art-btn start-btn" id="startBtn" type="button">
+            <img src="./assets/svg/btn-start.svg" alt=""><span data-copy="home.start"></span>
+          </button>
+        </section>
+
+        <!-- ============ Lab (design layer: Layer_4 and the activity layers) ============ -->
+        <section class="screen" id="screen-lab" aria-labelledby="labTitle">
+          <h1 class="sr-only" id="labTitle">Preservation Lab: pick a food, then pick a way to preserve it</h1>
+
+          <!-- Foods saved: n of 17 (design layer: progress) -->
+          <div class="progress" id="progress">
+            <p class="progress-txt" id="progressTxt"></p>
+            <div class="progress-dots" id="progressDots" aria-hidden="true"></div>
+          </div>
+
+          <!-- Box 1: foods -->
+          <img class="panel-foods" src="./assets/svg/panel-foods.svg" alt="">
+          <div class="chip chip-1" aria-hidden="true">
+            <img src="./assets/svg/chip-step1.svg" alt=""><span class="num">1</span><span class="lbl" data-copy="lab.step1"></span>
+          </div>
+          <h2 class="sr-only" data-copy="lab.step1"></h2>
+          <div class="foods" id="foods" role="group" aria-label="Foods"></div>
+
+          <!-- Box 2: question and the three ways -->
+          <img class="panel-preserve" src="./assets/svg/panel-preserve.svg" alt="">
+          <div class="chip chip-2" aria-hidden="true">
+            <img src="./assets/svg/chip-step2.svg" alt=""><span class="num">2</span><span class="lbl" data-copy="lab.step2"></span>
+          </div>
+          <h2 class="sr-only" data-copy="lab.step2"></h2>
+
+          <div class="pick-card" id="pickCard" aria-hidden="true">
+            <img id="pickCardImg" src="" alt="">
+            <span class="pick-card-lbl" id="pickCardLbl"></span>
+          </div>
+          <div class="pick-empty" id="pickEmpty" aria-hidden="true"><span>?</span></div>
+
+          <p class="hint" id="pickFirst" data-copy="lab.pickFirst"></p>
+          <p class="question" id="question" hidden></p>
+          <div class="opts" id="opts" role="group" aria-labelledby="question"></div>
+
+          <!-- Feedback bubble + What happens to the food (design layers: wrong_feedback / correct_option) -->
+          <div class="bubble" id="bubble" hidden>
+            <p class="bubble-txt" id="bubbleTxt"></p>
+            <i class="bubble-link" aria-hidden="true"></i>
+          </div>
+
+          <div class="result" id="result" data-state="idle" hidden>
+            <p class="result-head" data-copy="lab.resultHead"></p>
+            <div class="result-meta">
+              <span class="when" id="when"></span>
+              <span class="meta-sep" aria-hidden="true"></span>
+              <span class="status" id="status"><img id="statusIcon" src="" alt=""><span id="statusTxt"></span></span>
+              <span class="preserved" id="preserved"></span>
+            </div>
+            <div class="scene" id="scene">
+              <img id="sceneImg" src="" alt="">
+              <span class="scene-q" aria-hidden="true">?</span>
+            </div>
+            <p class="scene-name" id="sceneName"></p>
+            <p class="saved-note" id="savedNote" hidden></p>
+          </div>
+
+          <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+          <button class="pill white-pill restart-btn" id="restartBtn" type="button" data-copy="lab.restart"></button>
+          <button class="badge-btn" id="badgeBtn" type="button" hidden data-copy="lab.badgeBtn"></button>
+        </section>
+
+        <!-- ============ End (design layer: final_screen + play_again) ============ -->
+        <section class="screen" id="screen-done" aria-labelledby="doneTitle">
+          <h2 class="done-title" id="doneTitle" tabindex="-1" data-copy="done.title"></h2>
+          <p class="done-line" data-copy="done.line"></p>
+          <img class="final-art" src="./assets/svg/final-art.svg" alt="">
+          <ul class="done-list" id="doneList"></ul>
+          <button class="art-btn again-btn" id="againBtn" type="button">
+            <img src="./assets/svg/btn-again.svg" alt=""><span data-copy="done.again"></span>
+          </button>
+          <div class="burst-layer" id="rainLayer" aria-hidden="true"></div>
+        </section>
+
+        <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
+
+        <!-- Insights (every screen) and Help (lab only) -->
+        <button class="pill insights-btn" id="insightsBtn" type="button" aria-haspopup="dialog" aria-controls="insightsModal">
+          <img src="./assets/svg/icon-insights.svg" alt=""><span>Insights</span>
+        </button>
+        <button class="pill help-btn" id="help-btn" type="button" aria-label="Help: how to use this activity">
+          <img src="./assets/svg/icon-help.svg" alt=""><span>Help</span>
+        </button>
+
+        <!-- Insights modal (design layer: insight) -->
+        <div class="modal-dim" id="modalDim" hidden></div>
+        <div class="modal" id="insightsModal" role="dialog" aria-modal="true" aria-labelledby="insightsTitle" hidden>
+          <h2 class="sr-only" id="insightsTitle">Insights</h2>
+          <div class="modal-body" id="insightsBody" tabindex="0"></div>
+          <button class="close-btn" id="insightsClose" type="button" aria-label="Close Insights">
+            <img src="./assets/svg/close-btn.svg" alt="">
+          </button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- How to use tour (opened by the Help button; js/how-to-play.js) -->
+  <div id="tour" class="tour" aria-hidden="true">
+    <div id="tourSpot" class="tour-spot"></div>
+    <div id="tourDemo" class="tour-demo"></div>
+    <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <button id="tourSkip" class="tour-skip" type="button" aria-label="Close how to play"><span aria-hidden="true">&times;</span></button>
+      <div id="tourCount" class="tour-count"></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="tour-nav">
+        <div id="tourDots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tourBack" class="tour-btn tour-btn--ghost" type="button">Back</button>
+          <button id="tourNext" class="tour-btn" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/content-data.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
+</body>
+
+</html>
