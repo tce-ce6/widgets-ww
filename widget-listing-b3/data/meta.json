@@ -265,7 +265,7 @@
       "author": "tce-ashishg"
     },
     "wg232-sentence-construction-gujrati": {
-      "updatedAt": "2026-11-25T18:23:02+05:30",
+      "updatedAt": "2026-12-02T14:58:51+05:30",
       "author": "tce-ashishg"
     },
     "wg233-sabdo-me-vayanjan-ki-khoj-gujrati": {
@@ -294,6 +294,10 @@
     },
     "wg240-imagery-sense-sorter": {
       "updatedAt": "2026-11-30T17:53:14+05:30",
+      "author": "tce-ashishg"
+    },
+    "wg241-preservation-lab": {
+      "updatedAt": "2026-12-02T14:58:51+05:30",
       "author": "tce-ashishg"
     },
     "wg242-picture-stories": {
@@ -337,7 +341,7 @@
       "author": "tce-ashishg"
     },
     "wg287-sabad-bhandar-gujrati": {
-      "updatedAt": "2026-11-26T18:33:58+05:30",
+      "updatedAt": "2026-12-02T14:58:51+05:30",
       "author": "tce-ashishg"
     },
     "wg307-chitra-dekh-kar-muhavare-banaye-gujrati": {
@@ -350,6 +354,16 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-02T14:58:51+05:30",
+      "author": "tce-ashishg",
+      "message": "wg241 completed",
+      "widgets": [
+        232,
+        241,
+        287
+      ]
+    },
     {
       "date": "2026-12-02T12:32:44+05:30",
       "author": "tce-ashishg",
@@ -618,14 +632,6 @@
       "widgets": [
         160,
         238
-      ]
-    },
-    {
-      "date": "2026-11-19T19:14:35+05:30",
-      "author": "ShyamsundarHait",
-      "message": "updated",
-      "widgets": [
-        217
       ]
     }
   ]
