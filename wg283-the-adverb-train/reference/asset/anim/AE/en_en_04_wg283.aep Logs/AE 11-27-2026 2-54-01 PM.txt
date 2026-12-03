@@ -1,0 +1,22 @@
+Adobe After Effects v26.5.3 Windows 64 render log for project “en_en_04_wg283.aep”
+
+Rendering started on 11/27/2026 at 2:54:01 PM
+
+  11/27/2026 2:54:02 PM: Starting composition “tempConverterComp”.
+
+  Output To: C:\Users\AnilB\AppData\Local\LottieFiles for After Effects\images\36-train-smoke-6.png    11/27/2026 2:54:02 PM: Finished composition “tempConverterComp”.
+
+
+  11/27/2026 2:54:02 PM: Starting composition “tempConverterComp”.
+
+  Output To: C:\Users\AnilB\AppData\Local\LottieFiles for After Effects\images\35-train-smoke-5.png    11/27/2026 2:54:02 PM: Finished composition “tempConverterComp”.
+
+
+  11/27/2026 2:54:02 PM: Starting composition “tempConverterComp”.
+
+  Output To: C:\Users\AnilB\AppData\Local\LottieFiles for After Effects\images\34-train-smoke-4.png    11/27/2026 2:54:02 PM: Finished composition “tempConverterComp”.
+
+
+  Total Time Elapsed: 1 Seconds
+Log closed on 11/27/2026 at 2:54:02 PM
+
