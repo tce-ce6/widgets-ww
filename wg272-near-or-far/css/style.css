@@ -1,0 +1,1063 @@
+/* ==========================================================================
+   wg272 Near or Far?
+
+   Everything sits on one 1920x1080 stage (#stage). script.js scales the whole
+   stage to fit the window (--s), so every px below is a design px.
+   Positions, colours and type: the XD (en_en_02_wg272.xd) and its layout
+   export (en_en_02_wg272_Layout.svg).
+   Behaviour and copy: the storyboard (en_en_02_wg272.docx).
+   ========================================================================== */
+
+:root {
+  --s: 1;                    /* stage scale, set by script.js */
+  --bg: #8585f8;             /* Rectangle 297: stage colour behind the letters */
+  --title: #f98ecb;          /* Path 10224: title tab */
+  --ink-green: #23432e;      /* screen label, menu buttons */
+  --nav: #1c5715;            /* Learn / Practise buttons, Practise on the menu */
+  --purple-btn: #54047b;     /* Next, Play again */
+  --near: #880071;           /* this / these (purple) */
+  --near-edge: #7a3ec8;
+  --near-bg: #fbb2f3;
+  --far: #06148e;            /* that / those (blue) */
+  --far-edge: #1f63c6;
+  --far-bg: #a7d9ff;
+  --card-edge: #0a0a8d;      /* Learn cards */
+  --answer: #d8effb;         /* Rectangle 954: sentence box */
+  --slot-line: #1f5a22;
+  --tile: #9bdff8;           /* jumbled word tiles */
+  --dem-bg: #f6fbfc;
+  --counter: #030b78;
+  --ok: #3fae49;             /* right answer: green only */
+  --no: #ff0f00;             /* wrong answer: red only */
+  --no-bg: #ffdcdc;
+  --help: #fdcd02;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Page shell                                                              */
+/* ---------------------------------------------------------------------- */
+
+html,
+body {
+  overflow: hidden;
+}
+
+#nf-widget {
+  margin: 0;
+  background: var(--bg);
+}
+
+/* The window shows the same purple, so there are no bars when it is not 16:9. */
+#nf-widget .container {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#nf-widget .mainContainerOuter {
+  position: relative;
+  flex: 0 0 auto;
+  width: 1920px;             /* replaced by script.js with 1920 * scale */
+  height: 1080px;
+  min-height: 0;
+  overflow: hidden;
+  background: none;
+}
+
+#stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform: scale(var(--s));
+  transform-origin: 0 0;
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  color: #000;
+  line-height: normal;
+}
+
+.stage-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* global_style.css styles p / button / h2-h3 for other widgets: undo them
+   (element selectors only, so the class rules below still win) */
+#stage p,
+#stage h3 {
+  margin: 0;
+}
+
+p,
+h3 {
+  color: inherit;
+  font-size: inherit;
+}
+
+#stage button {
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+}
+
+#stage button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+#stage button:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 4px;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Title (XD Group 791: 320x75 tab at 800,0, #f98ecb, Roboto Medium 40)    */
+/* ---------------------------------------------------------------------- */
+
+#nf-widget .wdgetTitle {
+  z-index: 5;
+  justify-content: center;
+  pointer-events: none;
+}
+
+#nf-widget .wdgetTitle h2 {
+  width: 320px;
+  height: 75px;
+  margin: 0;
+  padding: 0;
+  background: var(--title);
+  color: #000;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 75px;
+  text-align: center;
+  white-space: nowrap;
+  border-radius: 0 0 25px 25px;
+}
+
+#nf-widget .versionText {
+  top: 6px;
+  font-size: 14px;
+  line-height: 1;
+  color: rgb(255 255 255 / 40%);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Screen label, bottom bar                                                */
+/* ---------------------------------------------------------------------- */
+
+/* XD Rectangle 303: white pill at 47,52, 78 high, edge 3 #23432e, SemiBold 40 */
+.mode-label {
+  position: absolute;
+  left: 47px;
+  top: 52px;
+  height: 78px;
+  padding: 0 34px;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 3px solid var(--ink-green);
+  border-radius: 48px;
+  color: var(--ink-green);
+  font-size: 40px;
+  font-weight: 600;
+}
+
+[data-screen="menu"] .mode-label {
+  display: none;
+}
+
+/* XD Group 3201: 65x65 home tile at 47,975 */
+.home-btn {
+  position: absolute;
+  left: 47px;
+  top: 975px;
+  width: 65px;
+  height: 65px;
+  z-index: 6;
+  transition: transform .12s ease;
+}
+
+.home-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* XD Group 3200: 176x70 black pill at 138,975, yellow ? at 150,985, Medium 35 */
+#stage #help-btn {
+  position: absolute;
+  left: 138px;
+  top: 975px;
+  z-index: 6;
+  width: 176px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 0 0 0 12px;
+  background: #000;
+  border-radius: 35px;
+  color: #fff;
+  font-size: 35px;
+  font-weight: 500;
+  transition: transform .12s ease;
+}
+
+#help-btn .q {
+  width: 51px;
+  height: 51px;
+}
+
+/* No Home or Help on the menu; on the last screen Help takes Home's place (XD Web 1920 - 23). */
+[data-screen="menu"] .home-btn,
+[data-screen="menu"] #help-btn,
+[data-screen="done"] .home-btn {
+  display: none;
+}
+
+[data-screen="menu"] #stage #help-btn {
+  display: none;
+}
+
+[data-screen="done"] #stage #help-btn {
+  left: 47px;
+}
+
+/* XD Rectangle 4: 62 high green buttons at the bottom right */
+.nav-btn {
+  position: absolute;
+  right: 64px;
+  top: 983px;
+  height: 62px;
+  padding: 0 20px !important;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--nav) !important;
+  border-radius: 8px !important;
+  color: #fff !important;
+  font-size: 35px !important;
+  z-index: 6;
+  transition: transform .12s ease;
+}
+
+.nav-btn span {
+  font-size: 40px;
+  line-height: 1;
+}
+
+#toPractise,
+#toLearn {
+  display: none;
+}
+
+[data-screen="learn"] #toPractise,
+[data-screen="practise"] #toLearn {
+  display: flex;
+}
+
+.home-btn:hover,
+#help-btn:hover,
+.nav-btn:hover,
+.menu-btn:hover,
+.pill-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Pictures: the shared park scene with an object drawn over it            */
+/* ---------------------------------------------------------------------- */
+
+.pic {
+  position: absolute;
+  overflow: hidden;
+  background: #9fd8f8;
+}
+
+.pic-scene,
+.pic-obj {
+  position: absolute;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* Learn and menu crops (XD: 572x322 scene in a 487x322 frame) */
+.pic-scene {
+  top: 0;
+  height: 100%;
+  width: 117.45%;
+  left: -15.2%;
+}
+
+.pic--far .pic-scene {
+  left: -8.83%;
+}
+
+.pic-obj {
+  height: auto;
+}
+
+/* White frame (XD Rectangle 960 / 957: 3px white edge) */
+.pic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid #fff;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Main menu (XD Web 1920 - 10)                                            */
+/* ---------------------------------------------------------------------- */
+
+.menu-pic {
+  top: 130px;
+  width: 684px;
+  height: 453px;
+  border-radius: 48px;
+}
+
+.menu-pic--near { left: 262px; }
+.menu-pic--far { left: 974px; }
+
+.menu-words {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 612px;
+  text-align: center;
+  font-size: 75px;
+  font-weight: 700;
+  color: var(--far);
+}
+
+.menu-words .near { color: var(--near); }
+.menu-words .far { color: var(--far); }
+
+.menu-btn {
+  position: absolute;
+  top: 822px;
+  width: 540px;
+  height: 196px;
+  border: 5px solid var(--ink-green) !important;
+  border-radius: 48px !important;
+  font-size: 100px !important;
+  font-weight: 600 !important;
+  transition: transform .12s ease;
+}
+
+.menu-btn--learn {
+  left: 407px;
+  background: #fff !important;
+  color: var(--ink-green) !important;
+}
+
+.menu-btn--practise {
+  left: 1019px;
+  background: var(--nav) !important;
+  color: #fff !important;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Learn (XD Web 1920 - 4)                                                 */
+/* ---------------------------------------------------------------------- */
+
+.itext {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 96px;
+  text-align: center;
+  font-size: 30px;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.learn-card {
+  position: absolute;
+  width: 891px;
+  height: 375px;
+  background: #fff;
+  border: 2px solid var(--card-edge);
+  border-radius: 47px;
+}
+
+.learn-card:nth-child(1) { left: 36px; top: 173px; }
+.learn-card:nth-child(2) { left: 992px; top: 173px; }
+.learn-card:nth-child(3) { left: 36px; top: 582px; }
+.learn-card:nth-child(4) { left: 992px; top: 582px; }
+
+.learn-card .pic {
+  left: 27px;
+  top: 25px;
+  width: 487px;
+  height: 322px;
+  border-radius: 48px;
+}
+
+.learn-word {
+  position: absolute;
+  left: 532px;
+  top: 27px;
+  min-width: 183px;
+  height: 118px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid #707070;
+  border-radius: 17px;
+  font-size: 80px;
+  font-weight: 700;
+}
+
+.learn-tag {
+  position: absolute;
+  left: 532px;
+  top: 158px;
+  height: 50px;
+  padding: 0 17px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #707070;
+  border-radius: 25px;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.learn-s {
+  position: absolute;
+  left: 532px;
+  right: 24px;
+  top: 262px;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.near .learn-word,
+.near .learn-tag { color: var(--near); }
+
+.far .learn-word,
+.far .learn-tag { color: var(--far); }
+
+.near .learn-tag { background: var(--near-bg); }
+.far .learn-tag { background: var(--far-bg); }
+
+/* ---------------------------------------------------------------------- */
+/* Practise (XD Web 1920 - 5, 15 to 18; layout export for the picture)     */
+/* ---------------------------------------------------------------------- */
+
+.counter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 152px;
+  text-align: center;
+  font-size: 35px;
+  font-weight: 700;
+  color: var(--counter);
+}
+
+/* 534x353 picture at 693,271; scene and object exactly as in the final art */
+.q-pic {
+  left: 693px;
+  top: 271px;
+  width: 534px;
+  height: 353px;
+  border-radius: 47px;
+  background: transparent;
+}
+
+.q-pic::after {
+  display: none;               /* the object svg carries the white frame */
+}
+
+.q-pic .pic-scene {
+  left: -10.67%;
+  top: -.58%;
+  width: 118.77%;
+  height: 100.87%;
+}
+
+.q-pic.pic--far .pic-scene {
+  left: -9.1%;
+  top: 0;
+  width: 118.48%;
+  height: 101.2%;
+}
+
+.pic-obj--full {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.q-pic.is-new .pic-obj {
+  animation: pop-in .45s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(.85); }
+}
+
+/* Rectangle 954: sentence box 141 high at y 636, 1194 wide (wider for 5 words) */
+.answer {
+  position: absolute;
+  left: 50%;
+  top: 636px;
+  min-width: 1194px;
+  height: 141px;
+  padding: 0 40px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-evenly;
+  gap: 40px;
+  padding-bottom: 30px;
+  background: var(--answer);
+  border-radius: 29px;
+}
+
+.slot {
+  min-width: 200px;
+  height: 84px;
+  padding: 0 10px;
+  border-bottom: 4px solid var(--slot-line);
+  font-size: 60px;
+  line-height: 78px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.slot.is-dem { font-weight: 700; }
+.slot.is-dem.near { color: var(--near); }
+.slot.is-dem.far { color: var(--far); }
+
+.slot.is-filled > span {
+  display: inline-block;
+  animation: drop-in .35s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+
+@keyframes drop-in {
+  from { opacity: 0; transform: translateY(-24px) scale(.8); }
+}
+
+.answer.is-done {
+  box-shadow: 0 0 0 5px var(--ok);
+  transition: box-shadow .3s ease;
+}
+
+/* Jumbled tiles: Rectangle 7, 64 high at y 797, #9bdff8, Arial 40 */
+.tiles {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 797px;
+  height: 64px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+#stage .tile {
+  height: 64px;
+  min-width: 73px;
+  padding: 0 22px;
+  background: var(--tile);
+  border: 1px solid #707070;
+  border-radius: 11px;
+  color: #070707;
+  font-family: Arial, "Roboto", sans-serif;
+  font-size: 40px;
+  transition: transform .12s ease;
+}
+
+#stage .tile.is-used {
+  visibility: hidden;
+}
+
+/* The four words: 154x59 at y 882, 15 apart; purple edge near, blue edge far */
+.dems {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 882px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+#stage .dem {
+  width: 154px;
+  height: 59px;
+  background: var(--dem-bg);
+  border: 3px solid var(--near-edge);
+  border-radius: 11px;
+  color: var(--near);
+  font-family: Arial, "Roboto", sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  transition: transform .12s ease;
+}
+
+#stage .dem.far {
+  border-color: var(--far-edge);
+  color: var(--far);
+}
+
+#stage .tile:hover:not(:disabled),
+#stage .dem:hover:not(:disabled) {
+  transform: translateY(-3px);
+}
+
+/* A wrong click: red outline and a shake (storyboard) */
+#stage .tile.is-wrong,
+#stage .dem.is-wrong {
+  outline: 5px solid var(--no);
+  outline-offset: 0;
+  animation: shake .4s ease;
+}
+
+@keyframes shake {
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+/* Feedback cards */
+.fb {
+  position: absolute;
+  z-index: 4;
+  border-radius: 25px;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  animation: card-in .35s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: scale(.85); }
+}
+
+/* XD Group 3211: white card, green edge, popper on top, at 1322,340 */
+.fb--ok {
+  left: 1322px;
+  top: 340px;
+  width: 478px;
+  min-height: 222px;
+  padding: 110px 30px 26px;
+  background: #fff;
+  border: 6px solid var(--ok);
+}
+
+.fb-popper {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  width: 90px;
+  height: 90px;
+  transform: translateX(-50%);
+}
+
+.fb-fx {
+  position: absolute;
+  left: 50%;
+  top: -150px;
+  width: 400px;
+  height: 400px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* XD Group 1307: pink card, red edge, at 1348,404 */
+.fb--no {
+  left: 1300px;
+  top: 404px;
+  width: 520px;
+  min-height: 167px;
+  padding: 34px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--no-bg);
+  border: 6px solid var(--no);
+}
+
+/* XD Group 582: green close button on the top-right corner */
+#stage .fb-close {
+  position: absolute;
+  right: -40px;
+  top: -40px;
+  width: 86px;
+  height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ok);
+  border: 4px solid #fff;
+  border-radius: 50%;
+}
+
+.fb-close img {
+  width: 30px;
+  height: 30px;
+}
+
+/* XD Rectangle 4: purple 62 high buttons */
+.pill-btn {
+  position: absolute;
+  top: 983px;
+  height: 62px;
+  background: var(--purple-btn) !important;
+  border-radius: 8px !important;
+  color: #fff !important;
+  font-size: 35px !important;
+  transition: transform .12s ease;
+}
+
+.next-btn {
+  left: 896px;
+  width: 128px;
+}
+
+.next-btn.is-finish {
+  left: 886px;
+  width: 148px;
+}
+
+/* ---------------------------------------------------------------------- */
+/* All done (XD Web 1920 - 23)                                             */
+/* ---------------------------------------------------------------------- */
+
+.end-burst {
+  position: absolute;
+  left: 627px;
+  top: 206px;
+  width: 668px;
+  height: 668px;
+  animation: burst-in .8s ease-out both;
+}
+
+@keyframes burst-in {
+  from { opacity: 0; transform: scale(.6) rotate(-20deg); }
+}
+
+.end-card {
+  position: absolute;
+  left: 526px;
+  top: 585px;
+  width: 869px;
+  height: 247px;
+  padding-top: 52px;
+  background: #fffca7;
+  border: 3px dashed #00640a;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+#stage .end-title {
+  margin: 0;
+  font-size: 50px;
+  font-weight: 700;
+  outline: none;
+}
+
+.end-emoji {
+  position: absolute;
+  left: 862px;
+  top: 452px;
+  width: 198px;
+  height: 198px;
+  animation: pop-in .6s .2s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+
+.end-emoji img,
+.end-emoji svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.end-emoji img {
+  padding: 20px;
+}
+
+/* The Lottie emoji fills about 63% of its canvas: grow it to the XD's 158px face */
+.end-emoji svg {
+  transform: scale(1.27);
+}
+
+.again-btn {
+  left: 856px;
+  width: 209px;
+  border-radius: 10px !important;
+  font-weight: 500 !important;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Help tour (same pattern as wg184 / wg240), wg272 colours                */
+/* ---------------------------------------------------------------------- */
+
+.tour {
+  --u: min(calc(100vw / 1920), calc(100vh / 1080));
+  --tour-main: var(--purple-btn);
+  --tour-accent: var(--near);
+  --tour-ring: var(--help);
+  --tour-go: var(--nav);
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  font-family: "Roboto", sans-serif;
+}
+
+.tour.is-open {
+  display: block;
+  animation: tour-fade .3s ease both;
+}
+
+@keyframes tour-fade {
+  from { opacity: 0; }
+}
+
+.tour-spot {
+  position: fixed;
+  border-radius: 14px;
+  pointer-events: none;
+  box-shadow: 0 0 0 200vmax rgb(20 12 60 / 75%);
+  outline: 3px solid var(--tour-ring);
+  outline-offset: 3px;
+  transition: left .45s cubic-bezier(.4, 0, .2, 1), top .45s cubic-bezier(.4, 0, .2, 1),
+              width .45s cubic-bezier(.4, 0, .2, 1), height .45s cubic-bezier(.4, 0, .2, 1);
+}
+
+.tour.no-anim .tour-spot,
+.tour.no-anim .tour-card {
+  transition: none;
+}
+
+.tour-demo {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.tour-card {
+  position: fixed;
+  z-index: 3;
+  width: min(max(320px, calc(640 * var(--u))), calc(100vw - 24px));
+  padding: max(14px, calc(26 * var(--u))) max(18px, calc(32 * var(--u))) max(12px, calc(22 * var(--u)));
+  background: #fff;
+  border: 4px solid var(--tour-main);
+  border-radius: 18px;
+  color: #000;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .5);
+  transition: left .45s cubic-bezier(.4, 0, .2, 1), top .45s cubic-bezier(.4, 0, .2, 1);
+}
+
+.tour-count {
+  color: var(--tour-accent);
+  font-size: max(12px, calc(22 * var(--u)));
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tour-card h2 {
+  margin: 4px 0 6px;
+  padding: 0;
+  background: none;
+  color: var(--tour-main);
+  font-size: max(20px, calc(40 * var(--u)));
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.tour-card p {
+  margin: 0;
+  color: #000;
+  font-size: max(15px, calc(30 * var(--u)));
+  line-height: 1.5;
+}
+
+.tour-card p b {
+  color: var(--tour-accent);
+}
+
+.tour-card.enter .tour-count,
+.tour-card.enter h2,
+.tour-card.enter p {
+  animation: tour-rise .45s ease both;
+}
+
+.tour-card.enter h2 { animation-delay: .07s; }
+.tour-card.enter p { animation-delay: .15s; }
+
+@keyframes tour-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.tour-skip {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: max(36px, calc(56 * var(--u)));
+  height: max(36px, calc(56 * var(--u)));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: #d00000;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  font-size: max(24px, calc(38 * var(--u)));
+  line-height: 1;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .4);
+  cursor: pointer;
+}
+
+.tour-skip span {
+  display: block;
+  margin-top: -2px;
+}
+
+.tour-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: max(14px, calc(24 * var(--u)));
+}
+
+.tour-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.tour-dots i {
+  width: 8px;
+  height: 8px;
+  background: #e3d3ee;
+  border-radius: 50%;
+  transition: background .2s, width .2s;
+}
+
+.tour-dots i.on {
+  width: 20px;
+  background: var(--tour-main);
+  border-radius: 4px;
+}
+
+.tour-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.tour-btn {
+  padding: max(6px, calc(10 * var(--u))) max(14px, calc(26 * var(--u)));
+  background: var(--tour-go);
+  border: 2px solid var(--tour-go);
+  border-radius: 999px;
+  color: #fff;
+  font-family: inherit;
+  font-size: max(14px, calc(28 * var(--u)));
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tour-btn--ghost {
+  background: transparent;
+  border-color: var(--tour-main);
+  color: var(--tour-main);
+}
+
+.tour :focus-visible {
+  outline: 3px solid var(--tour-ring);
+  outline-offset: 2px;
+}
+
+.tour-hand {
+  position: fixed;
+  z-index: 5;
+  width: 0;
+  height: 0;
+}
+
+.tour-hand svg {
+  position: absolute;
+  left: -8px;
+  top: -4px;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .45));
+  transition: transform .15s;
+}
+
+.tour-hand.is-press svg {
+  transform: scale(.85);
+}
+
+.tour-ripple {
+  position: fixed;
+  z-index: 4;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 3px solid var(--tour-ring);
+  border-radius: 50%;
+  animation: tour-ripple .7s ease-out forwards;
+}
+
+@keyframes tour-ripple {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Reduced motion                                                          */
+/* ---------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

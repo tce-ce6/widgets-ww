@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&ZeroWidthSpace;The Adverb Train&ZeroWidthSpace;</title>
+
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body id="at-widget">
+  <div class="container" id="container" data-screen="menu">
+    <div class="mainContainerOuter" id="outer">
+      <!-- Stage: 1920 x 1080, same coordinates as the XD artboards and the
+           layout export (en_en_04_wg283.xd / .svg). script.js scales it to fit. -->
+      <main id="stage">
+        <img class="stage-bg" src="assets/svg/bg.svg" alt="" aria-hidden="true">
+
+        <div class="wdgetTitle">
+          <h2>&ZeroWidthSpace;The Adverb Train&ZeroWidthSpace;</h2>
+          <span id="versionId" class="versionText">b4_wg283_261203_01</span>
+        </div>
+
+        <!-- I-text for the current screen (layout: i-text-home-page / -learn / -practise) -->
+        <p class="itext" id="itext"></p>
+
+        <!-- ================= TRAIN (layout: train, train-smoke) ================= -->
+        <div class="train" id="train" aria-hidden="true">
+          <img class="train-smoke-still" src="assets/svg/train-smoke.svg" alt="">
+          <div class="train-smoke" id="smoke"></div>
+          <img class="train-art" src="assets/svg/train.svg" alt="">
+          <div class="plate plate--m"><b>How?</b><span>manner</span></div>
+          <div class="plate plate--p"><b>Where?</b><span>place</span></div>
+          <div class="plate plate--t"><b>When?</b><span>time</span></div>
+          <div class="cargo cargo--m" id="cargo-m"></div>
+          <div class="cargo cargo--p" id="cargo-p"></div>
+          <div class="cargo cargo--t" id="cargo-t"></div>
+        </div>
+        <p class="sr-only" id="onBoard" aria-live="polite"></p>
+
+        <!-- ================= HOME (XD Home_page) ================= -->
+        <section class="screen" id="screen-menu" aria-label="Main menu">
+          <button class="ticket-btn ticket-btn--learn" id="goLearn" type="button">
+            <img src="assets/svg/ticket-learn.svg" alt=""><span>Learn</span>
+          </button>
+          <button class="ticket-btn ticket-btn--practise" id="goPractise" type="button">
+            <img src="assets/svg/ticket-practise.svg" alt=""><span>Practise</span>
+          </button>
+        </section>
+
+        <!-- ================= LEARN (XD Learn, Learn 2 to 6) ================= -->
+        <section class="screen" id="screen-learn" aria-label="Learn" hidden>
+          <div class="card card--learn">
+            <h3 class="card-head">Learn</h3>
+          </div>
+          <p class="sent" id="learnSent" aria-live="polite"></p>
+          <div class="qrow" id="learnQ" role="group" aria-label="Add an adverb"></div>
+          <div class="notes" id="learnNotes"></div>
+          <p class="count" id="learnCount"></p>
+          <button class="pill pill--next" id="learnNext" type="button" hidden>Next sentence</button>
+        </section>
+
+        <!-- ================= PRACTISE (XD Practice, Practice 1 to 8) ================= -->
+        <section class="screen" id="screen-practise" aria-label="Practise" hidden>
+          <div class="card card--practise">
+            <h3 class="card-head">Practise</h3>
+          </div>
+          <p class="sent" id="pracSent"></p>
+          <div class="qrow" id="pracQ" role="group" aria-label="What kind of adverb is it?"></div>
+          <p class="fb" id="pracFb" aria-live="polite"></p>
+          <p class="count" id="pracCount"></p>
+          <button class="pill pill--learn" id="toLearn" type="button">Go to learn</button>
+          <button class="pill pill--next" id="pracNext" type="button" hidden>Next</button>
+        </section>
+
+        <!-- ================= TRAIN LEAVING ================= -->
+        <section class="screen" id="screen-leaving" aria-label="The train is leaving" hidden>
+          <h3 class="end-title" id="leavingText"></h3>
+        </section>
+
+        <!-- ================= JOURNEY COMPLETE (XD Practice 9) ================= -->
+        <section class="screen" id="screen-done" aria-label="Journey complete" hidden>
+          <div class="confetti" id="confetti" aria-hidden="true"></div>
+          <h3 class="end-title" id="endTitle" tabindex="-1"></h3>
+          <p class="end-text" id="endText"></p>
+          <button class="ticket-btn ticket-btn--again" id="againBtn" type="button">
+            <img src="assets/svg/ticket-play-again.svg" alt=""><span>Play Again</span>
+          </button>
+        </section>
+
+        <!-- Top left: Home (XD home_icon) and Help -->
+        <button class="home-btn" id="homeBtn" type="button" aria-label="Home"><img src="assets/svg/icon-home.svg" alt=""></button>
+        <button id="help-btn" type="button" aria-label="Help: how to use this activity"><span class="q">?</span><span>Help</span></button>
+      </main>
+    </div>
+  </div>
+
+  <!-- How to use tour (opened by the Help button; js/how-to-play.js) -->
+  <div id="tour" class="tour" aria-hidden="true">
+    <div id="tourSpot" class="tour-spot"></div>
+    <div id="tourDemo" class="tour-demo"></div>
+    <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <button id="tourSkip" class="tour-skip" type="button" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+      <div id="tourCount" class="tour-count"></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="tour-nav">
+        <div id="tourDots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tourBack" class="tour-btn tour-btn--ghost" type="button">Back</button>
+          <button id="tourNext" class="tour-btn" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/lottie.min.js"></script>
+  <script src="./js/lottie-data.js"></script>
+  <script src="./js/content-data.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
+</body>
+
+</html>
