@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1750 335 90 90">
+  <defs>
+    <style>
+      .st17 { fill: none; }
+      .st17 { stroke-linecap: round; }
+      .st17 { stroke-width: 8px; }
+      .st17 { stroke: #fff; }
+      .st299 { fill: #f7901e; }
+    </style>
+  </defs>
+  <g id="Group_1205"><path id="Path_4957-2" class="st299" d="M1795,336c24.3,0,44,19.7,44,44s-19.7,44-44,44-44-19.7-44-44S1770.7,336,1795,336Z" /><g id="Group_582"><path id="Path_1027" class="st17" d="M1780.33,365.33l29.95,29.95" /><path id="Path_1028" class="st17" d="M1810.28,365.33l-29.95,29.95" /></g></g>
+</svg>
