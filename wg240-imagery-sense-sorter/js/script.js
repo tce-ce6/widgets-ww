@@ -226,7 +226,7 @@
 
       feedback.className = 'feedback right';
       feedback.hidden = false;
-      fbHead.textContent = `${first ? 'Yes' : 'That’s it'}`;
+      fbHead.textContent = `${first ? 'That’s it' : 'That’s it'}`;
       fbMsg.textContent = q.why;
       retryBtn.hidden = true;
       nextBtn.textContent = qIdx === PER_SET - 1 ? 'Finish set' : 'Next';

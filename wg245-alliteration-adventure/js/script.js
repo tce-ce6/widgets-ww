@@ -293,6 +293,7 @@
     L.locked = true;
     const wrong = bs.filter((b) => pressed(b) && b.dataset.h !== '1');
     const missed = bs.filter((b) => !pressed(b) && b.dataset.h === '1').length;
+    bs.forEach((b) => { b.disabled = true; });
     wrong.forEach((b) => b.classList.add('miss'));
     const trapped = wrong.filter((b) => b.dataset.t === '1').map((b) => b.dataset.w);
     const parts = [];
@@ -312,6 +313,7 @@
   retryBtn.addEventListener('click', () => {
     L.locked = false;
     tiles().forEach((b) => {
+      b.disabled = false;
       if (b.classList.contains('miss')) {
         b.classList.remove('miss');
         b.setAttribute('aria-pressed', 'false');

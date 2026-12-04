@@ -546,7 +546,7 @@ body {
 
 .fb.good { background: var(--green-bg); border-color: var(--green); }
 .fb.try { background: var(--pink); border-color: var(--red); }
-.fb.bad { background: var(--pink); border-color: var(--red); padding: 10px; }
+.fb.bad { background: var(--pink); border-color: #ffdddd; padding: 10px; }
 
 .fb.bad .fb-in {
   padding: 18px 28px;
@@ -919,8 +919,8 @@ body {
 }
 
 .msg:empty { display: none; }
-.msg.good { color: #146b00; border: 3px solid var(--green); }
-.msg.bad { color: var(--red); border: 3px solid var(--red); }
+.msg.good { color: #146b00; background: #bcf9b8; border: 3px solid #006400; }
+.msg.bad { color: var(--red); background: #fdcaca; border: 3px solid var(--red); }
 .msg.show { animation: card-in .25s ease; }
 
 /* ---------------------------------------------------------------------- */

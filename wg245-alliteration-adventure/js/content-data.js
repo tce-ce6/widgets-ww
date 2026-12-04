@@ -122,7 +122,7 @@ window.AA_CONTENT = (function () {
   };
 
   const CHALLENGE = {
-    round: 30,            // seconds at the start (XD: "You start with 30 seconds")
+    round: 60,            // seconds at the start
     bonus: 2,             // seconds added for each phrase
     penalty: 2,           // seconds taken for a word that doesn't match
     low: 8,               // timer bar turns red in the last 8 seconds
