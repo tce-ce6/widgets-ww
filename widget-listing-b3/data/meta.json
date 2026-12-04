@@ -340,6 +340,18 @@
       "updatedAt": "2026-11-30T17:53:14+05:30",
       "author": "tce-ashishg"
     },
+    "wg272-near-or-far": {
+      "updatedAt": "2026-12-03T15:51:47+05:30",
+      "author": "tce-ashishg"
+    },
+    "wg282-need-or-want": {
+      "updatedAt": "2026-12-04T10:47:43+05:30",
+      "author": "ShyamsundarHait"
+    },
+    "wg283-the-adverb-train": {
+      "updatedAt": "2026-12-03T15:51:47+05:30",
+      "author": "tce-ashishg"
+    },
     "wg287-sabad-bhandar-gujrati": {
       "updatedAt": "2026-12-02T14:58:51+05:30",
       "author": "tce-ashishg"
@@ -354,6 +366,23 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-04T10:47:43+05:30",
+      "author": "ShyamsundarHait",
+      "message": "wg282 implemented",
+      "widgets": [
+        282
+      ]
+    },
+    {
+      "date": "2026-12-03T15:51:47+05:30",
+      "author": "tce-ashishg",
+      "message": "wg272 completed",
+      "widgets": [
+        272,
+        283
+      ]
+    },
     {
       "date": "2026-12-02T18:59:38+05:30",
       "author": "tce-ashishg",
@@ -616,22 +645,6 @@
         247,
         248,
         250
-      ]
-    },
-    {
-      "date": "2026-11-23T12:14:59+05:30",
-      "author": "tce-nitinc",
-      "message": "fixes",
-      "widgets": [
-        214
-      ]
-    },
-    {
-      "date": "2026-11-23T12:05:47+05:30",
-      "author": "tce-nitinc",
-      "message": "fixes",
-      "widgets": [
-        214
       ]
     }
   ]

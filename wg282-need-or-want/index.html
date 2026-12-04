@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&ZeroWidthSpace;Need or Want? It Depends (Part 3 of 3)&ZeroWidthSpace;</title>
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body id="need-want-widget">
+  <div class="container">
+    <div class="mainContainerOuter">
+      <div class="wdgetTitle">
+        <h2>&ZeroWidthSpace;Need or Want? It Depends&ZeroWidthSpace;</h2>
+        <span id="versionId" class="versionText">b4_wg282_261203_01</span>
+      </div>
+      <div id="viewport">
+        <div id="stage">
+          <header class="top">
+            <p class="subt" id="widgetSubtitle"></p>
+            <div class="dots" id="progressDots" role="group" aria-label="Progress"></div>
+            <button class="insight-btn" id="insightBtn" type="button">Insight</button>
+          </header>
+          <section id="screen-intro" class="screen is-active" data-screen="intro" aria-label="Introduction"></section>
+          <section id="screen-example" class="screen" data-screen="example" aria-label="Worked example"></section>
+          <section id="screen-task-1" class="screen" data-screen="task-1" aria-label="Task 1 of 6"></section>
+          <section id="screen-task-2" class="screen" data-screen="task-2" aria-label="Task 2 of 6"></section>
+          <section id="screen-task-3" class="screen" data-screen="task-3" aria-label="Task 3 of 6"></section>
+          <section id="screen-task-4" class="screen" data-screen="task-4" aria-label="Task 4 of 6"></section>
+          <section id="screen-task-5" class="screen" data-screen="task-5" aria-label="Task 5 of 6"></section>
+          <section id="screen-task-6" class="screen" data-screen="task-6" aria-label="Task 6 of 6"></section>
+          <section id="screen-closing" class="screen" data-screen="closing" aria-label="Closing summary"></section>
+        </div>
+      </div>
+      <div id="modal-layer">
+        <div id="modal-stage">
+          <div class="modal" id="insightModal" role="dialog" aria-modal="true" aria-labelledby="insightTitle" hidden>
+            <div class="modal-card">
+              <h2 id="insightTitle">Insight</h2>
+              <div id="insightBody"></div>
+              <button class="btn primary" id="insightClose" type="button" aria-label="Close insights">&times;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tour" class="tour" aria-hidden="true">
+    <div id="tourSpot" class="tour-spot"></div>
+    <div id="tourDemo" class="tour-demo"></div>
+    <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <button id="tourSkip" class="tour-skip" type="button" aria-label="Close how to play">&times;</button>
+      <div id="tourCount" class="tour-count"></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="tour-nav">
+        <div id="tourDots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tourBack" class="tour-btn tour-btn--ghost" type="button">Back</button>
+          <button id="tourNext" class="tour-btn" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/content-data.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
+</body>
+</html>
