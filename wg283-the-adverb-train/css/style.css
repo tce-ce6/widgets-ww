@@ -199,8 +199,8 @@ h3 {
 /* XD home_icon: 69x69 at 36,44 */
 .home-btn {
   position: absolute;
-  left: 36px;
-  top: 44px;
+  right: 80px;
+  top: 50px;
   width: 69px;
   height: 69px;
   z-index: 6;
@@ -216,8 +216,8 @@ h3 {
 /* Help: a pill beside Home, in the title colour */
 #stage #help-btn {
   position: absolute;
-  left: 121px;
-  top: 47px;
+  left: 10px;
+  top: 988px;
   z-index: 6;
   height: 63px;
   display: flex;
@@ -251,6 +251,12 @@ h3 {
 /* No Home or Help on the title screen */
 [data-screen="menu"] .home-btn,
 [data-screen="menu"] #stage #help-btn {
+  display: none;
+}
+
+/* No Help on the train-leaving and journey-complete screens */
+[data-screen="leaving"] #stage #help-btn,
+[data-screen="done"] #stage #help-btn {
   display: none;
 }
 
@@ -749,6 +755,7 @@ h3 {
 }
 
 /* Train movement */
+/* Train movement */
 .train.is-arriving {
   animation: arrive 2.2s cubic-bezier(.15, .7, .3, 1) both;
 }
@@ -758,7 +765,7 @@ h3 {
 }
 
 .train.is-gone {
-  transform: translateX(2000px);
+  transform: translateX(-2000px);
 }
 
 .train.is-bumping {
@@ -766,13 +773,21 @@ h3 {
 }
 
 @keyframes arrive {
-  from { transform: translateX(-1900px); }
-  to { transform: none; }
+  from {
+    transform: translateX(2000px);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
 
 @keyframes depart {
-  from { transform: none; }
-  to { transform: translateX(2000px); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-2000px);
+  }
 }
 
 @keyframes bump {
@@ -918,6 +933,10 @@ h3 {
 
 .tour-card p b {
   color: var(--tour-accent);
+}
+
+.tour-card p b.tour-send-label {
+  color: var(--send);
 }
 
 .tour-card.enter .tour-count,
