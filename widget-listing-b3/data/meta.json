@@ -293,11 +293,11 @@
       "author": "tce-nitinc"
     },
     "wg240-imagery-sense-sorter": {
-      "updatedAt": "2026-12-02T18:59:38+05:30",
+      "updatedAt": "2026-12-04T19:36:48+05:30",
       "author": "tce-ashishg"
     },
     "wg241-preservation-lab": {
-      "updatedAt": "2026-12-02T14:58:51+05:30",
+      "updatedAt": "2026-12-04T19:36:48+05:30",
       "author": "tce-ashishg"
     },
     "wg242-picture-stories": {
@@ -309,7 +309,7 @@
       "author": "tce-nitinc"
     },
     "wg245-alliteration-adventure": {
-      "updatedAt": "2026-12-02T12:32:44+05:30",
+      "updatedAt": "2026-12-04T19:36:48+05:30",
       "author": "tce-ashishg"
     },
     "wg246-teeth-order": {
@@ -374,6 +374,16 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-04T19:36:48+05:30",
+      "author": "tce-ashishg",
+      "message": "wg240 & 245 issues resolved",
+      "widgets": [
+        240,
+        241,
+        245
+      ]
+    },
     {
       "date": "2026-12-04T19:10:09+05:30",
       "author": "ShyamsundarHait",
@@ -639,16 +649,6 @@
       "message": "fixes",
       "widgets": [
         224,
-        226
-      ]
-    },
-    {
-      "date": "2026-11-23T14:51:38+05:30",
-      "author": "tce-nitinc",
-      "message": "fixes",
-      "widgets": [
-        182,
-        215,
         226
       ]
     }
