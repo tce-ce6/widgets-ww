@@ -103,7 +103,7 @@
 
   const MODES_STEP = {
     title: 'Two ways to play',
-    text: '<b>Learn</b>: spot the repeated sound in a line. <b>Challenge</b>: catch falling words to make alliterative phrases.',
+    text: '<b>Learn</b>: Spot the repeated sound in a line. <b>Challenge</b>: Catch falling words to make alliterative phrases.',
     target: () => rectOf('.modes')
   };
 
