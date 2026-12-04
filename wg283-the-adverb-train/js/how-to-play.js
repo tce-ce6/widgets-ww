@@ -149,12 +149,6 @@
       anim: null
     },
     {
-      title: 'Choose its kind',
-      text: 'Click <b>How?</b> for manner, <b>Where?</b> for place or <b>When?</b> for time. If it is not right, try again.',
-      target: () => rectOf('#pracQ'),
-      anim: null
-    },
-    {
       title: 'Load the train',
       text: 'Each adverb you get right goes into its wagon. Fill the train with all 20!',
       target: wagonsRect,
@@ -162,7 +156,7 @@
     },
     {
       title: 'Next sentence',
-      text: 'Click <b>Next</b> for the next sentence. Click <b>Go to learn</b> to see the examples again.',
+      text: 'Click <b>Next</b> for the next sentence. After the final sentence, <b class="tour-send-label">Send off the train</b>. Click <b>Go to learn</b> to see the examples again.',
       target: () => rectOf('#pracNext') || rectOf('#toLearn'),
       anim: (tok) => tapLoop(tok, () => [centre('#pracNext')])
     }
