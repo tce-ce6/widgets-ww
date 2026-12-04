@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&ZeroWidthSpace;Communication Counter&ZeroWidthSpace;</title>
+
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body id="cc-widget">
+  <div class="container" id="container" data-screen="intro">
+    <div class="mainContainerOuter" id="outer">
+      <!-- Stage: 1920 x 1080, matching XD artboards (en_evs_04_wg289.xd). script.js scales it to fit. -->
+      <main id="stage">
+        <img class="stage-bg" src="./assets/svg/bg.svg" alt="" aria-hidden="true">
+
+        <div class="wdgetTitle">
+          <h2>&ZeroWidthSpace;Communication Counter&ZeroWidthSpace;</h2>
+          <span id="versionId" class="versionText">b4_wg289_261203_01</span>
+        </div>
+
+        <!-- ================= INTRO (XD Web 1920 - 1) ================= -->
+        <section class="screen" id="screen-intro" aria-label="Introduction">
+          <h3 class="intro-heading" id="introHeading">People are waiting with messages!</h3>
+          <div class="intro-copy" id="introCopy">
+            <p>Read each person’s message.</p>
+            <p>First, pick the instrument that can carry it.</p>
+            <p>Then decide: is it personal or mass communication?</p>
+          </div>
+          <div class="intro-card" aria-hidden="true">
+            <img class="intro-people" src="./assets/svg/intro-people.svg" alt="">
+          </div>
+          <button class="cta-btn intro-open-btn" id="openBtn" type="button">Open the counter</button>
+        </section>
+
+        <!-- ================= PLAY (XD Web 1920 - 2 to 8) ================= -->
+        <section class="screen" id="screen-play" aria-label="Customer counter" hidden>
+          <p class="token-badge" id="tokenBadge" aria-live="polite">Token 1 of 10</p>
+
+          <!-- Upper counter window -->
+          <div class="window-panel">
+            <div class="customer-box" id="customerBox">
+              <img class="customer-avatar" id="customerAvatar" src="" alt="">
+              <p class="customer-name" id="customerName"></p>
+            </div>
+
+            <div class="bubble-zone" id="bubbleZone">
+              <div class="speech-bubble" id="speechBubble">
+                <svg class="speech-bubble-svg" viewBox="614 188 630 131" preserveAspectRatio="none" aria-hidden="true">
+                  <path fill="#fcfbfb" d="M1218.46,188h-502.62c-13.82,0-25.02,11.2-25.02,25.02v24.71c-23.38,16.16-77.42,49.91-76.61,50.99.83,1.1,52.57-13.72,76.61-17.39v22.37c0,13.82,11.2,25.02,25.02,25.02h502.62c13.82,0,25.02-11.2,25.02-25.02v-80.68C1243.48,199.2,1232.28,188,1218.46,188Z" />
+                </svg>
+                <p class="speech-text" id="speechText"></p>
+              </div>
+              <div class="stamp" id="stamp" aria-hidden="true" hidden>
+                <span class="stamp-inner" id="stampText"></span>
+              </div>
+            </div>
+
+            <div class="sending-pill" id="sendingPill" hidden>
+              <img class="pill-ico" id="sendingIcon" src="" alt="">
+              <span id="sendingText"></span>
+            </div>
+
+            <div class="feedback-box" id="feedbackBox" role="status" aria-live="polite" hidden>
+              <p class="feedback-title" id="feedbackTitle"></p>
+              <p class="feedback-text" id="feedbackText"></p>
+            </div>
+
+            <div class="optional-pill" id="optionalPill" hidden>
+              <img class="pill-ico" id="optionalIcon" src="" alt="">
+              <span id="optionalText"></span>
+            </div>
+          </div>
+
+          <!-- Lower purple counter -->
+          <div class="counter-panel">
+            <p class="step-label" id="stepLabel"></p>
+            <div class="tools-grid" id="toolsGrid" role="group" aria-label="Instruments"></div>
+            <div class="choices-grid" id="choicesGrid" role="group" aria-label="Type of communication" hidden>
+              <button class="choice-btn choice-btn--personal" data-type="personal" type="button">
+                <img class="choice-ico" src="./assets/svg/icon-personal.svg" alt="">
+                <span class="choice-txt">
+                  <b>Personal</b>
+                  <small>communication</small>
+                </span>
+              </button>
+              <button class="choice-btn choice-btn--mass" data-type="mass" type="button">
+                <img class="choice-ico" src="./assets/svg/icon-mass.svg" alt="">
+                <span class="choice-txt">
+                  <b>Mass</b>
+                  <small>communication</small>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="play-nav" id="playNav">
+            <button class="nav-btn" id="prevBtn" type="button" hidden>Previous customer</button>
+            <button class="nav-btn" id="nextBtn" type="button" hidden>Next customer</button>
+          </div>
+        </section>
+
+        <!-- ================= SUMMARY (XD Web 1920 - 9) ================= -->
+        <section class="screen" id="screen-summary" aria-label="Counter closed summary" hidden>
+          <div class="confetti" id="confetti" aria-hidden="true"></div>
+          <h3 class="summary-heading" id="summaryHeading" tabindex="-1">Counter closed for today</h3>
+
+          <div class="summary-panel">
+            <p class="summary-sub" id="summarySub">You sorted every message. Here they are.</p>
+
+            <div class="summary-cols">
+              <div class="summary-col summary-col--personal">
+                <div class="summary-banner">
+                  <img class="summary-banner-ico" src="./assets/svg/icon-personal.svg" alt="">
+                  <div class="summary-banner-txt">
+                    <b>Personal</b>
+                    <small>communication</small>
+                  </div>
+                </div>
+                <ul class="summary-list" id="summaryPersonal"></ul>
+              </div>
+
+              <div class="summary-divider" aria-hidden="true"></div>
+
+              <div class="summary-col summary-col--mass">
+                <div class="summary-banner">
+                  <img class="summary-banner-ico" src="./assets/svg/icon-mass.svg" alt="">
+                  <div class="summary-banner-txt">
+                    <b>Mass</b>
+                    <small>communication</small>
+                  </div>
+                </div>
+                <ul class="summary-list" id="summaryMass"></ul>
+              </div>
+            </div>
+          </div>
+
+          <button class="cta-btn again-btn" id="againBtn" type="button">Play again</button>
+        </section>
+
+        <!-- Global Help & Insights buttons (inner screens) -->
+        <button id="help-btn" type="button" aria-label="Help: how to use this activity" hidden>
+          <img class="help-ico" src="./assets/svg/icon-help.svg" alt="">
+          <span>Help</span>
+        </button>
+
+        <button id="insight-btn" type="button" aria-label="Insights: personal and mass communication" aria-expanded="false" aria-controls="insightModal" hidden>
+          <img class="insight-ico" src="./assets/svg/icon-insights.svg" alt="">
+          <span>Insights</span>
+        </button>
+
+        <p id="live" class="sr-only" aria-live="polite"></p>
+      </main>
+    </div>
+  </div>
+
+  <!-- ================= MODAL LAYER (XD Web 1920 - 10) ================= -->
+  <div id="modal-layer">
+    <div id="modal-stage">
+      <div class="modal insight-modal" id="insightModal" role="dialog" aria-modal="true" aria-labelledby="insightTitle" hidden>
+        <h2 id="insightTitle" class="sr-only">Insights: Personal and Mass communication</h2>
+        <button class="modal-close" id="insightCloseBtn" type="button" aria-label="Close insights">
+          <img src="./assets/svg/icon-close.svg" alt="">
+        </button>
+
+        <div class="insight-grid" id="insightGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- How to use tour (opened by the Help button; js/how-to-play.js) -->
+  <div id="tour" class="tour" aria-hidden="true">
+    <div id="tourSpot" class="tour-spot"></div>
+    <div id="tourDemo" class="tour-demo"></div>
+    <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <button id="tourSkip" class="tour-skip" type="button" aria-label="Close how to play"><span aria-hidden="true">&times;</span></button>
+      <div id="tourCount" class="tour-count"></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="tour-nav">
+        <div id="tourDots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tourBack" class="tour-btn tour-btn--ghost" type="button">Back</button>
+          <button id="tourNext" class="tour-btn" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/lottie.min.js"></script>
+  <script src="./js/lottie-data.js"></script>
+  <script src="./js/content-data.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
+</body>
+
+</html>
