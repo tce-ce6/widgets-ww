@@ -57,13 +57,13 @@ body {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  background: var(--learn-bg);
+  background: black;
   transition: background-color .4s ease;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-#aa-widget .container[data-mode="challenge"] { background: var(--ch-bg); }
+#aa-widget .container[data-mode="challenge"] { background: black; }
 
 #aa-widget .mainContainerOuter {
   position: relative;

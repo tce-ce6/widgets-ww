@@ -118,7 +118,6 @@ body {
 [data-screen="play"] .stage-bg { background-image: url("../assets/images/activity-bg.svg"); }
 [data-screen="done"] .stage-bg,
 [data-screen="final"] .stage-bg { background-image: url("../assets/images/set-complete-bg.svg"); }
-[data-screen="intro"] .stage-bg { background: none; }
 
 /* global_style.css styles p / button / h1 / h2 for other widgets: undo inside the stage */
 .screen p,
@@ -163,8 +162,7 @@ body {
   color: rgb(0 0 0 / 30%);
 }
 
-[data-screen="welcome"] .versionText,
-[data-screen="intro"] .versionText { color: rgb(255 255 255 / 35%); }
+[data-screen="welcome"] .versionText { color: rgb(255 255 255 / 35%); }
 
 /* ---------------------------------------------------------------------- */
 /* Screens and shared parts                                                */
@@ -254,12 +252,13 @@ body {
 }
 
 [data-screen="welcome"] #help-btn,
-[data-screen="intro"] #help-btn {
+[data-screen="done"] #help-btn,
+[data-screen="final"] #help-btn {
   display: none;
 }
 
 /* ---------------------------------------------------------------------- */
-/* Welcome (XD Web 1920 - 1; plaque is part of welcome-bg.svg)             */
+/* Welcome: book preview and Open button                                   */
 /* ---------------------------------------------------------------------- */
 
 .open-btn {
@@ -610,7 +609,7 @@ body {
 
 .done-card {
   position: absolute;
-  left: 532px;
+  left: 572px;
   top: 337px;
   width: 801px;
   height: 450px;
@@ -702,7 +701,7 @@ body {
 
 .final-card {
   position: absolute;
-  left: 296px;
+  left: 346px;
   top: 247px;
   width: 1222px;
   height: 606px;

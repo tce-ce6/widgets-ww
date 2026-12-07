@@ -82,12 +82,12 @@
     if (anims[slot]) { anims[slot].destroy(); anims[slot] = null; }
     el.textContent = '';
     const data = window.LOTTIE_DATA && window.LOTTIE_DATA[key];
-    if (reduce || !window.lottie || (!opts.path && !data)) return null;
+    if ((reduce && !opts.allowReducedMotion) || !window.lottie || (!opts.path && !data)) return null;
     const config = {
       container: el,
       renderer: 'svg',
       loop: !!opts.loop,
-      autoplay: true,
+      autoplay: opts.autoplay !== false,
     };
     if (opts.path) config.path = opts.path;
     else config.animationData = JSON.parse(JSON.stringify(data));
@@ -230,7 +230,7 @@
 
       feedback.className = 'feedback right';
       feedback.hidden = false;
-      fbHead.textContent = `${first ? 'That’s it' : 'That’s it'}`;
+      fbHead.textContent = `${first ? '' : ''}`;
       fbMsg.textContent = q.why;
       retryBtn.hidden = true;
       nextBtn.textContent = qIdx === PER_SET - 1 ? 'Finish set' : 'Next';
@@ -364,9 +364,36 @@
   /* ---------- welcome: open the book ---------- */
   const openBtn = $('#openBtn');
   openBtn.classList.add('pulse');
+  openBtn.disabled = true;
+  const bookIntro = playLottie('bookIntro', null, $('#bookAnimation'), {
+    path: './assets/JSON/open-book.json',
+    autoplay: false,
+    allowReducedMotion: true
+  });
+  let bookReady = false;
+  if (bookIntro) {
+    bookIntro.addEventListener('DOMLoaded', () => {
+      bookReady = true;
+      bookIntro.goToAndStop(0, true);
+      openBtn.disabled = false;
+    });
+    bookIntro.addEventListener('data_failed', () => {
+      console.error('Unable to load the book-opening animation.');
+      openBtn.disabled = false;
+    });
+  } else {
+    console.error('Unable to initialize the book-opening animation.');
+    openBtn.disabled = false;
+  }
+
   openBtn.addEventListener('click', () => {
-    if (reduce) { startSet(); buttons[0].focus({ preventScroll: true }); return; }
-    show('intro');
+    if (reduce || !bookIntro || !bookReady) {
+      startSet();
+      buttons[0].focus({ preventScroll: true });
+      return;
+    }
+
+    openBtn.hidden = true;
     let introFinished = false;
     const finishIntro = () => {
       if (introFinished) return;
@@ -375,19 +402,8 @@
       startSet();
       buttons[0].focus({ preventScroll: true });
     };
-    const animation = playLottie('bookIntro', null, $('#bookAnimation'), {
-      path: './assets/JSON/open-book.json'
-    });
-    if (!animation) {
-      console.error('Unable to play the book-opening animation.');
-      finishIntro();
-      return;
-    }
-    animation.addEventListener('complete', finishIntro);
-    animation.addEventListener('data_failed', () => {
-      console.error('Unable to load the book-opening animation.');
-      finishIntro();
-    });
+    bookIntro.addEventListener('complete', finishIntro);
+    bookIntro.play();
   });
 
   /* ---------- keyboard: 1 / 2 / 3 choose Visual / Auditory / Tactile ---------- */
