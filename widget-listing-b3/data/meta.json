@@ -293,11 +293,11 @@
       "author": "tce-nitinc"
     },
     "wg240-imagery-sense-sorter": {
-      "updatedAt": "2026-12-04T19:36:48+05:30",
+      "updatedAt": "2026-12-07T15:43:22+05:30",
       "author": "tce-ashishg"
     },
     "wg241-preservation-lab": {
-      "updatedAt": "2026-12-04T19:36:48+05:30",
+      "updatedAt": "2026-12-07T15:43:22+05:30",
       "author": "tce-ashishg"
     },
     "wg242-picture-stories": {
@@ -349,7 +349,7 @@
       "author": "ShyamsundarHait"
     },
     "wg283-the-adverb-train": {
-      "updatedAt": "2026-12-04T17:02:13+05:30",
+      "updatedAt": "2026-12-07T15:43:22+05:30",
       "author": "tce-ashishg"
     },
     "wg284-what-do-you-see": {
@@ -361,7 +361,7 @@
       "author": "tce-ashishg"
     },
     "wg289-communication-counter": {
-      "updatedAt": "2026-12-03T19:05:37+05:30",
+      "updatedAt": "2026-12-07T15:43:22+05:30",
       "author": "tce-ashishg"
     },
     "wg307-chitra-dekh-kar-muhavare-banaye-gujrati": {
@@ -374,6 +374,17 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-07T15:43:22+05:30",
+      "author": "tce-ashishg",
+      "message": "wg283 & 289 issues resolved",
+      "widgets": [
+        240,
+        241,
+        283,
+        289
+      ]
+    },
     {
       "date": "2026-12-04T19:36:48+05:30",
       "author": "tce-ashishg",
@@ -641,15 +652,6 @@
         221,
         225,
         238
-      ]
-    },
-    {
-      "date": "2026-11-23T16:03:22+05:30",
-      "author": "tce-nitinc",
-      "message": "fixes",
-      "widgets": [
-        224,
-        226
       ]
     }
   ]
