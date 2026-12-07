@@ -135,21 +135,86 @@ window.AA_CONTENT = (function () {
     headlines: [[6, 'Alliteration legend!'], [4, 'Phrase superstar!'], [2, 'Great going!'], [1, 'Good start!'], [0, 'Have another go!']],
     // Sounds that are only offered as surprises, not as the two "active" sounds.
     digraphs: ['sh', 'ch', 'th'],
-    BANK: {
-      b: { label: '/b/', a: ['big', 'brave', 'bright', 'bouncy', 'busy', 'blue', 'bold', 'bumpy'], n: ['bear', 'ball', 'bee', 'boat', 'bird', 'banana', 'bus', 'book'] },
-      s: { label: '/s/', a: ['silly', 'sunny', 'soft', 'small', 'sleepy', 'smart', 'sweet', 'salty'], n: ['snake', 'sun', 'sock', 'star', 'seal', 'sandwich', 'spoon', 'city', 'circle'] },
-      m: { label: '/m/', a: ['magic', 'messy', 'mighty', 'merry', 'muddy', 'mini'], n: ['monkey', 'mango', 'moon', 'mouse', 'map', 'muffin'] },
-      p: { label: '/p/', a: ['purple', 'pink', 'polite', 'plump', 'proud', 'prickly'], n: ['parrot', 'panda', 'pizza', 'pencil', 'puppy', 'potato'] },
-      f: { label: '/f/', a: ['funny', 'fluffy', 'fast', 'fierce', 'friendly', 'fresh'], n: ['frog', 'fish', 'fox', 'flower', 'fan', 'phone', 'photo'] },
-      t: { label: '/t/', a: ['tiny', 'tall', 'tasty', 'tired', 'tough', 'tidy'], n: ['tiger', 'turtle', 'toy', 'tomato', 'train', 'teacher'] },
-      d: { label: '/d/', a: ['dancing', 'daring', 'dizzy', 'dusty', 'dark', 'dreamy'], n: ['dog', 'duck', 'drum', 'donkey', 'dragon', 'door'] },
-      l: { label: '/l/', a: ['lazy', 'little', 'lucky', 'loud', 'lovely', 'lonely'], n: ['lion', 'lemon', 'lamp', 'lizard', 'leaf', 'lamb'] },
-      k: { label: '/k/', a: ['cool', 'crazy', 'cute', 'cosy', 'clever', 'crunchy'], n: ['cat', 'cake', 'car', 'kite', 'camel', 'cookie'] },
-      n: { label: '/n/', a: ['noisy', 'naughty', 'neat', 'nice', 'nervous'], n: ['nest', 'nose', 'nut', 'needle', 'knife', 'knot'] },
-      sh: { label: '“sh”', a: ['shiny', 'shy', 'sharp', 'shaky'], n: ['shoe', 'shell', 'ship', 'shark', 'sugar'] },
-      ch: { label: '“ch”', a: ['cheeky', 'cheerful', 'chilly', 'chubby'], n: ['chick', 'chair', 'cheese', 'cherry'] },
-      th: { label: '“th”', a: ['thin', 'thick', 'thirsty'], n: ['thumb', 'thorn', 'thunder'] }
-    },
+     BANK : {
+  b: {
+    label: '/b/',
+    a: ['big', 'brave', 'bright', 'bouncy', 'busy', 'blue', 'bold', 'bumpy', 'brown', 'bubbly', 'bossy', 'beautiful', 'bashful', 'brilliant'],
+    n: ['bear', 'ball', 'bee', 'boat', 'bird', 'banana', 'bus', 'book', 'bat', 'bell', 'bottle', 'butterfly', 'balloon', 'basket', 'bunny'],
+    d: []
+  },
+  s: {
+    label: '/s/',
+    a: ['silly', 'sunny', 'soft', 'small', 'sleepy', 'smart', 'sweet', 'salty', 'sandy', 'speedy', 'spotty', 'sticky', 'silver', 'sad'],
+    n: ['snake', 'sun', 'sock', 'star', 'seal', 'sandwich', 'spoon', 'sofa', 'salad', 'spider', 'scooter', 'sailor', 'city', 'circle', 'cereal'],
+    d: ['shiny', 'shoe', 'sugar', 'shell', 'sheep', 'shirt']
+  },
+  m: {
+    label: '/m/',
+    a: ['magic', 'messy', 'mighty', 'merry', 'muddy', 'mini', 'moody', 'massive', 'musical', 'marvellous', 'misty', 'mean'],
+    n: ['monkey', 'mango', 'moon', 'mouse', 'map', 'muffin', 'mermaid', 'milk', 'mask', 'melon', 'magnet', 'mitten'],
+    d: []
+  },
+  p: {
+    label: '/p/',
+    a: ['purple', 'pink', 'polite', 'plump', 'proud', 'prickly', 'playful', 'pretty', 'perfect', 'puffy', 'peaceful', 'patient'],
+    n: ['parrot', 'panda', 'pizza', 'pencil', 'puppy', 'potato', 'penguin', 'pirate', 'pillow', 'pumpkin', 'peacock', 'pear'],
+    d: ['phone', 'photo']
+  },
+  f: {
+    label: '/f/',
+    a: ['funny', 'fluffy', 'fast', 'fierce', 'friendly', 'fresh', 'fancy', 'foggy', 'fizzy', 'freezing', 'famous', 'fearless'],
+    n: ['frog', 'fish', 'fox', 'flower', 'fan', 'feather', 'football', 'flag', 'fork', 'farmer', 'phone', 'photo'],
+    d: []
+  },
+  t: {
+    label: '/t/',
+    a: ['tiny', 'tall', 'tasty', 'tired', 'tough', 'tidy', 'tricky', 'toasty', 'twinkly', 'trusty', 'terrible', 'tame'],
+    n: ['tiger', 'turtle', 'toy', 'tomato', 'train', 'teacher', 'tent', 'table', 'tortoise', 'trumpet', 'tractor', 'teapot'],
+    d: ['thin', 'thumb', 'thorn', 'thief', 'thread']
+  },
+  d: {
+    label: '/d/',
+    a: ['dancing', 'daring', 'dizzy', 'dusty', 'dark', 'dreamy', 'delicious', 'dotty', 'dirty', 'delightful', 'deep', 'dull'],
+    n: ['dog', 'duck', 'drum', 'donkey', 'dragon', 'door', 'dinosaur', 'doll', 'daisy', 'diamond', 'desk', 'dolphin'],
+    d: []
+  },
+  l: {
+    label: '/l/',
+    a: ['lazy', 'little', 'lucky', 'loud', 'lovely', 'lonely', 'lively', 'light', 'long', 'lumpy', 'lemony', 'lost'],
+    n: ['lion', 'lemon', 'lamp', 'lizard', 'leaf', 'lamb', 'ladder', 'lollipop', 'llama', 'ladybird', 'lake', 'lunchbox'],
+    d: []
+  },
+  k: {
+    label: '/k/',
+    a: ['cool', 'crazy', 'cute', 'cosy', 'clever', 'crunchy', 'curly', 'kind', 'calm', 'cuddly', 'colourful', 'careful'],
+    n: ['cat', 'cake', 'car', 'kite', 'camel', 'cookie', 'kangaroo', 'king', 'carrot', 'castle', 'koala', 'kitten', 'chorus'],
+    d: ['city', 'circle', 'cereal', 'knife', 'knot', 'knight', 'cheese', 'chick', 'chef']
+  },
+  n: {
+    label: '/n/',
+    a: ['noisy', 'naughty', 'neat', 'nice', 'nervous', 'nutty', 'new', 'nimble', 'nosy', 'narrow', 'knobbly'],
+    n: ['nest', 'nose', 'nut', 'needle', 'nurse', 'net', 'noodles', 'necklace', 'knife', 'knot', 'knight', 'knee'],
+    d: []
+  },
+  sh: {
+    label: '“sh”',
+    a: ['shiny', 'shy', 'sharp', 'shaky', 'shaggy', 'shallow', 'short', 'shimmering'],
+    n: ['shoe', 'shell', 'ship', 'shark', 'sheep', 'shirt', 'shadow', 'shop', 'shovel', 'shampoo', 'sugar', 'chef'],
+    d: []
+  },
+  ch: {
+    label: '“ch”',
+    a: ['cheeky', 'cheerful', 'chilly', 'chubby', 'chatty', 'chunky', 'chewy', 'chirpy'],
+    n: ['chick', 'chair', 'cheese', 'cherry', 'chicken', 'chimp', 'chocolate', 'chain', 'cheetah', 'chips'],
+    d: []
+  },
+  th: {
+    label: '“th”',
+    a: ['thin', 'thick', 'thirsty', 'thrilled', 'thoughtful', 'thorny'],
+    n: ['thumb', 'thorn', 'thunder', 'thief', 'throne', 'thread', 'thistle'],
+    d: []
+  }
+},
     LOOK: {
       k: ['city', 'circle', 'knife', 'knot', 'cheese', 'chick'],
       s: ['shiny', 'shoe', 'sugar', 'shell'],

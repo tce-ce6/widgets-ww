@@ -492,7 +492,7 @@
     G = {
       snd: null, time: CH.round, phrases: [], tray: { a: null, n: null }, words: [],
       phase: 'cd', cd: 1.95, cdShown: '', spawnIn: 0, last: performance.now(), lock: false,
-      active: shuffle(MAIN_SOUNDS).slice(0, 2), raf: 0
+      active: shuffle(MAIN_SOUNDS).slice(0, 2), nextKind: 'a', raf: 0
     };
     resetTray();
     hud();
@@ -529,18 +529,21 @@
 
   function chooseWord() {
     const onScreen = new Set(G.words.map((o) => o.w));
-    const free = (list) => list.filter((w) => !onScreen.has(w));
+    const kind = G.nextKind;
+    const free = (list) => list.filter((w) => !onScreen.has(w) && INFO[w] && INFO[w].k === kind);
     const r = Math.random();
     if (G.snd) {
       // matching partners appear more often, with look-alike decoys mixed in
       const need = G.tray.a ? 'n' : 'a';
-      if (r < 0.5) { const l = free(BANK[G.snd][need]); if (l.length) return pick(l); }
+      if (kind === need && r < 0.5) { const l = free(BANK[G.snd][need]); if (l.length) return pick(l); }
       if (r < 0.7) { const l = free(CH.LOOK[G.snd] || []); if (l.length) return pick(l); }
     }
     // mostly the two "active" sounds, so pairs are easy to find, plus the odd surprise
     const s = Math.random() < 0.85 ? pick(G.active) : pick(SOUNDS);
-    const l = free(BANK[s][pick(['a', 'n'])]);
-    return l.length ? pick(l) : null;
+    const l = free(BANK[s][kind]);
+    if (l.length) return pick(l);
+    const fallback = free(SOUNDS.flatMap((sound) => BANK[sound][kind]));
+    return fallback.length ? pick(fallback) : null;
   }
 
   function spawn() {
@@ -562,6 +565,7 @@
     el.style.transform = `translate(${x}px, ${o.y}px)`;
     el.addEventListener('click', () => tap(o));
     G.words.push(o);
+    G.nextKind = G.nextKind === 'a' ? 'n' : 'a';
   }
 
   function loop(t) {
