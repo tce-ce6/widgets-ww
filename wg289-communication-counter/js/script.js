@@ -47,7 +47,7 @@
     $('#screen-intro').hidden = screen !== 'home';
     playScreen.hidden = screen !== 'play';
     $('#screen-summary').hidden = screen !== 'end';
-    helpButton.hidden = screen === 'home';
+    helpButton.hidden = screen === 'home' || screen === 'end';
     insightButton.hidden = screen !== 'play';
   }
 
@@ -161,9 +161,13 @@
     }
 
     setFeedback(customer.feedback);
-    $('#prevBtn').hidden = index === 0;
-    $('#nextBtn').hidden = !customer.solved;
-    $('#nextBtn').textContent = index === queue.length - 1 ? TEXT.closeCounter : TEXT.nextCustomer;
+    const prevButton = $('#prevBtn');
+    const nextButton = $('#nextBtn');
+    prevButton.hidden = index === 0;
+    prevButton.disabled = !customer.solved;
+    nextButton.hidden = false;
+    nextButton.disabled = !customer.solved;
+    nextButton.textContent = index === queue.length - 1 ? TEXT.closeCounter : TEXT.nextCustomer;
   }
 
   function showFeedback(customer, correct, text, step) {

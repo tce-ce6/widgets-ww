@@ -362,7 +362,7 @@ body {
 
 .home-goal {
   position: absolute;
-  left: 304px;
+  left: 345px;
   top: 759px;
   width: 1200px;
   font-size: 32px;
@@ -733,7 +733,7 @@ body {
   position: absolute;
   left: 100%;
   bottom: 30px;
-  width: 56px;
+  width: 60px;
   height: 7px;
   margin-left: -4px;
 }
@@ -1135,9 +1135,27 @@ body {
   animation: card-in .35s cubic-bezier(.34, 1.4, .64, 1) both;
 }
 
+.bubble.pulse {
+  animation: bubble-pulse 1.2s ease-in-out infinite;
+}
+
+.saved-note.pulse {
+  animation: note-pulse 1.2s ease-in-out infinite;
+}
+
 @keyframes card-in {
   from { opacity: 0; transform: translateY(14px) scale(.97); }
   to { opacity: 1; transform: none; }
+}
+
+@keyframes bubble-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+@keyframes note-pulse {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.04); }
 }
 
 .bump {

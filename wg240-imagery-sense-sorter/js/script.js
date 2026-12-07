@@ -81,14 +81,18 @@
   function playLottie(slot, key, el, opts = {}) {
     if (anims[slot]) { anims[slot].destroy(); anims[slot] = null; }
     el.textContent = '';
-    if (reduce || !window.lottie || !window.LOTTIE_DATA || !window.LOTTIE_DATA[key]) return;
-    anims[slot] = lottie.loadAnimation({
+    const data = window.LOTTIE_DATA && window.LOTTIE_DATA[key];
+    if (reduce || !window.lottie || (!opts.path && !data)) return null;
+    const config = {
       container: el,
       renderer: 'svg',
       loop: !!opts.loop,
       autoplay: true,
-      animationData: JSON.parse(JSON.stringify(window.LOTTIE_DATA[key]))
-    });
+    };
+    if (opts.path) config.path = opts.path;
+    else config.animationData = JSON.parse(JSON.stringify(data));
+    anims[slot] = lottie.loadAnimation(config);
+    return anims[slot];
   }
   function stopLottie(slot) {
     if (anims[slot]) { anims[slot].destroy(); anims[slot] = null; }
@@ -362,16 +366,28 @@
   openBtn.classList.add('pulse');
   openBtn.addEventListener('click', () => {
     if (reduce) { startSet(); buttons[0].focus({ preventScroll: true }); return; }
-    const intro = $('#screen-intro');
     show('intro');
-    intro.classList.remove('run');
-    void intro.offsetWidth;
-    intro.classList.add('run');
-    setTimeout(() => {
-      intro.classList.remove('run');
+    let introFinished = false;
+    const finishIntro = () => {
+      if (introFinished) return;
+      introFinished = true;
+      stopLottie('bookIntro');
       startSet();
       buttons[0].focus({ preventScroll: true });
-    }, 2150);
+    };
+    const animation = playLottie('bookIntro', null, $('#bookAnimation'), {
+      path: './assets/JSON/open-book.json'
+    });
+    if (!animation) {
+      console.error('Unable to play the book-opening animation.');
+      finishIntro();
+      return;
+    }
+    animation.addEventListener('complete', finishIntro);
+    animation.addEventListener('data_failed', () => {
+      console.error('Unable to load the book-opening animation.');
+      finishIntro();
+    });
   });
 
   /* ---------- keyboard: 1 / 2 / 3 choose Visual / Auditory / Tactile ---------- */

@@ -262,6 +262,10 @@
   function pickFood(id) {
     if (screen !== 'lab') return;
     const changed = state.food !== id;
+    if (changed) {
+      bubble.classList.remove('pulse');
+      savedNote.classList.remove('pulse');
+    }
     state.food = id;
     state.pick = state.solved[id] || null;
     renderAll();
@@ -288,8 +292,9 @@
 
     const btn = $(`.opt[data-id="${mid}"]`, optsEl);
     replay($('#scene'), 'pop');
-    replay(bubble, 'pop');
+    replay(bubble, 'pulse');
     if (ok) {
+      replay(savedNote, 'pulse');
       replay(btn, 'bump');
       replay($(`.food[data-id="${f.id}"]`, foodsEl), 'bump');
       const pt = stagePoint(btn);

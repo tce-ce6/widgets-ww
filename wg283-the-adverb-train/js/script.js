@@ -23,6 +23,11 @@
   const pracQ = $('#pracQ');
   const pracFb = $('#pracFb');
   const pracNext = $('#pracNext');
+  const dropSound = new Audio('./assets/audio/dripping-drop.mp3');
+  const trainSound = new Audio('./assets/audio/toy-train.mp3');
+  dropSound.preload = 'auto';
+  trainSound.preload = 'auto';
+  trainSound.load();
 
   const SCREENS = ['menu', 'learn', 'practise', 'leaving', 'done'];
   const ITEXT = { menu: TEXT.itextHome, learn: TEXT.itextLearn, practise: TEXT.itextPractise };
@@ -42,6 +47,33 @@
   let loaded = 0;
   let smokeAnim = null;
   let confettiAnim = null;
+  let audioUnlocked = false;
+  let introPromise = null;
+
+  function playSound(audio) {
+    if (!audioUnlocked) return;
+    audio.currentTime = 0;
+    const playback = audio.play();
+    if (playback) playback.catch((error) => {
+      console.error(`Unable to play audio: ${audio.src}`, error);
+    });
+  }
+
+  function unlockAudio() {
+    if (audioUnlocked) return;
+    audioUnlocked = true;
+    document.removeEventListener('pointerdown', unlockAudio);
+    document.removeEventListener('keydown', unlockAudio);
+    if (reduceMotion) {
+      train.classList.remove('is-waiting');
+      introPromise = Promise.resolve();
+    } else {
+      introPromise = move('is-arriving', 2200, run);
+    }
+  }
+
+  document.addEventListener('pointerdown', unlockAudio);
+  document.addEventListener('keydown', unlockAudio);
 
   /* ---------- stage scaling ---------- */
   let scale = 1;
@@ -119,8 +151,9 @@
 
   /** Plays one of the train animations and resolves when it ends. */
   function move(cls, ms, token) {
-    train.classList.remove('is-arriving', 'is-departing', 'is-bumping', 'is-gone');
+    train.classList.remove('is-waiting', 'is-arriving', 'is-departing', 'is-bumping', 'is-gone');
     void train.offsetWidth;
+    if (cls === 'is-arriving' || cls === 'is-departing') playSound(trainSound);
     train.classList.add(cls);
     return wait(ms, token).then(() => {
       train.classList.remove(cls);
@@ -129,7 +162,7 @@
   }
 
   function resetTrain() {
-    train.classList.remove('is-arriving', 'is-departing', 'is-bumping', 'is-gone');
+    train.classList.remove('is-waiting', 'is-arriving', 'is-departing', 'is-bumping', 'is-gone');
   }
 
   /* ---------- screens ---------- */
@@ -360,6 +393,7 @@
       fly.remove();
     }
     if (token !== run) return;
+    playSound(dropSound);
     crate.classList.remove('is-waiting');
     crate.classList.add('is-landed');
     move('is-bumping', 450, token);
@@ -399,11 +433,15 @@
   }
 
   /* ---------- navigation ---------- */
-  $('#goLearn').addEventListener('click', () => {
+  $('#goLearn').addEventListener('click', async () => {
+    if (introPromise) await introPromise;
     startLearn(0);
     learnQ.querySelector('.qbtn').focus({ preventScroll: true });
   });
-  $('#goPractise').addEventListener('click', startPractise);
+  $('#goPractise').addEventListener('click', async () => {
+    if (introPromise) await introPromise;
+    startPractise();
+  });
   $('#toLearn').addEventListener('click', () => {
     if (busy) return;
     startLearn(0);
@@ -417,5 +455,5 @@
   /* ---------- start: the train pulls into the station ---------- */
   show('menu');
   startSmoke();
-  if (!reduceMotion) move('is-arriving', 2200, run);
+  train.classList.add('is-waiting');
 }());

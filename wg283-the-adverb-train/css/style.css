@@ -199,8 +199,8 @@ h3 {
 /* XD home_icon: 69x69 at 36,44 */
 .home-btn {
   position: absolute;
-  right: 80px;
-  top: 50px;
+  right: 40px;
+  top: 978px;
   width: 69px;
   height: 69px;
   z-index: 6;
@@ -585,13 +585,13 @@ h3 {
   position: absolute;
   top: 588px;
   right: 337px;
-  min-width: 218px;
+  min-width: 180px;
   height: 61px;
   padding: 0 28px;
   background: var(--next);
   border-radius: 31px;
   color: #fff;
-  font-size: 25px;
+  font-size: 32px;
   font-weight: 500;
   transition: transform .12s ease;
   animation: pop-in .35s cubic-bezier(.34, 1.56, .64, 1) both;
@@ -756,6 +756,10 @@ h3 {
 
 /* Train movement */
 /* Train movement */
+.train.is-waiting {
+  transform: translateX(2000px);
+}
+
 .train.is-arriving {
   animation: arrive 2.2s cubic-bezier(.15, .7, .3, 1) both;
 }

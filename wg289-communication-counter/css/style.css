@@ -128,7 +128,6 @@ body {
   font-family: inherit;
   border: 0;
   padding: 0;
-  background: none;
   cursor: pointer;
 }
 
@@ -367,7 +366,7 @@ body {
   position: relative;
   width: 630px;
   min-height: 131px;
-  padding: 24px 32px 24px 114px;
+  padding: 10px 32px 10px 114px;
   display: flex;
   align-items: center;
 }
@@ -496,7 +495,7 @@ body {
 }
 
 .feedback-box.is-correct {
-  top: 251px;      /* 418 - 167 */
+  top: 226px;      /* 418 - 167 */
   min-height: 133px;
   background: var(--ok-bg);
   border: 1px solid var(--ok-border);
@@ -519,6 +518,11 @@ body {
   font-size: 28px;
   font-weight: 400;
   line-height: 36px;
+}
+
+.feedback-box.is-correct.is-step2 .feedback-text {
+  font-size: 26px;
+  line-height: 32px;
 }
 
 /* Lower purple counter */
@@ -742,13 +746,12 @@ body {
 .summary-panel {
   position: absolute;
   left: 170px;
-  top: 194px;
+  top: 190px;
   width: 1580px;
   height: 784px;
   border-radius: 50px 50px 0 0;
   background: rgb(21 0 27 / 71%);
   border: 6px solid var(--panel-border);
-  border-bottom: 0;
   padding: 20px 62px 72px;
 }
 
