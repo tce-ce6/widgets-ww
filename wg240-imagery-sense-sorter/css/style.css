@@ -272,40 +272,14 @@ body {
 }
 
 /* ---------------------------------------------------------------------- */
-/* Book opening: closed book zooms out from the plaque, then opens         */
+/* Book opening Lottie animation                                           */
 /* ---------------------------------------------------------------------- */
 
-.intro-img {
+.intro-animation {
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 1920px;
-  height: 1080px;
-  transform-origin: 0 0;
-  opacity: 0;
-}
-
-/* Plaque on the welcome screen (centre 977,466; 780 wide) = label on the
-   closed book (centre 1196,565; 582 wide): scale 1.34 about that point. */
-#screen-intro.run #bookClosed {
-  animation: book-zoom 1.1s cubic-bezier(.45, 0, .2, 1) both;
-}
-
-#screen-intro.run #bookOpen {
-  animation: book-open 1.2s ease .95s both;
-}
-
-@keyframes book-zoom {
-  0% { opacity: 0; transform: translate(-625.6px, -291.1px) scale(1.34); }
-  15% { opacity: 1; }
-  100% { opacity: 1; transform: none; }
-}
-
-@keyframes book-open {
-  0% { opacity: 0; transform: scale(1.04); }
-  35% { opacity: 1; transform: none; }
-  70% { opacity: 1; transform: translate(-260px, -150px) scale(1.25); }
-  100% { opacity: 0; transform: translate(-520px, -300px) scale(1.5); }
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 /* ---------------------------------------------------------------------- */
@@ -1036,7 +1010,4 @@ body {
     100% { opacity: 0; }
   }
 
-  .intro-img {
-    opacity: 0 !important;
-  }
 }
