@@ -293,7 +293,7 @@
       "author": "tce-nitinc"
     },
     "wg240-imagery-sense-sorter": {
-      "updatedAt": "2026-12-07T15:43:22+05:30",
+      "updatedAt": "2026-12-07T19:10:10+05:30",
       "author": "tce-ashishg"
     },
     "wg241-preservation-lab": {
@@ -309,7 +309,7 @@
       "author": "tce-nitinc"
     },
     "wg245-alliteration-adventure": {
-      "updatedAt": "2026-12-04T19:36:48+05:30",
+      "updatedAt": "2026-12-07T19:10:10+05:30",
       "author": "tce-ashishg"
     },
     "wg246-teeth-order": {
@@ -374,6 +374,15 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-07T19:10:10+05:30",
+      "author": "tce-ashishg",
+      "message": "wg240 lotties updated",
+      "widgets": [
+        240,
+        245
+      ]
+    },
     {
       "date": "2026-12-07T15:43:22+05:30",
       "author": "tce-ashishg",
@@ -642,16 +651,6 @@
       "widgets": [
         225,
         287
-      ]
-    },
-    {
-      "date": "2026-11-23T17:57:29+05:30",
-      "author": "tce-ashishg",
-      "message": "wg225 wg221 and wg238 minor issue resolved",
-      "widgets": [
-        221,
-        225,
-        238
       ]
     }
   ]
