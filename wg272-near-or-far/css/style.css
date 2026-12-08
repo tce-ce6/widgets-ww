@@ -62,7 +62,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--bg);
+  background: black;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }

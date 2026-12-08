@@ -159,7 +159,7 @@
     },
     {
       title: 'Click the words in order',
-      text: 'Click the words in order, from the first word to the last. Each sentence needs one of this, these, that or those, so pick the one that fits the picture.',
+      text: 'Click the words in order, from the first word to the last. Each sentence needs one of <b>this</b>, <b>these</b>, <b>that</b> or <b>those</b>, so pick the one that fits the picture.',
       target: () => union(['#answer', 'kids:#tiles']),
       anim: (tok) => tapLoop(tok, () => [nextWordTile()])
     },
@@ -171,7 +171,7 @@
     // },
     {
       title: 'Next sentence',
-      text: 'When the sentence is complete, tap <b>Next</b>. Tap <b>Learn</b> any time to look at the examples again.',
+      text: 'When the sentence is complete, click <b>Next</b>. After the final sentence, click <b>Finish</b>. Click <b>Learn</b> any time to look at the examples again.',
       target: () => rectOf('#nextBtn') || rectOf('#toLearn'),
       anim: (tok) => tapLoop(tok, () => [centre('#nextBtn')])
     }
