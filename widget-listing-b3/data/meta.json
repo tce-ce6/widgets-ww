@@ -341,7 +341,7 @@
       "author": "tce-ashishg"
     },
     "wg272-near-or-far": {
-      "updatedAt": "2026-12-08T16:09:56+05:30",
+      "updatedAt": "2026-12-08T17:34:47+05:30",
       "author": "tce-ashishg"
     },
     "wg282-need-or-want": {
@@ -374,6 +374,14 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-08T17:34:47+05:30",
+      "author": "tce-ashishg",
+      "message": "wg272 issue resolved",
+      "widgets": [
+        272
+      ]
+    },
     {
       "date": "2026-12-08T16:09:56+05:30",
       "author": "tce-ashishg",
@@ -645,14 +653,6 @@
         213,
         214,
         230
-      ]
-    },
-    {
-      "date": "2026-11-24T18:01:28+05:30",
-      "author": "tce-ashishg",
-      "message": "wg287 img replaced",
-      "widgets": [
-        287
       ]
     }
   ]
