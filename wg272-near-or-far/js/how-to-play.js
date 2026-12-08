@@ -124,18 +124,18 @@
   }
 
   const LEARN_STEPS = [
-    {
-      title: 'Near or far?',
-      text: 'Use <b>this</b> and <b>these</b> for things near you. Use <b>that</b> and <b>those</b> for things far away.',
-      target: () => union(['#learnGrid .learn-card:nth-child(1)', '#learnGrid .learn-card:nth-child(3)']),
-      anim: null
-    },
-    {
-      title: 'One or many?',
-      text: 'Use <b>this</b> and <b>that</b> for one thing. Use <b>these</b> and <b>those</b> for many things.',
-      target: () => union(['#learnGrid .learn-card:nth-child(1)', '#learnGrid .learn-card:nth-child(2)']),
-      anim: null
-    },
+    // {
+    //   title: 'Near or far?',
+    //   text: 'Use <b>this</b> and <b>these</b> for things near you. Use <b>that</b> and <b>those</b> for things far away.',
+    //   target: () => union(['#learnGrid .learn-card:nth-child(1)', '#learnGrid .learn-card:nth-child(3)']),
+    //   anim: null
+    // },
+    // {
+    //   title: 'One or many?',
+    //   text: 'Use <b>this</b> and <b>that</b> for one thing. Use <b>these</b> and <b>those</b> for many things.',
+    //   target: () => union(['#learnGrid .learn-card:nth-child(1)', '#learnGrid .learn-card:nth-child(2)']),
+    //   anim: null
+    // },
     {
       title: 'Read the examples',
       text: 'Look at each picture and read its sentence.',
@@ -159,16 +159,16 @@
     },
     {
       title: 'Click the words in order',
-      text: 'Click the words one at a time to build the sentence from the first word to the last.',
+      text: 'Click the words in order, from the first word to the last. Each sentence needs one of this, these, that or those, so pick the one that fits the picture.',
       target: () => union(['#answer', 'kids:#tiles']),
       anim: (tok) => tapLoop(tok, () => [nextWordTile()])
     },
-    {
-      title: 'Fill the gap',
-      text: 'When the gap comes, click <b>this</b>, <b>these</b>, <b>that</b> or <b>those</b>.',
-      target: () => rectOfKids('#dems'),
-      anim: null
-    },
+    // {
+    //   title: 'Fill the gap',
+    //   text: 'When the gap comes, click <b>this</b>, <b>these</b>, <b>that</b> or <b>those</b>.',
+    //   target: () => rectOfKids('#dems'),
+    //   anim: null
+    // },
     {
       title: 'Next sentence',
       text: 'When the sentence is complete, tap <b>Next</b>. Tap <b>Learn</b> any time to look at the examples again.',

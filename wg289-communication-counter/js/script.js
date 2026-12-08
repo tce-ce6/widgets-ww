@@ -14,10 +14,16 @@
   const choicesGrid = $('#choicesGrid');
   const sendingPill = $('#sendingPill');
   const optionalPill = $('#optionalPill');
+  const bubbleZone = $('#bubbleZone');
+  const speechBubble = $('#speechBubble');
+  const speechText = $('#speechText');
   const stamp = $('#stamp');
   const helpButton = $('#help-btn');
   const insightButton = $('#insight-btn');
   const insightModal = $('#insightModal');
+
+  const MIN_BUBBLE_WIDTH = 630;
+  const BUBBLE_STAMP_RIGHT = 26;
 
   let queue = [];
   let index = 0;
@@ -30,6 +36,50 @@
     outer.style.width = `${1920 * scale}px`;
     outer.style.height = `${1080 * scale}px`;
     document.documentElement.style.setProperty('--s', scale);
+  }
+
+  function fitSpeechBubble() {
+    const maxWidth = bubbleZone.clientWidth;
+    const lineHeight = parseFloat(getComputedStyle(speechText).lineHeight);
+    const maxTextHeight = lineHeight * 2;
+    const fits = () => {
+      if (speechText.offsetHeight > maxTextHeight) return false;
+      if (speechText.offsetHeight <= lineHeight) return true;
+
+      const textNode = speechText.firstChild;
+      const words = [];
+      const wordPattern = /\S+/g;
+      let match;
+      while ((match = wordPattern.exec(speechText.textContent))) {
+        const range = document.createRange();
+        range.setStart(textNode, match.index);
+        range.setEnd(textNode, match.index + match[0].length);
+        words.push(range.getBoundingClientRect());
+      }
+
+      return Math.round(words[words.length - 1].top) === Math.round(words[words.length - 2].top);
+    };
+    let low = MIN_BUBBLE_WIDTH;
+    let high = maxWidth;
+
+    speechBubble.style.width = `${low}px`;
+    if (!fits()) {
+      speechBubble.style.width = `${high}px`;
+      if (fits()) {
+        while (low < high) {
+          const middle = Math.floor((low + high) / 2);
+          speechBubble.style.width = `${middle}px`;
+          if (fits()) {
+            high = middle;
+          } else {
+            low = middle + 1;
+          }
+        }
+        speechBubble.style.width = `${low}px`;
+      }
+    }
+
+    stamp.style.left = `${speechBubble.offsetWidth - BUBBLE_STAMP_RIGHT}px`;
   }
 
   function shuffle(items) {
@@ -147,7 +197,8 @@
     $('#customerAvatar').src = asset(person.avatar);
     $('#customerAvatar').alt = person.name;
     $('#customerName').textContent = person.name;
-    $('#speechText').textContent = `“${person.msg}”`;
+    speechText.textContent = `“${person.msg}”`;
+    fitSpeechBubble();
     $('#stepLabel').textContent = customer.instrumentDone ? TEXT.step2Label : TEXT.step1Label;
     renderTools(customer);
     renderSending(customer);
@@ -342,7 +393,10 @@
   }
 
   $('#openBtn').addEventListener('click', start);
-  $('#againBtn').addEventListener('click', start);
+  $('#againBtn').addEventListener('click', () => {
+    setScreen('home');
+    $('#openBtn').focus();
+  });
   $('#prevBtn').addEventListener('click', () => {
     if (index > 0) {
       index--;
