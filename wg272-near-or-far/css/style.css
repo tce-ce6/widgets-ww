@@ -236,19 +236,16 @@ h3 {
   height: 51px;
 }
 
-/* No Home or Help on the menu; on the last screen Help takes Home's place (XD Web 1920 - 23). */
+/* No Home or Help on the menu or the completion screen. */
 [data-screen="menu"] .home-btn,
 [data-screen="menu"] #help-btn,
-[data-screen="done"] .home-btn {
+[data-screen="done"] .home-btn,
+[data-screen="done"] #stage #help-btn {
   display: none;
 }
 
 [data-screen="menu"] #stage #help-btn {
   display: none;
-}
-
-[data-screen="done"] #stage #help-btn {
-  left: 47px;
 }
 
 /* XD Rectangle 4: 62 high green buttons at the bottom right */
