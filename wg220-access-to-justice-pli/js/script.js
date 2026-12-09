@@ -235,7 +235,6 @@
     $('#s2-feedback').textContent = '';
     $('#s2-done').classList.add('hidden');
     renderOptions();
-    // jail + court, nobody on the road yet
     playScene('s2-scene', 'scene1', { still: 1 });
   }
 
@@ -281,16 +280,28 @@
   // ---- s5 -------------------------------------------------------------
   const CELLS = 40;
   const CELL = { x0: 272, y0: 191, dx: 92.75, dy: 92.4, size: 83 };
+  const LADY_CELLS = Math.round(CELLS * 2 / 3);
   let pick = { 1: null, 2: null };
   let freeTimer = 0;
 
   function buildGrid() {
     const grid = $('#cell-grid');
     grid.textContent = '';
+    const ladyCells = new Set();
+    const indices = Array.from({ length: CELLS }, (_, i) => i);
+    for (let i = indices.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [indices[i], indices[j]] = [indices[j], indices[i]];
+    }
+    indices.slice(0, LADY_CELLS).forEach((i) => ladyCells.add(i));
+
     for (let i = 0; i < CELLS; i++) {
       const x = CELL.x0 + (i % 5) * CELL.dx, y = CELL.y0 + Math.floor(i / 5) * CELL.dy;
       const g = mk('g', { 'data-cell': i }, grid);
-      mk('image', { href: './assets/images/scene5-prisoner-graphic.svg', x, y, width: CELL.size, height: CELL.size }, g);
+      const graphic = ladyCells.has(i)
+        ? './assets/images/scene5-prisoner-lady.svg'
+        : './assets/images/scene5-prisoner-graphic.svg';
+      mk('image', { href: graphic, x, y, width: CELL.size, height: CELL.size }, g);
     }
   }
 

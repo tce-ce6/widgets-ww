@@ -15,7 +15,7 @@
     <div class="mainContainerOuter">
       <div class="wdgetTitle">
         <h2>એક શબ્દ કહો</h2>
-        <span id="versionId" class="versionText">b4_wg315_261208_01</span>
+        <span id="versionId" class="versionText">b4_wg315_261209_01</span>
       </div>
       <div class="svg-container" id="svg-container">
         <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
@@ -94,6 +94,12 @@
 
                     </div>
                   </foreignObject>
+                  <foreignObject id="help-btn-wrapper" x="40" y="971" width="176" height="70" style="cursor:pointer" class="hidden">
+                    <button id="help-btn" class="help-btn" type="button" aria-label="મદદ: આ રમત કેવી રીતે રમવી">
+                      <span class="help-q" aria-hidden="true">?</span>
+                      <span class="help-label">મદદ</span>
+                    </button>
+                  </foreignObject>
 
                 </g>
               </g>
@@ -106,8 +112,27 @@
     </div>
   </div>
 
+  <div id="tour" class="tour" aria-hidden="true">
+    <div id="tourSpot" class="tour-spot"></div>
+    <div id="tourDemo" class="tour-demo"></div>
+    <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <button id="tourSkip" class="tour-skip" type="button" aria-label="બંધ કરો"><span aria-hidden="true" style=" position: absolute; top: 2px; right: 10px;">&times;</span></button>
+      <div id="tourCount" class="tour-count"></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="tour-nav">
+        <div id="tourDots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tourBack" class="tour-btn tour-btn--ghost" type="button">પાછળ</button>
+          <button id="tourNext" class="tour-btn" type="button">આગળ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="./js/lottie.min.js"></script>
   <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
 </body>
 
 </html>
