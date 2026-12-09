@@ -1,28 +1,204 @@
 const DATA = [
-  {phrase:"કપડાં ધોવાનું કામ કરનાર", answer:"ધોબી", phraseAudio:"assets/audio/dhobi-vakyansh.mp3", wordAudio:"assets/audio/dhobi.mp3", image:"assets/image/dhobi.svg"},
-  {phrase:"બીમાર લોકોની સારવાર કરનાર", answer:"વૈદ્ય", phraseAudio:"assets/audio/chikitsak-vakyansh.mp3", wordAudio:"assets/audio/chikitsak.mp3", image:"assets/image/chikitsak.svg"},
-  {phrase:"પત્રો વહેંચનાર", answer:"ટપાલી", phraseAudio:"assets/audio/dakiya-vakyansh.mp3", wordAudio:"assets/audio/dakiya.mp3", image:"assets/image/dakiya.svg"},
-  {phrase:"ભોજન બનાવનાર", answer:"રસોઇયો", phraseAudio:"assets/audio/rasoiya-vakyansh.mp3", wordAudio:"assets/audio/rasoiya.mp3", image:"assets/image/rasoiya.svg"},
-  {phrase:"માછલી પકડનાર", answer:"માછીમાર", phraseAudio:"assets/audio/machuara-vakyansh.mp3", wordAudio:"assets/audio/machuara.mp3", image:"assets/image/machuara.svg"},
-  {phrase:"લાકડાની વસ્તુઓ બનાવનાર", answer:"સુથાર", phraseAudio:"assets/audio/badhai-vakyansh.mp3", wordAudio:"assets/audio/badhai.mp3", image:"assets/image/badhai.svg"},
-  {phrase:"માટીનાં વાસણો બનાવનાર", answer:"કુંભાર", phraseAudio:"assets/audio/kumhar-vakyansh.mp3", wordAudio:"assets/audio/kumhar.mp3", image:"assets/image/kumhar.svg"},
-  {phrase:"કપડાં સીવનાર", answer:"દરજી", phraseAudio:"assets/audio/darji-vakyansh.mp3", wordAudio:"assets/audio/darji.mp3", image:"assets/image/darji.svg"},
-  {phrase:"સોના-ચાંદીના ઘરેણાં બનાવનાર", answer:"સોની", phraseAudio:"assets/audio/sunar-vakyansh.mp3", wordAudio:"assets/audio/sunar.mp3", image:"assets/image/sunar.svg"},
-  {phrase:"ચંપલ બનાવનાર અને સમારનાર", answer:"મોચી", phraseAudio:"assets/audio/mochi-vakyansh.mp3", wordAudio:"assets/audio/mochi.mp3", image:"assets/image/mochi.svg"},
-  {phrase:"બગીચાની સંભાળ રાખનાર", answer:"માળી", phraseAudio:"assets/audio/mali-vakyansh.mp3", wordAudio:"assets/audio/mali.mp3", image:"assets/image/mali.svg"},
-  {phrase:"ગીતો ગાનાર", answer:"ગાયક", phraseAudio:"assets/audio/gayak-vakyansh.mp3", wordAudio:"assets/audio/gayak.mp3", image:"assets/image/gayak.svg"},
-  {phrase:"ચિત્રો બનાવનાર", answer:"ચિત્રકાર", phraseAudio:"assets/audio/chitrakar-vakyansh.mp3", wordAudio:"assets/audio/chitrakar.mp3", image:"assets/image/chitrakar.svg"},
-  {phrase:"બાળકોને ભણાવનાર", answer:"શિક્ષક", phraseAudio:"assets/audio/shikshak-vakyansh.mp3", wordAudio:"assets/audio/shikshak.mp3", image:"assets/image/shikshak.svg"},
-  {phrase:"હોડી ચલાવનાર", answer:"નાવિક", phraseAudio:"assets/audio/navik-vakyansh.mp3", wordAudio:"assets/audio/navik.mp3", image:"assets/image/navik.svg"},
-  {phrase:"સંગીત જાણનાર", answer:"સંગીતકાર", phraseAudio:"assets/audio/sangitagya-vakyansh.mp3", wordAudio:"assets/audio/sangitagya.mp3", image:"assets/image/sangitatnya.svg"},
-  {phrase:"ખેતરમાં ખેતી કરનાર", answer:"ખેડૂત", phraseAudio:"assets/audio/kisan-vakyansh.mp3", wordAudio:"assets/audio/kisan.mp3", image:"assets/image/kisan.svg"},
-  {phrase:"ઘર બનાવનાર", answer:"કડિયા", phraseAudio:"assets/audio/mistri-vakyansh.mp3", wordAudio:"assets/audio/mistri.mp3", image:"assets/image/mistri.svg"},
-  {phrase:"લોખંડની વસ્તુઓ બનાવનાર", answer:"લુહાર", phraseAudio:"assets/audio/lohar-vakyansh.mp3", wordAudio:"assets/audio/lohar.mp3", image:"assets/image/lohar.svg"},
-  {phrase:"વાહન ચલાવનાર", answer:"વાહનચાલક", phraseAudio:"assets/audio/chalak-vakyansh.mp3", wordAudio:"assets/audio/chalak.mp3", image:"assets/image/chalak.svg"},
-  {phrase:"વિમાન ઉડાડનાર", answer:"વિમાનચાલક", phraseAudio:"assets/audio/paylat-vakyansh.mp3", wordAudio:"assets/audio/paylat.mp3", image:"assets/image/pilot.svg"},
-  {phrase:"સમાચાર લખનાર", answer:"પત્રકાર", phraseAudio:"assets/audio/patrakar-vakyansh.mp3", wordAudio:"assets/audio/patrakar.mp3", image:"assets/image/patrakar.svg"},
-  {phrase:"દેશનું રક્ષણ કરનાર", answer:"સૈનિક", phraseAudio:"assets/audio/sainik-vakyansh.mp3", wordAudio:"assets/audio/sainik.mp3", image:"assets/image/sainik.svg"},
-  {phrase:"વાળ કાપનાર", answer:"વાળંદ", phraseAudio:"assets/audio/naai-vakyansh.mp3", wordAudio:"assets/audio/naai.mp3", image:"assets/image/naai.svg"}
+  {
+    phrase: "કપડાં ધોવાનું કામ કરનાર",
+    answer: "ધોબી",
+    options: ["સુથાર", "રસોઇયા"],
+    phraseAudio: "assets/audio/dhobi-vakyansh.mp3",
+    wordAudio: "assets/audio/dhobi.mp3",
+    image: "assets/image/dhobi.svg"
+  },
+  {
+    phrase: "બીમાર લોકોની સારવાર કરનાર",
+    answer: "વૈદ્ય",
+    options: ["ટપાલી", "રસોઇયા"],
+    phraseAudio: "assets/audio/chikitsak-vakyansh.mp3",
+    wordAudio: "assets/audio/chikitsak.mp3",
+    image: "assets/image/chikitsak.svg"
+  },
+  {
+    phrase: "ટપાલ વહેંચનાર",
+    answer: "ટપાલી",
+    options: ["માળી", "ગાયક"],
+    phraseAudio: "assets/audio/dakiya-vakyansh.mp3",
+    wordAudio: "assets/audio/dakiya.mp3",
+    image: "assets/image/dakiya.svg"
+  },
+  {
+    phrase: "રસોઈ બનાવનાર",
+    answer: "રસોઇયા",
+    options: ["દરજી", "મોચી"],
+    phraseAudio: "assets/audio/rasoiya-vakyansh.mp3",
+    wordAudio: "assets/audio/rasoiya.mp3",
+    image: "assets/image/rasoiya.svg"
+  },
+  {
+    phrase: "માછલી પકડનાર",
+    answer: "માછીમાર",
+    options: ["નાવિક", "ખેડૂત"],
+    phraseAudio: "assets/audio/machuara-vakyansh.mp3",
+    wordAudio: "assets/audio/machuara.mp3",
+    image: "assets/image/machuara.svg"
+  },
+  {
+    phrase: "લાકડાનો સામાન બનાવનાર",
+    answer: "સુથાર",
+    options: ["લુહાર", "કુંભાર"],
+    phraseAudio: "assets/audio/badhai-vakyansh.mp3",
+    wordAudio: "assets/audio/badhai.mp3",
+    image: "assets/image/badhai.svg"
+  },
+  {
+    phrase: "માટીનાં વાસણ બનાવનાર",
+    answer: "કુંભાર",
+    options: ["સોની", "કડિયો"],
+    phraseAudio: "assets/audio/kumhar-vakyansh.mp3",
+    wordAudio: "assets/audio/kumhar.mp3",
+    image: "assets/image/kumhar.svg"
+  },
+  {
+    phrase: "કપડાં સીવનાર",
+    answer: "દરજી",
+    options: ["ધોબી", "વાળંદ"],
+    phraseAudio: "assets/audio/darji-vakyansh.mp3",
+    wordAudio: "assets/audio/darji.mp3",
+    image: "assets/image/darji.svg"
+  },
+  {
+    phrase: "સોના-ચાંદીનાં ઘરેણાં બનાવનાર",
+    answer: "સોની",
+    options: ["લુહાર", "સુથાર"],
+    phraseAudio: "assets/audio/sunar-vakyansh.mp3",
+    wordAudio: "assets/audio/sunar.mp3",
+    image: "assets/image/sunar.svg"
+  },
+  {
+    phrase: "જોડા બનાવનાર અને સાંધનાર",
+    answer: "મોચી",
+    options: ["દરજી", "વાહનચાલક"],
+    phraseAudio: "assets/audio/mochi-vakyansh.mp3",
+    wordAudio: "assets/audio/mochi.mp3",
+    image: "assets/image/mochi.svg"
+  },
+  {
+    phrase: "બગીચાની સંભાળ રાખનાર",
+    answer: "માળી",
+    options: ["ખેડૂત", "નાવિક"],
+    phraseAudio: "assets/audio/mali-vakyansh.mp3",
+    wordAudio: "assets/audio/mali.mp3",
+    image: "assets/image/mali.svg"
+  },
+  {
+    phrase: "ગીત ગાનાર",
+    answer: "ગાયક",
+    options: ["ચિત્રકાર", "સંગીતકાર"],
+    phraseAudio: "assets/audio/gayak-vakyansh.mp3",
+    wordAudio: "assets/audio/gayak.mp3",
+    image: "assets/image/gayak.svg"
+  },
+  {
+    phrase: "ચિત્ર દોરનાર",
+    answer: "ચિત્રકાર",
+    options: ["ગાયક", "પત્રકાર"],
+    phraseAudio: "assets/audio/chitrakar-vakyansh.mp3",
+    wordAudio: "assets/audio/chitrakar.mp3",
+    image: "assets/image/chitrakar.svg"
+  },
+  {
+    phrase: "બાળકોને ભણાવનાર",
+    answer: "શિક્ષક",
+    options: ["વૈદ્ય", "પત્રકાર"],
+    phraseAudio: "assets/audio/shikshak-vakyansh.mp3",
+    wordAudio: "assets/audio/shikshak.mp3",
+    image: "assets/image/shikshak.svg"
+  },
+  {
+    phrase: "હોડી ચલાવનાર",
+    answer: "નાવિક",
+    options: ["વાહનચાલક", "વિમાનચાલક"],
+    phraseAudio: "assets/audio/navik-vakyansh.mp3",
+    wordAudio: "assets/audio/navik.mp3",
+    image: "assets/image/navik.svg"
+  },
+  {
+    phrase: "સંગીત જાણનાર",
+    answer: "સંગીતકાર",
+    options: ["ગાયક", "શિક્ષક"],
+    phraseAudio: "assets/audio/sangitagya-vakyansh.mp3",
+    wordAudio: "assets/audio/sangitagya.mp3",
+    image: "assets/image/sangitatnya.svg"
+  },
+  {
+    phrase: "ખેતરમાં ખેતી કરનાર",
+    answer: "ખેડૂત",
+    options: ["માળી", "સુથાર"],
+    phraseAudio: "assets/audio/kisan-vakyansh.mp3",
+    wordAudio: "assets/audio/kisan.mp3",
+    image: "assets/image/kisan.svg"
+  },
+  {
+    phrase: "ઘર ચણનાર",
+    answer: "કડિયો",
+    options: ["લુહાર", "સુથાર"],
+    phraseAudio: "assets/audio/mistri-vakyansh.mp3",
+    wordAudio: "assets/audio/mistri.mp3",
+    image: "assets/image/mistri.svg"
+  },
+  {
+    phrase: "લોખંડનો સામાન બનાવનાર",
+    answer: "લુહાર",
+    options: ["ગાયક", "કુંભાર"],
+    phraseAudio: "assets/audio/lohar-vakyansh.mp3",
+    wordAudio: "assets/audio/lohar.mp3",
+    image: "assets/image/lohar.svg"
+  },
+  {
+    phrase: "વાહન ચલાવનાર",
+    answer: "વાહનચાલક",
+    options: ["વિમાનચાલક", "નાવિક"],
+    phraseAudio: "assets/audio/chalak-vakyansh.mp3",
+    wordAudio: "assets/audio/chalak.mp3",
+    image: "assets/image/chalak.svg"
+  },
+  {
+    phrase: "વિમાન ઉડાડનાર",
+    answer: "વિમાનચાલક",
+    options: ["વાહનચાલક", "સૈનિક"],
+    phraseAudio: "assets/audio/paylat-vakyansh.mp3",
+    wordAudio: "assets/audio/paylat.mp3",
+    image: "assets/image/pilot.svg"
+  },
+  {
+    phrase: "સમાચાર લખનાર",
+    answer: "પત્રકાર",
+    options: ["શિક્ષક", "ચિત્રકાર"],
+    phraseAudio: "assets/audio/patrakar-vakyansh.mp3",
+    wordAudio: "assets/audio/patrakar.mp3",
+    image: "assets/image/patrakar.svg"
+  },
+  {
+    phrase: "દેશની રક્ષા કરનાર",
+    answer: "સૈનિક",
+    options: ["વિમાનચાલક", "નાવિક"],
+    phraseAudio: "assets/audio/sainik-vakyansh.mp3",
+    wordAudio: "assets/audio/sainik.mp3",
+    image: "assets/image/sainik.svg"
+  },
+  {
+    phrase: "વાળ કાપનાર",
+    answer: "વાળંદ",
+    options: ["દરજી", "ધોબી"],
+    phraseAudio: "assets/audio/naai-vakyansh.mp3",
+    wordAudio: "assets/audio/naai.mp3",
+    image: "assets/image/naai.svg"
+  },
+  {
+    phrase: "ગાયો ચરાવનાર",
+    answer: "ગોવાળ",
+    options: ["માળી", "સુથાર"],
+    phraseAudio: "assets/audio/gayak-vakyansh.mp3",
+    wordAudio: "assets/audio/gayak.mp3",
+    image: "assets/image/gayak.svg"
+  }
 ];
 
 const BUBBLE_SIZES = [250, 250, 250];
@@ -63,6 +239,7 @@ function startGame() {
   document.getElementById('startScreen').classList.add('hidden');
   document.getElementById('endScreen').classList.add('hidden');
   document.getElementById('gameArea').classList.remove('hidden');
+  document.getElementById('help-btn-wrapper').classList.remove('hidden');
   const backdrop = document.getElementById('backdrop');
   if (backdrop) backdrop.style.display = 'none';
   buildProgress();
@@ -73,6 +250,7 @@ function startGame() {
 function restartGame() {
   document.getElementById('endScreen').classList.add('hidden');
   document.getElementById('startScreen').classList.remove('hidden');
+  document.getElementById('help-btn-wrapper').classList.add('hidden');
 }
 
 function buildProgress() {
@@ -413,6 +591,7 @@ function playWordAudio(word) {
 
 function endGame() {
     document.getElementById('gameArea').classList.add('hidden');
+    document.getElementById('help-btn-wrapper').classList.add('hidden');
 
     if (bubbleLottieAnimation) {
         bubbleLottieAnimation.stop();
