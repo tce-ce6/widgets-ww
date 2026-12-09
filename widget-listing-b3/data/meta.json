@@ -229,7 +229,7 @@
       "author": "tce-ashishg"
     },
     "wg220-access-to-justice-pli": {
-      "updatedAt": "2026-11-30T14:42:35+05:30",
+      "updatedAt": "2026-12-09T18:02:38+05:30",
       "author": "tce-ashishg"
     },
     "wg221-limits-of-pli": {
@@ -369,7 +369,7 @@
       "author": "tce-ashishg"
     },
     "wg315-shabda-bhandar-gujrati": {
-      "updatedAt": "2026-12-08T18:45:07+05:30",
+      "updatedAt": "2026-12-09T18:02:38+05:30",
       "author": "tce-ashishg"
     },
     "wg999-awg-test-maths-g1": {
@@ -378,6 +378,15 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-09T18:02:38+05:30",
+      "author": "tce-ashishg",
+      "message": "wg315 help btn added",
+      "widgets": [
+        220,
+        315
+      ]
+    },
     {
       "date": "2026-12-08T18:45:07+05:30",
       "author": "tce-ashishg",
@@ -645,15 +654,6 @@
       "author": "tce-ashishg",
       "message": "wg287 issue resolved",
       "widgets": [
-        287
-      ]
-    },
-    {
-      "date": "2026-11-25T12:39:32+05:30",
-      "author": "tce-ashishg",
-      "message": "wg287 and wg221 issue resolved",
-      "widgets": [
-        221,
         287
       ]
     }
