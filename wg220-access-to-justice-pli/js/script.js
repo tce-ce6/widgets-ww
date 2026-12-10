@@ -280,7 +280,7 @@
   // ---- s5 -------------------------------------------------------------
   const CELLS = 40;
   const CELL = { x0: 272, y0: 191, dx: 92.75, dy: 92.4, size: 83 };
-  const LADY_CELLS = Math.round(CELLS * 2 / 3);
+  const LADY_CELLS = Math.round(CELLS * 1 / 3);
   let pick = { 1: null, 2: null };
   let freeTimer = 0;
 
