@@ -1,0 +1,440 @@
+(function () {
+  "use strict";
+
+  var DATA = [
+    { id: "har", word: "हार", correct: ["माला", "हारना"], wrong: ["जीत", "कंगन"] },
+    { id: "par", word: "पर", correct: ["पंख", "ऊपर", "लेकिन"], wrong: ["नीचे", "चोंच"] },
+    { id: "sona", word: "सोना", correct: ["स्वर्ण", "नींद"], wrong: ["चाँदी", "जागना"] },
+    { id: "ambar", word: "अंबर", correct: ["आकाश", "कपड़ा"], wrong: ["धरती", "बादल"] },
+    { id: "choti", word: "चोटी", correct: ["चुटिया", "शिखर"], wrong: ["कंघी", "घाटी"] },
+    { id: "uttar", word: "उत्तर", correct: ["जवाब", "दिशा"], wrong: ["प्रश्न", "रास्ता"] },
+    { id: "goli", word: "गोली", correct: ["दवा", "कंचा"], wrong: ["गेंद", "सुई"] },
+    { id: "baal", word: "बाल", correct: ["केश", "बच्चा"], wrong: ["कंघी", "बूढ़ा"] },
+    { id: "patra", word: "पत्र", correct: ["चिट्ठी", "पत्ता", "अख़बार"], wrong: ["डाकिया", "फूल"] },
+    { id: "aam", word: "आम", correct: ["फल", "साधारण"], wrong: ["ख़ास", "पेड़"] },
+    { id: "laal", word: "लाल", correct: ["रंग", "बेटा"], wrong: ["बेटी", "खिलौना"] },
+    { id: "mat", word: "मत", correct: ["राय", "नहीं"], wrong: ["हाँ", "सवाल"] },
+    { id: "taal", word: "ताल", correct: ["तालाब", "लय"], wrong: ["नदी", "ढोल"] },
+    { id: "teer", word: "तीर", correct: ["बाण", "किनारा"], wrong: ["धनुष", "नाव"] },
+    { id: "ank", word: "अंक", correct: ["संख्या", "गोद"], wrong: ["अक्षर", "कंधा"] },
+    { id: "varn", word: "वर्ण", correct: ["अक्षर", "रंग"], wrong: ["शब्द", "वाक्य"] },
+    { id: "dal", word: "दल", correct: ["समूह", "पत्ता", "सेना"], wrong: ["अकेला", "फूल"] },
+    { id: "arth", word: "अर्थ", correct: ["मतलब", "धन"], wrong: ["शब्द", "खर्च"] },
+    { id: "daal", word: "डाल", correct: ["शाखा", "डालना"], wrong: ["जड़", "निकालना"] },
+    { id: "chaal", word: "चाल", correct: ["गति", "चालाकी"], wrong: ["दौड़", "सच्चाई"] }
+  ];
+
+  var AUDIO_NAMES = { patra: "patr", taal: "tal", teer: "tir" };
+  var roundIndex = 0;
+  var roundOptions = [];
+  var correctSelections = new Set();
+  var solved = false;
+  var busy = false;
+  var showingAnswer = false;
+  var interactionToken = 0;
+  var rabbitOffset = { x: 0, y: 0 };
+  var rabbitAnimation = null;
+  var rabbitReady = false;
+  var wordAudio = null;
+  var feedbackAudio = null;
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function setSvgText(id, value) {
+    var group = byId(id);
+    if (!group) return;
+    var span = group.querySelector("text tspan");
+    if (span) span.textContent = value;
+  }
+
+  function shuffle(items) {
+    var copy = items.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var value = copy[i];
+      copy[i] = copy[j];
+      copy[j] = value;
+    }
+    return copy;
+  }
+
+  function setDisabled(element, disabled) {
+    if (!element) return;
+    element.classList.toggle("is-disabled", disabled);
+    element.setAttribute("aria-disabled", String(disabled));
+  }
+
+  function updateProgress() {
+    var completedRounds = roundIndex + (solved ? 1 : 0);
+    for (var i = 1; i <= 10; i++) {
+      var step = byId("step-" + i);
+      if (!step) continue;
+      step.classList.toggle("progress-done", i <= Math.floor(completedRounds / 2));
+      step.classList.toggle(
+        "progress-current",
+        !solved && i === Math.floor(roundIndex / 2) + 1
+      );
+    }
+  }
+
+  function updateControls() {
+    var showAnswerButton = byId("check-btn");
+    var nextButton = byId("next-btn");
+    setSvgText("check-btn", showingAnswer ? "उत्तर छिपाएँ" : "उत्तर देखें");
+    setDisabled(showAnswerButton, solved && !showingAnswer);
+    setDisabled(nextButton, false);
+    if (showAnswerButton) {
+      showAnswerButton.setAttribute("aria-label", showingAnswer ? "उत्तर छिपाएँ" : "उत्तर देखें");
+    }
+
+    for (var i = 0; i < 5; i++) {
+      var disabled =
+        busy ||
+        solved ||
+        showingAnswer ||
+        correctSelections.has(i) ||
+        i >= roundOptions.length;
+      setDisabled(byId("carrot-" + (i + 1)), disabled);
+      setDisabled(byId("op-btn-" + (i + 1)), disabled);
+    }
+  }
+
+  function resetRoundVisuals() {
+    correctSelections.clear();
+    solved = false;
+    showingAnswer = false;
+
+    for (var i = 1; i <= 5; i++) {
+      var carrot = byId("carrot-" + i);
+      var option = byId("op-btn-" + i);
+      if (carrot) carrot.classList.remove("is-collected", "is-wrong");
+      if (option) option.classList.remove("is-correct", "is-wrong");
+    }
+
+    for (var j = 1; j <= 3; j++) {
+      var answerCarrot = byId("answer-carrot-" + j);
+      if (answerCarrot) answerCarrot.classList.remove("is-collected");
+    }
+    updateProgress();
+    updateControls();
+  }
+
+  function updateOptions() {
+    var data = DATA[roundIndex];
+    var needed = data.correct.length;
+    var optionSet = data.correct
+      .map(function (word) {
+        return { word: word, correct: true };
+      })
+      .concat(
+        data.wrong.map(function (word) {
+          return { word: word, correct: false };
+        })
+      );
+    roundOptions = shuffle(optionSet);
+
+    setSvgText("question", data.word);
+    setSvgText(
+      "i-text",
+      "चीकू खरगोश को भूख लगी है। आज उसका " +
+        (needed === 3 ? "तीन" : "दो") +
+        " गाजर खाने का मन है। सही अर्थ वाली गाजरें उखाड़ो।"
+    );
+
+    for (var i = 0; i < 5; i++) {
+      var carrot = byId("carrot-" + (i + 1));
+      var option = byId("op-btn-" + (i + 1));
+      var visible = i < roundOptions.length;
+      if (carrot) {
+        carrot.classList.toggle("is-hidden", !visible);
+        carrot.classList.remove("is-collected", "is-wrong");
+        carrot.setAttribute("aria-hidden", String(!visible));
+      }
+      if (option) {
+        option.classList.toggle("is-hidden", !visible);
+        option.classList.remove("is-correct", "is-wrong");
+        option.setAttribute("aria-hidden", String(!visible));
+        if (visible) {
+          setSvgText("op-btn-" + (i + 1), roundOptions[i].word);
+          option.setAttribute("aria-label", roundOptions[i].word);
+          option.setAttribute("tabindex", "0");
+          option.setAttribute("role", "button");
+        }
+      }
+    }
+
+    for (var j = 1; j <= 3; j++) {
+      var answerCarrot = byId("answer-carrot-" + j);
+      if (answerCarrot) {
+        answerCarrot.classList.toggle("is-hidden", j > needed);
+        answerCarrot.classList.remove("is-collected");
+      }
+    }
+
+    correctSelections.clear();
+    solved = false;
+    showingAnswer = false;
+    updateProgress();
+    updateControls();
+  }
+
+  function playFeedback(name) {
+    if (feedbackAudio) feedbackAudio.pause();
+    feedbackAudio = new Audio("./reference/Asset/audio/" + name + ".mp3");
+    feedbackAudio.play().catch(function (error) {
+      console.warn("Could not play feedback audio:", error);
+    });
+  }
+
+  function speakWord() {
+    var data = DATA[roundIndex];
+    if (wordAudio) wordAudio.pause();
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+    var fileName = AUDIO_NAMES[data.id] || data.id;
+    wordAudio = new Audio("./reference/Asset/audio/" + fileName + ".mp3");
+    wordAudio.onerror = function () {
+      if ("speechSynthesis" in window) {
+        var utterance = new SpeechSynthesisUtterance(data.word);
+        utterance.lang = "hi-IN";
+        utterance.rate = 0.85;
+        window.speechSynthesis.speak(utterance);
+      }
+    };
+    wordAudio.play().catch(function () {
+      if ("speechSynthesis" in window) {
+        var utterance = new SpeechSynthesisUtterance(data.word);
+        utterance.lang = "hi-IN";
+        utterance.rate = 0.85;
+        window.speechSynthesis.speak(utterance);
+      }
+    });
+  }
+
+  function initializeRabbitAnimation() {
+    if (!window.lottie) {
+      console.error("The Lottie runtime failed to load.");
+      return;
+    }
+
+    rabbitAnimation = window.lottie.loadAnimation({
+      container: byId("rabbit-lottie-container"),
+      renderer: "svg",
+      loop: false,
+      autoplay: false,
+      path: "./reference/Asset/anim/rabbit.json"
+    });
+    rabbitAnimation.addEventListener("DOMLoaded", function () {
+      rabbitReady = true;
+      byId("rabbit").classList.add("is-hidden");
+      byId("rabbit-lottie").classList.add("is-ready");
+      rabbitAnimation.goToAndStop(0, true);
+    });
+    rabbitAnimation.addEventListener("data_failed", function () {
+      console.error("Could not load the WG275 rabbit animation.");
+    });
+  }
+
+  function setRabbitOffset(x, y) {
+    rabbitOffset = { x: x, y: y };
+    var transform = "translate(" + x + " " + y + ")";
+    byId("rabbit-lottie-position").setAttribute("transform", transform);
+    byId("rabbit").setAttribute("transform", transform);
+  }
+
+  function animateRabbitTo(x, y, duration, token) {
+    var startX = rabbitOffset.x;
+    var startY = rabbitOffset.y;
+    var startedAt = null;
+
+    if (rabbitAnimation && rabbitReady) {
+      rabbitAnimation.setSpeed(2.5);
+      rabbitAnimation.playSegments([20, 42], true);
+    }
+
+    return new Promise(function (resolve) {
+      function step(now) {
+        if (token !== interactionToken) {
+          resolve(false);
+          return;
+        }
+        if (startedAt === null) startedAt = now;
+        var progress = Math.min((now - startedAt) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        setRabbitOffset(
+          startX + (x - startX) * eased,
+          startY + (y - startY) * eased
+        );
+
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          if (rabbitAnimation && rabbitReady) rabbitAnimation.pause();
+          resolve(true);
+        }
+      }
+      window.requestAnimationFrame(step);
+    });
+  }
+
+  function moveRabbitToOption(index, token) {
+    var origin = byId("rabbit").getBBox();
+    var target = byId("op-btn-" + (index + 1)).getBBox();
+    var targetX = target.x - origin.width + 12 - origin.x;
+    var targetY = target.y + target.height - origin.height - origin.y;
+    return animateRabbitTo(targetX, targetY, 500, token);
+  }
+
+  function wait(milliseconds) {
+    return new Promise(function (resolve) {
+      window.setTimeout(resolve, milliseconds);
+    });
+  }
+
+  function collectCarrot(index) {
+    correctSelections.add(index);
+    byId("carrot-" + (index + 1)).classList.add("is-collected");
+    byId("op-btn-" + (index + 1)).classList.add("is-correct");
+    byId("answer-carrot-" + correctSelections.size).classList.add("is-collected");
+
+    if (correctSelections.size === DATA[roundIndex].correct.length) {
+      solved = true;
+      playFeedback("correct");
+      updateProgress();
+    } else {
+      playFeedback("correct");
+    }
+    updateControls();
+  }
+
+  async function attemptOption(index) {
+    if (
+      solved ||
+      busy ||
+      showingAnswer ||
+      index >= roundOptions.length ||
+      correctSelections.has(index)
+    ) {
+      return;
+    }
+
+    busy = true;
+    var token = interactionToken;
+    updateControls();
+
+    if (!(await moveRabbitToOption(index, token))) return;
+    if (roundOptions[index].correct) {
+      collectCarrot(index);
+    } else {
+      byId("carrot-" + (index + 1)).classList.add("is-wrong");
+      byId("op-btn-" + (index + 1)).classList.add("is-wrong");
+      playFeedback("incorrect");
+    }
+
+    await wait(450);
+    if (token !== interactionToken) return;
+    if (!roundOptions[index].correct) {
+      byId("carrot-" + (index + 1)).classList.remove("is-wrong");
+      byId("op-btn-" + (index + 1)).classList.remove("is-wrong");
+    }
+    if (!(await animateRabbitTo(0, 0, 500, token))) return;
+    busy = false;
+    updateControls();
+  }
+
+  async function revealAnswers(token) {
+    for (var i = 0; i < roundOptions.length; i++) {
+      if (!roundOptions[i].correct || correctSelections.has(i)) continue;
+      if (!(await moveRabbitToOption(i, token))) return;
+      if (token !== interactionToken) return;
+      collectCarrot(i);
+      await wait(250);
+      if (token !== interactionToken) return;
+      if (!(await animateRabbitTo(0, 0, 350, token))) return;
+    }
+    if (token === interactionToken) {
+      solved = true;
+      busy = false;
+      updateProgress();
+      updateControls();
+    }
+  }
+
+  function toggleAnswer() {
+    if (showingAnswer) {
+      interactionToken++;
+      busy = false;
+      resetRoundVisuals();
+      setRabbitOffset(0, 0);
+      if (rabbitAnimation && rabbitReady) rabbitAnimation.goToAndStop(0, true);
+      return;
+    }
+    if (busy || solved) return;
+
+    showingAnswer = true;
+    busy = true;
+    interactionToken++;
+    var token = interactionToken;
+    updateControls();
+    revealAnswers(token);
+  }
+
+  function loadNextRound() {
+    interactionToken++;
+    busy = false;
+    setRabbitOffset(0, 0);
+    if (rabbitAnimation && rabbitReady) rabbitAnimation.goToAndStop(0, true);
+    roundIndex = (roundIndex + 1) % DATA.length;
+    updateOptions();
+  }
+
+  function activateOnKeyboard(element, handler) {
+    element.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        if (element.getAttribute("aria-disabled") === "true") return;
+        handler();
+      }
+    });
+  }
+
+  for (var i = 1; i <= 5; i++) {
+    (function (index) {
+      var carrot = byId("carrot-" + index);
+      var option = byId("op-btn-" + index);
+      [carrot, option].forEach(function (element) {
+        if (!element) return;
+        element.classList.add("option-choice");
+        element.addEventListener("click", function () {
+          attemptOption(index - 1);
+        });
+        activateOnKeyboard(element, function () {
+          attemptOption(index - 1);
+        });
+      });
+    })(i);
+  }
+
+  var soundButton = byId("sound-icon");
+  soundButton.setAttribute("role", "button");
+  soundButton.setAttribute("tabindex", "0");
+  soundButton.setAttribute("aria-label", "शब्द सुनें");
+  soundButton.addEventListener("click", speakWord);
+  activateOnKeyboard(soundButton, speakWord);
+
+  var answerButton = byId("check-btn");
+  var nextButton = byId("next-btn");
+  answerButton.setAttribute("role", "button");
+  answerButton.setAttribute("tabindex", "0");
+  nextButton.setAttribute("role", "button");
+  nextButton.setAttribute("tabindex", "0");
+  answerButton.addEventListener("click", toggleAnswer);
+  nextButton.addEventListener("click", loadNextRound);
+  activateOnKeyboard(answerButton, toggleAnswer);
+  activateOnKeyboard(nextButton, loadNextRound);
+
+  initializeRabbitAnimation();
+  updateOptions();
+})();
