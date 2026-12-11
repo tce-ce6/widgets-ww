@@ -195,9 +195,9 @@ const DATA = [
     phrase: "ગાયો ચરાવનાર",
     answer: "ગોવાળ",
     options: ["માળી", "સુથાર"],
-    phraseAudio: "assets/audio/gayak-vakyansh.mp3",
-    wordAudio: "assets/audio/gayak.mp3",
-    image: "assets/image/gayak.svg"
+    phraseAudio: "assets/audio/gawal-vakyansh.mp3",
+    wordAudio: "assets/audio/gawal.mp3",
+    image: "assets/image/gawal.svg"
   }
 ];
 
@@ -395,7 +395,7 @@ function loadQuestion() {
   const q = shuffledData[currentIndex];
 
   document.getElementById('phraseText').textContent = q.phrase;
-  document.getElementById('hintText').textContent = 'શબ્દસમૂહ વાંચો અને ઑડિયો સાંભળો. સાચા શબ્દના પરપોટાને ટૅપ કરો.';
+  document.getElementById('hintText').textContent = 'શબ્દ સમૂહ વાંચો અને સાંભળો. સાચા શબ્દ વાળા પરપોટાને સ્પર્શ કરો';
 
   updateProgress();
   hideOverlays();
@@ -404,7 +404,7 @@ function loadQuestion() {
   btnRow.className = 'btn-row';
   btnRow.innerHTML =
     '<button id="btnRetry" class="game-btn btn-retry disabled" disabled onclick="retryQuestion()">ફરીથી પ્રયત્ન કરો</button>' +
-    '<button id="btnNext" class="game-btn btn-next disabled" disabled onclick="nextQuestion()">આગળનો શબ્દસમૂહ</button>';
+    '<button id="btnNext" style="transform: translateX(40px);" class="game-btn btn-next disabled" disabled onclick="nextQuestion()">આગળનો શબ્દ સમૂહ</button>';
 
   const zone = document.getElementById('bubbleZone');
   zone.querySelectorAll('.bubble').forEach(b => b.remove());
