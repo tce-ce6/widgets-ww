@@ -52,20 +52,20 @@
     const gameArea = $('#gameArea');
     if (gameArea && shown(gameArea) && !gameArea.classList.contains('hidden')) {
       return [{
-        title: 'શબ્દસમૂહ સાંભળો',
-        text: 'શબ્દસમૂહ ફરીથી સાંભળવા માટે <b>સાઉન્ડ બટન</b> પર ટેપ કરો.',
+        title: 'શબ્દ સમૂહ સાંભળો',
+        text: 'શબ્દ સમૂહ  સાંભળવા માટે <b>ધ્વનિ ચિહ્નને</b> સ્પર્શ કરો.',
         target: () => unionRect(['#phraseAudioBtn'])
       }, {
         title: 'સાચો જવાબ પસંદ કરો',
-        text: 'આપેલ પરપોટામાંથી શબ્દસમૂહનો સાચો જવાબ પસંદ કરો.',
+        text: 'આપેલ પરપોટામાંથી શબ્દ સમૂહનો સાચો જવાબ પસંદ કરો.',
         target: () => unionRect(['.bubble'])
       }, {
         title: 'આગળની પ્રશ્ર્ન',
-        text: 'સાચો જવાબ મળ્યા પછી વિન્ડો પર ટેપ કરો અથવા જિજ્ઞાસા પ્રમાણે આગળ વધો.',
+        text: 'સાચો જવાબ મળ્યા પછી <b>આગળના શબ્દ સમૂહ</b> પર જાઓ.',
         target: () => unionRect(['#correctOverlay', '#wrongOverlay'])
       }, {
         title: 'મદદ ફરી જોઈએ?',
-        text: 'મદદ જોઈએ તો આ ખૂણામાંથી <b>મદદ</b> બટન ફરીથી खोलો.',
+        text: 'જો તમને મદદની જરૂર હોય, તો ખૂણામાં આપેલા <b>મદદ</b> પર સ્પર્શ કરો..',
         target: () => unionRect(['#help-btn'])
       }];
     }

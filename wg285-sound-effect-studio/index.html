@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&ZeroWidthSpace;Sound Effects Studio&ZeroWidthSpace;</title>
+
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body id="sound-studio-widget">
+  <div class="container">
+    <div class="mainContainerOuter">
+      <div class="wdgetTitle">
+        <h2>&ZeroWidthSpace;Sound Effects Studio&ZeroWidthSpace;</h2>
+        <span id="versionId" class="versionText">b4_wg285_261211_01</span>
+      </div>
+
+      <div id="viewport">
+        <div id="stage">
+
+          <section class="screen is-active" data-screen="intro">
+            <h3 class="intro-heading">Hear the words</h3>
+            <img class="studio-screen" src="./assets/svg/studio-screen.svg" alt="">
+            <div class="intro-chips" id="introChips"></div>
+            <button class="big-btn enter-btn" id="enterBtn" type="button">Enter the studio</button>
+          </section>
+
+          <section class="screen" data-screen="teach">
+            <div class="teach-card" id="teachCard"></div>
+            <button class="big-btn gotit-btn" id="teachBtn" type="button">Got it — let’s play</button>
+          </section>
+
+          <section class="screen" data-screen="home">
+            <button class="session-btn" id="session0" type="button"><img src="./assets/images/loupe.png" alt="">Session 1: Spot it<span class="tick" aria-label="completed">&#10003;</span></button>
+            <button class="session-btn" id="session1" type="button"><img class="puzzle" src="./assets/images/puzzle.png" alt="">Session 2: Complete the poem<span class="tick" aria-label="completed">&#10003;</span></button>
+          </section>
+
+          <section class="screen" data-screen="gate-spot">
+            <div class="gate-circle"></div>
+            <h3 class="gate-title">Spot it</h3>
+            <img class="gate-icon" src="./assets/images/loupe.png" alt="">
+            <div class="gate-text"></div>
+            <button class="action-btn begin-btn" type="button" data-begin="0">Begin</button>
+          </section>
+
+          <section class="screen" data-screen="gate-poem">
+            <div class="gate-circle"></div>
+            <h3 class="gate-title">Complete the poem</h3>
+            <img class="gate-icon puzzle" src="./assets/images/puzzle.png" alt="">
+            <div class="gate-text"></div>
+            <div class="clocks" id="clocks" role="radiogroup" aria-label="Clock setting"></div>
+            <button class="action-btn begin-btn" type="button" data-begin="1">Begin</button>
+          </section>
+
+          <section class="screen" data-screen="spot">
+            <p class="itext" id="spotItext"></p>
+            <div class="sentence" id="sentence"></div>
+            <div class="feedback" id="spotFeedback" role="status" aria-live="polite"></div>
+            <div class="confetti" id="spotConfetti"></div>
+            <button class="action-btn next-btn" id="spotNext" type="button">Next</button>
+          </section>
+
+          <section class="screen" data-screen="poem">
+            <div class="genre" id="genre"></div>
+            <p class="itext" id="poemItext"></p>
+            <div class="timer" id="timer"><div class="timer-bar"><i id="timerFill"></i></div><span id="timerText"></span></div>
+            <div class="poem" id="poem"></div>
+            <div class="feedback" id="poemFeedback" role="status" aria-live="polite"></div>
+            <div class="bank" id="bank"></div>
+            <div class="confetti" id="poemConfetti"></div>
+            <button class="action-btn next-btn" id="poemNext" type="button">Next</button>
+          </section>
+
+          <div class="hud" id="hud" hidden>
+            <div class="progress" id="progress"><span id="progressText"></span><div class="progress-bar"><i id="progressFill"></i></div></div>
+            <div class="score"><span>Score</span><b id="score">000</b><em id="combo" aria-live="polite"></em></div>
+          </div>
+
+          <div class="nav">
+            <button class="help-btn" id="helpBtn" type="button"><img src="./assets/svg/help-icon.svg" alt="">Help</button>
+            <button class="icon-btn" id="homeBtn" type="button" aria-label="Home" disabled><img src="./assets/svg/btn-home.svg" alt=""></button>
+            <button class="icon-btn" id="soundBtn" type="button" aria-label="Sound" aria-pressed="true"><img src="./assets/svg/btn-sound.svg" alt=""></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="modal-layer">
+        <div id="modal-stage">
+          <div class="modal" id="unlockModal" role="dialog" aria-modal="true" aria-labelledby="unlockTitle" hidden>
+            <div class="panel unlock-panel">
+              <h3 id="unlockTitle"></h3>
+              <p id="unlockPoints"></p>
+              <p id="unlockNote"></p>
+            </div>
+            <img class="stars" src="./assets/svg/stars.svg" alt="">
+            <button class="unlock-btn" id="unlockBtn" type="button"></button>
+          </div>
+
+          <div class="modal" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportRank" hidden>
+            <img class="trophy" src="./assets/svg/trophy.svg" alt="">
+            <div class="panel report-panel">
+              <h3 id="reportRank"></h3>
+              <p id="reportScore"></p>
+              <div class="bars">
+                <div><span>Spot</span><b id="barSpot"></b></div>
+                <div><span>Poem</span><b id="barPoem"></b></div>
+              </div>
+              <p class="profile" id="reportProfile"></p>
+            </div>
+            <div class="practised">
+              <h4>What you practised</h4>
+              <p><b>Spot —</b> finding the onomatopoeic word inside a line, and hearing it.</p>
+              <p><b>Complete the poem —</b> choosing the right sound-word to finish lines across five genres of poetry.</p>
+            </div>
+            <div class="party" id="party"></div>
+            <button class="replay-btn" id="replayBtn" type="button">Play again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tour" class="tour" aria-hidden="true">
+    <div id="tourSpot" class="tour-spot"></div>
+    <div id="tourDemo" class="tour-demo"></div>
+    <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <button id="tourSkip" class="tour-skip" type="button" aria-label="Close how to play"><span aria-hidden="true">&times;</span></button>
+      <div id="tourCount" class="tour-count"></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="tour-nav">
+        <div id="tourDots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tourBack" class="tour-btn tour-btn--ghost" type="button">Back</button>
+          <button id="tourNext" class="tour-btn" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/lottie.js"></script>
+  <script src="./js/lottie-data.js"></script>
+  <script src="./js/content-data.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
+</body>
+
+</html>
