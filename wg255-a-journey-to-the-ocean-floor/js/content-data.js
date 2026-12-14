@@ -13,19 +13,17 @@ window.OCEAN_DATA = {
     diver: 'Back in diving gear. Divers can explore only the top 300 m or so.'
   },
 
+  /* feature: the seafloor label that lights up while the vessel is in the zone */
   zones: [
-    { id: 'sunlight', name: 'Sunlight zone', sci: '(Epipelagic zone)', max: 200 },
-    { id: 'twilight', name: 'Twilight zone', sci: '(Mesopelagic zone)', max: 1000 },
-    { id: 'midnight', name: 'Midnight zone', sci: '(Bathypelagic zone)', max: 4000 },
-    { id: 'abyssal', name: 'Abyssal zone', sci: '(Abyssopelagic zone)', max: 6000 },
-    { id: 'hadal', name: 'Hadal zone', sci: '(Hadopelagic zone)', max: Infinity }
+    { id: 'sunlight', name: 'Sunlight zone', sci: '(Epipelagic zone)', max: 200, feature: 'shelf' },
+    { id: 'twilight', name: 'Twilight zone', sci: '(Mesopelagic zone)', max: 1000, feature: 'slope' },
+    { id: 'midnight', name: 'Midnight zone', sci: '(Bathypelagic zone)', max: 4000, feature: 'seamount' },
+    { id: 'abyssal', name: 'Abyssal zone', sci: '(Abyssopelagic zone)', max: 6000, feature: 'plain' },
+    { id: 'hadal', name: 'Hadal zone', sci: '(Hadopelagic zone)', max: Infinity, feature: 'trench' }
   ],
 
   /* depth in m -> y in the 1920x1080 design (the marks of the scale) */
   scale: [[0, 194.5], [200, 276], [1000, 398.5], [4000, 630.5], [6000, 719.5], [11000, 953.5]],
-
-  /* seafloor features: each runs up to this x in the design */
-  features: [['shelf', 330], ['slope', 525], ['plain', 835], ['seamount', 1045], ['plain', 1140], ['trench', 1920]],
 
   temperature: [[0, 28], [100, 27], [200, 22], [300, 15], [500, 9], [1000, 5], [2000, 3], [4000, 2], [6000, 1.6], [11000, 2.4]],
 

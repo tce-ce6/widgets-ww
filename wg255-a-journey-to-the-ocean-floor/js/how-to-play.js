@@ -142,7 +142,7 @@
   const STEPS = [
     {
       title: 'Drag the diver',
-      text: 'Press and hold the diver, drag it down into the water, then let go. Below about 300 m the diver moves into a submersible.',
+      text: 'Press and hold the diver, drag it down into the water, then let go. Below about 300m, the diver switches to a submersible.',
       target: () => unionRect([$('#vessel-hit')]),
       anim: (tok) => slideLoop(tok, () => centre($('#vessel-hit')), () => {
         const c = centre($('#vessel-hit'));
@@ -157,18 +157,18 @@
     },
     {
       title: 'Tap the life forms',
-      text: 'Tap any living thing in the picture to read about it. Close the card to keep exploring.',
+      text: 'Tap any living thing in the picture to read about it. Tap the close <b>button (×)</b> to return.',
       target: () => unionRect([$('#ocean-frame')]),
       anim: (tok) => tapLoop(tok, () => [centre($('.life[data-life="turtle"]'))])
     },
     {
-      title: 'Life in this zone',
-      text: 'These are the living things in the zone you have reached. Tap a name to read about it. A tick marks each one you have met.',
+      title: 'Check the life in this zone',
+      text: 'These are the living things in the zone you have reached. Tap a name to read about it. A tick marks each one you have already read about.',
       target: () => unionRect([$('#Rectangle_140')]),
       anim: (tok) => tapLoop(tok, () => [centre($('#chips button'))])
     },
     {
-      title: 'Zoom',
+      title: 'Zoom in and out',
       text: 'The picture moves in closer as you dive. Tap <b>+</b> or <b>–</b> to zoom in or out.',
       target: () => unionRect([$('#btn-zoom')]),
       anim: (tok) => popLoop(tok, () => [$('#btn-zoom')])
