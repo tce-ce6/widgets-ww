@@ -381,7 +381,7 @@
       "author": "tce-ashishg"
     },
     "wg315-shabda-bhandar-gujrati": {
-      "updatedAt": "2026-12-11T16:23:19+05:30",
+      "updatedAt": "2026-12-14T12:19:50+05:30",
       "author": "tce-ashishg"
     },
     "wg320-chiku-ke-gajar-gujrati": {
@@ -394,6 +394,14 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-14T12:19:50+05:30",
+      "author": "tce-ashishg",
+      "message": "wg315 missing image added",
+      "widgets": [
+        315
+      ]
+    },
     {
       "date": "2026-12-14T11:38:16+05:30",
       "author": "tce-ashishg",
@@ -660,14 +668,6 @@
         160,
         225,
         247,
-        287
-      ]
-    },
-    {
-      "date": "2026-11-26T12:44:24+05:30",
-      "author": "tce-ashishg",
-      "message": "wg287 images replaced",
-      "widgets": [
         287
       ]
     }
