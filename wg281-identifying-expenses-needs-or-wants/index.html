@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&ZeroWidthSpace;Identifying Expenses- Needs or Wants&ZeroWidthSpace;</title>
+
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body id="expenses-widget">
+  <div class="container" id="container" data-screen="intro">
+    <!-- Outside the stage, so it always touches the top of the window -->
+    <div class="wdgetTitle">
+      <h2>&ZeroWidthSpace;Identifying Expenses- Needs or Wants&ZeroWidthSpace;</h2>
+      <span id="versionId" class="versionText">b4_wg281_261214_03</span>
+    </div>
+
+    <div class="mainContainerOuter" id="outer">
+      <!-- Stage: 1920 x 1080, same coordinates as reference/en_eco_9_wg281.xd.
+           script.js scales it to fit. Pictures are SVGs (assets/svg); all copy is HTML. -->
+      <main id="stage">
+        <!-- ============ Intro (XD: Web 1920 - 2) ============ -->
+        <section class="screen is-active" data-screen="intro" aria-label="Introduction">
+          <div class="family family--intro">
+            <img src="./assets/svg/family.svg" alt="Papa, Mummy, Dadi, Ria and Roy together at home">
+          </div>
+          <p class="income" id="income"></p>
+          <div id="introBlocks"></div>
+          <button class="pill-btn start-btn" id="startBtn" type="button">Start</button>
+        </section>
+
+        <!-- ============ Worked example (XD: Web 1920 - 3) ============ -->
+        <section class="screen" data-screen="example" aria-labelledby="exampleTitle">
+          <div class="panel example-panel">
+            <h3 id="exampleTitle" tabindex="-1"></h3>
+            <div class="situation">
+              <img src="./assets/svg/rupee-coin.svg" alt="">
+              <h4>The situation</h4>
+              <div id="situationText"></div>
+            </div>
+            <div class="method">
+              <h4>How to work it out</h4>
+              <ol id="exampleSteps"></ol>
+            </div>
+          </div>
+          <button class="pill-btn tasks-btn" id="tasksBtn" type="button">Start the tasks</button>
+        </section>
+
+        <!-- ============ Tasks 1 to 4 (XD: Web 1920 - 9 to 21) ============ -->
+        <section class="screen" data-screen="task" aria-labelledby="question">
+          <div class="progress" id="progress" role="img"></div>
+          <ol class="instructions" id="instructions"></ol>
+          <h3 class="question" id="question" tabindex="-1"></h3>
+          <div class="cards" id="cards" role="group" aria-label="Family spends"></div>
+
+          <div class="freed" id="freed">
+            <span class="freed-label">Money freed</span>
+            <div class="meter" aria-hidden="true"><i id="meterFill"></i></div>
+            <b id="freedText" aria-live="polite"></b>
+          </div>
+
+          <div class="feedback-slot" role="status" aria-live="polite">
+            <div class="feedback" id="feedback" hidden></div>
+          </div>
+
+          <button class="pill-btn action-btn reveal-btn" id="revealBtn" type="button">Reveal answer</button>
+          <button class="pill-btn action-btn check-btn" id="checkBtn" type="button">Check my answer</button>
+          <button class="pill-btn action-btn next-btn" id="nextBtn" type="button">Skip</button>
+        </section>
+
+        <!-- ============ Closing (XD: Web 1920 - 22) ============ -->
+        <section class="screen" data-screen="closing" aria-labelledby="closingTitle">
+          <h3 class="closing-title" id="closingTitle" tabindex="-1"></h3>
+          <div class="family family--closing">
+            <img src="./assets/svg/family.svg" alt="">
+          </div>
+          <div class="panel points" id="pointsPanel">
+            <h4>Points to remember</h4>
+            <ul id="points"></ul>
+          </div>
+          <div class="panel reflect" id="reflect">
+            <p class="reflect-line" id="reflectLine"></p>
+            <p id="score"></p>
+          </div>
+          <button class="pill-btn again-btn" id="againBtn" type="button">Start again</button>
+        </section>
+
+        <!-- Help and Insights (tasks and closing only) -->
+        <button class="foot-btn help-btn" id="help-btn" type="button" aria-label="Help: how to play">
+          <img src="./assets/svg/icon-help.svg" alt=""><span>Help</span>
+        </button>
+        <button class="foot-btn insights-btn" id="insightsBtn" type="button" aria-haspopup="dialog" aria-controls="insightsModal">
+          <img src="./assets/svg/icon-insights.svg" alt=""><span>Insights</span>
+        </button>
+
+        <!-- Insights (XD: Web 1920 - 23) -->
+        <div class="modal-dim" id="modalDim" hidden></div>
+        <div class="modal" id="insightsModal" role="dialog" aria-modal="true" aria-label="Insights" hidden>
+          <dl id="insightsBody"></dl>
+          <button class="close-btn" id="insightsClose" type="button" aria-label="Close Insights">
+            <img src="./assets/svg/icon-close.svg" alt="">
+          </button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- How to play tour (opened by the Help button; js/how-to-play.js) -->
+  <div id="tour" class="tour" aria-hidden="true">
+    <div id="tourSpot" class="tour-spot"></div>
+    <div id="tourDemo" class="tour-demo"></div>
+    <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <button id="tourSkip" class="tour-skip" type="button" aria-label="Close how to play"><span aria-hidden="true">&times;</span></button>
+      <div id="tourCount" class="tour-count"></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="tour-nav">
+        <div id="tourDots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tourBack" class="tour-btn tour-btn--ghost" type="button">Back</button>
+          <button id="tourNext" class="tour-btn" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/content-data.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
+</body>
+
+</html>

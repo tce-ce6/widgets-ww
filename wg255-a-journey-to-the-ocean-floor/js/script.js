@@ -17,8 +17,9 @@
   const FRAME = { left: 35, top: 80, right: 1300, bottom: 977 };
   const SURFACE = 194.5;
   const MAX_DEPTH = 11000;
-  const TOP = 19;       // vessel centre to the point its depth is read at
+  const TOP = 19;       // vessel centre to the point its depth is read at, at the surface
   const REST = 20;      // vessel centre to the seabed when it rests there
+  const EASE = 40;      // distance below the surface over which the reading point moves from top to base
   const MAX_ZOOM = 3;
   const DIVE_ZOOM = 1.7;
 
@@ -64,11 +65,12 @@
     state.y = clamp(y, START.y - 2, groundAt(state.x) - REST);
   }
 
-  // Close to the seabed the reading eases into the seabed depth itself.
+  // Depth depends only on how far down the vessel is, never on how near the coast
+  // or seabed is. At the surface it is read at the top of the vessel; within the
+  // first EASE units down this moves to its base, so a resting vessel reads the seabed depth.
   function currentDepth() {
-    const gap = groundAt(state.x) - REST - state.y;
-    const near = clamp(1 - gap / 40, 0, 1);
-    return depthAt(state.y - TOP + near * (TOP + REST));
+    const t = clamp((state.y - START.y) / EASE, 0, 1);
+    return depthAt(state.y - TOP + t * (TOP + REST));
   }
 
   /* ---------- living things ---------- */
@@ -233,6 +235,7 @@
       state.zone = zone;
       text('r-zone', zone.name);
       text('r-zone2', zone.sci);
+      document.querySelectorAll('.feature').forEach((f) => f.classList.toggle('is-on', f.dataset.feature === zone.feature));
       chips();
     }
 
@@ -248,9 +251,6 @@
     const kg = atm * 1.03;
     text('r-pres', `${fmt(atm)} times the pressure at the surface`);
     twoLines(`On each fingertip: about ${fmt(kg)} kg, like ${D.compare.find((c) => kg <= c[0])[1]} pressing down.`);
-
-    const on = D.features.find((f) => state.x < f[1])[0];
-    document.querySelectorAll('.feature').forEach((f) => f.classList.toggle('is-on', f.dataset.feature === on));
 
     // deep creatures stay dim until the submersible comes near
     D.life.forEach((c) => {
