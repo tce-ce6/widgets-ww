@@ -33,6 +33,7 @@
   var showingAnswer = false;
   var interactionToken = 0;
   var rabbitOffset = { x: 0, y: 0 };
+  var rabbitScale = 1;
   var rabbitAnimation = null;
   var rabbitReady = false;
   var wordAudio = null;
@@ -118,6 +119,10 @@
     var showAnswerButton = byId("check-btn");
     var nextButton = byId("next-btn");
     setSvgText("check-btn", showingAnswer ? "જવાબ છુપાવો" : "જવાબ જુઓ");
+    // On the last word, Next restarts the game, so it reads Play Again.
+    var nextLabel = roundIndex === DATA.length - 1 ? "ફરીથી રમો" : "આગળ";
+    setSvgText("next-btn", nextLabel);
+    if (nextButton) nextButton.setAttribute("aria-label", nextLabel);
     setDisabled(showAnswerButton, solved && !showingAnswer);
     // Next stays off until every correct carrot is picked (or the answer is shown).
     setDisabled(nextButton, !solved);
@@ -264,37 +269,60 @@
     rabbitAnimation = window.lottie.loadAnimation({
       container: byId("rabbit-lottie-container"),
       renderer: "svg",
-      loop: false,
-      autoplay: false,
+      loop: true,
+      autoplay: true,
       path: "./assets/JSON/rabbit.json"
     });
     rabbitAnimation.addEventListener("DOMLoaded", function () {
       rabbitReady = true;
-      byId("rabbit").classList.add("is-hidden");
       byId("rabbit-lottie").classList.add("is-ready");
-      rabbitAnimation.goToAndStop(0, true);
+      rabbitAnimation.play();
     });
     rabbitAnimation.addEventListener("data_failed", function () {
       console.error("Could not load the WG320 rabbit animation.");
     });
   }
 
-  function setRabbitOffset(x, y) {
-    rabbitOffset = { x: x, y: y };
-    var transform = "translate(" + x + " " + y + ")";
-    byId("rabbit-lottie-position").setAttribute("transform", transform);
-    byId("rabbit").setAttribute("transform", transform);
+  // The drawn rabbit sits off-centre in its 378px box: its middle is 201 from
+  // the left and its feet 338 from the top. This is where its feet are at rest.
+  function rabbitFeet() {
+    var box = byId("rabbit-lottie");
+    return {
+      x: parseFloat(box.getAttribute("x")) + 201,
+      y: parseFloat(box.getAttribute("y")) + 338
+    };
   }
 
-  function animateRabbitTo(x, y, duration, token) {
+  // Moves the rabbit by (x, y) and scales it around its feet, so it shrinks
+  // "into the distance" without lifting off the ground.
+  function setRabbitOffset(x, y, scale) {
+    if (scale === undefined) scale = 1;
+    rabbitOffset = { x: x, y: y };
+    rabbitScale = scale;
+    var transform = "translate(" + x + " " + y + ")";
+    if (scale !== 1) {
+      var feet = rabbitFeet();
+      transform +=
+        " translate(" + feet.x + " " + feet.y + ")" +
+        " scale(" + scale + ")" +
+        " translate(" + -feet.x + " " + -feet.y + ")";
+    }
+    byId("rabbit-lottie-position").setAttribute("transform", transform);
+  }
+
+  // Back at the start, full size and visible (after it has gone home).
+  function resetRabbit() {
+    byId("rabbit-lottie-position").classList.remove("is-home");
+    setRabbitOffset(0, 0);
+  }
+
+  function animateRabbitTo(x, y, duration, token, scale, ease) {
     var startX = rabbitOffset.x;
     var startY = rabbitOffset.y;
+    var startScale = rabbitScale;
+    var endScale = scale === undefined ? 1 : scale;
+    var easing = ease || function (t) { return 1 - Math.pow(1 - t, 3); };
     var startedAt = null;
-
-    if (rabbitAnimation && rabbitReady) {
-      rabbitAnimation.setSpeed(2.5);
-      rabbitAnimation.playSegments([20, 42], true);
-    }
 
     return new Promise(function (resolve) {
       function step(now) {
@@ -304,16 +332,16 @@
         }
         if (startedAt === null) startedAt = now;
         var progress = Math.min((now - startedAt) / duration, 1);
-        var eased = 1 - Math.pow(1 - progress, 3);
+        var eased = easing(progress);
         setRabbitOffset(
           startX + (x - startX) * eased,
-          startY + (y - startY) * eased
+          startY + (y - startY) * eased,
+          startScale + (endScale - startScale) * eased
         );
 
         if (progress < 1) {
           window.requestAnimationFrame(step);
         } else {
-          if (rabbitAnimation && rabbitReady) rabbitAnimation.pause();
           resolve(true);
         }
       }
@@ -322,14 +350,31 @@
   }
 
   function moveRabbitToOption(index, token) {
-    var origin = byId("rabbit").getBBox();
+    var feet = rabbitFeet();
     var target = byId("op-btn-" + (index + 1)).querySelector("rect").getBBox();
-    // The drawn rabbit sits off-centre in its 378px box: its middle is 201 from
-    // the left and its feet 338 from the top. Stand it on the clicked carrot,
-    // feet at the top of the word tag so the word stays readable.
-    var targetX = target.x + target.width / 2 - (origin.x + 201);
-    var targetY = target.y + 4 - (origin.y + 338);
+    // Stand it on the clicked carrot, feet at the top of the word tag so the
+    // word stays readable.
+    var targetX = target.x + target.width / 2 - feet.x;
+    var targetY = target.y + 4 - feet.y;
     return animateRabbitTo(targetX, targetY, 500, token);
+  }
+
+  // Scale at the door: small enough to fit the doorway in the distance.
+  var RABBIT_DOOR_SCALE = 0.2;
+
+  // Once every word is done, the rabbit runs off to the house, shrinking as it
+  // nears the door, and vanishes inside.
+  async function runRabbitHome(token) {
+    var feet = rabbitFeet();
+    var door = byId("house-door").getBBox();
+    var targetX = door.x + door.width / 2 - feet.x;
+    var targetY = door.y + door.height - feet.y;
+    var easeInOut = function (t) { return 0.5 - Math.cos(Math.PI * t) / 2; };
+    if (!(await animateRabbitTo(targetX, targetY, 1800, token, RABBIT_DOOR_SCALE, easeInOut))) {
+      return false;
+    }
+    byId("rabbit-lottie-position").classList.add("is-home");
+    return true;
   }
 
   function wait(milliseconds) {
@@ -387,7 +432,12 @@
       byId("carrot-" + (index + 1)).classList.remove("is-wrong");
       byId("op-btn-" + (index + 1)).classList.remove("is-wrong");
     }
-    if (!(await animateRabbitTo(0, 0, 500, token))) return;
+    if (solved && roundIndex === DATA.length - 1) {
+      // Last word answered: every question is done, so the rabbit goes home.
+      if (!(await runRabbitHome(token))) return;
+    } else if (!(await animateRabbitTo(0, 0, 500, token))) {
+      return;
+    }
     busy = false;
     updateControls();
   }
@@ -408,8 +458,7 @@
       interactionToken++;
       busy = false;
       resetRoundVisuals();
-      setRabbitOffset(0, 0);
-      if (rabbitAnimation && rabbitReady) rabbitAnimation.goToAndStop(0, true);
+      resetRabbit();
       return;
     }
     if (busy || solved) return;
@@ -432,8 +481,7 @@
 
     interactionToken++;
     busy = false;
-    setRabbitOffset(0, 0);
-    if (rabbitAnimation && rabbitReady) rabbitAnimation.goToAndStop(0, true);
+    resetRabbit();
     var lastWord = DATA[roundIndex];
     roundIndex = (roundIndex + 1) % DATA.length;
     if (roundIndex === 0) {

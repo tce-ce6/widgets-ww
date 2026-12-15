@@ -151,10 +151,6 @@ body {
   visibility: visible;
 }
 
-#master-svg #rabbit.is-hidden {
-  visibility: hidden;
-}
-
 #master-svg #rabbit-lottie {
   overflow: visible;
   pointer-events: none;
@@ -177,6 +173,12 @@ body {
 
 #master-svg #rabbit-lottie-position {
   pointer-events: none;
+  transition: opacity 250ms ease;
+}
+
+/* Rabbit has run in through the house door. */
+#master-svg #rabbit-lottie-position.is-home {
+  opacity: 0;
 }
 
 /* Progress trail: one paw per word */
@@ -207,6 +209,12 @@ body {
   pointer-events: none;
 }
 
+/* Carrots left in the ground (the wrong ones) stay fully visible when the
+   round ends; they are only made unclickable. */
+#master-svg [id^="carrot-"].is-disabled {
+  opacity: 1;
+}
+
 @keyframes paw-current {
   50% {
     opacity: 0.45;
@@ -227,7 +235,7 @@ body {
 
 @keyframes carrot-collected {
   to {
-    opacity: 0.2;
+    opacity: 0;
     transform: translateY(-35px) scale(0.75);
   }
 }

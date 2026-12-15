@@ -216,7 +216,7 @@
     feedback(box);
     $('genre').textContent = `Level ${G.i + 1} · ${round.genre}`;
     $('poemItext').textContent = D.itext.poem;
-    $('poemNext').hidden = true;
+    $('poemNext').hidden = false;   // Next stays on screen for the whole poem
     $('poemConfetti').innerHTML = '';
     $('timer').hidden = !total;
 
@@ -305,7 +305,6 @@
         feedback(box, 'right', `<b>${D.feedback.poemRight}${bonus ? ` +${bonus} speed bonus!` : ''}</b>`);
         confetti($('poemConfetti'), 'correct');
       }
-      $('poemNext').hidden = false;
       $('poemNext').focus({ preventScroll: true });
     }
 
@@ -387,7 +386,7 @@
   on('session1', () => openGate(1));
   $$('[data-begin]').forEach((b) => b.addEventListener('click', () => begin(Number(b.dataset.begin))));
   on('spotNext', advance);
-  on('poemNext', advance);
+  on('poemNext', () => { stopTimer(); advance(); });
   on('homeBtn', () => { stopSound(); show('home'); });
   on('unlockBtn', () => { closeModals(); openGate(1 - G.session); });
   on('replayBtn', restart);
