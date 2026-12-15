@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="148" height="106" viewBox="402 689 148 106"><defs><clipPath id="c0"><rect x="0" y="0" width="148" height="105.52" rx="0"  fill="none"/>
+</clipPath></defs>
+<g transform="matrix(1 0 0 1 402 689)"><g>
+<rect x="0" y="0" width="86.24" height="88.74" rx="0" fill="#e39c4e" transform="matrix(1 0 0 1 57.98 16.79)"/>
+<rect x="0" y="0" width="54.01" height="88.74" rx="0" fill="#bd763d" transform="matrix(1 0 0 1 3.97 16.79)"/>
+<rect x="0" y="0" width="94.63" height="16.79" rx="0" fill="#f4ad5f" transform="matrix(1 0 0 1 53.37 -0)"/>
+<rect x="0" y="0" width="53.37" height="16.79" rx="0" fill="#ce874e" transform="matrix(1 0 0 1 0 -0)"/>
+<rect x="0" y="0" width="86.24" height="5.45" rx="0" fill="#d28b3d" transform="matrix(1 0 0 1 57.98 16.79)"/>
+<rect x="0" y="0" width="54.01" height="5.45" rx="0" fill="#ac652c" transform="matrix(1 0 0 1 3.97 16.79)"/>
+<g transform="matrix(1 0 0 1 0 2.03e-05)"><g>
+<g transform="matrix(1 0 0 1 0 -3.81e-20)"><g clip-path="url(#c0)">
+<path d="M 93.1 72.81 L 122.44 72.81 C 123.66 72.81 124.62 73.77 124.62 74.92 L 124.62 87.09 C 124.62 88.31 123.66 89.27 122.44 89.27 L 93.1 89.27 C 91.88 89.27 90.92 88.31 90.92 87.09 L 90.92 74.92 C 90.92 73.77 91.88 72.81 93.1 72.81" fill-rule="evenodd" fill="#fff0de" transform="matrix(1 0 0 1 11.65 9.33)"/>
+</g></g>
+</g></g>
+</g></g>
+</svg>
