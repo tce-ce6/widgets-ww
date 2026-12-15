@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&ZeroWidthSpace;Building Linear Equations&ZeroWidthSpace;</title>
+
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body id="linear-equations-widget">
+  <div class="container">
+    <div class="mainContainerOuter">
+      <div id="viewport">
+        <!-- Fixed 1920x1080 design stage, scaled to fit the window by script.js -->
+        <div id="stage">
+          <div class="wdgetTitle">
+            <h2>&ZeroWidthSpace;Building Linear Equations&ZeroWidthSpace;</h2>
+            <span id="versionId" class="versionText">b4_wg244_261215_01</span>
+          </div>
+
+          <div class="frame"></div>
+
+          <!-- left: the picture of the situation -->
+          <section class="panel panel--scene" id="scene" aria-label="Picture of the situation">
+            <p class="panel-tab" id="sceneTab"></p>
+            <p class="story" id="story"></p>
+            <div class="layer" id="pic"></div>
+            <div class="meter" id="meter" aria-live="polite">
+              <span class="meter-lbl" id="meterLbl"></span>
+              <strong class="meter-val" id="total"></strong>
+            </div>
+          </section>
+
+          <!-- right: the task for the current step -->
+          <section class="panel panel--task" id="task" aria-label="Task">
+            <p class="panel-tab" id="taskTab"></p>
+            <p class="lead" id="lead"></p>
+            <div id="rpBody"></div>
+          </section>
+
+          <!-- situations -->
+          <p class="select-lbl" id="selectLbl"></p>
+          <div class="tabs" id="tabs" role="tablist" aria-label="Choose a situation"></div>
+
+          <!-- the four steps -->
+          <nav class="stepper" id="stepper" aria-label="Steps"></nav>
+
+          <button class="help-btn" id="helpBtn" type="button" aria-label="How to play">
+            <img src="assets/svg/help-icon.svg" alt=""><span>Help</span>
+          </button>
+          <div class="nav" id="nav">
+            <button class="nav-btn nav-btn--back" id="backBtn" type="button"></button>
+            <button class="nav-btn nav-btn--next" id="nextBtn" type="button"></button>
+          </div>
+
+          <div class="fx" id="fx"></div>
+
+          <!-- ============ HOW TO PLAY ============ -->
+          <div class="tour" id="tour" hidden>
+            <div class="tour-spot" id="tourSpot"></div>
+            <div class="tour-card" id="tourCard" role="dialog" aria-modal="true" aria-label="How to play">
+              <button class="tour-close" id="tourSkip" type="button" aria-label="Close how to play">&times;</button>
+              <p class="tour-step" id="tourStep"></p>
+              <p class="tour-text" id="tourText"></p>
+              <div class="tour-row">
+                <button class="tour-btn tour-btn--back" id="tourPrev" type="button">Back</button>
+                <button class="tour-btn" id="tourNext" type="button">Next</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/lottie.min.js"></script>
+  <script src="./js/confetti-data.js"></script>
+  <script src="./js/content-data.js"></script>
+  <script src="./js/script.js"></script>
+</body>
+
+</html>
