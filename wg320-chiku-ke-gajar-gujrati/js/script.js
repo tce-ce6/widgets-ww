@@ -119,7 +119,8 @@
     var nextButton = byId("next-btn");
     setSvgText("check-btn", showingAnswer ? "જવાબ છુપાવો" : "જવાબ જુઓ");
     setDisabled(showAnswerButton, solved && !showingAnswer);
-    setDisabled(nextButton, false);
+    // Next stays off until every correct carrot is picked (or the answer is shown).
+    setDisabled(nextButton, !solved);
     if (showAnswerButton) {
       showAnswerButton.classList.toggle("is-selected", showingAnswer);
       showAnswerButton.setAttribute("aria-label", showingAnswer ? "જવાબ છુપાવો" : "જવાબ જુઓ");
@@ -422,6 +423,7 @@
 
   function loadNextRound() {
     var nextButton = byId("next-btn");
+    if (!solved) return;
     nextButton.classList.add("is-selected");
     window.clearTimeout(nextLiftTimer);
     nextLiftTimer = window.setTimeout(function () {
