@@ -308,6 +308,10 @@
       "updatedAt": "2026-11-16T16:15:39+05:30",
       "author": "tce-nitinc"
     },
+    "wg244-building-linear-equations": {
+      "updatedAt": "2026-12-15T11:32:07+05:30",
+      "author": "tce-ashishg"
+    },
     "wg245-alliteration-adventure": {
       "updatedAt": "2026-12-07T19:10:10+05:30",
       "author": "tce-ashishg"
@@ -389,7 +393,7 @@
       "author": "tce-ashishg"
     },
     "wg320-chiku-ke-gajar-gujrati": {
-      "updatedAt": "2026-12-14T11:38:16+05:30",
+      "updatedAt": "2026-12-15T11:32:07+05:30",
       "author": "tce-ashishg"
     },
     "wg999-awg-test-maths-g1": {
@@ -398,6 +402,15 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-15T11:32:07+05:30",
+      "author": "tce-ashishg",
+      "message": "wg320 issue resolved",
+      "widgets": [
+        244,
+        320
+      ]
+    },
     {
       "date": "2026-12-14T18:40:37+05:30",
       "author": "tce-ashishg",
@@ -661,16 +674,6 @@
       "message": "Improve amino acid exploration and comparison",
       "widgets": [
         185
-      ]
-    },
-    {
-      "date": "2026-11-26T18:33:58+05:30",
-      "author": "tce-ashishg",
-      "message": "wg220 lotties updated",
-      "widgets": [
-        220,
-        287,
-        307
       ]
     }
   ]
