@@ -62,7 +62,7 @@ window.STUDIO_DATA = {
       distractors: ['splashed', 'buzzed', 'creaked', 'hissed'] },
     { genre: 'Ballad',
       lines: ['The rider spurred through wind and rain,', 'his horse’s hooves {} on stone;', 'above his head the thunder {},', 'an owl {} as he rode alone.'],
-      answers: ['clattered', 'crashed', 'hooted'],
+      answers: ['clattered', 'rumbling', 'hooted'],
       distractors: ['rustled', 'chirped', 'splashed', 'jingled'] },
     { genre: 'Lyric',
       lines: ['Beside the brook where willows lean,', 'the water {} over mossy stone;', 'a blackbird {} on a slender bough,', 'and the reeds {} as the breeze is blown.'],
@@ -78,7 +78,7 @@ window.STUDIO_DATA = {
   sounds: {
     buzzing: 'buzz', croak: 'croak', squeal: 'squeal',
     drip: 'drip', sizzled: 'sizzled', whistle: 'kettle',
-    clattered: 'clattered', crashed: 'crash', hooted: 'hooted',
+    clattered: 'clattered', rumbling: 'rumbling', hooted: 'hooted',
     gurgles: 'gurgle', warbles: 'warble', whisper: 'whisper-wind',
     sighed: 'sighed-wind', creaked: 'creak', cooed: 'cooed'
   }
