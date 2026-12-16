@@ -332,6 +332,10 @@
       "updatedAt": "2026-11-23T12:15:41+05:30",
       "author": "tce-ashishg"
     },
+    "wg251-right-to-equality": {
+      "updatedAt": "2026-12-15T19:03:29+05:30",
+      "author": "tce-ashishg"
+    },
     "wg252-help-the-plant-survive": {
       "updatedAt": "2026-11-18T18:20:46+05:30",
       "author": "tce-nitinc"
@@ -348,12 +352,16 @@
       "updatedAt": "2026-11-30T17:53:14+05:30",
       "author": "tce-ashishg"
     },
+    "wg262-linear-inequalities-in-real-life": {
+      "updatedAt": "2026-12-15T19:03:29+05:30",
+      "author": "tce-ashishg"
+    },
     "wg272-near-or-far": {
       "updatedAt": "2026-12-08T17:34:47+05:30",
       "author": "tce-ashishg"
     },
     "wg275-chiku-ke-gajar": {
-      "updatedAt": "2026-12-15T15:48:24+05:30",
+      "updatedAt": "2026-12-16T11:03:05+05:30",
       "author": "tce-ashishg"
     },
     "wg281-identifying-expenses-needs-or-wants": {
@@ -393,7 +401,7 @@
       "author": "tce-ashishg"
     },
     "wg320-chiku-ke-gajar-gujrati": {
-      "updatedAt": "2026-12-15T15:48:24+05:30",
+      "updatedAt": "2026-12-16T11:03:05+05:30",
       "author": "tce-ashishg"
     },
     "wg999-awg-test-maths-g1": {
@@ -402,6 +410,24 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-16T11:03:05+05:30",
+      "author": "tce-ashishg",
+      "message": "wg320 & wg275 issue resolved",
+      "widgets": [
+        275,
+        320
+      ]
+    },
+    {
+      "date": "2026-12-15T19:03:29+05:30",
+      "author": "tce-ashishg",
+      "message": "wg251 started",
+      "widgets": [
+        251,
+        262
+      ]
+    },
     {
       "date": "2026-12-15T15:48:24+05:30",
       "author": "tce-ashishg",
@@ -657,28 +683,6 @@
         9,
         31,
         192
-      ]
-    },
-    {
-      "date": "2026-11-27T14:52:03+05:30",
-      "author": "tce-ashishg",
-      "message": "wg234 started",
-      "widgets": [
-        221,
-        225,
-        234,
-        257,
-        307
-      ]
-    },
-    {
-      "date": "2026-11-27T12:01:49+05:30",
-      "author": "tce-ashishg",
-      "message": "wg257 completed",
-      "widgets": [
-        220,
-        221,
-        257
       ]
     }
   ]
