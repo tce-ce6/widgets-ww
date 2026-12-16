@@ -101,11 +101,11 @@
     element.setAttribute("aria-disabled", String(disabled));
   }
 
-  // One paw per word: filled only when that word has been solved, so a skipped
-  // word keeps its empty paw. The current, unsolved word's paw pulses.
+  // One pair of paws per word: brown only when that word has been solved, so a skipped
+  // word keeps its green pair. The current, unsolved word's pair pulses.
   function updateProgress() {
     for (var i = 0; i < DATA.length; i++) {
-      var paw = byId("paw-" + (i + 1));
+      var paw = byId("step-" + (i + 1));
       if (!paw) continue;
       paw.classList.toggle("progress-done", solvedRounds.has(i));
       paw.classList.toggle(
@@ -316,7 +316,8 @@
     setRabbitOffset(0, 0);
   }
 
-  function animateRabbitTo(x, y, duration, token, scale, ease) {
+  // `hop` is how high the rabbit jumps on the way.
+  function animateRabbitTo(x, y, duration, token, scale, ease, hop) {
     var startX = rabbitOffset.x;
     var startY = rabbitOffset.y;
     var startScale = rabbitScale;
@@ -335,7 +336,7 @@
         var eased = easing(progress);
         setRabbitOffset(
           startX + (x - startX) * eased,
-          startY + (y - startY) * eased,
+          startY + (y - startY) * eased - (hop || 0) * Math.sin(Math.PI * progress),
           startScale + (endScale - startScale) * eased
         );
 
@@ -359,19 +360,39 @@
     return animateRabbitTo(targetX, targetY, 500, token);
   }
 
-  // Scale at the door: small enough to fit the doorway in the distance.
+  // Rabbit size on the first pair of paws and at the door: it shrinks evenly
+  // along the trail, as if it were walking into the distance.
+  var RABBIT_TRAIL_SCALE = 0.34;
   var RABBIT_DOOR_SCALE = 0.2;
+  var HOP_TIME = 260;
 
-  // Once every word is done, the rabbit runs off to the house, shrinking as it
-  // nears the door, and vanishes inside.
+  // Once every word is done, the rabbit goes back to its place, hops along the
+  // trail one pair of paws at a time, and vanishes through the house door.
   async function runRabbitHome(token) {
     var feet = rabbitFeet();
+    var stops = DATA.map(function (_, i) {
+      var pair = byId("step-" + (i + 1)).getBBox();
+      return { x: pair.x + pair.width / 2, y: pair.y + pair.height / 2 };
+    });
     var door = byId("house-door").getBBox();
-    var targetX = door.x + door.width / 2 - feet.x;
-    var targetY = door.y + door.height - feet.y;
-    var easeInOut = function (t) { return 0.5 - Math.cos(Math.PI * t) / 2; };
-    if (!(await animateRabbitTo(targetX, targetY, 1800, token, RABBIT_DOOR_SCALE, easeInOut))) {
-      return false;
+    stops.push({ x: door.x + door.width / 2, y: door.y + door.height });
+
+    if (!(await animateRabbitTo(0, 0, 500, token))) return false;
+
+    var linear = function (t) { return t; };
+    var last = stops.length - 1;
+    for (var i = 0; i <= last; i++) {
+      var scale = RABBIT_TRAIL_SCALE + ((RABBIT_DOOR_SCALE - RABBIT_TRAIL_SCALE) * i) / last;
+      var arrived = await animateRabbitTo(
+        stops[i].x - feet.x,
+        stops[i].y - feet.y,
+        i === 0 ? 800 : HOP_TIME,
+        token,
+        scale,
+        linear,
+        i === 0 ? 60 : 70 * scale
+      );
+      if (!arrived) return false;
     }
     byId("rabbit-lottie-position").classList.add("is-home");
     return true;
