@@ -364,6 +364,10 @@
       "updatedAt": "2026-12-16T11:03:05+05:30",
       "author": "tce-ashishg"
     },
+    "wg280-stories-in-stone": {
+      "updatedAt": "2026-12-07T22:58:03+05:30",
+      "author": "ShyamsundarHait"
+    },
     "wg281-identifying-expenses-needs-or-wants": {
       "updatedAt": "2026-12-14T18:40:37+05:30",
       "author": "tce-ashishg"
@@ -377,7 +381,7 @@
       "author": "tce-ashishg"
     },
     "wg284-what-do-you-see": {
-      "updatedAt": "2026-12-04T19:10:09+05:30",
+      "updatedAt": "2026-12-16T13:16:09+05:30",
       "author": "ShyamsundarHait"
     },
     "wg285-sound-effect-studio": {
@@ -410,6 +414,14 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-16T13:16:09+05:30",
+      "author": "ShyamsundarHait",
+      "message": "Polish widget styling and speed sentence advance",
+      "widgets": [
+        284
+      ]
+    },
     {
       "date": "2026-12-16T11:03:05+05:30",
       "author": "tce-ashishg",
@@ -530,6 +542,14 @@
         192,
         272,
         289
+      ]
+    },
+    {
+      "date": "2026-12-07T22:58:03+05:30",
+      "author": "ShyamsundarHait",
+      "message": "wg280",
+      "widgets": [
+        280
       ]
     },
     {
@@ -665,24 +685,6 @@
       "widgets": [
         220,
         230
-      ]
-    },
-    {
-      "date": "2026-11-27T19:06:59+05:30",
-      "author": "tce-ashishg",
-      "message": "wg222 started",
-      "widgets": [
-        222
-      ]
-    },
-    {
-      "date": "2026-11-27T16:28:28+05:30",
-      "author": "tce-ashishg",
-      "message": "wg234 completed",
-      "widgets": [
-        9,
-        31,
-        192
       ]
     }
   ]
