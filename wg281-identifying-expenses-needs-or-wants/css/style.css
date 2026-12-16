@@ -1,0 +1,933 @@
+/* ==========================================================================
+   wg281 Identifying Expenses- Needs or Wants
+
+   Everything sits on one 1920x1080 stage (#stage). script.js scales the whole
+   stage to fit the window (--s), so every px below is a design px taken from
+   reference/en_eco_9_wg281.xd.
+   ========================================================================== */
+
+:root {
+  --s: 1;
+  --bg: #54743e;
+  --title: #e20069;
+  --start: #1d9dff;
+  --tasks: #e730e1;
+  --reveal: #cf5fff;
+  --check: #1ccea5;
+  --next: #cbbb2e;
+  --help: #fdcd02;
+  --insights: #f7901e;
+  --question: #4bedff;
+  --freed: #8bdf71;
+  --card: #fdffe2;
+  --card-cut: #bbfff4;
+  --card-name: #f07c2c;
+  --modal-edge: #e2a500;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Page shell                                                              */
+/* ---------------------------------------------------------------------- */
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Insights open: the window around the stage dims with the 60% backdrop */
+.container.has-modal {
+  background: #222e19;
+}
+
+.mainContainerOuter {
+  position: relative;
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+
+#stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform: scale(var(--s));
+  transform-origin: 0 0;
+  overflow: hidden;
+  background: var(--bg);
+  font-family: "Roboto", sans-serif;
+  font-size: 28px;
+  line-height: 34px;
+  color: #000;
+}
+
+:where(#stage) :where(h2, h3, h4, p, ol, ul, dl, dd) {
+  margin: 0;
+  padding: 0;
+}
+
+#stage h3:focus {
+  outline: none;
+}
+
+#stage img {
+  display: block;
+  -webkit-user-drag: none;
+}
+
+button {
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+#stage button:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 3px;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.screen.is-active {
+  display: block;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Title                                                                   */
+/* ---------------------------------------------------------------------- */
+
+/* Fixed to the window top and scaled like the stage */
+#expenses-widget .wdgetTitle {
+  position: fixed;
+  left: 50%;
+  top: 0;
+  width: calc(100vw / var(--s));
+  transform: translateX(-50%) scale(var(--s));
+  transform-origin: 50% 0;
+  font-family: "Roboto", sans-serif;
+  z-index: 30;
+  pointer-events: none;
+}
+
+#expenses-widget .wdgetTitle h2 {
+  width: 839px;
+  height: 90px;
+  margin: 0 auto;
+  font-size: 45px;
+  font-weight: 500;
+  line-height: 86px;
+  text-align: center;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--title);
+  border-radius: 0 0 25px 25px;
+  box-shadow: 0 3px 3px rgb(0 0 0 / 30%);
+}
+
+#expenses-widget .versionText {
+  position: absolute;
+  right: 20px;
+  top: 1px;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgb(255 255 255 / 25%);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Shared pieces                                                           */
+/* ---------------------------------------------------------------------- */
+
+.panel {
+  position: absolute;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 20px;
+}
+
+.panel h3,
+.panel h4 {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.pill-btn {
+  position: absolute;
+  height: 93px;
+  border-radius: 47px;
+  font-size: 35px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #fff;
+  transition: transform .1s ease, filter .15s ease;
+}
+
+.pill-btn:hover:enabled,
+.foot-btn:hover {
+  filter: brightness(1.07);
+}
+
+.pill-btn:active:enabled,
+.foot-btn:active {
+  transform: translateY(2px);
+}
+
+.pill-btn:disabled {
+  opacity: .5;
+}
+
+/* The white frame overlaps the art, as in the XD */
+.family {
+  position: absolute;
+  overflow: hidden;
+  border: 5px solid #fff;
+  border-radius: 42px;
+}
+
+.family img {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: calc(100% + 10px);
+  height: calc(100% + 10px);
+  object-fit: cover;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Intro                                                                   */
+/* ---------------------------------------------------------------------- */
+
+.family--intro {
+  left: 110px;
+  top: 130px;
+  width: 1060px;
+  height: 861px;
+}
+
+.income {
+  position: absolute;
+  left: 133px;
+  top: 153px;
+  width: 371px;
+  height: 75px;
+  line-height: 73px;
+  padding-left: 25px;
+  background: #fcffaf;
+  border: 1px solid #707070;
+  border-radius: 20px;
+}
+
+.intro-block {
+  left: 1223px;
+  width: 602px;
+  padding: 28px 20px 0 33px;
+}
+
+.intro-block p {
+  margin-top: 16px;
+}
+
+.b1 { top: 130px; height: 213px; }
+.b2 { top: 363px; height: 151px; }
+.b3 { top: 533px; height: 181px; }
+
+.start-btn {
+  left: 1420px;
+  top: 742px;
+  width: 209px;
+  background: var(--start);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Worked example                                                          */
+/* ---------------------------------------------------------------------- */
+
+.example-panel {
+  left: 155px;
+  top: 167px;
+  width: 1611px;
+  height: 765px;
+}
+
+.example-panel h3 {
+  position: absolute;
+  left: 53px;
+  top: 34px;
+  font-size: 32px;
+  line-height: 38px;
+}
+
+.situation {
+  position: absolute;
+  left: 50px;
+  top: 90px;
+  width: 626px;
+  height: 513px;
+  padding: 17px 37px 0;
+  background: #f2ffe1;
+  border-radius: 33px;
+}
+
+.situation img {
+  width: 120px;
+  height: 112px;
+  margin: 0 auto;
+}
+
+.situation h4 {
+  margin-top: 13px;
+  text-align: center;
+}
+
+.situation p {
+  margin-top: 30px;
+}
+
+.method {
+  position: absolute;
+  left: 708px;
+  top: 90px;
+  width: 872px;
+}
+
+.method ol {
+  margin-top: 22px;
+  padding-left: 29px;
+}
+
+.tasks-btn {
+  left: 1416px;
+  top: 796px;
+  width: 289px;
+  background: var(--tasks);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Tasks                                                                   */
+/* ---------------------------------------------------------------------- */
+
+.progress {
+  position: absolute;
+  right: 67px;
+  top: 24px;
+  display: flex;
+  gap: 9px;
+}
+
+.progress i {
+  width: 21px;
+  height: 21px;
+  background: #000;
+}
+
+.progress i.solved { background: var(--freed); }
+.progress i.revealed { background: #a6a6a6; }
+.progress i.now { box-shadow: 0 0 0 3px #fff; }
+
+.instructions {
+  position: absolute;
+  left: 674px;
+  top: 109px;
+  padding-left: 24px;
+  font-size: 22px;
+  font-style: italic;
+  line-height: 27px;
+  color: #fff;
+}
+
+.question {
+  position: absolute;
+  left: 69px;
+  top: 203px;
+  width: 1784px;
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 38px;
+  color: var(--question);
+}
+
+.cards {
+  position: absolute;
+  left: 69px;
+  top: 257px;
+  width: 1784px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 31px;
+  padding: 0 calc((1784px - var(--cols) * 363px + 31px) / 2);
+}
+
+.card {
+  position: relative;
+  width: 332px;
+  height: 250px;
+  background: var(--card);
+  border: 3px solid #000;
+  border-radius: 20px;
+  transition: background-color .15s ease, transform .1s ease;
+}
+
+.card:active:enabled {
+  transform: scale(.98);
+}
+
+.card.is-cut {
+  background: var(--card-cut);
+}
+
+.card-art {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  width: 190px;
+  height: 120px;
+  transform: translateX(-50%);
+}
+
+.card-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.card-text {
+  position: absolute;
+  inset: 127px 10px auto;
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 26px;
+  line-height: 32px;
+}
+
+.card-name {
+  font-weight: 600;
+  text-wrap: balance;
+  color: var(--card-name);
+}
+
+.freed {
+  position: absolute;
+  left: 262px;
+  top: 790px;
+  width: 1500px;
+  height: 30px;
+  font-size: 24px;
+  line-height: 30px;
+  color: var(--freed);
+}
+
+.freed b {
+  position: absolute;
+  left: 1288px;
+  font-weight: 700;
+}
+
+/* As in the XD: the black part is the money freed so far */
+.meter {
+  position: absolute;
+  left: 149px;
+  top: 5px;
+  width: 1121px;
+  height: 20px;
+  border: 1px solid #707070;
+  background: var(--freed);
+}
+
+.meter i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #000;
+  transition: width .3s ease;
+}
+
+.feedback-slot {
+  position: absolute;
+  left: 40px;
+  top: 838px;
+  width: 1840px;
+  height: 140px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.feedback {
+  max-width: 1500px;
+  min-height: 68px;
+  padding: 16px 24px;
+  font-size: 26px;
+  line-height: 34px;
+  text-align: center;
+  text-wrap: balance;
+  border: 1px solid #707070;
+  border-radius: 23px;
+}
+
+.feedback.ok { background: #bcfdc3; }
+.feedback.info,
+.feedback.bad { background: #ffd8d8; }
+.feedback.info { max-width: 1042px; }
+.feedback.warn { background: #ffe9a8; }
+
+.feedback.bad {
+  max-width: none;
+  text-align: left;
+  line-height: 32px;
+}
+
+.feedback ul {
+  list-style: none;
+}
+
+/* Three or more needs cut: two columns so every consequence stays on screen */
+.feedback.many {
+  padding: 10px 22px;
+  font-size: 20px;
+  line-height: 27px;
+}
+
+.feedback.many ul {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 34px;
+}
+
+.action-btn {
+  top: 989px;
+  height: 66px;
+  border-radius: 33px;
+}
+
+.reveal-btn { left: 645px; width: 300px; background: var(--reveal); }
+.check-btn { left: 975px; width: 300px; background: var(--check); }
+.next-btn { left: 1412px; width: 148px; background: var(--next); }
+
+/* ---------------------------------------------------------------------- */
+/* Closing                                                                 */
+/* ---------------------------------------------------------------------- */
+
+.closing-title {
+  position: absolute;
+  inset: 118px 0 auto;
+  font-size: 35px;
+  font-weight: 700;
+  line-height: 42px;
+  text-align: center;
+  color: #fff;
+}
+
+.family--closing {
+  left: 36px;
+  top: 178px;
+  width: 718px;
+  height: 583px;
+}
+
+.points {
+  left: 777px;
+  top: 178px;
+  width: 1111px;
+  height: 573px;
+  padding: 26px 20px 0 33px;
+  background: #f8f9e1;
+}
+
+.points ul {
+  margin-top: 9px;
+  list-style: none;
+}
+
+.points li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.points li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+}
+
+.reflect {
+  left: 237px;
+  top: 775px;
+  width: 1447px;
+  height: 152px;
+  padding-top: 24px;
+  text-align: center;
+}
+
+.reflect-line {
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.again-btn {
+  left: 830px;
+  top: 958px;
+  width: 261px;
+  background: var(--start);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Help and Insights buttons                                               */
+/* ---------------------------------------------------------------------- */
+
+.foot-btn {
+  position: absolute;
+  top: 994px;
+  height: 58px;
+  display: none;
+  align-items: center;
+  border-radius: 35px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.container[data-screen="task"] .foot-btn,
+.container[data-screen="closing"] .foot-btn {
+  display: flex;
+}
+
+.help-btn {
+  left: 39px;
+  width: 156px;
+  gap: 9px;
+  padding-left: 10px;
+  font-size: 35px;
+  background: var(--help);
+}
+
+.help-btn img {
+  height: 42px;
+}
+
+.insights-btn {
+  left: 209px;
+  width: 208px;
+  gap: 4px;
+  padding-left: 21px;
+  font-size: 28px;
+  color: #fff;
+  background: var(--insights);
+}
+
+.insights-btn img {
+  height: 47px;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Insights modal                                                          */
+/* ---------------------------------------------------------------------- */
+
+.modal-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: rgb(0 0 0 / 60%);
+}
+
+.modal {
+  position: absolute;
+  left: 242px;
+  top: 464px;
+  width: 1265px;
+  height: 557px;
+  z-index: 21;
+  padding: 66px 20px 0 45px;
+  font-size: 34px;
+  line-height: 41px;
+  background: #fff;
+  border: 6px solid var(--modal-edge);
+  border-radius: 16px;
+}
+
+.modal dt {
+  color: var(--insights);
+}
+
+.close-btn {
+  position: absolute;
+  left: 1203px;
+  top: -42px;
+  background: none;
+  border-radius: 50%;
+}
+
+.close-btn img {
+  width: 98px;
+  height: 98px;
+}
+
+/* The button stays lit above the backdrop while its panel is open */
+.has-modal .insights-btn {
+  z-index: 22;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Help tour (same pattern as wg241)                                       */
+/* ---------------------------------------------------------------------- */
+
+.tour {
+  --u: min(calc(100vw / 1920), calc(100vh / 1080));
+  --tour-main: #54743e;
+  --tour-accent: #e20069;
+  --tour-ring: #fff717;
+  --tour-go: #f7901e;
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  font-family: "Roboto", sans-serif;
+}
+
+.tour.is-open {
+  display: block;
+  animation: tour-fade .3s ease both;
+}
+
+@keyframes tour-fade {
+  from { opacity: 0; }
+}
+
+.tour-spot {
+  position: fixed;
+  border-radius: 14px;
+  pointer-events: none;
+  box-shadow: 0 0 0 200vmax rgb(8 16 28 / 78%);
+  outline: 3px solid var(--tour-ring);
+  outline-offset: 3px;
+  transition: left .45s cubic-bezier(.4, 0, .2, 1), top .45s cubic-bezier(.4, 0, .2, 1),
+              width .45s cubic-bezier(.4, 0, .2, 1), height .45s cubic-bezier(.4, 0, .2, 1);
+}
+
+.tour-spot[hidden] {
+  display: none;
+}
+
+.tour.no-anim .tour-spot,
+.tour.no-anim .tour-card {
+  transition: none;
+}
+
+.tour-demo {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tour-card {
+  position: fixed;
+  z-index: 3;
+  width: min(max(320px, calc(640 * var(--u))), calc(100vw - 24px));
+  background: #fff;
+  color: #000;
+  border: 4px solid var(--tour-main);
+  border-radius: 18px;
+  padding: max(14px, calc(26 * var(--u))) max(18px, calc(32 * var(--u))) max(12px, calc(22 * var(--u)));
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .5);
+  transition: left .45s cubic-bezier(.4, 0, .2, 1), top .45s cubic-bezier(.4, 0, .2, 1);
+}
+
+.tour-count {
+  font-size: max(12px, calc(22 * var(--u)));
+  font-weight: 700;
+  color: var(--tour-accent);
+}
+
+.tour-card h2 {
+  margin: 4px 0 6px;
+  font-size: max(20px, calc(40 * var(--u)));
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--tour-main);
+}
+
+.tour-card p {
+  margin: 0;
+  font-size: max(15px, calc(30 * var(--u)));
+  line-height: 1.5;
+  color: #000;
+}
+
+.tour-card p b {
+  color: var(--tour-accent);
+}
+
+.tour-card.enter .tour-count,
+.tour-card.enter h2,
+.tour-card.enter p {
+  animation: tour-rise .45s ease both;
+}
+
+.tour-card.enter h2 { animation-delay: .07s; }
+.tour-card.enter p { animation-delay: .15s; }
+
+@keyframes tour-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.tour-skip {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: max(36px, calc(56 * var(--u)));
+  height: max(36px, calc(56 * var(--u)));
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #4caf50;
+  color: #fff;
+  border: 3px solid #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .4);
+  cursor: pointer;
+  font-size: max(24px, calc(38 * var(--u)));
+  line-height: 1;
+}
+
+.tour-skip span {
+  display: block;
+  margin-top: -2px;
+}
+
+.tour-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: max(14px, calc(24 * var(--u)));
+  gap: 10px;
+}
+
+.tour-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.tour-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c9d6c0;
+  transition: background .2s, width .2s;
+}
+
+.tour-dots i.on {
+  background: var(--tour-main);
+  width: 20px;
+  border-radius: 4px;
+}
+
+.tour-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.tour-btn {
+  font-family: inherit;
+  font-size: max(14px, calc(28 * var(--u)));
+  font-weight: 700;
+  padding: max(6px, calc(10 * var(--u))) max(14px, calc(26 * var(--u)));
+  border-radius: 999px;
+  cursor: pointer;
+  background: var(--tour-go);
+  color: #fff;
+  border: 2px solid var(--tour-go);
+}
+
+.tour-btn--ghost {
+  background: transparent;
+  color: var(--tour-main);
+  border-color: var(--tour-main);
+}
+
+.tour-btn[hidden] {
+  display: none;
+}
+
+.tour :focus-visible {
+  outline: 3px solid var(--tour-go);
+  outline-offset: 2px;
+}
+
+.tour-hand {
+  position: fixed;
+  z-index: 5;
+  width: 0;
+  height: 0;
+}
+
+.tour-hand svg {
+  position: absolute;
+  left: -8px;
+  top: -4px;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .45));
+  transition: transform .15s;
+}
+
+.tour-hand.is-press svg {
+  transform: scale(.85);
+}
+
+.tour-ripple {
+  position: fixed;
+  z-index: 4;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  border: 3px solid var(--tour-ring);
+  animation: tour-ripple .7s ease-out forwards;
+}
+
+@keyframes tour-ripple {
+  to { transform: scale(4); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

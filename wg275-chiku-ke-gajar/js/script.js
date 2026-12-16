@@ -1,0 +1,561 @@
+(function () {
+  "use strict";
+
+  var DATA = [
+    { id: "har", word: "हार", correct: ["माला", "हारना"], wrong: ["जीत", "कंगन"] },
+    { id: "par", word: "पर", correct: ["पंख", "ऊपर", "लेकिन"], wrong: ["नीचे", "चोंच"] },
+    { id: "sona", word: "सोना", correct: ["स्वर्ण", "नींद"], wrong: ["चाँदी", "जागना"] },
+    { id: "ambar", word: "अंबर", correct: ["आकाश", "कपड़ा"], wrong: ["धरती", "बादल"] },
+    { id: "choti", word: "चोटी", correct: ["चुटिया", "शिखर"], wrong: ["कंघी", "घाटी"] },
+    { id: "uttar", word: "उत्तर", correct: ["जवाब", "दिशा"], wrong: ["प्रश्न", "रास्ता"] },
+    { id: "goli", word: "गोली", correct: ["दवा", "कंचा"], wrong: ["गेंद", "सुई"] },
+    { id: "baal", word: "बाल", correct: ["केश", "बच्चा"], wrong: ["कंघी", "बूढ़ा"] },
+    { id: "patra", word: "पत्र", correct: ["चिट्ठी", "पत्ता", "अख़बार"], wrong: ["डाकिया", "फूल"] },
+    { id: "aam", word: "आम", correct: ["फल", "साधारण"], wrong: ["ख़ास", "पेड़"] },
+    { id: "laal", word: "लाल", correct: ["रंग", "बेटा"], wrong: ["बेटी", "खिलौना"] },
+    { id: "mat", word: "मत", correct: ["राय", "नहीं"], wrong: ["हाँ", "सवाल"] },
+    { id: "taal", word: "ताल", correct: ["तालाब", "लय"], wrong: ["नदी", "ढोल"] },
+    { id: "teer", word: "तीर", correct: ["बाण", "किनारा"], wrong: ["धनुष", "नाव"] },
+    { id: "ank", word: "अंक", correct: ["संख्या", "गोद"], wrong: ["अक्षर", "कंधा"] },
+    { id: "varn", word: "वर्ण", correct: ["अक्षर", "रंग"], wrong: ["शब्द", "वाक्य"] },
+    { id: "dal", word: "दल", correct: ["समूह", "पत्ता", "सेना"], wrong: ["अकेला", "फूल"] },
+    { id: "arth", word: "अर्थ", correct: ["मतलब", "धन"], wrong: ["शब्द", "खर्च"] },
+    { id: "daal", word: "डाल", correct: ["शाखा", "डालना"], wrong: ["जड़", "निकालना"] },
+    { id: "chaal", word: "चाल", correct: ["गति", "चालाकी"], wrong: ["दौड़", "सच्चाई"] }
+  ];
+
+  var roundIndex = 0;
+  var roundOptions = [];
+  var correctSelections = new Set();
+  var solvedRounds = new Set();
+  var solved = false;
+  var busy = false;
+  var showingAnswer = false;
+  var interactionToken = 0;
+  var rabbitOffset = { x: 0, y: 0 };
+  var rabbitScale = 1;
+  var rabbitAnimation = null;
+  var rabbitReady = false;
+  var wordAudio = null;
+  var feedbackAudio = null;
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function setSvgText(id, value) {
+    var group = byId(id);
+    if (!group) return;
+    var span = group.querySelector("text tspan");
+    if (!span) return;
+    span.textContent = value;
+    fitText(id);
+  }
+
+  // Widest each label may get inside its shape, in SVG units.
+  var MAX_TEXT_WIDTH = {
+    question: 205,
+    "check-btn": 180,
+    "next-btn": 250,
+    "i-text": 1800,
+    header: 300
+  };
+
+  function fitText(id) {
+    var text = byId(id).querySelector("text");
+    text.style.fontSize = "";
+    var width = text.getComputedTextLength();
+    var max = MAX_TEXT_WIDTH[id] || 170;
+    if (width > max) {
+      var size = parseFloat(window.getComputedStyle(text).fontSize);
+      text.style.fontSize = (size * max) / width + "px";
+    }
+  }
+
+  function fitAllText() {
+    Object.keys(MAX_TEXT_WIDTH).forEach(fitText);
+    for (var i = 1; i <= roundOptions.length; i++) fitText("op-btn-" + i);
+  }
+
+  function shuffle(items) {
+    var copy = items.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var value = copy[i];
+      copy[i] = copy[j];
+      copy[j] = value;
+    }
+    return copy;
+  }
+
+  // New random word order. Every word comes once before any word repeats, and a
+  // new cycle never starts with the word that ended the previous one.
+  function shuffleWords(lastWord) {
+    DATA = shuffle(DATA);
+    if (DATA[0] === lastWord) DATA.push(DATA.shift());
+  }
+
+  function setDisabled(element, disabled) {
+    if (!element) return;
+    element.classList.toggle("is-disabled", disabled);
+    element.setAttribute("aria-disabled", String(disabled));
+  }
+
+  // One pair of paws per word: brown only when that word has been solved, so a skipped
+  // word keeps its green pair. The current, unsolved word's pair pulses.
+  function updateProgress() {
+    for (var i = 0; i < DATA.length; i++) {
+      var paw = byId("step-" + (i + 1));
+      if (!paw) continue;
+      paw.classList.toggle("progress-done", solvedRounds.has(i));
+      paw.classList.toggle(
+        "progress-current",
+        i === roundIndex && !solvedRounds.has(i)
+      );
+    }
+  }
+
+  function updateControls() {
+    var showAnswerButton = byId("check-btn");
+    var nextButton = byId("next-btn");
+    setSvgText("check-btn", showingAnswer ? "उत्तर छिपाएँ" : "उत्तर देखें");
+    // On the last word, Next restarts the game, so it reads Play Again.
+    var nextLabel = roundIndex === DATA.length - 1 ? "फिर से खेलें" : "अगला उदाहरण";
+    setSvgText("next-btn", nextLabel);
+    if (nextButton) nextButton.setAttribute("aria-label", nextLabel);
+    setDisabled(showAnswerButton, solved && !showingAnswer);
+    setDisabled(nextButton, false);
+    if (showAnswerButton) {
+      showAnswerButton.classList.toggle("is-selected", showingAnswer);
+      showAnswerButton.setAttribute("aria-label", showingAnswer ? "उत्तर छिपाएँ" : "उत्तर देखें");
+    }
+
+    for (var i = 0; i < 5; i++) {
+      var disabled =
+        busy ||
+        solved ||
+        showingAnswer ||
+        correctSelections.has(i) ||
+        i >= roundOptions.length;
+      setDisabled(byId("carrot-" + (i + 1)), disabled);
+      setDisabled(byId("op-btn-" + (i + 1)), disabled);
+    }
+  }
+
+  function resetRoundVisuals() {
+    correctSelections.clear();
+    solved = false;
+    solvedRounds.delete(roundIndex);
+    showingAnswer = false;
+
+    for (var i = 1; i <= 5; i++) {
+      var carrot = byId("carrot-" + i);
+      var option = byId("op-btn-" + i);
+      if (carrot) carrot.classList.remove("is-collected", "is-wrong");
+      if (option) option.classList.remove("is-selected", "is-correct", "is-wrong");
+    }
+
+    for (var j = 1; j <= 3; j++) {
+      var answerCarrot = byId("answer-carrot-" + j);
+      if (answerCarrot) answerCarrot.classList.remove("is-collected");
+    }
+    updateProgress();
+    updateControls();
+  }
+
+  function updateOptions() {
+    var data = DATA[roundIndex];
+    var needed = data.correct.length;
+    var optionSet = data.correct
+      .map(function (word) {
+        return { word: word, correct: true };
+      })
+      .concat(
+        data.wrong.map(function (word) {
+          return { word: word, correct: false };
+        })
+      );
+    roundOptions = shuffle(optionSet);
+
+    setSvgText("question", data.word);
+    setSvgText(
+      "i-text",
+      "चीकू को गाजरें घर लेकर जाना है। सही अर्थ वाली गाजरें उखाड़कर उसकी मदद करो।"
+    );
+
+    for (var i = 0; i < 5; i++) {
+      var carrot = byId("carrot-" + (i + 1));
+      var option = byId("op-btn-" + (i + 1));
+      var visible = i < roundOptions.length;
+      if (carrot) {
+        carrot.classList.toggle("is-hidden", !visible);
+        carrot.classList.remove("is-collected", "is-wrong");
+        carrot.setAttribute("aria-hidden", String(!visible));
+      }
+      if (option) {
+        option.classList.toggle("is-hidden", !visible);
+        option.classList.remove("is-selected", "is-correct", "is-wrong");
+        option.setAttribute("aria-hidden", String(!visible));
+        if (visible) {
+          setSvgText("op-btn-" + (i + 1), roundOptions[i].word);
+          option.setAttribute("aria-label", roundOptions[i].word);
+          option.setAttribute("tabindex", "0");
+          option.setAttribute("role", "button");
+        }
+      }
+    }
+
+    // Keep the 2 or 3 carrot icons centred in the cloud.
+    byId("answer-carrots").setAttribute(
+      "transform",
+      "translate(" + (needed === 3 ? -13 : 22) + " 0)"
+    );
+    for (var j = 1; j <= 3; j++) {
+      var answerCarrot = byId("answer-carrot-" + j);
+      if (answerCarrot) {
+        answerCarrot.classList.toggle("is-hidden", j > needed);
+        answerCarrot.classList.remove("is-collected");
+      }
+    }
+
+    correctSelections.clear();
+    solved = false;
+    showingAnswer = false;
+    updateProgress();
+    updateControls();
+  }
+
+  function playFeedback(name) {
+    if (feedbackAudio) feedbackAudio.pause();
+    feedbackAudio = new Audio("./assets/audio/" + name + ".mp3");
+    feedbackAudio.play().catch(function (error) {
+      console.warn("Could not play feedback audio:", error);
+    });
+  }
+
+  function speakWord() {
+    var data = DATA[roundIndex];
+    if (wordAudio) wordAudio.pause();
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+    wordAudio = new Audio("./assets/audio/" + data.id + ".mp3");
+    wordAudio.onerror = function () {
+      if ("speechSynthesis" in window) {
+        var utterance = new SpeechSynthesisUtterance(data.word);
+        utterance.lang = "hi-IN";
+        utterance.rate = 0.85;
+        window.speechSynthesis.speak(utterance);
+      }
+    };
+    wordAudio.play().catch(function () {
+      if ("speechSynthesis" in window) {
+        var utterance = new SpeechSynthesisUtterance(data.word);
+        utterance.lang = "hi-IN";
+        utterance.rate = 0.85;
+        window.speechSynthesis.speak(utterance);
+      }
+    });
+  }
+
+  function initializeRabbitAnimation() {
+    if (!window.lottie) {
+      console.error("The Lottie runtime failed to load.");
+      return;
+    }
+
+    rabbitAnimation = window.lottie.loadAnimation({
+      container: byId("rabbit-lottie-container"),
+      renderer: "svg",
+      loop: true,
+      autoplay: true,
+      path: "./assets/JSON/rabbit.json"
+    });
+    rabbitAnimation.addEventListener("DOMLoaded", function () {
+      rabbitReady = true;
+      byId("rabbit-lottie").classList.add("is-ready");
+      rabbitAnimation.play();
+    });
+    rabbitAnimation.addEventListener("data_failed", function () {
+      console.error("Could not load the WG275 rabbit animation.");
+    });
+  }
+
+  // The drawn rabbit sits off-centre in its 378px box: its middle is 201 from
+  // the left and its feet 338 from the top. This is where its feet are at rest.
+  function rabbitFeet() {
+    var box = byId("rabbit-lottie");
+    return {
+      x: parseFloat(box.getAttribute("x")) + 201,
+      y: parseFloat(box.getAttribute("y")) + 338
+    };
+  }
+
+  // Moves the rabbit by (x, y) and scales it around its feet, so it shrinks
+  // "into the distance" without lifting off the ground.
+  function setRabbitOffset(x, y, scale) {
+    if (scale === undefined) scale = 1;
+    rabbitOffset = { x: x, y: y };
+    rabbitScale = scale;
+    var transform = "translate(" + x + " " + y + ")";
+    if (scale !== 1) {
+      var feet = rabbitFeet();
+      transform +=
+        " translate(" + feet.x + " " + feet.y + ")" +
+        " scale(" + scale + ")" +
+        " translate(" + -feet.x + " " + -feet.y + ")";
+    }
+    byId("rabbit-lottie-position").setAttribute("transform", transform);
+  }
+
+  // Back at the start, full size and visible (after it has gone home).
+  function resetRabbit() {
+    byId("rabbit-lottie-position").classList.remove("is-home");
+    setRabbitOffset(0, 0);
+  }
+
+  // `hop` is how high the rabbit jumps on the way.
+  function animateRabbitTo(x, y, duration, token, scale, ease, hop) {
+    var startX = rabbitOffset.x;
+    var startY = rabbitOffset.y;
+    var startScale = rabbitScale;
+    var endScale = scale === undefined ? 1 : scale;
+    var easing = ease || function (t) { return 1 - Math.pow(1 - t, 3); };
+    var startedAt = null;
+
+    return new Promise(function (resolve) {
+      function step(now) {
+        if (token !== interactionToken) {
+          resolve(false);
+          return;
+        }
+        if (startedAt === null) startedAt = now;
+        var progress = Math.min((now - startedAt) / duration, 1);
+        var eased = easing(progress);
+        setRabbitOffset(
+          startX + (x - startX) * eased,
+          startY + (y - startY) * eased - (hop || 0) * Math.sin(Math.PI * progress),
+          startScale + (endScale - startScale) * eased
+        );
+
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          resolve(true);
+        }
+      }
+      window.requestAnimationFrame(step);
+    });
+  }
+
+  function moveRabbitToOption(index, token) {
+    var feet = rabbitFeet();
+    var target = byId("op-btn-" + (index + 1)).querySelector("rect").getBBox();
+    // Stand it on the clicked carrot, feet at the top of the word tag so the
+    // word stays readable.
+    var targetX = target.x + target.width / 2 - feet.x;
+    var targetY = target.y + 4 - feet.y;
+    return animateRabbitTo(targetX, targetY, 500, token);
+  }
+
+  // Rabbit size on the first pair of paws and at the door: it shrinks evenly
+  // along the trail, as if it were walking into the distance.
+  var RABBIT_TRAIL_SCALE = 0.34;
+  var RABBIT_DOOR_SCALE = 0.2;
+  var HOP_TIME = 260;
+
+  // Once every word is done, the rabbit goes back to its place, hops along the
+  // trail one pair of paws at a time, and vanishes through the house door.
+  async function runRabbitHome(token) {
+    var feet = rabbitFeet();
+    var stops = DATA.map(function (_, i) {
+      var pair = byId("step-" + (i + 1)).getBBox();
+      return { x: pair.x + pair.width / 2, y: pair.y + pair.height / 2 };
+    });
+    var door = byId("house-door").getBBox();
+    stops.push({ x: door.x + door.width / 2, y: door.y + door.height });
+
+    if (!(await animateRabbitTo(0, 0, 500, token))) return false;
+
+    var linear = function (t) { return t; };
+    var last = stops.length - 1;
+    for (var i = 0; i <= last; i++) {
+      var scale = RABBIT_TRAIL_SCALE + ((RABBIT_DOOR_SCALE - RABBIT_TRAIL_SCALE) * i) / last;
+      var arrived = await animateRabbitTo(
+        stops[i].x - feet.x,
+        stops[i].y - feet.y,
+        i === 0 ? 800 : HOP_TIME,
+        token,
+        scale,
+        linear,
+        i === 0 ? 60 : 70 * scale
+      );
+      if (!arrived) return false;
+    }
+    byId("rabbit-lottie-position").classList.add("is-home");
+    return true;
+  }
+
+  function wait(milliseconds) {
+    return new Promise(function (resolve) {
+      window.setTimeout(resolve, milliseconds);
+    });
+  }
+
+  function collectCarrot(index) {
+    correctSelections.add(index);
+    byId("carrot-" + (index + 1)).classList.add("is-collected");
+    byId("op-btn-" + (index + 1)).classList.add("is-correct");
+    byId("answer-carrot-" + correctSelections.size).classList.add("is-collected");
+
+    if (correctSelections.size === DATA[roundIndex].correct.length) {
+      solved = true;
+      solvedRounds.add(roundIndex);
+      playFeedback("correct");
+      updateProgress();
+    } else {
+      playFeedback("correct");
+    }
+    updateControls();
+  }
+
+  async function attemptOption(index) {
+    if (
+      solved ||
+      busy ||
+      showingAnswer ||
+      index >= roundOptions.length ||
+      correctSelections.has(index)
+    ) {
+      return;
+    }
+
+    busy = true;
+    var token = interactionToken;
+    byId("op-btn-" + (index + 1)).classList.add("is-selected");
+    updateControls();
+
+    if (!(await moveRabbitToOption(index, token))) return;
+    if (roundOptions[index].correct) {
+      collectCarrot(index);
+    } else {
+      byId("carrot-" + (index + 1)).classList.add("is-wrong");
+      byId("op-btn-" + (index + 1)).classList.add("is-wrong");
+      playFeedback("incorrect");
+    }
+
+    await wait(450);
+    if (token !== interactionToken) return;
+    byId("op-btn-" + (index + 1)).classList.remove("is-selected");
+    if (!roundOptions[index].correct) {
+      byId("carrot-" + (index + 1)).classList.remove("is-wrong");
+      byId("op-btn-" + (index + 1)).classList.remove("is-wrong");
+    }
+    if (solved && roundIndex === DATA.length - 1) {
+      // Last word answered: every question is done, so the rabbit goes home.
+      if (!(await runRabbitHome(token))) return;
+    } else if (!(await animateRabbitTo(0, 0, 500, token))) {
+      return;
+    }
+    busy = false;
+    updateControls();
+  }
+
+  // Show Answer only lifts the correct tags; the rabbit stays where it is.
+  function revealAnswers() {
+    roundOptions.forEach(function (option, i) {
+      if (option.correct) byId("op-btn-" + (i + 1)).classList.add("is-correct");
+    });
+    solved = true;
+    solvedRounds.add(roundIndex);
+    updateProgress();
+    updateControls();
+  }
+
+  function toggleAnswer() {
+    if (showingAnswer) {
+      interactionToken++;
+      busy = false;
+      resetRoundVisuals();
+      resetRabbit();
+      return;
+    }
+    if (busy || solved) return;
+
+    showingAnswer = true;
+    interactionToken++;
+    revealAnswers();
+  }
+
+  var nextLiftTimer = null;
+
+  function loadNextRound() {
+    var nextButton = byId("next-btn");
+    nextButton.classList.add("is-selected");
+    window.clearTimeout(nextLiftTimer);
+    nextLiftTimer = window.setTimeout(function () {
+      nextButton.classList.remove("is-selected");
+    }, 400);
+
+    interactionToken++;
+    busy = false;
+    resetRabbit();
+    var lastWord = DATA[roundIndex];
+    roundIndex = (roundIndex + 1) % DATA.length;
+    if (roundIndex === 0) {
+      solvedRounds.clear();
+      shuffleWords(lastWord);
+    }
+    updateOptions();
+  }
+
+  function activateOnKeyboard(element, handler) {
+    element.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        if (element.getAttribute("aria-disabled") === "true") return;
+        handler();
+      }
+    });
+  }
+
+  for (var i = 1; i <= 5; i++) {
+    (function (index) {
+      var carrot = byId("carrot-" + index);
+      var option = byId("op-btn-" + index);
+      [carrot, option].forEach(function (element) {
+        if (!element) return;
+        element.classList.add("option-choice");
+        element.addEventListener("click", function () {
+          attemptOption(index - 1);
+        });
+        activateOnKeyboard(element, function () {
+          attemptOption(index - 1);
+        });
+      });
+    })(i);
+  }
+
+  var soundButton = byId("sound-icon");
+  soundButton.setAttribute("role", "button");
+  soundButton.setAttribute("tabindex", "0");
+  soundButton.setAttribute("aria-label", "शब्द सुनें");
+  soundButton.addEventListener("click", speakWord);
+  activateOnKeyboard(soundButton, speakWord);
+
+  var answerButton = byId("check-btn");
+  var nextButton = byId("next-btn");
+  answerButton.setAttribute("role", "button");
+  answerButton.setAttribute("tabindex", "0");
+  nextButton.setAttribute("role", "button");
+  nextButton.setAttribute("tabindex", "0");
+  answerButton.addEventListener("click", toggleAnswer);
+  nextButton.addEventListener("click", loadNextRound);
+  activateOnKeyboard(answerButton, toggleAnswer);
+  activateOnKeyboard(nextButton, loadNextRound);
+
+  initializeRabbitAnimation();
+  shuffleWords();
+  updateOptions();
+  fitAllText();
+  if (document.fonts) document.fonts.ready.then(fitAllText);
+})();

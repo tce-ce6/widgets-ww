@@ -1,0 +1,235 @@
+:root {
+  --gold: #ffe14d;
+  --ink: #12283a;
+  --red: #0277cc;
+  --red-deep: #0d2c47;
+}
+
+* { box-sizing: border-box; }
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #0d2c47;
+  font-family: "Roboto", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ---------- title ---------- */
+#ocean-widget .wdgetTitle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  z-index: 30;
+  pointer-events: none;
+}
+
+#ocean-widget .wdgetTitle h2 {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 40px;
+  font-family: "Roboto", sans-serif;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #fff;
+  background: #0295fc;
+  border-radius: 0 0 20px 20px;
+}
+
+#ocean-widget .versionText {
+  position: absolute;
+  right: 20px;
+  top: 10px;
+  font-size: 12px;
+  line-height: 1;
+  color: rgb(255 255 255 / 25%);
+}
+
+/* ---------- the design svg, fitted to the window ---------- */
+.svg-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+#master-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+#master-svg text { font-family: "Roboto", sans-serif; pointer-events: none; }
+#master-svg [tabindex] { outline: none; }
+
+/* ---------- buttons ---------- */
+.svg-btn { cursor: pointer; transition: filter .15s; }
+.svg-btn:hover { filter: brightness(1.15); }
+#master-svg .svg-btn:focus-visible { outline: 3px solid #ffe14d; outline-offset: 3px; border-radius: 30px; }
+.svg-btn.is-off { opacity: .4; pointer-events: none; }
+
+#btn-reset rect { fill: #0277cc; }
+#btn-reset path { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+#btn-reset text { font-size: 26px; fill: #fff; }
+#btn-zoom circle { fill: #537ea1; stroke: #62ade9; }
+#btn-zoom path { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; }
+
+/* ---------- the picture ---------- */
+#vessel { cursor: grab; touch-action: none; }
+#vessel.is-dragging { cursor: grabbing; }
+#vessel-hit { fill: transparent; }
+#vessel:focus-visible #vessel-hit { stroke: #ffe14d; stroke-width: 2; stroke-dasharray: 4 4; }
+
+.life { cursor: pointer; }
+.life .hit { fill: transparent; }
+.life:focus-visible .hit { stroke: #ffe14d; stroke-width: 2; }
+#Ellipse_2 { pointer-events: none; }
+
+.feature { pointer-events: none; }
+.feature path.st120 { transition: fill .25s; }
+.feature.is-on path.st120 { fill: #fff; }
+.feature.is-on path.st10 { stroke: #ff8a00; stroke-width: 3px; }
+
+#itext-group { pointer-events: none; }
+#itext-bg { fill: #e7f5fc; opacity: 0; transition: opacity .3s; }
+.is-zoomed #itext-bg { opacity: .92; }
+
+/* ---------- life in this zone ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 17px 11px; padding: 8px; }
+.chips button {
+  height: 35px;
+  padding: 0 15px;
+  border: 1px solid #62ade9;
+  border-radius: 18px;
+  background: #537ea1;
+  color: #fff;
+  font: 400 18px/1 "Roboto", sans-serif;
+  cursor: pointer;
+}
+.chips button:hover { background: #6390b5; }
+.chips button:focus-visible { outline: 3px solid #ffe14d; }
+.chips button.is-seen { border-color: #3ddc5b; background: #2f5a55; }
+.chips button.is-seen::after { content: " \2714"; color: #3ddc5b; }
+
+/* ---------- living thing card ---------- */
+.card-text {
+  margin: 0;
+  padding: 0 0 0 24px;
+  font-size: 18px;
+  line-height: 26px;
+  color: #000;
+}
+
+/* ---------- message at the top of the picture ---------- */
+#toast-fo { pointer-events: none; }
+.toast {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 8px 28px;
+  border-left: 8px solid #f4c95d;
+  border-radius: 16px;
+  background: #0d2c47;
+  color: #fff;
+  font-size: 22px;
+  line-height: 30px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity .25s;
+}
+.toast.is-on { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
+
+/* ---------- how to play tour ---------- */
+.tour { position: fixed; inset: 0; z-index: 300; display: none; font-family: "Roboto", "Segoe UI", Arial, sans-serif; }
+.tour.is-open { display: block; animation: tour-in .3s ease both; }
+@keyframes tour-in { from { opacity: 0; } to { opacity: 1; } }
+.tour-spot {
+  position: fixed; border-radius: 14px; pointer-events: none;
+  box-shadow: 0 0 0 200vmax rgba(3, 14, 26, .8);
+  outline: 3px solid var(--gold); outline-offset: 3px;
+  transition: left .45s cubic-bezier(.4, 0, .2, 1), top .45s cubic-bezier(.4, 0, .2, 1),
+              width .45s cubic-bezier(.4, 0, .2, 1), height .45s cubic-bezier(.4, 0, .2, 1);
+}
+.tour-spot[hidden] { display: none; }
+.tour.no-anim .tour-spot, .tour.no-anim .tour-card { transition: none; }
+.tour-demo { position: fixed; inset: 0; pointer-events: none; z-index: 2; }
+
+.tour-card {
+  position: fixed; z-index: 3; width: min(400px, calc(100vw - 24px));
+  background: #fff; color: var(--ink);
+  border: 3px solid #0295fc; border-radius: 18px;
+  padding: 18px 22px 16px; box-shadow: 0 18px 40px rgba(0, 0, 0, .5);
+  transition: left .45s cubic-bezier(.4, 0, .2, 1), top .45s cubic-bezier(.4, 0, .2, 1);
+}
+.tour-count { font-size: 13px; font-weight: 700; color: #0295fc; }
+.tour-card h2 { margin: 4px 0 6px; font-size: 24px; line-height: 1.25; color: var(--red-deep); }
+.tour-card p { margin: 0; font-size: 16px; line-height: 1.5; }
+.tour-card p b { color: var(--red-deep); }
+.tour-card.enter .tour-count, .tour-card.enter h2, .tour-card.enter p { animation: tour-rise .45s ease both; }
+.tour-card.enter h2 { animation-delay: .07s; }
+.tour-card.enter p { animation-delay: .15s; }
+@keyframes tour-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.tour-skip {
+  position: absolute; top: -11px; right: -11px;
+  width: 38px; height: 38px; padding: 0; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--red); color: #fff; border: 3px solid #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .4); cursor: pointer;
+  font-size: 26px; line-height: 1;
+}
+.tour-skip span { display: block; margin-top: -2px; }
+.tour-skip:hover { filter: brightness(1.12); }
+.tour-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; gap: 10px; }
+.tour-dots { display: flex; gap: 5px; }
+.tour-dots i { width: 8px; height: 8px; border-radius: 50%; background: #b9d3e6; transition: background .2s, width .2s; }
+.tour-dots i.on { background: var(--red-deep); width: 20px; border-radius: 4px; }
+.tour-btns { display: flex; gap: 8px; }
+.tour-btn {
+  font-family: inherit; font-size: 15px; font-weight: 700; padding: 9px 18px; border-radius: 20px; cursor: pointer;
+  background: var(--red); color: #fff; border: 2px solid var(--red);
+}
+.tour-btn--ghost { background: transparent; color: var(--red); }
+.tour-btn[hidden] { display: none; }
+.tour :focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+
+/* animated hand and what it carries */
+.tour-hand { position: fixed; z-index: 5; width: 0; height: 0; }
+.tour-hand svg { position: absolute; left: -8px; top: -4px; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .45)); transition: transform .15s; }
+.tour-hand.is-press svg { transform: scale(.85); }
+.tour-ripple {
+  position: fixed; z-index: 4; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+  border: 3px solid var(--gold); animation: tour-ripple .7s ease-out forwards;
+}
+@keyframes tour-ripple { to { transform: scale(4); opacity: 0; } }
+.tour-ghost {
+  position: fixed; z-index: 4; transform: translate(-50%, -50%);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  background: #fff; border: 2px solid var(--red-deep); border-radius: 20px;
+  color: #000; font-weight: 700; line-height: 1.15; padding: 0 12px; white-space: nowrap;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, .4); opacity: .95;
+}
+.tour-ghost.is-card { background: rgba(255, 242, 225, .55); border-style: dashed; }
+.tour-ghost.is-settle { animation: tour-settle .4s ease both; }
+@keyframes tour-settle { 50% { transform: translate(-50%, -50%) scale(1.08); } }
+.tour-lift { opacity: .45; }
+.tour-pop { animation: tour-pop .5s ease both; }
+@keyframes tour-pop { 40% { transform: scale(1.1); } }

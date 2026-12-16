@@ -49,10 +49,12 @@
         { title: 'Play again', text: 'Tap <b>Play again</b> to start with a fresh set of messages.', target: () => rect($('#againBtn')) }
       ];
     } else {
+      const instrumentSelected = !$('#choicesGrid').hidden;
       steps = [
         { title: 'Read the message', text: 'Read what the customer wants to communicate and who should receive it.', target: () => rect($('#speechBubble')) },
         { title: 'Choose an instrument', text: 'Tap the instrument that can carry this message. Wrong choices give you a hint.', target: () => rect($('#toolsGrid')) },
         { title: 'Choose the communication type', text: 'Decide whether the message reaches one person or many people at the same time.', target: () => rect($('#choicesGrid')) },
+        { title: 'Move to Step 2 of the communication', text: 'Choosing the correct instrument moves you to Step 2. Decide whether this is personal or mass communication. You can use Insights for a reminder.', target: () => !instrumentSelected ? rect($('#stepLabel')) : null },
         { title: 'Move to the next customer', text: 'After a correct answer, tap <b>Next customer</b>. You can use <b>Insights</b> for a reminder.', target: () => rect($('#playNav')) }
       ];
     }

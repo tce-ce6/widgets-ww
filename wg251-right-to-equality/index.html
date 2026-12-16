@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&ZeroWidthSpace;Right to Equality&ZeroWidthSpace;</title>
+
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body id="right-to-equality-widget">
+  <div class="container">
+    <div class="mainContainerOuter">
+      <div id="viewport">
+        <!-- Fixed 1920x1080 design stage, scaled to fit the window by script.js -->
+        <div id="stage" data-screen="intro">
+          <div class="wdgetTitle">
+            <h2>&ZeroWidthSpace;Right to Equality&ZeroWidthSpace;</h2>
+            <span id="versionId" class="versionText">b4_wg251_261215_01</span>
+          </div>
+
+          <p class="instruction" id="instruction" tabindex="-1"></p>
+
+          <!-- ============ 1. Riya and Arjun ============ -->
+          <section class="screen" data-screen="intro" aria-label="Who should have got the job?">
+            <div class="intro-panel">
+              <div class="people" id="people"></div>
+              <p class="statement" id="statement"></p>
+            </div>
+            <p class="intro-question" id="introQuestion"></p>
+            <div class="choices" id="choices"></div>
+            <div role="status">
+              <div class="note transition" id="transition" hidden></div>
+            </div>
+            <button class="pill" id="continueBtn" type="button" hidden></button>
+          </section>
+
+          <!-- ============ 2. Wheel ============ -->
+          <section class="screen" data-screen="wheel" aria-label="The five parts of the Right to Equality" hidden>
+            <div class="hub"></div>
+            <div class="tiles" id="wheelTiles"></div>
+            <button class="pill" id="sortBtn" type="button" hidden></button>
+          </section>
+
+          <!-- ============ 3 to 7. Situations ============ -->
+          <section class="screen" data-screen="scenario" aria-labelledby="conceptTag" hidden>
+            <img class="picture" id="picture" src="./assets/images/act-01.png" alt="">
+            <div class="situation" id="situation">
+              <h3 class="tag" id="conceptTag"></h3>
+              <div class="situation-text" id="situationText"></div>
+            </div>
+            <div class="answers" id="answers"></div>
+            <div role="status">
+              <div class="note reveal" id="reveal" hidden></div>
+            </div>
+            <button class="pill" id="backBtn" type="button" hidden></button>
+          </section>
+
+          <!-- ============ 8. Sorting ============ -->
+          <section class="screen" data-screen="sort" aria-label="Sort the situations" hidden>
+            <div class="rows" id="rows"></div>
+            <div class="cards" id="cards"></div>
+            <p class="sr-only" id="sortStatus" role="status"></p>
+            <button class="pill" id="summaryBtn" type="button" hidden></button>
+          </section>
+
+          <!-- ============ 9. Summary ============ -->
+          <section class="screen" data-screen="summary" aria-label="Summary" hidden>
+            <div class="hub"></div>
+            <div class="tiles" id="recapTiles"></div>
+            <div role="status">
+              <div class="closing" id="closing" hidden></div>
+            </div>
+          </section>
+
+          <button class="home-btn" id="homeBtn" type="button" aria-label="Home" hidden>
+            <img src="./assets/svg/icon-home.svg" alt="">
+          </button>
+          <button class="help-btn" id="helpBtn" type="button" aria-label="Help: how to play" hidden>
+            <img src="./assets/svg/icon-help.svg" alt=""><span>Help</span>
+          </button>
+
+          <div class="fx" id="fx"></div>
+
+          <!-- ============ How to play ============ -->
+          <div class="tour" id="tour" hidden>
+            <div class="tour-spot" id="tourSpot"></div>
+            <div class="tour-card" id="tourCard" role="dialog" aria-modal="true" aria-label="How to play">
+              <button class="tour-close" id="tourSkip" type="button" aria-label="Close how to play">&times;</button>
+              <p class="tour-step" id="tourStep"></p>
+              <p class="tour-text" id="tourText" aria-live="polite"></p>
+              <div class="tour-row">
+                <button class="tour-btn tour-btn--back" id="tourPrev" type="button">Back</button>
+                <button class="tour-btn" id="tourNext" type="button">Next</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- centre of the wheel, used on the wheel and summary screens -->
+  <template id="hubTemplate">
+    <svg class="spokes" viewBox="0 0 1920 1080" aria-hidden="true">
+      <g stroke="#2196f3" stroke-width="4">
+        <path d="M960 385V308M1100 523H1178M1024 650 1061 714M896 650 857 714M820 523H741" />
+      </g>
+      <g fill="#2196f3">
+        <circle cx="960" cy="308" r="9" />
+        <circle cx="1178" cy="523" r="9" />
+        <circle cx="1061" cy="714" r="9" />
+        <circle cx="857" cy="714" r="9" />
+        <circle cx="741" cy="523" r="9" />
+      </g>
+    </svg>
+    <div class="hub-circle"><span></span></div>
+  </template>
+
+  <script src="./js/content-data.js"></script>
+  <script src="./js/script.js"></script>
+</body>
+
+</html>

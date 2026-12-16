@@ -616,7 +616,7 @@ input:focus-visible,
 .open-btn {
   position: absolute;
   left: 196px;
-  top: 880px;
+  top: 979px;
   width: 454px;
   height: 65px;
   background: #ffbcbe;
@@ -689,7 +689,7 @@ input:focus-visible,
 
 .action-btn {
   left: 187px;
-  top: 947px;
+  top: 979px;
   width: 472px;
   height: 65px;
   border-radius: 33px;
@@ -1054,7 +1054,7 @@ input:focus-visible,
   left: 443px;
   top: 979px;
   min-width: 261px;
-  height: 66px;
+  height: 70px;
   padding: 0 28px;
   transform: translateX(-50%);
   border-radius: 37px;
@@ -1259,7 +1259,7 @@ input:focus-visible,
   left: 16px;
   top: 979px;
   z-index: 41;
-  width: 138px;
+  width: 145px;
   height: 70px;
   display: flex;
   align-items: center;

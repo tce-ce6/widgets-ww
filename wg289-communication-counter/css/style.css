@@ -365,6 +365,7 @@ body {
 .speech-bubble {
   position: relative;
   width: 630px;
+  max-width: 100%;
   min-height: 131px;
   padding: 10px 32px 10px 114px;
   display: flex;
