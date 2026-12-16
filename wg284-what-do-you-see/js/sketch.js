@@ -14,6 +14,7 @@
   var checkCount = 0;
   var wrongCheckCount = 0;
   var sentenceAudio = null;
+  var nextSentenceTimer = null;
 
   function byId(id) {
     return document.getElementById(id);
@@ -144,6 +145,10 @@
   }
 
   function startCurrent() {
+    if (nextSentenceTimer) {
+      clearTimeout(nextSentenceTimer);
+      nextSentenceTimer = null;
+    }
     checkCount = 0;
     wrongCheckCount = 0;
     updateAudioBtn();
@@ -283,8 +288,10 @@
       updateMainNextBtn();
       renderOverlayList();
       updateOverlayTitleBtn();
-      var correctAnswerDelayMs = 10000;
-      setTimeout(function () {
+      var correctAnswerDelayMs = 1200;
+      if (nextSentenceTimer) clearTimeout(nextSentenceTimer);
+      nextSentenceTimer = setTimeout(function () {
+        nextSentenceTimer = null;
         if (currentIdx < currentSentences().length - 1) {
           currentIdx++;
           startCurrent();
