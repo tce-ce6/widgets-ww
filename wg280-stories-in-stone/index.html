@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>&ZeroWidthSpace;Stories in Stone: A Journey to Sanchi and Bharhut&ZeroWidthSpace;</title>
+    <link rel="stylesheet" href="./css/global_style.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body id="stories-in-stone-widget">
+    <div class="container">
+      <div class="mainContainerOuter">
+        <div class="wdgetTitle">
+          <h2 id="widgetTitle"></h2>
+          <span id="versionId" class="versionText"></span>
+        </div>
+        <div id="viewport">
+          <div id="stage">
+            <nav id="trail" class="trail" aria-label="Trip stops"></nav>
+            <div class="banner" role="note">
+              <span id="stopTag" class="tag"></span><span id="instruction" class="itext"></span>
+            </div>
+            <section
+              id="screen-intro"
+              class="screen is-active"
+              data-screen="intro"
+              aria-label="intro"
+            >
+              <div class="activity"></div>
+            </section>
+            <section
+              id="screen-arrival"
+              class="screen"
+              data-screen="arrival"
+              aria-label="arrival"
+              hidden
+            >
+              <div class="activity"></div>s
+            </section>
+            <section id="screen-parts" class="screen" data-screen="parts" aria-label="parts" hidden>
+              <div class="activity"></div>
+            </section>
+            <section
+              id="screen-guidebook"
+              class="screen"
+              data-screen="guidebook"
+              aria-label="guidebook"
+              hidden
+            >
+              <div class="activity"></div>
+            </section>
+            <section
+              id="screen-workshop"
+              class="screen"
+              data-screen="workshop"
+              aria-label="workshop"
+              hidden
+            >
+              <div class="activity"></div>
+            </section>
+            <section
+              id="screen-railing"
+              class="screen"
+              data-screen="railing"
+              aria-label="railing"
+              hidden
+            >
+              <div class="activity"></div>
+            </section>
+            <section
+              id="screen-souvenir"
+              class="screen"
+              data-screen="souvenir"
+              aria-label="souvenir"
+              hidden
+            >
+              <div class="activity"></div>
+            </section>
+            <footer class="foot">
+              <div class="ticket" aria-label="Entry ticket">
+                <div class="stub"><b id="ticketTitle"></b><small id="ticketSubtitle"></small></div>
+                <div class="holes" id="holes"></div>
+              </div>
+              <div class="navigation">
+                <button id="backBtn" class="pill-btn quiet" type="button"></button
+                ><button id="nextBtn" class="pill-btn next" type="button"></button>
+              </div>
+            </footer>
+            <button class="home-btn" id="homeBtn" type="button">
+              <img src="./assets/images/home-btn.svg" alt="" /></button
+            ><button class="theme-btn" id="themeBtn" type="button" aria-pressed="false">
+              &#9680;
+            </button>
+            <p class="disclaimer" id="disclaimer"></p>
+            <div class="punch" id="punch" role="status" aria-live="polite" hidden>
+              <span class="punch-hole"></span><span id="punchText"></span>
+            </div>
+          </div>
+        </div>
+        <div id="modal-layer">
+          <div id="modal-stage">
+            <div
+              class="modal"
+              id="contentModal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="modalTitle"
+              hidden
+            >
+              <div class="modal-card" id="modalCard"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="tour" class="tour" aria-hidden="true">
+      <div id="tourSpot" class="tour-spot"></div>
+      <div id="tourDemo" class="tour-demo"></div>
+      <div
+        id="tourCard"
+        class="tour-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tourTitle"
+      >
+        <button id="tourSkip" class="tour-skip" type="button">&times;</button>
+        <div id="tourCount" class="tour-count"></div>
+        <h2 id="tourTitle"></h2>
+        <p id="tourText"></p>
+        <div class="tour-nav">
+          <div id="tourDots" class="tour-dots"></div>
+          <div class="tour-btns">
+            <button id="tourBack" class="tour-btn tour-btn--ghost" type="button"></button
+            ><button id="tourNext" class="tour-btn" type="button"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="./js/content-data.js"></script>
+    <script src="./js/script.js"></script>
+    <script src="./js/how-to-play.js"></script>
+  </body>
+</html>
