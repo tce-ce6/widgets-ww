@@ -181,7 +181,7 @@ body {
   opacity: 0;
 }
 
-/* Progress trail: one paw per word */
+/* Progress trail: one pair of paws per word */
 #master-svg .paw path {
   fill: #7bc15d;
   transition: fill 300ms ease;
@@ -192,7 +192,7 @@ body {
 }
 
 #master-svg .paw.progress-done path {
-  fill: #4f9b2c;
+  fill: #99491c;
 }
 
 #master-svg .paw.progress-done {
