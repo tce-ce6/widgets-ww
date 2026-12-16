@@ -1103,9 +1103,10 @@ p {
 .ans img {
   position: absolute;
   left: 7px;
-  top: -1.5px;
-  width: 47.8px;
-  height: 47.8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
 }
 
 .ans.in {

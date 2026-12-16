@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&ZeroWidthSpace;Shad Rasa: The Six Tastes&ZeroWidthSpace;</title>
+
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body id="six-tastes-widget">
+  <div class="container">
+    <div class="mainContainerOuter">
+      <div id="viewport">
+        <!-- Fixed 1920x1080 design stage, scaled to fit the window by script.js -->
+        <div id="stage" data-screen="start">
+          <div class="floor"></div>
+
+          <div class="wdgetTitle">
+            <h2>&ZeroWidthSpace;Shad Rasa: The Six Tastes&ZeroWidthSpace;</h2>
+            <span id="versionId" class="versionText">b4_wg254_261216_01</span>
+          </div>
+
+          <!-- ============ Start ============ -->
+          <section class="screen" data-screen="start" aria-label="Start" tabindex="-1">
+            <img class="kitchen" src="./assets/svg/kitchen.svg" alt="">
+            <p class="intro">Sweet, sour, salty, pungent, bitter and astringent are the six tastes. In Ayurveda, they are called <i>shad rasa</i>.</p>
+            <div class="greeting">
+              <p>Hello children! I have 12 dishes to make today. Each one needs three ingredients of different tastes. Will you help me pick the right ones?</p>
+            </div>
+            <img class="grandma" src="./assets/svg/grandma.svg" alt="Grandma">
+            <div class="chart" id="chart" role="img"></div>
+            <ol class="howto">
+              <li>Read what Grandma needs.</li>
+              <li>Pick a food item and put it in the box with the right taste.</li>
+              <li>Fill all three boxes, then tap <b>Serve to Grandma</b>.</li>
+            </ol>
+            <button class="btn btn--start" id="startBtn" type="button">Start cooking</button>
+          </section>
+
+          <!-- ============ Dish ============ -->
+          <section class="screen" data-screen="dish" aria-labelledby="dishName" hidden>
+            <div class="order">
+              <span class="face"><img id="orderFace" src="./assets/svg/grandma.svg" alt=""></span>
+              <div class="order-text">
+                <div class="order-head" id="orderHead">
+                  <h3 id="dishName" tabindex="-1"></h3>
+                  <p class="alt"><b>Also called:</b> <span id="dishAlt"></span></p>
+                </div>
+                <p class="say" id="dishSay"></p>
+              </div>
+            </div>
+            <p class="dish-no" id="dishNo"></p>
+
+            <ol class="dots" id="dots" aria-label="Dishes"></ol>
+
+            <div class="pot" id="pot">
+              <img class="vessel" id="vessel" src="./assets/images/dishes/01-start.png" alt="">
+              <img class="leaves" src="./assets/svg/leaves.svg" alt="">
+              <p class="added-tag" id="addedTag"></p>
+              <div class="added" id="added"></div>
+              <div class="slots" id="slots"></div>
+            </div>
+
+            <div class="reply" id="reply">
+              <span class="face"><img id="replyFace" src="./assets/svg/grandma.svg" alt=""></span>
+              <p id="replyText" aria-live="polite"></p>
+            </div>
+
+            <div class="tray">
+              <h3 class="tray-title">Food items</h3>
+              <p class="hint">Tap a food item and then tap the box to place it.</p>
+              <div class="foods" id="foods"></div>
+            </div>
+
+            <button class="btn btn--serve" id="serveBtn" type="button">Serve to Grandma</button>
+            <button class="btn btn--prev" id="prevBtn" type="button">Previous dish</button>
+            <button class="btn btn--next" id="nextBtn" type="button">Next dish</button>
+          </section>
+
+          <!-- ============ End ============ -->
+          <section class="screen" data-screen="end" aria-labelledby="endTitle" hidden>
+            <div class="order order--end">
+              <span class="face"><img id="endFace" src="./assets/svg/grandma.svg" alt=""></span>
+              <div class="order-text">
+                <h3 id="endTitle" tabindex="-1"></h3>
+                <p class="say" id="endText"></p>
+              </div>
+            </div>
+            <ul class="menu" id="menu"></ul>
+            <button class="btn btn--again" id="againBtn" type="button">Cook again</button>
+          </section>
+
+          <button class="home-btn" id="homeBtn" type="button" aria-label="Home">
+            <img src="./assets/svg/icon-home.svg" alt="">
+          </button>
+          <button class="btn help-btn" id="helpBtn" type="button" aria-label="Help: how to play">
+            <img src="./assets/svg/icon-help.svg" alt=""><span>Help</span>
+          </button>
+          <button class="btn insight-btn" id="insightBtn" type="button" aria-expanded="false" aria-controls="insight">
+            <img src="./assets/svg/icon-insight.svg" alt=""><span>Insight</span>
+          </button>
+
+          <!-- ============ Insight ============ -->
+          <div class="insight" id="insight" role="region" aria-labelledby="insightTitle" hidden>
+            <h3 id="insightTitle" tabindex="-1">The six tastes</h3>
+            <button class="insight-close" id="insightClose" type="button" aria-label="Close insight">Close</button>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Taste</th>
+                  <th scope="col">Examples</th>
+                </tr>
+              </thead>
+              <tbody id="insightRows"></tbody>
+            </table>
+          </div>
+
+          <div class="fx" id="fx"></div>
+          <p class="sr-only" id="announce" aria-live="polite"></p>
+
+          <!-- ============ Help guide ============ -->
+          <div class="tour" id="tour" hidden>
+            <div class="tour-spot" id="tourSpot"></div>
+            <div class="tour-card" id="tourCard" role="dialog" aria-modal="true" aria-label="How to play">
+              <button class="tour-close" id="tourSkip" type="button" aria-label="Close how to play">&times;</button>
+              <p class="tour-step" id="tourStep"></p>
+              <p class="tour-text" id="tourText" aria-live="polite"></p>
+              <div class="tour-row">
+                <button class="tour-btn tour-btn--back" id="tourPrev" type="button">Back</button>
+                <button class="tour-btn" id="tourNext" type="button">Next</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/lottie.min.js"></script>
+  <script src="./js/confetti-data.js"></script>
+  <script src="./js/content-data.js"></script>
+  <script src="./js/script.js"></script>
+</body>
+
+</html>

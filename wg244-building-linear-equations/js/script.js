@@ -139,7 +139,8 @@
   function showRide(x, reveal) {
     cur.state.x = x;
     SC.badge.innerHTML = `<small>${esc(cur.badge)}</small><b>${rs(B())}</b>`;
-    SC.pill.textContent = `x = ${x} ${cur.unit(x)}`;
+    // taxi: once the prices are set (step 2 onwards) the pill shows the chosen fare per km
+    SC.pill.textContent = SC.car && step > 0 ? `${rs(R())}/km` : `x = ${x} ${cur.unit(x)}`;
     if (SC.car) {
       SC.car.style.left = `${114 + x * KM}px`;
       SC.pill.style.left = `${199.5 + x * KM}px`;
