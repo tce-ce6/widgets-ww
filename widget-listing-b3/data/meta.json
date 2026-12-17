@@ -256,6 +256,10 @@
       "updatedAt": "2026-11-23T16:03:22+05:30",
       "author": "tce-nitinc"
     },
+    "wg227-the-code-of-hammurabi": {
+      "updatedAt": "2026-12-17T11:37:21+05:30",
+      "author": "tce-ashishg"
+    },
     "wg230-sort-o-matic": {
       "updatedAt": "2026-11-30T14:42:35+05:30",
       "author": "tce-ashishg"
@@ -309,7 +313,7 @@
       "author": "tce-nitinc"
     },
     "wg244-building-linear-equations": {
-      "updatedAt": "2026-12-15T11:32:07+05:30",
+      "updatedAt": "2026-12-17T11:37:21+05:30",
       "author": "tce-ashishg"
     },
     "wg245-alliteration-adventure": {
@@ -343,6 +347,10 @@
     "wg253-peel-a-flower": {
       "updatedAt": "2026-11-18T18:20:46+05:30",
       "author": "tce-nitinc"
+    },
+    "wg254-the-six-tastes": {
+      "updatedAt": "2026-12-16T18:57:30+05:30",
+      "author": "tce-ashishg"
     },
     "wg255-a-journey-to-the-ocean-floor": {
       "updatedAt": "2026-12-14T18:40:37+05:30",
@@ -405,7 +413,11 @@
       "author": "tce-ashishg"
     },
     "wg320-chiku-ke-gajar-gujrati": {
-      "updatedAt": "2026-12-16T11:03:05+05:30",
+      "updatedAt": "2026-12-17T11:37:21+05:30",
+      "author": "tce-ashishg"
+    },
+    "wg327-formal-letters-order-placement-hindi": {
+      "updatedAt": "2026-12-16T18:57:30+05:30",
       "author": "tce-ashishg"
     },
     "wg999-awg-test-maths-g1": {
@@ -414,6 +426,27 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-17T11:37:21+05:30",
+      "author": "tce-ashishg",
+      "message": "wg244 issues resolved",
+      "widgets": [
+        227,
+        244,
+        320
+      ]
+    },
+    {
+      "date": "2026-12-16T18:57:30+05:30",
+      "author": "tce-ashishg",
+      "message": "wg244 issue resolved",
+      "widgets": [
+        227,
+        244,
+        254,
+        327
+      ]
+    },
     {
       "date": "2026-12-16T13:16:09+05:30",
       "author": "ShyamsundarHait",
@@ -666,25 +699,6 @@
       "message": "wg240 started",
       "widgets": [
         234
-      ]
-    },
-    {
-      "date": "2026-11-30T17:53:14+05:30",
-      "author": "tce-ashishg",
-      "message": "wg240 started",
-      "widgets": [
-        234,
-        240,
-        257
-      ]
-    },
-    {
-      "date": "2026-11-30T14:42:35+05:30",
-      "author": "tce-ashishg",
-      "message": "wg220 issue resolved",
-      "widgets": [
-        220,
-        230
       ]
     }
   ]
