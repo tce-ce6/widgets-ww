@@ -76,6 +76,8 @@
     const d = decoy();
     P = {
       done: [false, false, false, false],
+      tried: false, // step 1: a slider has been moved
+      moved: [false, false, false, false], // Next has been pressed on this step
       t1: { vals: {}, shown: {}, active: 0, done: false },
       t2: { sub: 0, slots: [null, null, null], decoy: d, order: shuffle([0, 1, 2, 3]), testX: 4 },
       t3: null,
@@ -179,7 +181,7 @@
   });
   $('backBtn').textContent = TX.back;
   $('backBtn').addEventListener('click', () => { if (step > 0) { step--; render(); } });
-  $('nextBtn').addEventListener('click', () => { if (step < 3) { step++; render(); } });
+  $('nextBtn').addEventListener('click', () => { if (step < 3) { P.moved[step] = true; step++; render(); } });
 
   function markDone(i) { P.done[i] = true; chrome(); }
   function chrome() {
@@ -191,6 +193,8 @@
     $('backBtn').disabled = step === 0;
     $('nextBtn').hidden = step === 3;
     $('nextBtn').textContent = step < 3 ? TX.next + C.steps[step + 1] : '';
+    // Next blinks once the activity is finished, until it is pressed
+    $('nextBtn').classList.toggle('blink', step < 3 && P.done[step] && !P.moved[step] && (step > 0 || P.tried));
   }
 
   function render() {
@@ -278,6 +282,7 @@
     sb.addEventListener('input', () => { st.base = Number(sb.value); freshProgress(); markDone(0); upd(); });
     sr.addEventListener('input', () => { st.rate = Number(sr.value); freshProgress(); markDone(0); upd(); });
     sx.addEventListener('input', upd);
+    [sb, sr, sx].forEach((r) => r.addEventListener('change', () => { P.tried = true; chrome(); }));
     markDone(0);
     upd();
   }
@@ -477,8 +482,11 @@
     if (t.sub > 1) done.push(`<b class="c-b">${rs(b)}</b> is paid once. <b class="c-r">${rs(r)}</b> is paid for ${esc(cur.each)}.`);
     if (t.sub > 2) done.push(`${esc(cur.total)} = <span class="c-b">${b}</span> + <span class="c-r">${r}</span> × <span class="c-x">x</span> = <span class="c-b">${b}</span> + <span class="c-r">${r}</span><span class="c-x">x</span>`);
 
-    const col = column(237);
+    // the answers so far come first, under the lead line; the next question follows them
+    const col = column(done.length ? 193 : 237);
+    doneList(col, done, keepFocus === 'fresh');
     const ask = make('p', 'ask', col);
+    if (done.length) ask.style.marginTop = '28px';
     ask.style.position = 'relative';
     ask.style.left = '0';
     const work = make('div', 'work', col);
@@ -492,10 +500,8 @@
       A.hint.parentNode.style.left = '0';
       A.hint.parentNode.style.marginTop = t.sub === 2 ? '59px' : '50px';
     }
-    const list = doneList(col, done, keepFocus === 'fresh');
-    list.style.marginTop = '25px';
     const fb = feedbackBox(col);
-    fb.style.marginTop = done.length ? '20px' : '51px';
+    fb.style.marginTop = done.length ? '30px' : '51px';
     const say = (kind, html) => setFb(fb, kind, html);
     const lock = () => body.querySelectorAll('button, input').forEach((e) => { e.disabled = true; });
 
@@ -619,6 +625,8 @@
     qt.style.left = '0'; qt.style.top = '0';
     const let_ = make('p', 'let', col, `Let <span class="c-x">x</span> = ${esc(cur.xShort)}. Rule: ${esc(cur.total)} = <span class="c-b">${b}</span> + <span class="c-r">${r}</span><span class="c-x">x</span>`);
     Object.assign(let_.style, { position: 'relative', left: '0', top: '0', marginTop: '24px' });
+    // the answers so far sit above the move that comes next
+    doneList(col, done, keepFocus === 'fresh').style.marginTop = '22px';
     const work = make('div', 'work', col);
     Object.assign(work.style, { position: 'relative', left: '0', marginTop: '34px' });
 
@@ -651,10 +659,8 @@
 
     const A = actsRow(col, {});
     Object.assign(A.hint.parentNode.style, { position: 'relative', left: '0', marginTop: q.sub === 0 ? '31px' : '31px' });
-    const list = doneList(col, done, keepFocus === 'fresh');
-    list.style.marginTop = '25px';
     const fb = feedbackBox(col);
-    fb.style.marginTop = '14px';
+    fb.style.marginTop = '20px';
     const say = (kind, html) => setFb(fb, kind, html);
     const lock = () => body.querySelectorAll('.btn, [data-tile], [data-slot], input').forEach((e) => { e.disabled = true; });
 
@@ -710,8 +716,8 @@
       // solved: show the answer in the picture
       lock();
       later(() => { showRide(q.x, true); pop(); burst(); }, 250);
-      const nb = button('btn btn--show next-q', col, TX.nextQuestion);
-      Object.assign(nb.style, { position: 'relative', left: '148px', top: '0', marginTop: '8px', alignSelf: 'flex-start' });
+      const nb = button('btn btn--show next-q blink', col, TX.nextQuestion);
+      Object.assign(nb.style, { position: 'relative', left: '0', top: '0', marginTop: '8px', alignSelf: 'center' });
       nb.addEventListener('click', () => { newQuestion(); renderEquation(true); chrome(); });
       nb.focus({ preventScroll: true });
       fb.remove();
