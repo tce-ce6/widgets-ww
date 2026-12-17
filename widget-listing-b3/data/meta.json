@@ -377,7 +377,7 @@
       "author": "ShyamsundarHait"
     },
     "wg281-identifying-expenses-needs-or-wants": {
-      "updatedAt": "2026-12-14T18:40:37+05:30",
+      "updatedAt": "2026-12-17T15:04:46+05:30",
       "author": "tce-ashishg"
     },
     "wg282-need-or-want": {
@@ -426,6 +426,14 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-17T15:04:46+05:30",
+      "author": "tce-ashishg",
+      "message": "wg281 issue resolved",
+      "widgets": [
+        281
+      ]
+    },
     {
       "date": "2026-12-17T11:37:21+05:30",
       "author": "tce-ashishg",
@@ -691,14 +699,6 @@
       "widgets": [
         184,
         222
-      ]
-    },
-    {
-      "date": "2026-11-30T18:29:10+05:30",
-      "author": "tce-ashishg",
-      "message": "wg240 started",
-      "widgets": [
-        234
       ]
     }
   ]
