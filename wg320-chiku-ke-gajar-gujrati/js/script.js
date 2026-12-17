@@ -56,7 +56,7 @@
   var MAX_TEXT_WIDTH = {
     question: 205,
     "check-btn": 180,
-    "next-btn": 250,
+    "next-btn": 180,
     "i-text": 1800,
     header: 300
   };
