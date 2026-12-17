@@ -11,7 +11,7 @@
 :root {
   --s: 1;                    /* stage scale, set by script.js */
   --paper: #feffe7;          /* notebook page */
-  --welcome: #b17b2c;        /* welcome background (bg.svg) */
+  --welcome: #b17b2c;        /* behind the book animation while it loads */
   --wood: #7d5122;
   --quote-ink: #ad5600;
   --ask-ink: #bb1010;
@@ -114,7 +114,6 @@ body {
   background: center / 100% 100% no-repeat;
 }
 
-[data-screen="welcome"] .stage-bg { background-image: url("../assets/images/welcome-bg.svg"); }
 [data-screen="play"] .stage-bg { background-image: url("../assets/images/activity-bg.svg"); }
 [data-screen="done"] .stage-bg,
 [data-screen="final"] .stage-bg { background-image: url("../assets/images/set-complete-bg.svg"); }
@@ -268,6 +267,11 @@ body {
   padding: 0 !important;
   text-align: center;
   background: var(--open) !important;
+}
+
+/* shown together with the first frame of the book */
+.open-btn:disabled {
+  visibility: hidden;
 }
 
 /* ---------------------------------------------------------------------- */
