@@ -11,7 +11,6 @@
   --bg: #54743e;
   --title: #e20069;
   --start: #1d9dff;
-  --tasks: #e730e1;
   --reveal: #cf5fff;
   --check: #1ccea5;
   --next: #cbbb2e;
@@ -270,70 +269,6 @@ button:disabled {
 }
 
 /* ---------------------------------------------------------------------- */
-/* Worked example                                                          */
-/* ---------------------------------------------------------------------- */
-
-.example-panel {
-  left: 155px;
-  top: 167px;
-  width: 1611px;
-  height: 765px;
-}
-
-.example-panel h3 {
-  position: absolute;
-  left: 53px;
-  top: 34px;
-  font-size: 32px;
-  line-height: 38px;
-}
-
-.situation {
-  position: absolute;
-  left: 50px;
-  top: 90px;
-  width: 626px;
-  height: 513px;
-  padding: 17px 37px 0;
-  background: #f2ffe1;
-  border-radius: 33px;
-}
-
-.situation img {
-  width: 120px;
-  height: 112px;
-  margin: 0 auto;
-}
-
-.situation h4 {
-  margin-top: 13px;
-  text-align: center;
-}
-
-.situation p {
-  margin-top: 30px;
-}
-
-.method {
-  position: absolute;
-  left: 708px;
-  top: 90px;
-  width: 872px;
-}
-
-.method ol {
-  margin-top: 22px;
-  padding-left: 29px;
-}
-
-.tasks-btn {
-  left: 1416px;
-  top: 796px;
-  width: 289px;
-  background: var(--tasks);
-}
-
-/* ---------------------------------------------------------------------- */
 /* Tasks                                                                   */
 /* ---------------------------------------------------------------------- */
 
@@ -357,22 +292,22 @@ button:disabled {
 
 .instructions {
   position: absolute;
-  left: 674px;
-  top: 109px;
+  left: 550px;
+  top: 120px;
   padding-left: 24px;
-  font-size: 22px;
+  font-size: 32px;
   font-style: italic;
-  line-height: 27px;
+  line-height: 40px;
   color: #fff;
 }
 
 .question {
   position: absolute;
   left: 69px;
-  top: 203px;
+  top: 260px;
   width: 1784px;
   text-align: center;
-  font-size: 32px;
+  font-size: 40px;
   font-weight: 700;
   line-height: 38px;
   color: var(--question);
@@ -381,7 +316,7 @@ button:disabled {
 .cards {
   position: absolute;
   left: 69px;
-  top: 257px;
+  top: 330px;
   width: 1784px;
   display: flex;
   flex-wrap: wrap;
@@ -443,7 +378,7 @@ button:disabled {
 .freed {
   position: absolute;
   left: 262px;
-  top: 790px;
+  top: 880px;
   width: 1500px;
   height: 30px;
   font-size: 24px;
@@ -643,7 +578,7 @@ button:disabled {
   width: 208px;
   gap: 4px;
   padding-left: 21px;
-  font-size: 28px;
+  font-size: 35px;
   color: #fff;
   background: var(--insights);
 }
