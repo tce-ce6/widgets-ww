@@ -297,7 +297,7 @@
       "author": "tce-nitinc"
     },
     "wg240-imagery-sense-sorter": {
-      "updatedAt": "2026-12-14T11:38:16+05:30",
+      "updatedAt": "2026-12-17T16:50:29+05:30",
       "author": "tce-ashishg"
     },
     "wg241-preservation-lab": {
@@ -426,6 +426,14 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-17T16:50:29+05:30",
+      "author": "tce-ashishg",
+      "message": "wg240 loading issue resolved",
+      "widgets": [
+        240
+      ]
+    },
     {
       "date": "2026-12-17T15:04:46+05:30",
       "author": "tce-ashishg",
@@ -690,15 +698,6 @@
       "message": "wg245 completed",
       "widgets": [
         245
-      ]
-    },
-    {
-      "date": "2026-12-01T15:39:51+05:30",
-      "author": "tce-ashishg",
-      "message": "wg222 issue resolved",
-      "widgets": [
-        184,
-        222
       ]
     }
   ]
