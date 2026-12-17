@@ -287,7 +287,7 @@ button:disabled {
 }
 
 .progress i.solved { background: var(--freed); }
-.progress i.revealed { background: #a6a6a6; }
+.progress i.revealed { background: #9bf67f; }
 .progress i.now { box-shadow: 0 0 0 3px #fff; }
 
 .instructions {
@@ -295,7 +295,7 @@ button:disabled {
   left: 550px;
   top: 120px;
   padding-left: 24px;
-  font-size: 32px;
+  font-size: 28px;
   font-style: italic;
   line-height: 40px;
   color: #fff;
@@ -307,7 +307,7 @@ button:disabled {
   top: 260px;
   width: 1784px;
   text-align: center;
-  font-size: 40px;
+  font-size: 35px;
   font-weight: 700;
   line-height: 38px;
   color: var(--question);
@@ -316,7 +316,7 @@ button:disabled {
 .cards {
   position: absolute;
   left: 69px;
-  top: 330px;
+  top: 310px;
   width: 1784px;
   display: flex;
   flex-wrap: wrap;
@@ -575,7 +575,7 @@ button:disabled {
 
 .insights-btn {
   left: 209px;
-  width: 208px;
+  width: 215px;
   gap: 4px;
   padding-left: 21px;
   font-size: 35px;
@@ -615,6 +615,7 @@ button:disabled {
 
 .modal dt {
   color: var(--insights);
+  font-weight: 600;
 }
 
 .close-btn {
