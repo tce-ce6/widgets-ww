@@ -1,7 +1,7 @@
 /* ==========================================================================
    wg281 Identifying Expenses- Needs or Wants (Economics, Grade 9)
 
-   Intro, worked example, four "find the money" tasks, closing slide.
+   Intro, four "find the money" tasks, closing slide.
    In a task the learner cuts spends until the amount is freed without
    cutting a need. Content: js/content-data.js.
    ========================================================================== */
@@ -29,9 +29,6 @@
   $('income').textContent = C.intro.income;
   $('introBlocks').innerHTML = C.intro.blocks
     .map((b, i) => `<div class="panel intro-block b${i + 1}"><h3>${b.title}</h3><p>${b.text}</p></div>`).join('');
-  $('exampleTitle').textContent = C.example.title;
-  $('situationText').innerHTML = C.example.situation.map((line) => `<p>${line}</p>`).join('');
-  $('exampleSteps').innerHTML = listItems(C.example.steps);
   $('closingTitle').textContent = C.closing.title;
   $('points').innerHTML = listItems(C.closing.points);
   $('reflectLine').textContent = C.closing.reflect;
@@ -166,11 +163,7 @@
   }
 
   /* ---------- navigation ---------- */
-  $('startBtn').addEventListener('click', () => {
-    showScreen('example');
-    $('exampleTitle').focus({ preventScroll: true });
-  });
-  $('tasksBtn').addEventListener('click', () => openTask(0));
+  $('startBtn').addEventListener('click', () => openTask(0));
   $('nextBtn').addEventListener('click', () => {
     if (current < TASKS.length - 1) openTask(current + 1);
     else openClosing();
