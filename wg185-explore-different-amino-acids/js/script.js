@@ -314,7 +314,7 @@
   function updateInstruction() {
     if (!compareMode) {
       instructionText.innerHTML =
-        'First select a <strong><em>category</em></strong> from above, then choose an ' +
+        'First select a <strong><em>category</em></strong>, then choose an ' +
         '<strong><em>amino acid</em></strong> from the dropdown to explore.';
     } else if (!selectedAA1) {
       instructionText.innerHTML = compareType === 'across' && !activeCategory
@@ -349,6 +349,7 @@
       const span = document.createElement('span');
       span.className   = 'card-badge';
       span.textContent = b;
+      span.dataset.badge = b.toLowerCase().replace(/\s+/g, '-');
       span.style.background = aa.badgeColors[i] || '#888';
       if (aa.badgeColors[i] === '#F5D020') span.style.color = '#222';
       badgesEl.appendChild(span);
@@ -573,13 +574,15 @@
     tourSpot.style.top = (rect.y - padding) + 'px';
     tourSpot.style.width = (rect.width + padding * 2) + 'px';
     tourSpot.style.height = (rect.height + padding * 2) + 'px';
+    const isLast = tourState.index === tourState.steps.length - 1;
     tourStep.textContent = tourState.kind === 'guide'
       ? 'What to do next' + (tourState.steps.length > 1 ? ' (' + (tourState.index + 1) + ' of ' + tourState.steps.length + ')' : '')
       : 'Step ' + (tourState.index + 1) + ' of ' + tourState.steps.length;
     tourText.textContent = step.text;
     tourSkip.textContent = tourState.kind === 'guide' ? 'See full tour' : 'Skip';
+    tourSkip.hidden = tourState.kind !== 'guide' && isLast;
     tourBack.disabled = tourState.index === 0;
-    tourNext.textContent = tourState.index === tourState.steps.length - 1 ? 'Done' : 'Next';
+    tourNext.textContent = isLast ? 'Done' : 'Next';
 
     const tipWidth = 460;
     const tipHeight = tourTip.offsetHeight;
@@ -642,7 +645,7 @@
       endHelpTour();
     } else if (event.key === 'Tab') {
       event.preventDefault();
-      const buttons = [tourSkip, tourBack, tourNext].filter(button => !button.disabled);
+      const buttons = [tourSkip, tourBack, tourNext].filter(button => !button.hidden && !button.disabled);
       const currentIndex = buttons.indexOf(document.activeElement);
       const step = event.shiftKey ? -1 : 1;
       const nextIndex = currentIndex < 0
@@ -1046,6 +1049,7 @@
     svg._variable = variable;
     if (animate) window.requestAnimationFrame(() => variable.classList.remove('is-entering'));
     svg._moleculeBounds = graphBounds(molecule);
+    svg._skipTransformTransition = !animate;
     svg.setAttribute('aria-label', aa ? 'Amino acid structure: ' + aa.name : 'General structure of an amino acid');
     layoutMolecules();
   }
@@ -1057,7 +1061,7 @@
       const height = svg.clientHeight;
       if (!width || !height) return;
       const availableHeight = height;
-      const fullHeight = height + 124;
+      const fullHeight = height + 71;
       const maxWidth = MAX_MOLECULE_BOUNDS.right - MAX_MOLECULE_BOUNDS.left;
       const maxHeight = MAX_MOLECULE_BOUNDS.bottom - MAX_MOLECULE_BOUNDS.top;
       const scale = Math.min(1, width / maxWidth, availableHeight / maxHeight);
@@ -1077,8 +1081,14 @@
       const y = moveDown ? lowerY : centralY;
       svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
       const generalCenterX = (GENERAL_MOLECULE_BOUNDS.left + GENERAL_MOLECULE_BOUNDS.right) / 2;
+      if (svg._skipTransformTransition) svg._scene.style.transition = 'none';
       svg._scene.style.transform = 'translate(' + (width / 2 - generalCenterX * scale) +
         'px, ' + y + 'px) scale(' + scale + ')';
+      if (svg._skipTransformTransition) {
+        svg._scene.getBoundingClientRect();
+        svg._scene.style.transition = '';
+        svg._skipTransformTransition = false;
+      }
     });
   }
 
