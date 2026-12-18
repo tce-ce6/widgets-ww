@@ -37,6 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const transform = `translate(${x}px, ${y}px) scale(${scale})`;
     stage.style.transform = transform;
     modalStage.style.transform = transform;
+    document.documentElement.style.setProperty('--s', scale);
   };
   fitStage();
   window.addEventListener('resize', fitStage);
@@ -49,30 +50,33 @@ document.addEventListener('DOMContentLoaded', () => {
   const syncModal = () => document.body.classList.toggle('has-modal', !modal.hidden);
   new MutationObserver(syncModal).observe(modal, { attributes: true, attributeFilter: ['hidden'] });
   syncModal();
-  const openInsight = () => {
-    lastFocus = document.activeElement;
-    const buttonRect = lastFocus.getBoundingClientRect();
+  const openInsight = (event) => {
+    const trigger = (event && event.currentTarget && event.currentTarget.nodeType === 1)
+      ? event.currentTarget
+      : (stage.querySelector('.screen.is-active .insights-footer-btn') || document.activeElement);
+    lastFocus = trigger;
+    const buttonRect = trigger.getBoundingClientRect();
     const stageRect = stage.getBoundingClientRect();
     const scale = stageRect.width / 1920;
     modal.hidden = false;
     syncModal();
-    if (lastFocus.classList.contains('insights-footer-btn')) {
-      insightButtonParent = lastFocus.parentNode;
-      insightButtonNextSibling = lastFocus.nextSibling;
-      insightButtonWasDisabled = lastFocus.disabled;
-      modalStage.appendChild(lastFocus);
-      lastFocus.classList.add('is-modal-anchor');
-      lastFocus.disabled = true;
-      lastFocus.style.left = `${(buttonRect.left - stageRect.left) / scale - 12}px`;
-      lastFocus.style.top = `${(buttonRect.top - stageRect.top) / scale - 32}px`;
+    if (trigger.classList && trigger.classList.contains('insights-footer-btn')) {
+      insightButtonParent = trigger.parentNode;
+      insightButtonNextSibling = trigger.nextSibling;
+      insightButtonWasDisabled = trigger.disabled;
+      modalStage.appendChild(trigger);
+      trigger.classList.add('is-modal-anchor');
+      trigger.disabled = true;
+      trigger.style.left = `${(buttonRect.left - stageRect.left) / scale}px`;
+      trigger.style.top = `${(buttonRect.top - stageRect.top) / scale}px`;
     }
     const card = modal.querySelector('.modal-card');
     const cardWidth = card.offsetWidth;
     const cardHeight = card.offsetHeight;
     const buttonLeft = (buttonRect.left - stageRect.left) / scale;
-    const buttonTop = (buttonRect.top - stageRect.top) / scale;
-    const left = Math.max(24, Math.min(1920 - cardWidth - 24, buttonLeft));
-    const top = Math.max(24, buttonTop - cardHeight);
+    const buttonBottom = (buttonRect.bottom - stageRect.top) / scale;
+    const left = Math.max(24, Math.min(1920 - cardWidth - 60, buttonLeft + 11));
+    const top = Math.max(108, buttonBottom - cardHeight);
     card.style.left = `${left}px`;
     card.style.top = `${top}px`;
     $('insightClose').focus();
@@ -137,8 +141,16 @@ document.addEventListener('DOMContentLoaded', () => {
     return `<div class="actions"><div class="actions-left"></div><div class="actions-middle"><button class="btn" type="button" data-act="reveal"${disabled}>Reveal answer</button>${kind === 'mc' ? '' : `<button class="btn" type="button" data-act="check"${disabled}>Check my answer</button>`}</div><div class="actions-right"><button class="btn primary" type="button" data-act="next">${nextText}</button></div></div>`;
   };
   const updateDots = () => {
-    $('progressDots').innerHTML = TASKS.map((task, n) => {
-      const index = n + 2;
+    const dotsEl = $('progressDots');
+    const currentScreen = SCREENS[state.index];
+    const showDots = Boolean(currentScreen && currentScreen.taskId);
+    dotsEl.hidden = !showDots;
+    if (!showDots) {
+      dotsEl.innerHTML = '';
+      return;
+    }
+    dotsEl.innerHTML = TASKS.map((task, n) => {
+      const index = SCREENS.indexOf(task);
       const cls = state.solved.has(index) ? 'solved' : state.revealed.has(index) ? 'shown' : '';
       return `<span class="dot ${cls} ${index === state.index ? 'now' : ''}" aria-label="Task ${n + 1}: ${cls || (index === state.index ? 'current' : 'not done')}"></span>`;
     }).join('');
@@ -148,10 +160,9 @@ document.addEventListener('DOMContentLoaded', () => {
      FAMILY ART AND SCREEN RENDERERS
      ========================================================================== */
 
-  const family = () => '<img class="family-hero" src="assets/images/family.svg" alt="Ria�s family together">';
+  const family = () => '<img class="family-hero" src="assets/images/family.svg" alt="Ria’s family together">';
 
   const renderIntro = (screen) => `<div class="card ctx"><div class="scene">${family()}<div class="chipline"><span class="pill">${screen.chips[0]}</span></div></div><div class="ctxtext"><div class="blk"><div class="bl">Who</div><p>${screen.who}</p></div><div class="blk"><div class="bl">Your job</div><p>${screen.job}</p></div><div class="blk"><div class="bl">You will learn to</div><p>${screen.learn}</p></div><button class="btn primary big" type="button" data-act="next">Start</button></div></div>`;
-  const renderExample = (screen) => `<div class="card warmc"><div class="count">Worked example</div><h2 class="q">${screen.title}</h2><div class="wu exg"><div class="wex">${icon(screen.icon, 'lg')}<div class="bl">The situation</div>${screen.sit}</div><div class="wpts"><div class="bl">How to work it out</div><ol>${screen.steps.map((step) => `<li>${step}</li>`).join('')}</ol></div></div><div class="actions"><div class="actions-left"></div><div class="actions-middle"></div><div class="actions-right"><button class="btn primary big" type="button" data-act="next">Start the tasks</button></div></div></div>`;
   const pickTotal = (screen, task) => [...task.selected].reduce((sum, id) => sum + screen.items.find((item) => item.id === id).annualAmount, 0);
   const renderPick = (screen) => {
     const task = taskState();
@@ -187,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { met: total <= 34000, message: `The plan is ${fmt(total - 34000)} over income. Reduce a want or the savings.` },
     { met: values.save >= 2000, message: 'Emergency savings are below \u20B92,000.' },
     { met: values.fest + values.trip <= 3000,
-      message: `The two wants add up to ${fmt(values.fest + values.trip)}, which is more than ?3,000.` },
+      message: `The two wants add up to ${fmt(values.fest + values.trip)}, which is more than \u20B93,000.` },
   ];
   const renderAlloc = (screen) => {
     const values = taskState().values;
@@ -214,14 +225,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const section = screens[state.index];
     let html = '';
     if (screen.t === 'context') html = renderIntro(screen);
-    else if (screen.t === 'ex') html = renderExample(screen);
     else if (screen.t === 'pick') html = renderPick(screen);
     else if (screen.t === 'mc') html = renderMc(screen);
     else if (screen.t === 'alloc') html = renderAlloc(screen);
     else html = renderClosing(screen);
-    widgetTitle.textContent = screen.t === 'end' ? 'Identifying Expenses- Needs or Wants' : DATA.title;
+    widgetTitle.textContent = DATA.title;
     section.innerHTML = html;
-    if (state.index === 7) {
+    if (screen.t === 'alloc') {
       const first = section.querySelector('.stackwrap');
       const second = section.querySelector('.agrid');
       const panel = document.createElement('div');
@@ -229,7 +239,7 @@ document.addEventListener('DOMContentLoaded', () => {
       first.before(panel);
       panel.append(first, second);
     }
-    if (state.index !== 0 && screen.t !== 'ex') {
+    if (screen.t !== 'context') {
       const left = section.querySelector('.actions-left');
       left.innerHTML = '<button class="how-btn" type="button" data-tour-open aria-label="How to play"><span class="help-mark" aria-hidden="true">?</span>Help</button><button class="insights-footer-btn" type="button"><span class="insights-glass" aria-hidden="true"></span>Insights</button>';
       left.querySelector('.insights-footer-btn').addEventListener('click', openInsight);

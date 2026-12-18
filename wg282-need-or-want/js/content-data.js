@@ -1,7 +1,7 @@
-﻿// Content for "Need or Want? It Depends" (from en_eco_9_wg282.docx and XD artboards).
+// Content for "Budget: Identifying Expenses" (from en_eco_9_wg282.docx and XD artboards).
 // All copy, amounts, answers, and screen order live here. Interaction logic lives in script.js.
 window.WIDGET_INFO = {
-  "title": "Need or Want? It Depends",
+  "title": "Budget: Identifying Expenses",
   "subtitle": "",
   "insight": "<dl><dt>Need</dt><dd>Something a person cannot do without for health, safety, education or earning.</dd><dt>Want</dt><dd>Something that is nice to have but can be done without.</dd><dt>Income</dt><dd>Money a family receives for work done or services given.</dd><dt>Priority</dt><dd>What you decide to pay for first when money is limited.</dd><dt>Postpone</dt><dd>To put off a purchase until later.</dd><dt>Recurring cost</dt><dd>A cost that repeats, for example every month.</dd><dt>Emergency savings</dt><dd>Money kept aside for sudden needs.</dd></dl>"
 };
@@ -22,20 +22,6 @@ window.WIDGET_SCREENS = [
     "who": "Ria’s family earns ₹40,000 a month. Papa works at a press, and Mummy sews clothes at home to earn.",
     "job": "Help the family decide what matters most.",
     "learn": "Judge what the family suggests, count the real cost, and plan when income falls."
-  },
-  {
-    "t": "ex",
-    "icon": "scooter",
-    "title": "A worked example: judging two suggestions",
-    "sit": "<p>The family must save <b>₹3,600</b> this year.</p><p>Roy suggests: “Keep the music app. It is only ₹300 a month.”</p><p>Dadi suggests: “Stop servicing the scooter. The service costs ₹600, and the scooter still runs.”</p>",
-    "steps": [
-      "Name each item and sort it. The music app is a want. Servicing the scooter is a need, because Papa rides it to work.",
-      "Turn small monthly amounts into a year. ₹300 a month is ₹300 × 12 = ₹3,600, which covers the whole saving.",
-      "Count the cost of not paying. Skipping the ₹600 service saves little now, but a breakdown can cost ₹3,000 and stop Papa working.",
-      "Judge each reason. “It is only ₹300 a month” ignores the yearly total. “The scooter still runs” ignores the later cost. Neither reason is strong.",
-      "Decide: cancel the music app, because it is a want and covers the saving, and keep servicing the scooter.",
-      "If income falls, protect the needs and a small savings buffer first. Then cut wants until the plan fits again."
-    ]
   },
   {
     "t": "pick",
