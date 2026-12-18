@@ -147,7 +147,7 @@ window.EQUALITY_CONTENT = {
   ],
 
   sort: {
-    instruction: 'Drag each situation to the correct box.',
+    instruction: 'Drag each situation to the correct box. Place one, and the next will appear.',
     next: 'See Summary',
     // Cards come one at a time in random order. `width` is the width in pixels of the
     // small card that stays in the box; `clue` shows in orange below a card dropped in the wrong box.
@@ -156,61 +156,61 @@ window.EQUALITY_CONTENT = {
         text: 'A government office denies a woman officer a promotion because of her gender.',
         answer: 'opportunity',
         width: 148,
-        clue: 'A job opportunity was denied. Think about what was taken from her.'
+        clue: 'CLUE : A job opportunity was denied. Think about what was taken from her.'
       },
       {
         text: 'The state refuses to issue a marriage certificate to a couple from different religions.',
         answer: 'discrimination',
         width: 200,
-        clue: 'The state is treating this couple differently because of their religion.'
+        clue: 'CLUE :The state is treating this couple differently because of their religion.'
       },
       {
         text: 'A wealthy accused is found not guilty in three months. The other accused from a poor family has waited two years for a hearing.',
         answer: 'law',
         width: 230,
-        clue: 'Two people, same case, very different treatment. What does the law owe both of them?'
+        clue: 'CLUE :Two people, same case, very different treatment. What does the law owe both of them?'
       },
       {
         text: 'A village panchayat office refuses to serve tea to a family from a particular community in the common waiting area.',
         answer: 'untouchability',
         width: 230,
-        clue: 'A public office is excluding a family based on their community. What is this practice called?'
+        clue: 'CLUE :A public office is excluding a family based on their community. What is this practice called?'
       },
       {
         text: 'A municipality says only men can apply for the post of sanitation supervisor.',
         answer: 'opportunity',
         width: 148,
-        clue: 'A group of citizens cannot apply. Think about what they are being denied.'
+        clue: 'CLUE : A group of citizens cannot apply. Think about what they are being denied.'
       },
       {
         text: 'The government announces a new award called Bharat Shri — a title for outstanding citizens.',
         answer: 'titles',
         width: 200,
-        clue: 'The government is giving citizens a title. Is that allowed?'
+        clue: 'CLUE : The government is giving citizens a title. Is that allowed?'
       },
       {
-        text: 'A state government reserves 30% of seats in government medical colleges for women from rural areas.',
+        text: 'A government office refuses to issue a caste certificate to a family because of their surname.',
         answer: 'discrimination',
         width: 200,
-        clue: 'The government is treating one group differently. Is this a violation, or is it allowed?'
+        clue: 'CLUE : A surname is not a valid reason for a government office to deny a service.',
       },
       {
-        text: 'A government scheme provides free coaching only to students from families below the poverty line preparing for civil service exams.',
+        text: 'A state government advertises a job post but says only candidates from one particular district can apply.',
         answer: 'opportunity',
         width: 220,
-        clue: 'This gives something to only one group. Is that unfair, or is it giving them a fair chance?'
+        clue: 'CLUE : A government post is open to all citizens. No district boundary can change that.'
       },
       {
         text: 'A government officer is dismissed from service because of his caste. His work record was clean.',
         answer: 'opportunity',
         width: 160,
-        clue: 'A government job was taken away because of caste. What was denied to him?'
+        clue: 'CLUE : A government job was taken away because of caste. What was denied to him?'
       },
       {
         text: 'A government hospital turns away patients from another state, saying its services are only for local residents.',
         answer: 'discrimination',
         width: 200,
-        clue: 'The hospital is treating people differently based on where they are from. Can the state do that?'
+        clue: 'CLUE : The hospital is treating people differently based on where they are from. Can the state do that?'
       }
     ]
   },
