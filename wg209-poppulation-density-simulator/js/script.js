@@ -1,818 +1,511 @@
 'use strict';
 
-// In Electron with nodeIntegration, the UMD build of lottie assigns itself to
-// module.exports instead of window.lottie — pick it up from there.
-if (
-  !window.lottie &&
-  typeof module === 'object' &&
-  module &&
-  module.exports &&
-  typeof module.exports.loadAnimation === 'function'
-) {
-  window.lottie = module.exports;
-}
-
 document.addEventListener('DOMContentLoaded', () => {
-  const CORRIDORS = window.CORRIDORS;
-  const SHAPES = window.MAP_SHAPES;
-  const POINTS = window.CAPITAL_POINTS;
-
-  const ITEXT = {
-    state: 'Read the clue and tap the correct state on the map.',
-    capital: 'From the list, tap the correct capital for the selected state.',
-  };
-
-  const FEEDBACK = {
-    wrong: { cls: 'feedback--wrong', img: 'assets/images/feedback-wrong.svg', text: 'Try again!' },
-    state: { cls: 'feedback--state', img: 'assets/images/feedback-state.svg', text: 'Good! You got the state right.' },
-    capital: { cls: 'feedback--capital', img: 'assets/images/feedback-capital.svg', text: 'Excellent! You got the state and its capital right.' },
-  };
-
-  // UTs too small to have an outline on the map get a tappable dot instead
-  // (shown in the Union Territories corridor only).
-  const UT_DOTS = {
-    chandigarh: POINTS.chandigarh,
-    puducherry: POINTS.puducherry,
-    dnhdd: POINTS.daman,
-  };
-
-  // Island UTs: drawn with a wide invisible tap area, labelled at the capital's island.
-  const ISLANDS = new Set(['lakshadweep', 'andaman-nicobar']);
-
-
-  // Map panel size and the map's full extent (1920x1080 stage coordinates).
-  const PANEL_W = 946;
-  const PANEL_H = 921;
-  const HOME_VIEW = { x: 898, y: 83, w: PANEL_W, h: PANEL_H };
-  const MAX_ZOOM = 6;
-  const FLIGHT_MS = 2200;
-  const CAPITAL_POPUP_DELAY = 1300;
-  const BLINK_AFTER = 3; // wrong answers before the correct one blinks
-
-  /* ==========================================================================
-     DOM + STAGE SCALING
-     ========================================================================== */
-
-  const $ = (id) => document.getElementById(id);
-  const stage = $('stage');
-  const map = $('map');
-  const mapPanel = $('mapPanel');
-  const answerBtn = $('answerBtn');
-  const proceedBtn = $('proceedBtn');
-  const capitalPopup = $('capitalPopup');
-  const capitalList = $('capitalList');
+  const DATA = window.WG209_DATA;
+  const SPECIES = DATA.species;
+  const CTRLS = ['I', 'B', 'D', 'E'];
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
-  let stageScale = 1;
+  const $ = (id) => document.getElementById(id);
 
+  /* ========================================================================
+     RESPONSIVE 1920x1080 STAGE SCALING (--s)
+     ======================================================================== */
   const fitStage = () => {
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    stageScale = Math.min(vw / 1920, vh / 1080);
-    const x = (vw - 1920 * stageScale) / 2;
-    const y = (vh - 1080 * stageScale) / 2;
-    const transform = `translate(${x}px, ${y}px) scale(${stageScale})`;
-    stage.style.transform = transform;
-    $('modal-stage').style.transform = transform; // modals share the stage's position and scale
+    const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    document.documentElement.style.setProperty('--s', String(s));
+    const outer = $('outer');
+    outer.style.width = Math.round(1920 * s) + 'px';
+    outer.style.height = Math.round(1080 * s) + 'px';
   };
-
   fitStage();
   window.addEventListener('resize', fitStage);
 
-  // Turn on the full-viewport modal backdrop (body.has-modal::before) whenever
-  // any modal is open, however it was opened or closed.
-  const modals = [...document.querySelectorAll('.modal')];
-  const syncModalBackdrop = () => {
-    document.body.classList.toggle('has-modal', modals.some((m) => !m.hidden));
-  };
-  const modalWatcher = new MutationObserver(syncModalBackdrop);
-  modals.forEach((m) => modalWatcher.observe(m, { attributes: true, attributeFilter: ['hidden'] }));
-  syncModalBackdrop();
+  /* ========================================================================
+     SPINNER BUTTON SVG SPRITE BUILDER (XD Group 84 & Group 85)
+     ======================================================================== */
+  const makeSpinnerBtn = (ctrl, dir) => {
+    const isUp = dir === 'up';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `spinner-btn spinner-btn--${dir}`;
+    btn.setAttribute('data-ctrl', ctrl);
+    btn.setAttribute('data-dir', dir);
+    btn.setAttribute('aria-label', `${isUp ? 'Increase' : 'Decrease'} ${ctrl}`);
 
-  /* ==========================================================================
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 31 31');
+    svg.setAttribute('aria-hidden', 'true');
+
+    const outerBg = document.createElementNS(SVG_NS, 'rect');
+    outerBg.setAttribute('x', '0');
+    outerBg.setAttribute('y', '0');
+    outerBg.setAttribute('width', '31');
+    outerBg.setAttribute('height', '31');
+    outerBg.setAttribute('rx', '2');
+    outerBg.setAttribute('fill', '#676767');
+
+    const lightBevel = document.createElementNS(SVG_NS, 'rect');
+    lightBevel.setAttribute('x', '1');
+    lightBevel.setAttribute('y', '1');
+    lightBevel.setAttribute('width', '29');
+    lightBevel.setAttribute('height', '29');
+    lightBevel.setAttribute('rx', '1.5');
+    lightBevel.setAttribute('fill', '#e8ede4');
+
+    const darkTri = document.createElementNS(SVG_NS, 'path');
+    darkTri.setAttribute('d', 'M 29.5 1.5 L 29.5 29.5 L 1.5 29.5 Z');
+    darkTri.setAttribute('fill', '#abacac');
+
+    const face = document.createElementNS(SVG_NS, 'rect');
+    face.setAttribute('x', '3.5');
+    face.setAttribute('y', '3.5');
+    face.setAttribute('width', '24');
+    face.setAttribute('height', '24');
+    face.setAttribute('rx', '1');
+    face.setAttribute('fill', '#d3d5d5');
+
+    const chevron = document.createElementNS(SVG_NS, 'polygon');
+    chevron.setAttribute('fill', '#a5a5a5');
+    chevron.setAttribute('points', isUp ? '6,19 15.5,9.5 25,19' : '6,12 25,12 15.5,21.5');
+
+    svg.append(outerBg, lightBevel, darkTri, face, chevron);
+    btn.appendChild(svg);
+    return btn;
+  };
+
+  document.querySelectorAll('.numbox').forEach((wrap) => {
+    const ctrl = wrap.getAttribute('data-ctrl');
+    wrap.append(makeSpinnerBtn(ctrl, 'up'), makeSpinnerBtn(ctrl, 'down'));
+  });
+
+  /* ========================================================================
      STATE
-     ========================================================================== */
+     ======================================================================== */
+  const initIdx = Math.max(
+    0,
+    SPECIES.findIndex((s) => s.name.toLowerCase() === DATA.initialSpeciesName.toLowerCase())
+  );
+  let speciesIndex = initIdx;
 
-  const state = {
-    corridor: null,
-    order: [], // shuffled list of the corridor's states
-    index: 0,
-    step: 'state', // 'state' -> 'capital' -> 'done'
-    wrongCount: 0,
-    answerShown: false,
-    busy: false, // plane flying / waiting for the capital list
-    done: new Set(), // state keys already completed in this journey
-    lastPoint: null, // where the plane is parked
-    legs: [], // flown trail segments [[x1,y1,x2,y2], ...]
-    timers: [],
-  };
-
-  const later = (fn, ms) => {
-    state.timers.push(setTimeout(fn, ms));
-  };
-
-  const clearTimers = () => {
-    state.timers.forEach(clearTimeout);
-    state.timers = [];
-  };
-
-  const shuffle = (arr) => {
-    const a = arr.slice();
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  };
-
-  const current = () => state.order[state.index];
-
-  const showScreen = (id) => {
-    document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('is-active', s.id === id));
-  };
-
-  /* ==========================================================================
-     GATEWAY SCREEN
-     ========================================================================== */
-
-  const buildGateways = () => {
-    const holder = $('gateways');
-    CORRIDORS.forEach((corridor, i) => {
-      const el = document.createElement('div');
-      el.className = 'gateway';
-      el.style.left = `${128 + i * 427}px`;
-      el.innerHTML = `
-        <div class="gateway__card"></div>
-        <span class="gateway__tab">Gateway ${i + 1}</span>
-        <img class="gateway__art" src="assets/images/gateway-plane.svg" alt="">
-        <p class="gateway__name">${corridor.name}<br>Corridor</p>
-        <button class="gateway__start" type="button">Start Journey</button>`;
-      el.querySelector('button').setAttribute('aria-label', `Start Journey: Gateway ${i + 1}, ${corridor.name} Corridor`);
-      el.querySelector('button').addEventListener('click', () => startJourney(corridor));
-      holder.appendChild(el);
-    });
-  };
-
-  /* ==========================================================================
-     MAP: shapes, zoom and pan
-     ========================================================================== */
-
-  const shapeEls = {};
-  let view = { ...HOME_VIEW };
-
-  const buildMap = () => {
-    Object.keys(SHAPES).forEach((key) => {
-      const g = document.createElementNS(SVG_NS, 'g');
-      const ds = SHAPES[key];
-      g.setAttribute('class', `state-shape${ISLANDS.has(key) ? ' state-shape--islands' : ''}`);
-      g.dataset.state = key;
-      g.setAttribute('tabindex', '0');
-      g.setAttribute('role', 'button');
-      ds.forEach((d) => {
-        const p = document.createElementNS(SVG_NS, 'path');
-        p.setAttribute('d', d);
-        g.appendChild(p);
-      });
-      map.appendChild(g);
-      shapeEls[key] = g;
-    });
-
-    Object.keys(UT_DOTS).forEach((key) => {
-      const [cx, cy] = UT_DOTS[key];
-      const c = document.createElementNS(SVG_NS, 'circle');
-      c.setAttribute('class', 'ut-dot');
-      c.setAttribute('cx', cx);
-      c.setAttribute('cy', cy);
-      c.setAttribute('r', '5');
-      c.dataset.state = key;
-      c.setAttribute('tabindex', '0');
-      c.setAttribute('role', 'button');
-      map.appendChild(c);
-      if (shapeEls[key]) shapeEls[`${key}-dot`] = c;
-      else shapeEls[key] = c;
-    });
-    setView(HOME_VIEW);
-  };
-
-  // Highlightable elements for a state (Daman & Diu = Diu outline + Daman dot).
-  const elsFor = (key) => [shapeEls[key], shapeEls[`${key}-dot`]].filter(Boolean);
-
-  const setView = (v) => {
-    view = v;
-    map.setAttribute('viewBox', `${v.x} ${v.y} ${v.w} ${v.h}`);
-    renderOverlay();
-  };
-
-  const clampView = (v) => {
-    const w = Math.min(HOME_VIEW.w, Math.max(HOME_VIEW.w / MAX_ZOOM, v.w));
-    const h = (w * PANEL_H) / PANEL_W;
-    const x = Math.min(HOME_VIEW.x + HOME_VIEW.w - w, Math.max(HOME_VIEW.x, v.x));
-    const y = Math.min(HOME_VIEW.y + HOME_VIEW.h - h, Math.max(HOME_VIEW.y, v.y));
-    return { x, y, w, h };
-  };
-
-  // Zoom by `factor` keeping map point (mx, my) fixed on screen.
-  const zoomAt = (factor, mx, my) => {
-    const w = view.w / factor;
-    const h = view.h / factor;
-    const fx = (mx - view.x) / view.w;
-    const fy = (my - view.y) / view.h;
-    setView(clampView({ x: mx - fx * w, y: my - fy * h, w, h }));
-  };
-
-  const viewCenter = () => [view.x + view.w / 2, view.y + view.h / 2];
-
-  // map (stage) coordinates <-> map panel pixels
-  const toPanel = ([x, y]) => [((x - view.x) / view.w) * PANEL_W, ((y - view.y) / view.h) * PANEL_H];
-  const clientToMap = (clientX, clientY) => {
-    const r = map.getBoundingClientRect();
-    return [view.x + ((clientX - r.left) / r.width) * view.w, view.y + ((clientY - r.top) / r.height) * view.h];
-  };
-
-  $('zoomIn').addEventListener('click', () => zoomAt(1.5, ...viewCenter()));
-  $('zoomOut').addEventListener('click', () => zoomAt(1 / 1.5, ...viewCenter()));
-  $('zoomReset').addEventListener('click', () => setView(HOME_VIEW));
-
-  map.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    zoomAt(e.deltaY < 0 ? 1.2 : 1 / 1.2, ...clientToMap(e.clientX, e.clientY));
-  }, { passive: false });
-
-  // Drag to pan; a press that barely moves counts as a tap on a state.
-  map.addEventListener('pointerdown', (e) => {
-    const startX = e.clientX;
-    const startY = e.clientY;
-    const startView = { ...view };
-    const target = e.target.closest('[data-state]');
-    let panning = false;
-    try { map.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
-
-    const onMove = (ev) => {
-      const dx = ev.clientX - startX;
-      const dy = ev.clientY - startY;
-      if (!panning && Math.hypot(dx, dy) > 6) {
-        panning = true;
-        map.classList.add('is-panning');
-      }
-      if (!panning) return;
-      const r = map.getBoundingClientRect();
-      setView(clampView({
-        x: startView.x - (dx / r.width) * startView.w,
-        y: startView.y - (dy / r.height) * startView.h,
-        w: startView.w,
-        h: startView.h,
-      }));
-    };
-    const onUp = () => {
-      map.removeEventListener('pointermove', onMove);
-      map.removeEventListener('pointerup', onUp);
-      map.removeEventListener('pointercancel', onUp);
-      map.classList.remove('is-panning');
-      if (!panning && target) tapState(target.dataset.state);
-    };
-    map.addEventListener('pointermove', onMove);
-    map.addEventListener('pointerup', onUp);
-    map.addEventListener('pointercancel', onUp);
+  const createInitialState = (sp) => ({
+    species: sp,
+    N: sp.N,
+    B: 0,
+    I: 0,
+    D: 0,
+    E: 0,
+    round: 0,
+    step: 1,
+    history: [{ round: 0, N: sp.N }]
   });
 
-  map.addEventListener('keydown', (e) => {
-    const target = e.target.closest('[data-state]');
-    if (target && (e.key === 'Enter' || e.key === ' ')) {
-      e.preventDefault();
-      tapState(target.dataset.state);
+  let state = createInitialState(SPECIES[speciesIndex]);
+  const filled = { B: false, I: false, D: false, E: false };
+  let calculating = false;
+
+  const els = {
+    speciesPill: $('speciesPill'),
+    equationRow: $('equationRow'),
+    nLabelSpecies: $('nLabelSpecies'),
+    nValue: $('nValue'),
+    calcFeedback: $('calcFeedback'),
+    calcBtn: $('calcBtn'),
+    calcBtnYear: $('calcBtnYear'),
+    resetBtn: $('resetBtn'),
+    coachText: $('coachText'),
+    popChart: $('popChart'),
+    historyList: $('historyList'),
+    insightsBtn: $('insightsBtn'),
+    insightsOverlay: $('insightsOverlay'),
+    insightsPanel: $('insightsPanel'),
+    insightsClose: $('insightsClose'),
+    insightList: $('insightList'),
+    inputs: {
+      B: $('valB'),
+      I: $('valI'),
+      D: $('valD'),
+      E: $('valE')
     }
-  });
-
-  /* ==========================================================================
-     MAP OVERLAY: trail, capital pins, labels, plane
-     ========================================================================== */
-
-  const overlay = { pins: [], labels: [], plane: null }; // plane: {pt, angle}
-
-  const anchorFor = (key) => {
-    const s = current();
-    if (UT_DOTS[key] && !SHAPES[key]) return UT_DOTS[key];
-    if (key === 'dnhdd') return POINTS.daman;
-    // island groups: point at the capital's island instead of the middle of the sea
-    if (ISLANDS.has(key) && s && s.key === key) return POINTS[s.capitalPoints[0]];
-    const b = shapeEls[key].getBBox();
-    return [b.x + b.width / 2, b.y + b.height / 2];
   };
 
-  const renderOverlay = () => {
-    const pins = $('pins');
-    pins.innerHTML = '';
-    overlay.pins.forEach((pt) => {
-      const [x, y] = toPanel(pt);
-      [['pin-outer', 8], ['pin-mid', 6], ['pin-outer', 4]].forEach(([cls, r]) => {
-        const c = document.createElementNS(SVG_NS, 'circle');
-        c.setAttribute('class', cls);
-        c.setAttribute('cx', x);
-        c.setAttribute('cy', y);
-        c.setAttribute('r', r);
-        pins.appendChild(c);
-      });
-    });
+  /* ========================================================================
+     RENDERING
+     ======================================================================== */
+  const formatSpeciesBadge = (name) => name.charAt(0).toUpperCase() + name.slice(1);
 
-    $('trail').setAttribute('d', state.legs.map(([x1, y1, x2, y2]) => {
-      const a = toPanel([x1, y1]);
-      const b = toPanel([x2, y2]);
-      return `M${a[0]} ${a[1]}L${b[0]} ${b[1]}`;
-    }).join(''));
+  const renderSpeciesUI = (sp) => {
+    els.speciesPill.textContent = formatSpeciesBadge(sp.name);
+    els.nLabelSpecies.textContent = sp.name;
+    // Slightly reduce label/value font sizes for very long names or large numbers
+    const nLabelEl = $('nLabel');
+    nLabelEl.style.fontSize = sp.name.length > 20 ? '22px' : '26px';
+  };
 
-    const labelBox = $('mapLabels');
-    labelBox.innerHTML = '';
-    overlay.labels.forEach(({ text, pt, kind }) => {
-      const el = document.createElement('span');
-      el.className = `map-label map-label--${kind}`;
-      el.textContent = text;
-      labelBox.appendChild(el);
-      const w = el.offsetWidth;
-      const [x, y] = toPanel(pt);
-      // state names sit to the left of their state, capitals to the right of the pin;
-      // near an edge the bubble is nudged inwards, and only flips sides if it would
-      // otherwise cover the point it labels
-      let left = kind === 'state' ? Math.max(8, x - w - 30) : Math.min(PANEL_W - w - 8, x + 30);
-      let tail = kind === 'state' ? 'tail-right' : 'tail-left';
-      if (kind === 'state' && left + w + 12 > x) { left = x + 30; tail = 'tail-left'; }
-      if (kind === 'capital' && left < x + 12) { left = x - w - 30; tail = 'tail-right'; }
-      el.classList.add(tail);
-      el.style.left = `${left}px`;
-      el.style.top = `${y - 24}px`;
-    });
+  const renderNValue = (val) => {
+    els.nValue.textContent = String(val);
+    const digits = String(val).length;
+    els.nValue.style.fontSize = digits > 5 ? '40px' : '50px';
+  };
 
-    const plane = $('plane');
-    if (overlay.plane) {
-      const [x, y] = toPanel(overlay.plane.pt);
-      plane.hidden = false;
-      plane.style.transform = `translate(${x}px, ${y}px) rotate(${overlay.plane.angle}rad)`;
+  const renderEquation = (resultStr) => {
+    const curY = state.round;
+    const nextY = state.round + 1;
+    els.equationRow.innerHTML =
+      `N<sub>Y${nextY}</sub> = ${state.N} (N<sub>Y${curY}</sub>) + ` +
+      `( ${state.B} (B) + ${state.I} (I) ) \u2212 ( ${state.D} (D) + ${state.E} (E) ) = ${resultStr}`;
+  };
+
+  const renderCoach = (step) => {
+    state.step = step;
+    if (step === 1) {
+      els.coachText.innerHTML =
+        `Calculate new <strong>population density</strong> of <strong>${state.species.name}</strong> by typing a number in each of the four boxes: how many are born, arrive, die, or leave this year.`;
+    } else if (step === 2) {
+      const nextY = state.round + 1;
+      els.coachText.innerHTML =
+        `Tap \u201c<strong>Calculate N<sub>Y${nextY}</sub></strong>\u201d to see the new population density, and watch the arrows show where each number goes.`;
     } else {
-      plane.hidden = true;
+      els.coachText.textContent =
+        'Change the numbers and repeat, for as many years as you like \u2014 watch the graph to see whether the population is growing, shrinking, or staying stable.';
     }
   };
 
-  let planeAnim = null;
-  let celebrationAnim = null;
-
-  const ensurePlaneAnim = () => {
-    if (planeAnim || !window.lottie || !window.ANIM_DATA) return;
-    planeAnim = window.lottie.loadAnimation({
-      container: $('plane'),
-      renderer: 'svg',
-      loop: true,
-      autoplay: true,
-      animationData: window.ANIM_DATA.airplane,
-    });
-  };
-
-  const celebrate = () => {
-    if (!window.lottie || !window.ANIM_DATA) return;
-    const box = $('celebration');
-    box.hidden = false;
-    if (celebrationAnim) celebrationAnim.destroy();
-    celebrationAnim = window.lottie.loadAnimation({
-      container: box,
-      renderer: 'svg',
-      loop: false,
-      autoplay: true,
-      animationData: window.ANIM_DATA.celebration,
-    });
-    celebrationAnim.addEventListener('complete', () => { box.hidden = true; });
-  };
-
-  // Fly the plane from where it is parked to `to`, drawing the trail behind it.
-  const flyTo = (to, done) => {
-    ensurePlaneAnim();
-    const from = state.lastPoint;
-    const angle = Math.atan2(to[1] - from[1], to[0] - from[0]);
-    const leg = [from[0], from[1], from[0], from[1]];
-    state.legs.push(leg);
-    // show the plane on its take-off point right away, before the first frame
-    overlay.plane = { pt: from, angle };
-    renderOverlay();
-    const t0 = performance.now();
-    let finished = false;
-
-    const step = (now) => {
-      if (finished) return;
-      const t = Math.min(1, (now - t0) / FLIGHT_MS);
-      const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; // ease in-out
-      const pt = [from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e];
-      leg[2] = pt[0];
-      leg[3] = pt[1];
-      overlay.plane = { pt, angle };
-      renderOverlay();
-      if (t < 1) requestAnimationFrame(step);
-      else finish();
-    };
-    const finish = () => {
-      if (finished) return;
-      finished = true;
-      leg[2] = to[0];
-      leg[3] = to[1];
-      overlay.plane = { pt: to, angle };
-      state.lastPoint = to;
-      renderOverlay();
-      done();
-    };
-    requestAnimationFrame(step);
-    later(finish, FLIGHT_MS + 400); // backup if animation frames are throttled
-  };
-
-  /* ==========================================================================
-     JOURNEY UI
-     ========================================================================== */
-
-  const setSignal = (color) => {
-    document.querySelectorAll('.signal__light').forEach((l) => {
-      l.classList.toggle('is-on', l.classList.contains(`signal__light--${color}`));
-    });
-    $('signal').setAttribute('aria-label', `Signal: ${color}`);
-  };
-
-  const showFeedback = (kind) => {
-    const fb = $('feedback');
-    if (!kind) {
-      fb.hidden = true;
-      return;
-    }
-    const f = FEEDBACK[kind];
-    fb.className = `feedback ${f.cls}`;
-    $('feedbackBg').src = f.img;
-    $('feedbackText').textContent = f.text;
-    fb.hidden = false;
-  };
-
-  // While the capital list is open, the clue box and state list are hidden.
-  const showCapitalPopup = (visible) => {
-    capitalPopup.hidden = !visible;
-    $('screen-game').classList.toggle('is-capital-open', visible);
-    if (visible) fitCapitalButtons();
-  };
-
-  // Long names (e.g. Thiruvananthapuram) shrink until they fit their button.
-  // Runs once the list is visible: hidden buttons measure 0 wide and never overflow.
-  const fitCapitalButtons = () => {
-    capitalList.querySelectorAll('.capital-btn').forEach((b) => {
-      let size = 28;
-      b.style.fontSize = '';
-      while (size > 16 && b.scrollWidth > b.clientWidth) {
-        size -= 1;
-        b.style.fontSize = `${size}px`;
-      }
-    });
-  };
-
-  const renderStateList = () => {
-    const c = state.corridor;
-    const title = $('stateListTitle');
-    title.innerHTML = c.kind === 'States'
-      ? `List of States in<b>${c.name}</b>Corridor:`
-      : `List of<b>Union Territories</b>:`;
-    const list = $('stateList');
-    list.innerHTML = '';
-    c.states.forEach((s) => {
-      const li = document.createElement('li');
-      li.textContent = s.name;
-      li.dataset.state = s.key;
-      if (state.done.has(s.key)) li.classList.add('is-done');
-      list.appendChild(li);
-    });
-    fitStateList();
-  };
-
-  // Long lists switch to the compact pill size when they would spill out of the box.
-  // Must run while the box is visible (a hidden box measures 0 and never "overflows").
-  const fitStateList = () => {
-    const box = $('stateList').parentElement;
-    if (!box.offsetParent) return;
-    box.classList.remove('is-compact');
-    if (box.scrollHeight > box.clientHeight) box.classList.add('is-compact');
-  };
-
-  // Roboto may finish loading after the first measurement; widths change, so re-check.
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitStateList());
-
-  const buildCapitalList = () => {
-    const c = state.corridor;
-    const capitals = shuffle([...new Set(c.states.map((s) => s.capital))]);
-    const longNames = capitals.some((cap) => cap.length > 18);
-    capitalPopup.className = 'capital-popup';
-    if (longNames) capitalPopup.classList.add('capital-popup--wide', 'capital-popup--long');
-    else if (capitals.length > 8) capitalPopup.classList.add('capital-popup--wide', 'capital-popup--three');
-    capitalList.innerHTML = '';
-    capitals.forEach((cap) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'capital-btn';
-      btn.textContent = cap;
-      btn.dataset.capital = cap;
-      btn.addEventListener('click', () => tapCapital(btn));
-      capitalList.appendChild(btn);
-    });
-    showCapitalPopup(false);
-  };
-
-  const setAnswerBtn = () => {
-    answerBtn.textContent = state.answerShown ? 'Hide Answer' : 'Show Answer';
-    answerBtn.disabled = state.step === 'done' || state.busy;
-    map.classList.toggle('is-locked', state.step !== 'state' || state.answerShown || state.busy);
-    capitalPopup.classList.toggle('is-locked', state.step !== 'capital' || state.answerShown || state.busy);
-  };
-
-  const setLabels = (withCapital) => {
-    const s = current();
-    overlay.labels = [{ text: s.name, pt: anchorFor(s.key), kind: 'state' }];
-    if (withCapital) {
-      overlay.labels.push({ text: s.capital, pt: POINTS[s.capitalPoints[0]], kind: 'capital' });
-    }
-    renderOverlay();
-  };
-
-  const loadState = () => {
-    clearTimers();
-    const s = current();
-    state.step = 'state';
-    state.wrongCount = 0;
-    state.answerShown = false;
-    state.busy = false;
-
-    $('gameItext').textContent = ITEXT.state;
-    const clue = $('clueText');
-    clue.innerHTML = '<b>Clue:</b> ';
-    clue.appendChild(document.createTextNode(s.clue));
-
-    buildCapitalList(); // also closes the capital list, so the state list is visible to measure
-    renderStateList();
-    setSignal('red');
-    showFeedback(null);
-    Object.values(shapeEls).forEach((el) => el.classList.remove('is-hit', 'is-wrong', 'is-blinking'));
-    overlay.labels = [];
-    renderOverlay();
-    proceedBtn.disabled = true;
-    proceedBtn.textContent = 'Proceed';
-    setAnswerBtn();
-  };
-
-  const startJourney = (corridor) => {
-    clearTimers();
-    state.corridor = corridor;
-    state.order = shuffle(corridor.states);
-    state.index = 0;
-    state.done = new Set();
-    // No plane yet: it first appears at the first capital and takes off
-    // when the second state's capital is found.
-    state.lastPoint = null;
-    state.legs = [];
-    overlay.pins = [];
-    overlay.plane = null;
-    Object.values(shapeEls).forEach((el) => el.classList.remove('is-visited'));
-    // tiny UT dots only matter in the UT corridor
-    Object.keys(UT_DOTS).forEach((k) => {
-      const dot = shapeEls[`${k}-dot`] || shapeEls[k];
-      dot.style.display = corridor.id === 'ut' ? '' : 'none';
-    });
-    setView(HOME_VIEW);
-    showScreen('screen-game');
-    ensurePlaneAnim();
-    loadState();
-  };
-
-  /* ==========================================================================
-     STEP 1: TAP THE STATE
-     ========================================================================== */
-
-  const blink = (els) => {
-    els.forEach((el) => {
-      el.classList.remove('is-blinking');
-      void el.getBoundingClientRect();
-      el.classList.add('is-blinking');
-    });
-    later(() => els.forEach((el) => el.classList.remove('is-blinking')), 2100);
-  };
-
-  const tapState = (key) => {
-    if (state.step !== 'state' || state.answerShown || state.busy) return;
-    const s = current();
-    if (key === s.key) {
-      state.step = 'capital';
-      state.wrongCount = 0;
-      elsFor(key).forEach((el) => el.classList.add('is-hit'));
-      setLabels(false);
-      setSignal('yellow');
-      showFeedback('state');
-      state.busy = true;
-      setAnswerBtn();
-      later(() => {
-        state.busy = false;
-        showFeedback(null);
-        $('gameItext').textContent = ITEXT.capital;
-        showCapitalPopup(true);
-        setAnswerBtn();
-      }, CAPITAL_POPUP_DELAY);
-    } else {
-      state.wrongCount++;
-      showFeedback('wrong');
-      const wrongEls = elsFor(key);
-      wrongEls.forEach((el) => el.classList.add('is-wrong'));
-      later(() => wrongEls.forEach((el) => el.classList.remove('is-wrong')), 700);
-      if (state.wrongCount % BLINK_AFTER === 0) blink(elsFor(s.key));
-    }
-  };
-
-  /* ==========================================================================
-     STEP 2: TAP THE CAPITAL
-     ========================================================================== */
-
-  const capitalBtnFor = (cap) => capitalList.querySelector(`[data-capital="${CSS.escape(cap)}"]`);
-
-  const tapCapital = (btn) => {
-    if (state.step !== 'capital' || state.answerShown || state.busy) return;
-    const s = current();
-    if (btn.dataset.capital === s.capital) {
-      state.step = 'done';
-      state.busy = true;
-      capitalList.querySelectorAll('.capital-btn').forEach((b) => b.classList.remove('is-wrong'));
-      btn.classList.add('is-right');
-      setSignal('green');
-      showFeedback('capital');
-      setAnswerBtn();
-      celebrate();
-      const capitalPoint = POINTS[s.capitalPoints[0]];
-      const arrived = () => {
-        s.capitalPoints.forEach((p) => overlay.pins.push(POINTS[p]));
-        setLabels(true);
-        state.busy = false;
-        setAnswerBtn();
-        later(openFactCard, 600);
-      };
-      if (state.lastPoint) {
-        flyTo(capitalPoint, arrived);
+  const renderHistory = () => {
+    els.historyList.innerHTML = '';
+    state.history.forEach((h) => {
+      const row = document.createElement('div');
+      if (h.round === 0) {
+        row.textContent = `Year 0 \u00b7 N = ${h.N}`;
       } else {
-        // first capital of the journey: no flight, this is where the plane starts from
-        state.lastPoint = capitalPoint;
-        arrived();
+        row.textContent = `Year ${h.round} \u00b7 N = ${h.N}  (B=${h.B}, I=${h.I}, D=${h.D}, E=${h.E})`;
       }
-    } else {
-      state.wrongCount++;
-      btn.classList.remove('is-wrong');
-      void btn.offsetWidth;
-      btn.classList.add('is-wrong');
-      showFeedback('wrong');
-      if (state.wrongCount % BLINK_AFTER === 0) blink([capitalBtnFor(s.capital)]);
-    }
-  };
-
-  /* ==========================================================================
-     SHOW / HIDE ANSWER
-     ========================================================================== */
-
-  answerBtn.addEventListener('click', () => {
-    if (state.step === 'done' || state.busy) return;
-    const s = current();
-    state.answerShown = !state.answerShown;
-    showFeedback(null);
-    if (state.step === 'state') {
-      elsFor(s.key).forEach((el) => el.classList.toggle('is-hit', state.answerShown));
-      if (state.answerShown) setLabels(false);
-      else { overlay.labels = []; renderOverlay(); }
-    } else {
-      capitalList.querySelectorAll('.capital-btn').forEach((b) => b.classList.remove('is-wrong'));
-      capitalBtnFor(s.capital).classList.toggle('is-right', state.answerShown);
-    }
-    setAnswerBtn();
-  });
-
-  /* ==========================================================================
-     FACT CARD, PROCEED, COMPLETION
-     ========================================================================== */
-
-  let lastFocus = null;
-
-  const openModal = (id, focusId) => {
-    lastFocus = document.activeElement;
-    $(id).hidden = false;
-    $(focusId).focus();
-  };
-
-  const closeModal = (id) => {
-    $(id).hidden = true;
-    if (lastFocus && document.body.contains(lastFocus)) lastFocus.focus();
-  };
-
-  const openFactCard = () => {
-    const s = current();
-    $('factState').textContent = s.name;
-    $('factCapital').textContent = s.capital;
-    $('factText').textContent = s.fact;
-    openModal('factCard', 'factClose');
-  };
-
-  $('factClose').addEventListener('click', () => {
-    closeModal('factCard');
-    const s = current();
-    state.done.add(s.key);
-    $('stateList').querySelector(`[data-state="${s.key}"]`).classList.add('is-done');
-    proceedBtn.disabled = false;
-    proceedBtn.focus();
-  });
-
-  proceedBtn.addEventListener('click', () => {
-    const s = current();
-    elsFor(s.key).forEach((el) => {
-      el.classList.remove('is-hit');
-      el.classList.add('is-visited');
+      els.historyList.appendChild(row);
     });
-    if (state.index < state.order.length - 1) {
-      state.index++;
-      loadState();
-    } else {
-      const c = state.corridor;
-      $('completeText').textContent = c.kind === 'States'
-        ? `You have explored all the states in the ${c.name} Corridor and found their capitals.`
-        : 'You have explored all the Union Territories and found their capitals.';
-      proceedBtn.disabled = true;
-      openModal('complete', 'completeHome');
-    }
-  });
-
-  const goHome = () => {
-    clearTimers();
-    ['factCard', 'insights', 'complete'].forEach((id) => { $(id).hidden = true; });
-    showCapitalPopup(false);
-    showFeedback(null);
-    overlay.plane = null;
-    overlay.labels = [];
-    overlay.pins = [];
-    state.legs = [];
-    renderOverlay();
-    showScreen('screen-intro');
+    els.historyList.scrollTop = els.historyList.scrollHeight;
   };
 
-  $('homeBtn').addEventListener('click', goHome);
-  $('completeHome').addEventListener('click', goHome);
+  const renderChart = () => {
+    const svg = els.popChart;
+    svg.innerHTML = '';
 
-  /* ==========================================================================
-     INSIGHTS
-     ========================================================================== */
+    const w = 610;
+    const h = 345;
+    const padL = 72;
+    const padR = 44;
+    const padT = 28;
+    const padB = 68;
 
-  const buildInsights = () => {
-    const rows = window.INSIGHTS;
-    const half = Math.ceil(rows.length / 2);
-    [rows.slice(0, half), rows.slice(half)].forEach((part) => {
-      const table = document.createElement('table');
-      table.className = 'insights__table';
-      table.innerHTML = '<thead><tr><th scope="col">State / Union Territory</th><th scope="col">Capital</th></tr></thead>';
-      const body = document.createElement('tbody');
-      part.forEach(([name, capital]) => {
-        const tr = document.createElement('tr');
-        [name, capital].forEach((text) => {
-          const td = document.createElement('td');
-          td.textContent = text;
-          tr.appendChild(td);
-        });
-        body.appendChild(tr);
-      });
-      table.appendChild(body);
-      $('insightsTables').appendChild(table);
+    const data = state.history;
+    const nVals = data.map((d) => d.N);
+    const minN = 0;
+    let maxN = Math.max.apply(null, nVals);
+    if (maxN <= 0) maxN = 1;
+    maxN = maxN * 1.15;
+
+    const xAt = (i) => {
+      if (data.length === 1) return padL;
+      return padL + (i * (w - padL - padR)) / (data.length - 1);
+    };
+
+    const yAt = (n) => padT + (h - padT - padB) * (1 - (n - minN) / (maxN - minN));
+
+    const addSvg = (tag, attrs, text) => {
+      const el = document.createElementNS(SVG_NS, tag);
+      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+      if (text !== undefined) el.textContent = text;
+      svg.appendChild(el);
+      return el;
+    };
+
+    // Axes (Y then X)
+    addSvg('line', { class: 'chart-axis', x1: padL, x2: padL, y1: padT, y2: h - padB });
+    addSvg('line', { class: 'chart-axis', x1: padL, x2: w - padR, y1: h - padB, y2: h - padB });
+
+    // Connecting polyline when >1 point
+    if (data.length > 1) {
+      const pts = data.map((d, i) => `${xAt(i)},${yAt(d.N)}`).join(' ');
+      addSvg('polyline', { class: 'chart-line', points: pts });
+    }
+
+    // Data point circles & X-axis year labels
+    data.forEach((d, i) => {
+      const cx = xAt(i);
+      const cy = yAt(d.N);
+      const circle = addSvg('circle', { class: 'chart-dot', cx, cy, r: 10.5 });
+      const tip = document.createElementNS(SVG_NS, 'title');
+      tip.textContent = `Year ${d.round}: N = ${d.N}`;
+      circle.appendChild(tip);
+
+      // Show clean sparse tick labels when many years exist
+      const maxLabels = 7;
+      const stride = data.length <= maxLabels ? 1 : Math.ceil((data.length - 1) / (maxLabels - 1));
+      if (i === 0 || i === data.length - 1 || (i % stride === 0 && (data.length - 1 - i) >= stride / 2)) {
+        addSvg(
+          'text',
+          {
+            class: 'chart-label',
+            x: cx,
+            y: h - padB + 32,
+            'text-anchor': 'middle'
+          },
+          `Y${d.round}`
+        );
+      }
+    });
+
+    // Y-axis top and 0 labels
+    addSvg(
+      'text',
+      { class: 'chart-label', x: padL - 12, y: padT + 8, 'text-anchor': 'end' },
+      String(Math.round(maxN))
+    );
+    addSvg(
+      'text',
+      { class: 'chart-label', x: padL - 12, y: h - padB + 8, 'text-anchor': 'end' },
+      '0'
+    );
+
+    // Axis titles
+    addSvg(
+      'text',
+      {
+        class: 'chart-axis-title',
+        x: padL + (w - padL - padR) / 2,
+        y: h - 10,
+        'text-anchor': 'middle'
+      },
+      'Year'
+    );
+    addSvg(
+      'text',
+      {
+        class: 'chart-axis-title',
+        x: 0,
+        y: 0,
+        'text-anchor': 'middle',
+        transform: `translate(22,${padT + (h - padT - padB) / 2}) rotate(-90)`
+      },
+      'Population Density (N)'
+    );
+  };
+
+  const updateCalcBtnState = () => {
+    const allFilled = CTRLS.every((c) => filled[c]);
+    els.calcBtn.disabled = calculating || !allFilled;
+  };
+
+  const updateCalcBtnYear = () => {
+    els.calcBtnYear.textContent = 'Y' + (state.round + 1);
+  };
+
+  const hideFeedback = () => {
+    els.calcFeedback.classList.remove('show');
+    els.calcFeedback.textContent = '';
+  };
+
+  const showFeedback = (msg) => {
+    els.calcFeedback.textContent = msg;
+    els.calcFeedback.classList.add('show');
+  };
+
+  const clearInputs = () => {
+    CTRLS.forEach((c) => {
+      state[c] = 0;
+      filled[c] = false;
+      els.inputs[c].value = '';
     });
   };
 
-  $('insightsBtn').addEventListener('click', () => openModal('insights', 'insightsClose'));
-  $('insightsClose').addEventListener('click', () => closeModal('insights'));
+  /* ========================================================================
+     INPUT & SPINNER HANDLING
+     ======================================================================== */
+  const syncControlInput = (ctrl, rawValue) => {
+    const inp = els.inputs[ctrl];
+    if (rawValue === '' || rawValue === null) {
+      filled[ctrl] = false;
+      state[ctrl] = 0;
+      inp.value = '';
+    } else {
+      let v = parseInt(rawValue, 10);
+      if (isNaN(v) || v < 0) v = 0;
+      filled[ctrl] = true;
+      state[ctrl] = v;
+      inp.value = String(v);
+    }
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    if (!$('insights').hidden) closeModal('insights');
-    else if (!$('factCard').hidden) $('factClose').click();
+    renderEquation('?');
+    hideFeedback();
+    updateCalcBtnState();
+
+    const allFilled = CTRLS.every((c) => filled[c]);
+    if (allFilled) {
+      renderCoach(2);
+    } else if (state.round === 0) {
+      renderCoach(1);
+    } else {
+      renderCoach(3);
+    }
+  };
+
+  CTRLS.forEach((ctrl) => {
+    const inp = els.inputs[ctrl];
+    inp.addEventListener('keydown', (e) => {
+      if (['e', 'E', '+', '-', '.'].includes(e.key)) e.preventDefault();
+    });
+    inp.addEventListener('input', () => {
+      const cleaned = inp.value.replace(/[^\d]/g, '');
+      if (cleaned !== inp.value) inp.value = cleaned;
+      syncControlInput(ctrl, inp.value);
+    });
   });
 
-  /* ==========================================================================
-     TEST HELPER
-     Jumps straight to the "corridor complete" card, from the console:
-       goToResult()        current corridor (or Gateway 1)
-       goToResult('ut')    a specific corridor: nw, sc, ene, ut
-     ========================================================================== */
+  document.querySelectorAll('.spinner-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (calculating) return;
+      const ctrl = btn.getAttribute('data-ctrl');
+      const dir = btn.getAttribute('data-dir');
+      const inp = els.inputs[ctrl];
+      const current = inp.value === '' ? 0 : Math.max(0, parseInt(inp.value, 10) || 0);
+      const next = dir === 'up' ? current + 1 : Math.max(0, current - 1);
+      syncControlInput(ctrl, String(next));
+      inp.focus();
+    });
+  });
 
-  window.goToResult = (corridorId) => {
-    const c = CORRIDORS.find((x) => x.id === corridorId) || state.corridor || CORRIDORS[0];
-    if (corridorId && !CORRIDORS.some((x) => x.id === corridorId)) {
-      console.warn(`goToResult: unknown corridor "${corridorId}". Use ${CORRIDORS.map((x) => x.id).join(', ')}.`);
+  /* ========================================================================
+     CALCULATE & PULSE ANIMATION
+     ======================================================================== */
+  const triggerDotPulse = (ctrl) => {
+    const dot = $('pulse' + ctrl);
+    if (!dot) return;
+    const cls = `go-${ctrl}`;
+    dot.classList.remove(cls);
+    void dot.getBoundingClientRect();
+    dot.classList.add(cls);
+  };
+
+  els.calcBtn.addEventListener('click', () => {
+    if (calculating || els.calcBtn.disabled) return;
+
+    const plusTotal = state.B + state.I;
+    const minusTotal = state.D + state.E;
+
+    if (minusTotal > state.N) {
+      showFeedback(DATA.errorTooManyRemoved);
       return;
     }
-    if (state.corridor !== c || !document.getElementById('screen-game').classList.contains('is-active')) startJourney(c);
-    ['factCard', 'insights'].forEach((id) => { $(id).hidden = true; });
-    state.index = state.order.length - 1;
-    state.order.forEach((s) => state.done.add(s.key));
-    loadState();
-    state.step = 'done';
-    setAnswerBtn();
-    proceedBtn.disabled = false;
-    proceedBtn.click();
-    console.log(`Result screen: ${c.name} corridor`);
+
+    hideFeedback();
+    calculating = true;
+    updateCalcBtnState();
+
+    const snapB = state.B;
+    const snapI = state.I;
+    const snapD = state.D;
+    const snapE = state.E;
+    const newN = Math.max(0, state.N + (plusTotal - minusTotal));
+
+    if (snapB > 0) triggerDotPulse('B');
+    if (snapI > 0) triggerDotPulse('I');
+    if (snapD > 0) triggerDotPulse('D');
+    if (snapE > 0) triggerDotPulse('E');
+
+    renderEquation(String(newN));
+
+    setTimeout(() => {
+      state.round += 1;
+      state.N = newN;
+      renderNValue(state.N);
+      els.nValue.classList.remove('bump');
+      void els.nValue.offsetWidth;
+      els.nValue.classList.add('bump');
+
+      state.history.push({ round: state.round, N: state.N, B: snapB, I: snapI, D: snapD, E: snapE });
+      renderHistory();
+      renderChart();
+
+      clearInputs();
+      calculating = false;
+      renderEquation('?');
+      updateCalcBtnState();
+      updateCalcBtnYear();
+      renderCoach(3);
+    }, 600);
+  });
+
+  /* ========================================================================
+     RESET FOR A DIFFERENT SPECIES
+     ======================================================================== */
+  const pickNextSpecies = () => {
+    if (SPECIES.length <= 1) return SPECIES[speciesIndex];
+    let next;
+    do {
+      next = Math.floor(Math.random() * SPECIES.length);
+    } while (next === speciesIndex);
+    speciesIndex = next;
+    return SPECIES[speciesIndex];
   };
 
-  buildGateways();
-  buildMap();
-  buildInsights();
+  els.resetBtn.addEventListener('click', () => {
+    const sp = pickNextSpecies();
+    state = createInitialState(sp);
+    calculating = false;
+    clearInputs();
+    hideFeedback();
+    renderSpeciesUI(sp);
+    renderNValue(state.N);
+    renderEquation('?');
+    updateCalcBtnState();
+    updateCalcBtnYear();
+    renderCoach(1);
+    renderHistory();
+    renderChart();
+  });
+
+  /* ========================================================================
+     INSIGHTS MODAL
+     ======================================================================== */
+  DATA.insights.forEach((html) => {
+    const p = document.createElement('p');
+    p.className = 'insight-item';
+    p.innerHTML = html;
+    els.insightList.appendChild(p);
+  });
+
+  const openInsights = () => {
+    els.insightsOverlay.hidden = false;
+    els.insightsBtn.setAttribute('aria-expanded', 'true');
+    els.insightsClose.focus();
+  };
+
+  const closeInsights = () => {
+    els.insightsOverlay.hidden = true;
+    els.insightsBtn.setAttribute('aria-expanded', 'false');
+    els.insightsBtn.focus();
+  };
+
+  els.insightsBtn.addEventListener('click', () => {
+    if (els.insightsOverlay.hidden) openInsights();
+    else closeInsights();
+  });
+  els.insightsClose.addEventListener('click', closeInsights);
+  els.insightsOverlay.addEventListener('click', (e) => {
+    if (e.target === els.insightsOverlay || e.target === $('modalStageWrap')) closeInsights();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !els.insightsOverlay.hidden) closeInsights();
+  });
+
+  /* ========================================================================
+     INITIAL RENDER
+     ======================================================================== */
+  renderSpeciesUI(state.species);
+  renderNValue(state.N);
+  renderEquation('?');
+  updateCalcBtnState();
+  updateCalcBtnYear();
+  renderCoach(1);
+  renderHistory();
+  renderChart();
 });
