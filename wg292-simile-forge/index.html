@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&ZeroWidthSpace;Simile Forge&ZeroWidthSpace;</title>
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body id="simile-forge-widget">
+  <div class="container">
+    <div class="mainContainerOuter">
+      <div class="wdgetTitle">
+        <h2>&ZeroWidthSpace;Simile Forge&ZeroWidthSpace;</h2>
+        <span id="versionId" class="versionText">b4_wg292_261217_01</span>
+      </div>
+
+      <div id="viewport">
+        <div id="stage">
+          <div class="tabs" role="tablist" aria-label="Choose a stage">
+            <button class="tab tab--learn" id="tab-learn" type="button" role="tab" data-mode="learn" aria-controls="screen-learn">Learn</button>
+            <button class="tab tab--spot" id="tab-spot" type="button" role="tab" data-mode="spot" aria-controls="screen-spot">Spot</button>
+            <button class="tab tab--dissect" id="tab-dissect" type="button" role="tab" data-mode="dissect" aria-controls="screen-dissect">Dissect</button>
+            <button class="tab tab--forge" id="tab-forge" type="button" role="tab" data-mode="forge" aria-controls="screen-forge">Forge</button>
+          </div>
+          <p class="itext" id="itext"></p>
+
+          <section id="screen-learn" class="screen is-active" data-screen="learn" role="tabpanel" aria-labelledby="tab-learn"></section>
+          <section id="screen-spot" class="screen" data-screen="spot" role="tabpanel" aria-labelledby="tab-spot"></section>
+          <section id="screen-dissect" class="screen" data-screen="dissect" role="tabpanel" aria-labelledby="tab-dissect"></section>
+          <section id="screen-forge" class="screen" data-screen="forge" role="tabpanel" aria-labelledby="tab-forge"></section>
+
+          <button class="help-btn" id="helpBtn" type="button" aria-label="Help: how to play" hidden><img src="assets/images/help-icon.svg" alt="">Help</button>
+        </div>
+      </div>
+
+      <div id="modal-layer">
+        <div id="modal-stage">
+          <div class="modal" id="notesModal" role="dialog" aria-modal="true" aria-labelledby="notesLabel" hidden>
+            <div class="notes-card" id="notesBody"></div>
+            <span class="pill-btn notes-label" id="notesLabel">Teacher notes</span>
+            <button class="notes-close" id="notesClose" type="button" aria-label="Close teacher notes"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tour" class="tour" aria-hidden="true">
+    <div id="tourSpot" class="tour-spot"></div>
+    <div id="tourDemo" class="tour-demo"></div>
+    <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <button id="tourSkip" class="tour-skip" type="button" aria-label="Close how to play">&times;</button>
+      <div id="tourCount" class="tour-count"></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="tour-nav">
+        <div id="tourDots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tourBack" class="tour-btn tour-btn--ghost" type="button">Back</button>
+          <button id="tourNext" class="tour-btn" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/content-data.js"></script>
+  <script src="./js/lottie.min.js"></script>
+  <script src="./js/lottie-data.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
+</body>
+</html>

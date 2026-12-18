@@ -699,10 +699,41 @@ button:focus-visible {
   top: 151px;
   width: 741px;
   height: 773px;
-  display: grid;
-  grid-template-columns: 362px 362px;
-  grid-auto-rows: 142px;
-  gap: 15.75px 17px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+/* the one situation card on screen, in the middle of the right-hand area */
+#sortCard {
+  width: 560px;
+  min-height: 240px;
+  padding: 24px 34px;
+  font-size: 30px;
+  line-height: 40px;
+  animation: cardIn 0.35s ease both;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: scale(0.9); }
+}
+
+/* clue under the card after a wrong drop */
+.clue {
+  width: 560px;
+  padding: 16px 26px;
+  background: var(--orange);
+  border: 1px solid #841200;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  color: #fff;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+  text-align: center;
+  animation: cardIn 0.3s ease both;
 }
 
 .card {
@@ -735,17 +766,6 @@ button:focus-visible {
   opacity: 0.35;
 }
 
-.card.is-wrong,
-.card.is-wrong:hover {
-  background: var(--bad);
-  border-color: var(--bad-line);
-}
-
-.card.is-right {
-  background: var(--ok);
-  color: #000;
-}
-
 .fx {
   position: absolute;
   inset: 0;
@@ -759,8 +779,9 @@ button:focus-visible {
 
 .ghost {
   position: absolute;
-  width: 362px;
-  height: 142px;
+  padding: 24px 34px;
+  font-size: 30px;
+  line-height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;

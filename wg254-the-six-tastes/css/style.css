@@ -211,6 +211,20 @@ button:focus-visible {
   background: #cf278a;
 }
 
+/* all three boxes filled: Serve to Grandma blinks until it is tapped */
+.btn--serve.is-blinking {
+  border: 5px solid #fff;
+  box-shadow: 0 0 0 5px #cf278a;
+  animation: serveBlink 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes serveBlink {
+  to {
+    box-shadow: 0 0 0 5px #cf278a, 0 0 26px 12px rgb(207 39 138 / 60%);
+    filter: brightness(1.15);
+  }
+}
+
 .btn--prev {
   left: 1326px;
   width: 277px;
@@ -320,7 +334,7 @@ button:focus-visible {
   display: block;
   background: var(--peach);
   border-radius: 21px;
-  font-size: 34px;
+  font-size: 32px;
   font-weight: 500;
   line-height: 42px;
   text-align: center;

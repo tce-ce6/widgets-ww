@@ -292,22 +292,22 @@ button:disabled {
 
 .instructions {
   position: absolute;
-  left: 550px;
-  top: 120px;
+  left: 645px;
+  top: 110px;
   padding-left: 24px;
-  font-size: 28px;
+  font-size: 22px;
   font-style: italic;
-  line-height: 40px;
+  line-height: 35px;
   color: #fff;
 }
 
 .question {
   position: absolute;
-  left: 69px;
-  top: 260px;
+  left: 60px;
+  top: 220px;
   width: 1784px;
   text-align: center;
-  font-size: 35px;
+  font-size: 30px;
   font-weight: 700;
   line-height: 38px;
   color: var(--question);
@@ -316,7 +316,7 @@ button:disabled {
 .cards {
   position: absolute;
   left: 69px;
-  top: 310px;
+  top: 275px;
   width: 1784px;
   display: flex;
   flex-wrap: wrap;
@@ -378,7 +378,7 @@ button:disabled {
 .freed {
   position: absolute;
   left: 262px;
-  top: 880px;
+  top: 810px;
   width: 1500px;
   height: 30px;
   font-size: 24px;
@@ -414,7 +414,7 @@ button:disabled {
 .feedback-slot {
   position: absolute;
   left: 40px;
-  top: 838px;
+  top: 850px;
   width: 1840px;
   height: 140px;
   display: flex;
