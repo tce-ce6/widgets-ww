@@ -381,7 +381,7 @@
       "author": "tce-ashishg"
     },
     "wg282-need-or-want": {
-      "updatedAt": "2026-12-04T10:47:43+05:30",
+      "updatedAt": "2026-12-18T17:38:34+05:30",
       "author": "ShyamsundarHait"
     },
     "wg283-the-adverb-train": {
@@ -434,6 +434,14 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-18T17:38:34+05:30",
+      "author": "ShyamsundarHait",
+      "message": "Redesign budget identification widget",
+      "widgets": [
+        282
+      ]
+    },
     {
       "date": "2026-12-18T17:18:01+05:30",
       "author": "tce-ashishg",
@@ -703,14 +711,6 @@
       "message": "wg284 implemented",
       "widgets": [
         284
-      ]
-    },
-    {
-      "date": "2026-12-04T17:02:13+05:30",
-      "author": "tce-ashishg",
-      "message": "wg283 issues resolved",
-      "widgets": [
-        283
       ]
     }
   ]
