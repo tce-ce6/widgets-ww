@@ -14,29 +14,29 @@
     <div class="mainContainerOuter">
 
       <div id="viewport">
+        <!-- TITLE (outside stage, anchored to top with --u like wg184) -->
+        <div class="wdgetTitle">
+          <h2>&ZeroWidthSpace;Explore Different Amino Acids&ZeroWidthSpace;</h2>
+          <span id="versionId" class="versionText">b4_wg185_261118_01</span>
+        </div>
+
         <div id="stage">
 
           <!-- BG -->
-          <img class="stage-bg" src="./assets/svg/BG.svg" alt="" aria-hidden="true">
-
-          <!-- TITLE (inside stage so it scales with it) -->
-          <div class="wdgetTitle">
-            <h2>&ZeroWidthSpace;Explore Different Amino Acids&ZeroWidthSpace;</h2>
-            <span id="versionId" class="versionText">b4_wg185_261118_01</span>
-          </div>
+          <img class="stage-bg" src="./assets/svg/BG.png" alt="" aria-hidden="true">
 
           <!-- ACTIVITY SCREEN -->
           <section id="screen-activity" class="screen is-active" data-screen="activity">
 
             <!-- Instruction text -->
             <p id="instruction-text" class="instruction-text">
-              First select a <strong><em>category</em></strong> from above, then choose an <strong><em>amino acid</em></strong> from the dropdown to explore.
+              First select a <strong><em>category</em></strong>, then choose an <strong><em>amino acid</em></strong> from the dropdown to explore.
             </p>
 
             <!-- Categories panel -->
             <div class="categories-panel" id="categories-panel">
               <div class="categories-label">
-                <span class="cat-menu-icon">&#9776;</span>
+                <img class="cat-menu-icon" src="./assets/svg/icon-categories.svg" alt="" aria-hidden="true">
                 <span>Categories</span>
               </div>
               <div class="category-pills" id="category-pills">

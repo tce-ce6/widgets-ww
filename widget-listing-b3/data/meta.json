@@ -97,7 +97,7 @@
       "author": "tce-ashishg"
     },
     "wg185-explore-different-amino-acids": {
-      "updatedAt": "2026-11-26T19:59:14+05:30",
+      "updatedAt": "2026-12-18T16:42:43+05:30",
       "author": "ShyamsundarHait"
     },
     "wg186-the-satavahana-stronghold-jenga": {
@@ -297,7 +297,7 @@
       "author": "tce-nitinc"
     },
     "wg240-imagery-sense-sorter": {
-      "updatedAt": "2026-12-17T16:50:29+05:30",
+      "updatedAt": "2026-12-18T13:24:46+05:30",
       "author": "tce-ashishg"
     },
     "wg241-preservation-lab": {
@@ -337,7 +337,7 @@
       "author": "tce-ashishg"
     },
     "wg251-right-to-equality": {
-      "updatedAt": "2026-12-15T19:03:29+05:30",
+      "updatedAt": "2026-12-18T13:24:46+05:30",
       "author": "tce-ashishg"
     },
     "wg252-help-the-plant-survive": {
@@ -349,7 +349,7 @@
       "author": "tce-nitinc"
     },
     "wg254-the-six-tastes": {
-      "updatedAt": "2026-12-16T18:57:30+05:30",
+      "updatedAt": "2026-12-18T13:24:46+05:30",
       "author": "tce-ashishg"
     },
     "wg255-a-journey-to-the-ocean-floor": {
@@ -377,7 +377,7 @@
       "author": "ShyamsundarHait"
     },
     "wg281-identifying-expenses-needs-or-wants": {
-      "updatedAt": "2026-12-17T19:05:39+05:30",
+      "updatedAt": "2026-12-18T13:24:46+05:30",
       "author": "tce-ashishg"
     },
     "wg282-need-or-want": {
@@ -404,8 +404,16 @@
       "updatedAt": "2026-12-08T16:09:56+05:30",
       "author": "tce-ashishg"
     },
+    "wg290-bandar-ki-sidi-hindi": {
+      "updatedAt": "2026-12-18T13:24:46+05:30",
+      "author": "tce-ashishg"
+    },
+    "wg292-simile-forge": {
+      "updatedAt": "2026-12-18T13:24:46+05:30",
+      "author": "tce-ashishg"
+    },
     "wg307-chitra-dekh-kar-muhavare-banaye-gujrati": {
-      "updatedAt": "2026-11-27T14:52:03+05:30",
+      "updatedAt": "2026-12-18T13:24:46+05:30",
       "author": "tce-ashishg"
     },
     "wg315-shabda-bhandar-gujrati": {
@@ -426,6 +434,36 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-18T16:42:43+05:30",
+      "author": "ShyamsundarHait",
+      "message": "Update BG.svg",
+      "widgets": [
+        185
+      ]
+    },
+    {
+      "date": "2026-12-18T16:42:36+05:30",
+      "author": "ShyamsundarHait",
+      "message": "Update amino acid widget styling",
+      "widgets": [
+        185
+      ]
+    },
+    {
+      "date": "2026-12-18T13:24:46+05:30",
+      "author": "tce-ashishg",
+      "message": "multiple issues resolved",
+      "widgets": [
+        240,
+        251,
+        254,
+        281,
+        290,
+        292,
+        307
+      ]
+    },
     {
       "date": "2026-12-17T19:05:39+05:30",
       "author": "tce-ashishg",
@@ -469,6 +507,14 @@
         244,
         254,
         327
+      ]
+    },
+    {
+      "date": "2026-12-16T17:13:02+05:30",
+      "author": "ShyamsundarHait",
+      "message": "Use PNG stage background asset",
+      "widgets": [
+        185
       ]
     },
     {
@@ -661,43 +707,6 @@
       "message": "wg282 implemented",
       "widgets": [
         282
-      ]
-    },
-    {
-      "date": "2026-12-03T19:05:37+05:30",
-      "author": "tce-ashishg",
-      "message": "wg289 structuring done",
-      "widgets": [
-        283,
-        289
-      ]
-    },
-    {
-      "date": "2026-12-03T15:51:47+05:30",
-      "author": "tce-ashishg",
-      "message": "wg272 completed",
-      "widgets": [
-        272,
-        283
-      ]
-    },
-    {
-      "date": "2026-12-02T18:59:38+05:30",
-      "author": "tce-ashishg",
-      "message": "in wg184 help btn added",
-      "widgets": [
-        184,
-        240
-      ]
-    },
-    {
-      "date": "2026-12-02T14:58:51+05:30",
-      "author": "tce-ashishg",
-      "message": "wg241 completed",
-      "widgets": [
-        232,
-        241,
-        287
       ]
     }
   ]
