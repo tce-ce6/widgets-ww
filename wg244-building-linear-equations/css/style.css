@@ -596,6 +596,19 @@ p {
   background: var(--cyan);
 }
 
+/* the activity is finished: this is the button to press */
+.blink {
+  box-shadow: 0 0 0 5px var(--help);
+  animation: blink 1s ease-in-out infinite;
+}
+
+@keyframes blink {
+  50% {
+    box-shadow: 0 0 0 0 var(--help);
+    opacity: 0.3;
+  }
+}
+
 /* ---------- task panel: shared pieces ---------- */
 .ask {
   left: 1223px;
@@ -1103,13 +1116,22 @@ p {
 .ans img {
   position: absolute;
   left: 7px;
-  top: -1.5px;
-  width: 47.8px;
-  height: 47.8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
 }
 
 .ans.in {
   animation: pop 0.4s ease-out;
+}
+
+/* steps 3 and 4: everything in the work area and the buttons under it sit in the middle */
+.col .choices,
+.col .eq,
+.col .tiles,
+.col .acts {
+  justify-content: center;
 }
 
 .next-q {

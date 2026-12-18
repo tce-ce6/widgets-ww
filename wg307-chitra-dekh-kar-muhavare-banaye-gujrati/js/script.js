@@ -294,6 +294,7 @@
 
     answerBtn.disabled = false;
     setAnswerBtn(false);
+    updateNext();
     nextBtn.textContent = r === ROUNDS.length - 1 ? TXT.again : TXT.next;
   }
 
@@ -320,6 +321,11 @@
       fitText(meaningEl, 48, 32);
       fitText(usageEl, 44, 30);
     }
+  }
+
+  // આગળનું ઉદાહરણ stays disabled until the idiom is built or the answer is shown.
+  function updateNext() {
+    nextBtn.disabled = !(state.done || state.showing);
   }
 
   function setAnswerBtn(showing) {
@@ -361,6 +367,7 @@
   function complete() {
     state.done = true;
     answerBtn.disabled = true;
+    updateNext();
     announce(TXT.done(round().idiom, round().meaning));
     playStars();
     setTimeout(() => {
@@ -374,6 +381,7 @@
     if (state.done) return;
     state.showing = !state.showing;
     setAnswerBtn(state.showing);
+    updateNext();
     if (state.showing) {
       for (let i = state.placed; i < state.words.length; i++) fillSlot(i, state.words[i], true);
       showResult(true);

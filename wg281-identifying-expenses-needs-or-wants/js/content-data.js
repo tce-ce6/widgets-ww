@@ -21,24 +21,6 @@
       ]
     },
 
-    example: {
-      title: 'A worked example: finding money without cutting a need',
-      situation: [
-        'A family must find <b>₹3,000</b> for a sudden bill.',
-        '<b>Needs</b>: rent ₹10,000 and groceries ₹9,000.',
-        '<b>Wants</b>: sweets ₹1,000, a toy ₹1,500 and a film outing ₹900.'
-      ],
-      steps: [
-        'Sort every spend into needs and wants first. Rent and groceries are needs. The sweets, toy and film outing are wants.',
-        'Leave the needs alone. Cutting rent risks the home, and cutting groceries risks health.',
-        'Cut wants, starting with the largest. The toy frees ₹1,500, so ₹1,500 is still to find.',
-        'Add another want. The film outing brings the total to ₹2,400, which is still ₹600 short.',
-        'Add the sweets. The total reaches ₹3,400, which covers the ₹3,000.',
-        'Check twice: the freed total must be at least the amount needed, and no need was cut.',
-        'Watch for small spends that help the family earn, such as thread for sewing orders. They look like extras, but they are needs.'
-      ]
-    },
-
     tasks: [
       {
         question: 'Dadi needs an eye operation. The family must find ₹6,000 this month.',

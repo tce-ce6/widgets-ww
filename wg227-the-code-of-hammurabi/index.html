@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&ZeroWidthSpace;The Code of Hammurabi&ZeroWidthSpace;</title>
+
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body id="code-of-hammurabi-widget">
+  <div class="container">
+    <div class="mainContainerOuter">
+      <div id="viewport">
+        <!-- Fixed 1920x1080 design stage, scaled to fit the window by script.js -->
+        <div id="stage" data-screen="home">
+
+          <!-- ============ scene ============ -->
+          <img class="scene scene-night" src="./assets/images/bg-babylon.jpg" alt="">
+          <div class="scene" id="doorAnim" aria-hidden="true"></div>
+          <div id="stele" role="button" tabindex="-1" aria-label="King Hammurabi’s stele">
+            <div id="steleAnim" aria-hidden="true"></div>
+            <svg class="stele-outline" viewBox="1342 302 443 634" aria-hidden="true">
+              <path d="M1563 309C1640 309 1679 366 1687 428L1724 835 1737 837 1745 847V877H1775L1781 884V932H1345V884L1352 875 1383 874V848L1391 837 1403 835 1432 428C1438 360 1490 309 1563 309Z" />
+            </svg>
+            <span class="stele-label" id="steleLabel"></span>
+            <span class="stele-bar"><i></i></span>
+          </div>
+          <div id="dim"></div>
+          <img class="scene scene-today" src="./assets/svg/bg-today.svg" alt="">
+          <div id="petitioner" class="is-hidden"><img id="petitionerImg" alt=""></div>
+          <img id="petitionerToday" alt="">
+
+          <!-- ============ home ============ -->
+          <section class="screen" id="home" aria-label="Home">
+            <p class="home-kicker" id="homeKicker"></p>
+            <p class="home-intro" id="homeIntro"></p>
+            <p class="home-question" id="homeQuestion"></p>
+            <div class="home-seals" id="homeSeals"></div>
+            <div class="home-btns">
+              <button class="pill pill--ring" id="startBtn" type="button"></button>
+              <button class="pill pill--light" id="finalBtn" type="button" hidden></button>
+            </div>
+          </section>
+
+          <!-- ============ the case ============ -->
+          <p class="instruction" id="instruction" role="status"></p>
+          <div class="call" id="call" role="status"></div>
+          <button class="pill pill--ring" id="gateBtn" type="button" hidden></button>
+
+          <section class="petition" id="petition" aria-label="The petition" hidden>
+            <p class="bubble" id="bubble"></p>
+            <div class="rule-panel">
+              <h3 id="ruleHeading"></h3>
+              <div class="choices" id="choices"></div>
+              <p class="after" id="after" role="status"></p>
+            </div>
+          </section>
+
+          <p class="spoken" id="spoken" hidden></p>
+          <section class="answer" id="answer" aria-label="Hammurabi’s answer" hidden>
+            <div class="answer-panel" id="answerPanel">
+              <h3 id="answerHeading"></h3>
+              <p class="answer-q" id="answerQ"></p>
+              <p class="answer-text" id="answerText"></p>
+              <table class="tiers" id="tiers"></table>
+              <p class="cmp"><b id="yourLabel"></b> <span id="yourRuling"></span></p>
+              <p class="cmp"><b id="codeLabel"></b> <span id="codeRuling"></span></p>
+              <p class="ask" id="ask"></p>
+              <button class="rule-btn" id="ruleBtn" type="button"></button>
+            </div>
+            <button class="pill" id="travelBtn" type="button"></button>
+          </section>
+
+          <div class="big-today" id="bigToday" aria-hidden="true"></div>
+          <section class="today" id="today" aria-label="Today" hidden>
+            <div class="today-panel" id="todayPanel">
+              <div class="today-head">
+                <h3 id="todayHeading"></h3>
+                <span class="tag" id="todayTag"></span>
+              </div>
+              <p class="today-text" id="todayText"></p>
+              <div class="bridge" id="bridge">
+                <p class="then"><b id="thenLabel"></b><span id="thenText"></span></p>
+                <svg viewBox="0 0 57 36" aria-hidden="true"><path d="M3 18H54M39 4 54 18 39 32" /></svg>
+                <p class="now"><b id="nowLabel"></b><span id="nowText"></span></p>
+              </div>
+              <button class="pill pill--blue" id="closeCaseBtn" type="button"></button>
+            </div>
+            <div class="sign" aria-hidden="true">
+              <div class="sign-board">
+                <b id="signHeading"></b>
+                <img src="./assets/svg/icon-scales.svg" alt="">
+                <i></i>
+                <img id="signIcon" alt="">
+              </div>
+            </div>
+          </section>
+
+          <section class="closed" id="closed" aria-label="Case closed" hidden>
+            <p class="closed-top" id="closedTop"></p>
+            <p class="closed-word" id="closedWord"></p>
+          </section>
+          <img class="stamp" id="stamp" alt="" hidden>
+
+          <!-- ============ final word ============ -->
+          <section class="final" id="finalA" aria-label="One stele, many problems" hidden>
+            <img class="final-stele step" src="./assets/images/stele.png" alt="Hammurabi’s stele">
+            <div id="ring"></div>
+            <p class="final-title"><span class="step" id="finalMany"></span><span class="step" id="finalOne"></span></p>
+          </section>
+          <section class="final" id="finalB" aria-label="The final word" hidden>
+            <div class="chain" id="chain"></div>
+            <div class="unfair step" id="unfair"></div>
+            <p class="final-line step" id="finalLine"></p>
+            <div class="final-btns step">
+              <button class="pill" id="againBtn" type="button"></button>
+              <button class="pill pill--light" id="finalHomeBtn" type="button"></button>
+            </div>
+          </section>
+
+          <!-- ============ rulebook and counters ============ -->
+          <p class="counter" id="counter"></p>
+          <div class="rulebook" id="rulebook">
+            <span class="rulebook-title" id="rulebookTitle"></span>
+            <div class="slots" id="slots"></div>
+            <span class="solved" id="solved" role="status"></span>
+          </div>
+
+          <!-- ============ the ancient rule ============ -->
+          <div class="popup" id="popup" hidden>
+            <p class="popup-itext" id="popupItext"></p>
+            <div class="popup-card" role="dialog" aria-modal="true" aria-labelledby="popupHeading">
+              <h3 id="popupHeading"></h3>
+              <p id="popupText"></p>
+              <button class="popup-close" id="popupClose" type="button"></button>
+            </div>
+          </div>
+
+          <div id="flash"></div>
+
+          <!-- ============ always on top ============ -->
+          <div class="wdgetTitle">
+            <h2>&ZeroWidthSpace;The Code of Hammurabi&ZeroWidthSpace;</h2>
+            <span id="versionId" class="versionText">b4_wg227_261216_01</span>
+          </div>
+          <button class="round-btn" id="homeBtn" type="button" aria-label="Home" hidden>
+            <svg viewBox="0 0 48 48"><path d="M6 23 24 8l18 15M11 20v21h10V30h6v11h10V20" /></svg>
+          </button>
+          <button class="round-btn" id="soundBtn" type="button" aria-label="Turn sound off">
+            <svg viewBox="0 0 48 48"><path d="M6 18h8l10-9v30l-10-9H6z" /><path class="on" d="M31 16c3 3 3 13 0 16M36 11c6 6 6 20 0 26" /><path class="off" d="M32 18l12 12M44 18 32 30" /></svg>
+          </button>
+          <button class="help-btn" id="helpBtn" type="button" aria-label="Help: how to play">
+            <img src="./assets/svg/icon-help.svg" alt=""><span>Help</span>
+          </button>
+
+          <!-- ============ how to play ============ -->
+          <div class="tour" id="tour" hidden>
+            <div class="tour-spot" id="tourSpot"></div>
+            <div class="tour-card" id="tourCard" role="dialog" aria-modal="true" aria-label="How to play">
+              <button class="tour-close" id="tourSkip" type="button" aria-label="Close how to play">&times;</button>
+              <p class="tour-step" id="tourStep"></p>
+              <p class="tour-text" id="tourText" aria-live="polite"></p>
+              <div class="tour-row">
+                <button class="tour-btn tour-btn--back" id="tourPrev" type="button">Back</button>
+                <button class="tour-btn" id="tourNext" type="button">Next</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/lottie.min.js"></script>
+  <script src="./js/anim-data.js"></script>
+  <script src="./js/content-data.js"></script>
+  <script src="./js/sound.js"></script>
+  <script src="./js/script.js"></script>
+</body>
+
+</html>

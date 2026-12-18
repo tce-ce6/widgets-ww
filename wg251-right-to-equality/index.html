@@ -18,7 +18,7 @@
         <div id="stage" data-screen="intro">
           <div class="wdgetTitle">
             <h2>&ZeroWidthSpace;Right to Equality&ZeroWidthSpace;</h2>
-            <span id="versionId" class="versionText">b4_wg251_261215_01</span>
+            <span id="versionId" class="versionText">b4_wg251_261218_01</span>
           </div>
 
           <p class="instruction" id="instruction" tabindex="-1"></p>
@@ -61,7 +61,10 @@
           <!-- ============ 8. Sorting ============ -->
           <section class="screen" data-screen="sort" aria-label="Sort the situations" hidden>
             <div class="rows" id="rows"></div>
-            <div class="cards" id="cards"></div>
+            <div class="cards" id="cards">
+              <button class="card" id="sortCard" type="button"></button>
+              <p class="clue" id="sortClue" hidden></p>
+            </div>
             <p class="sr-only" id="sortStatus" role="status"></p>
             <button class="pill" id="summaryBtn" type="button" hidden></button>
           </section>

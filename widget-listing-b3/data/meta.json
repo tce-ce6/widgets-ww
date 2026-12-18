@@ -256,6 +256,10 @@
       "updatedAt": "2026-11-23T16:03:22+05:30",
       "author": "tce-nitinc"
     },
+    "wg227-the-code-of-hammurabi": {
+      "updatedAt": "2026-12-17T11:37:21+05:30",
+      "author": "tce-ashishg"
+    },
     "wg230-sort-o-matic": {
       "updatedAt": "2026-11-30T14:42:35+05:30",
       "author": "tce-ashishg"
@@ -293,7 +297,7 @@
       "author": "tce-nitinc"
     },
     "wg240-imagery-sense-sorter": {
-      "updatedAt": "2026-12-14T11:38:16+05:30",
+      "updatedAt": "2026-12-18T13:24:46+05:30",
       "author": "tce-ashishg"
     },
     "wg241-preservation-lab": {
@@ -309,7 +313,7 @@
       "author": "tce-nitinc"
     },
     "wg244-building-linear-equations": {
-      "updatedAt": "2026-12-15T11:32:07+05:30",
+      "updatedAt": "2026-12-17T11:37:21+05:30",
       "author": "tce-ashishg"
     },
     "wg245-alliteration-adventure": {
@@ -333,7 +337,7 @@
       "author": "tce-ashishg"
     },
     "wg251-right-to-equality": {
-      "updatedAt": "2026-12-15T19:03:29+05:30",
+      "updatedAt": "2026-12-18T13:24:46+05:30",
       "author": "tce-ashishg"
     },
     "wg252-help-the-plant-survive": {
@@ -343,6 +347,10 @@
     "wg253-peel-a-flower": {
       "updatedAt": "2026-11-18T18:20:46+05:30",
       "author": "tce-nitinc"
+    },
+    "wg254-the-six-tastes": {
+      "updatedAt": "2026-12-18T13:24:46+05:30",
+      "author": "tce-ashishg"
     },
     "wg255-a-journey-to-the-ocean-floor": {
       "updatedAt": "2026-12-14T18:40:37+05:30",
@@ -369,7 +377,7 @@
       "author": "ShyamsundarHait"
     },
     "wg281-identifying-expenses-needs-or-wants": {
-      "updatedAt": "2026-12-14T18:40:37+05:30",
+      "updatedAt": "2026-12-18T13:24:46+05:30",
       "author": "tce-ashishg"
     },
     "wg282-need-or-want": {
@@ -396,8 +404,16 @@
       "updatedAt": "2026-12-08T16:09:56+05:30",
       "author": "tce-ashishg"
     },
+    "wg290-bandar-ki-sidi-hindi": {
+      "updatedAt": "2026-12-18T13:24:46+05:30",
+      "author": "tce-ashishg"
+    },
+    "wg292-simile-forge": {
+      "updatedAt": "2026-12-18T13:24:46+05:30",
+      "author": "tce-ashishg"
+    },
     "wg307-chitra-dekh-kar-muhavare-banaye-gujrati": {
-      "updatedAt": "2026-11-27T14:52:03+05:30",
+      "updatedAt": "2026-12-18T13:24:46+05:30",
       "author": "tce-ashishg"
     },
     "wg315-shabda-bhandar-gujrati": {
@@ -405,7 +421,11 @@
       "author": "tce-ashishg"
     },
     "wg320-chiku-ke-gajar-gujrati": {
-      "updatedAt": "2026-12-16T11:03:05+05:30",
+      "updatedAt": "2026-12-17T11:37:21+05:30",
+      "author": "tce-ashishg"
+    },
+    "wg327-formal-letters-order-placement-hindi": {
+      "updatedAt": "2026-12-16T18:57:30+05:30",
       "author": "tce-ashishg"
     },
     "wg999-awg-test-maths-g1": {
@@ -414,6 +434,65 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-18T13:24:46+05:30",
+      "author": "tce-ashishg",
+      "message": "multiple issues resolved",
+      "widgets": [
+        240,
+        251,
+        254,
+        281,
+        290,
+        292,
+        307
+      ]
+    },
+    {
+      "date": "2026-12-17T19:05:39+05:30",
+      "author": "tce-ashishg",
+      "message": "wg281 issues resolved",
+      "widgets": [
+        281
+      ]
+    },
+    {
+      "date": "2026-12-17T16:50:29+05:30",
+      "author": "tce-ashishg",
+      "message": "wg240 loading issue resolved",
+      "widgets": [
+        240
+      ]
+    },
+    {
+      "date": "2026-12-17T15:04:46+05:30",
+      "author": "tce-ashishg",
+      "message": "wg281 issue resolved",
+      "widgets": [
+        281
+      ]
+    },
+    {
+      "date": "2026-12-17T11:37:21+05:30",
+      "author": "tce-ashishg",
+      "message": "wg244 issues resolved",
+      "widgets": [
+        227,
+        244,
+        320
+      ]
+    },
+    {
+      "date": "2026-12-16T18:57:30+05:30",
+      "author": "tce-ashishg",
+      "message": "wg244 issue resolved",
+      "widgets": [
+        227,
+        244,
+        254,
+        327
+      ]
+    },
     {
       "date": "2026-12-16T13:16:09+05:30",
       "author": "ShyamsundarHait",
@@ -631,60 +710,6 @@
       "widgets": [
         184,
         240
-      ]
-    },
-    {
-      "date": "2026-12-02T14:58:51+05:30",
-      "author": "tce-ashishg",
-      "message": "wg241 completed",
-      "widgets": [
-        232,
-        241,
-        287
-      ]
-    },
-    {
-      "date": "2026-12-02T12:32:44+05:30",
-      "author": "tce-ashishg",
-      "message": "wg245 completed",
-      "widgets": [
-        245
-      ]
-    },
-    {
-      "date": "2026-12-01T15:39:51+05:30",
-      "author": "tce-ashishg",
-      "message": "wg222 issue resolved",
-      "widgets": [
-        184,
-        222
-      ]
-    },
-    {
-      "date": "2026-11-30T18:29:10+05:30",
-      "author": "tce-ashishg",
-      "message": "wg240 started",
-      "widgets": [
-        234
-      ]
-    },
-    {
-      "date": "2026-11-30T17:53:14+05:30",
-      "author": "tce-ashishg",
-      "message": "wg240 started",
-      "widgets": [
-        234,
-        240,
-        257
-      ]
-    },
-    {
-      "date": "2026-11-30T14:42:35+05:30",
-      "author": "tce-ashishg",
-      "message": "wg220 issue resolved",
-      "widgets": [
-        220,
-        230
       ]
     }
   ]

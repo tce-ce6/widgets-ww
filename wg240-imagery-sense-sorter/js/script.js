@@ -365,8 +365,7 @@
   const openBtn = $('#openBtn');
   openBtn.classList.add('pulse');
   openBtn.disabled = true;
-  const bookIntro = playLottie('bookIntro', null, $('#bookAnimation'), {
-    path: './assets/JSON/open-book.json',
+  const bookIntro = playLottie('bookIntro', 'openBook', $('#bookAnimation'), {
     autoplay: false,
     allowReducedMotion: true
   });

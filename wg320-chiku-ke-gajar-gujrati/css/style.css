@@ -14,6 +14,7 @@ body {
   /* background: #d8f1fb; */
   font-family: "Noto Sans Gujarati", sans-serif;
   -webkit-tap-highlight-color: transparent;
+  user-select: none;
 }
 
 .container,
