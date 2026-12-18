@@ -153,6 +153,7 @@
     if ($('vessel').getAttribute('src') !== picture1) $('vessel').src = picture1;
     $('vessel').alt = st.made ? d.name : joinWords(d.added.map((id) => C.bases[id] || FOODS[id].name));
     $('nextBtn').classList.toggle('is-glowing', st.made);
+    $('serveBtn').classList.toggle('is-blinking', !st.made && !st.placed.includes(null));
     $('slots').classList.toggle('is-selecting', Boolean(selected));
 
     $('slots').innerHTML = d.boxes.map((tasteId, s) => {
@@ -430,7 +431,14 @@
   }
   function positionTour() {
     if ($('tour').hidden) return;
-    const r = stageRect(document.querySelector(tour.steps[tour.i].target));
+    // union of every match, so a step can cover several absolutely placed boxes
+    const rs = [...document.querySelectorAll(tour.steps[tour.i].target)].map(stageRect);
+    const r = {
+      left: Math.min(...rs.map((x) => x.left)),
+      top: Math.min(...rs.map((x) => x.top)),
+      right: Math.max(...rs.map((x) => x.right)),
+      bottom: Math.max(...rs.map((x) => x.bottom))
+    };
     const card = $('tourCard');
     const pad = 10;
     Object.assign($('tourSpot').style, {

@@ -208,7 +208,7 @@ window.TASTE_CONTENT = {
     dish: [
       { target: '.order', text: 'Read what Grandma needs.' },
       { target: '#foods', text: 'Tap a food item to pick it, or drag it to a box.' },
-      { target: '#slots', text: 'Put it in the box with the right taste. Tap a filled box to send the food back.' },
+      { target: '#slots .slot', text: 'Put it in the box with the right taste. Tap a filled box to send the food back.' },
       { target: '#insightBtn', text: 'Tap Insight to see the six tastes with example foods.' },
       { target: '#serveBtn', text: 'Fill all three boxes, then tap Serve to Grandma.' },
       { target: '#dots', text: 'Tap a number to open any dish.' }

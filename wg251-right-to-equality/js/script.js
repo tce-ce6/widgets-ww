@@ -7,7 +7,6 @@
   const C = window.EQUALITY_CONTENT;
   const CONCEPTS = C.concepts;
   const CARDS = C.sort.cards;
-  const HINT_TIME = 8000; // how long a wrong card shows its hint
   const DRAG_START = 8; // pixels the pointer must move before a press becomes a drag
 
   const $ = (id) => document.getElementById(id);
@@ -40,6 +39,14 @@
   }
   const paras = (lines) => lines.map((line) => `<p>${line}</p>`).join('');
   const spans = (lines) => lines.map((line) => `<span>${line}</span>`).join(' ');
+  function shuffle(list) {
+    const a = list.slice();
+    for (let i = a.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
   const press = (buttons, index) => buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === index));
   // restart the entrance animation when the text changes
   function show(el, html) {
@@ -57,6 +64,7 @@
       done: 0, // number of finished tiles; also the index of the glowing tile
       answers: CONCEPTS.map(() => -1),
       placed: 0,
+      order: shuffle(CARDS.map((_, i) => i)), // the order the sorting cards come in
       opened: new Set()
     };
   }
@@ -162,89 +170,87 @@
     row.dataset.id = c.id;
     make('button', 'row-label', row, spans(c.label));
     zones[c.id] = make('div', 'zone', row);
-    row.addEventListener('click', () => { if (picked) place(picked, c.id); });
+    row.addEventListener('click', () => { if (picked) place(c.id); });
   });
-  const cards = CARDS.map((data) => {
-    const el = make('button', 'card', $('cards'));
-    const card = { data, el, timer: 0, busy: false };
-    el.addEventListener('pointerdown', (e) => pressCard(e, card));
-    el.addEventListener('click', () => {
-      if (dragged) { dragged = false; return; }
-      if (card.busy || el.disabled) return;
-      showSituation(card);
-      pick(picked === card ? null : card);
-    });
-    return card;
+  // One situation card at a time, in random order, in the middle of the right-hand area.
+  const card = { data: null, el: $('sortCard'), busy: false };
+  const clue = $('sortClue');
+  let nextTimer = 0;
+  card.el.addEventListener('pointerdown', (e) => pressCard(e));
+  card.el.addEventListener('click', () => {
+    if (dragged) { dragged = false; return; }
+    if (card.busy || !card.data) return;
+    pick(!picked);
   });
   $('summaryBtn').textContent = C.sort.next;
   $('summaryBtn').addEventListener('click', openSummary);
 
-  let picked = null; // card chosen by tap or keyboard
+  let picked = false; // card chosen by tap or keyboard
   let drag = null;
   let dragged = false; // swallows the click that follows a drag
 
-  function pick(card) {
-    picked = card;
-    cards.forEach((c) => {
-      c.el.classList.toggle('is-picked', c === card);
-      if (!c.el.disabled) c.el.setAttribute('aria-pressed', c === card);
-    });
-    rows.classList.toggle('is-active', Boolean(card));
+  function pick(on) {
+    picked = on && Boolean(card.data);
+    card.el.classList.toggle('is-picked', picked);
+    card.el.setAttribute('aria-pressed', picked);
+    rows.classList.toggle('is-active', picked);
   }
-  function showSituation(card) {
-    clearTimeout(card.timer);
-    card.el.classList.remove('is-wrong');
-    card.el.textContent = card.data.text;
+  // shows the card for the next unsorted situation, or nothing once all are sorted
+  function drawCard() {
+    clearTimeout(nextTimer);
+    const index = state.order[state.placed];
+    card.data = index === undefined ? null : CARDS[index];
+    card.busy = false;
+    clue.hidden = true;
+    card.el.hidden = !card.data;
+    if (card.data) show(card.el, card.data.text);
+    $('summaryBtn').hidden = state.placed < CARDS.length;
   }
   function resetSort() {
-    pick(null);
+    pick(false);
     $('fx').innerHTML = '';
     $('sortStatus').textContent = '';
-    $('summaryBtn').hidden = true;
     Object.values(zones).forEach((z) => { z.innerHTML = ''; });
-    cards.forEach((card) => {
-      card.busy = false;
-      card.el.disabled = false;
-      card.el.classList.remove('is-right');
-      showSituation(card);
-    });
+    drawCard();
   }
 
   // a miniature of the card, as it looks inside a box
-  function makeMini(card, cls, parent) {
-    const mini = make('div', `mini ${cls}`, parent, `<span>${card.data.text}</span>`);
-    mini.style.width = `${card.data.width}px`;
+  function makeMini(data, cls, parent) {
+    const mini = make('div', `mini ${cls}`, parent, `<span>${data.text}</span>`);
+    mini.style.width = `${data.width}px`;
     return mini;
   }
 
-  function place(card, zoneId) {
-    pick(null);
-    const right = card.data.answer === zoneId;
-    showSituation(card);
-    if (right) {
-      makeMini(card, 'is-new', zones[zoneId]);
-      card.el.textContent = card.data.right;
-      card.el.classList.add('is-right');
-      card.el.removeAttribute('aria-pressed');
-      card.el.disabled = true;
+  function place(zoneId) {
+    pick(false);
+    const { data } = card;
+    if (!data) return;
+    if (data.answer === zoneId) {
+      // right box: the card goes into it, and the next card comes a second later
+      makeMini(data, 'is-new', zones[zoneId]);
       state.placed += 1;
-      $('summaryBtn').hidden = state.placed < CARDS.length;
-      $('sortStatus').textContent = `Correct. ${card.data.right}`;
+      card.busy = true;
+      card.el.hidden = true;
+      clue.hidden = true;
+      $('sortStatus').textContent = 'Correct.';
+      nextTimer = setTimeout(() => {
+        drawCard();
+        if (card.data) $('sortStatus').textContent = `Next situation. ${card.data.text}`;
+      }, 1000);
       return;
     }
-    card.el.textContent = card.data.wrong;
-    card.el.classList.add('is-wrong');
-    card.timer = setTimeout(() => showSituation(card), HINT_TIME);
-    $('sortStatus').textContent = `Try again. ${card.data.wrong}`;
-    returnFrom(card, zoneId);
+    // wrong box: the card comes back with its clue below it
+    show(clue, data.clue);
+    $('sortStatus').textContent = `Try again. Clue: ${data.clue}`;
+    returnFrom(zoneId);
   }
 
   // the wrong card shows red in the box for a moment, then goes back to its place
-  function returnFrom(card, zoneId) {
+  function returnFrom(zoneId) {
     const zone = stageRect(zones[zoneId]);
     const last = zones[zoneId].lastElementChild;
     const start = last ? stageRect(last).right + 8 : zone.left + 121;
-    const mini = makeMini(card, 'is-wrong', $('fx'));
+    const mini = makeMini(card.data, 'is-wrong', $('fx'));
     const left = Math.min(start, zone.right - 12 - card.data.width);
     const top = zone.top + 16;
     Object.assign(mini.style, { left: `${left}px`, top: `${top}px` });
@@ -255,28 +261,28 @@
       if (reduce) { finish(); return; }
       const home = stageRect(card.el);
       const x = (home.left + home.right) / 2 - left - card.data.width / 2;
-      const y = home.top + 16 - top;
+      const y = (home.top + home.bottom) / 2 - 55 - top; // to the middle of the card
       mini.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${x}px, ${y}px)`, opacity: 0.2 }],
         { duration: 450, easing: 'ease-in-out', fill: 'forwards' });
       setTimeout(finish, 450);
     }, 1100);
   }
 
-  function pressCard(e, card) {
+  function pressCard(e) {
     dragged = false;
-    if (drag || card.busy || card.el.disabled || e.button > 0) return;
-    drag = { card, id: e.pointerId, x: e.clientX, y: e.clientY, ghost: null };
+    if (drag || card.busy || !card.data || e.button > 0) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, ghost: null };
     try { card.el.setPointerCapture(e.pointerId); } catch (err) { /* the pointer is already gone */ }
   }
   function startDrag() {
-    const { card } = drag;
-    pick(null);
-    showSituation(card);
+    pick(false);
     const r = stageRect(card.el);
     const [x, y] = toStage(drag.x, drag.y);
     drag.home = r;
     drag.grab = [x - r.left, y - r.top];
     drag.ghost = make('div', 'card ghost', $('fx'), `<span>${card.data.text}</span>`);
+    drag.ghost.style.width = `${r.right - r.left}px`;
+    drag.ghost.style.height = `${r.bottom - r.top}px`;
     card.el.classList.add('is-dragging');
     rows.classList.add('is-active');
     dragged = true;
@@ -301,7 +307,7 @@
 
   function endDrag(e, cancelled) {
     if (!drag || e.pointerId !== drag.id) return;
-    const { card, ghost, home } = drag;
+    const { ghost, home } = drag;
     drag = null;
     setTimeout(() => { dragged = false; }, 50);
     if (!ghost) return;
@@ -311,7 +317,7 @@
     if (row) {
       card.el.classList.remove('is-dragging');
       ghost.remove();
-      place(card, row.dataset.id);
+      place(row.dataset.id);
       return;
     }
     card.busy = true;
@@ -432,7 +438,7 @@
   $('tourSkip').addEventListener('click', endTour);
   document.addEventListener('keydown', (e) => {
     if ($('tour').hidden) {
-      if (e.key === 'Escape') pick(null);
+      if (e.key === 'Escape') pick(false);
       return;
     }
     if (e.key === 'Escape') { e.preventDefault(); endTour(); }

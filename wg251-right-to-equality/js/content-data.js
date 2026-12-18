@@ -149,77 +149,68 @@ window.EQUALITY_CONTENT = {
   sort: {
     instruction: 'Drag each situation to the correct box.',
     next: 'See Summary',
-    // `width` is the width in pixels of the small card that stays in the box
+    // Cards come one at a time in random order. `width` is the width in pixels of the
+    // small card that stays in the box; `clue` shows in orange below a card dropped in the wrong box.
     cards: [
       {
         text: 'A government office denies a woman officer a promotion because of her gender.',
         answer: 'opportunity',
         width: 148,
-        right: 'Denying a promotion on grounds of gender violates equal opportunity in government jobs.',
-        wrong: 'A government job opportunity was denied based on gender. Think about what was taken away from her.'
+        clue: 'A job opportunity was denied. Think about what was taken from her.'
       },
       {
         text: 'The state refuses to issue a marriage certificate to a couple from different religions.',
         answer: 'discrimination',
         width: 200,
-        right: 'The state cannot refuse a service to citizens on grounds of religion.',
-        wrong: 'The state is treating this couple differently because of their religion. Think about what that is called.'
+        clue: 'The state is treating this couple differently because of their religion.'
       },
       {
         text: 'A wealthy accused is found not guilty in three months. The other accused from a poor family has waited two years for a hearing.',
         answer: 'law',
         width: 230,
-        right: 'Two people charged in the same case cannot receive different timelines. Wealth and status cannot change how the law applies.',
-        wrong: 'Two people are in the same case but receiving very different treatment. Think about what the law owes both of them.'
+        clue: 'Two people, same case, very different treatment. What does the law owe both of them?'
       },
       {
         text: 'A village panchayat office refuses to serve tea to a family from a particular community in the common waiting area.',
         answer: 'untouchability',
         width: 230,
-        right: 'Denying access to a common public space on grounds of community is untouchability. It is a punishable offence.',
-        wrong: 'A public office is excluding a family based on their community. Think about what that practice is called.'
+        clue: 'A public office is excluding a family based on their community. What is this practice called?'
       },
       {
         text: 'A municipality says only men can apply for the post of sanitation supervisor.',
         answer: 'opportunity',
         width: 148,
-        right: 'Every citizen has an equal right to apply for government jobs.',
-        wrong: 'A group of citizens is being stopped from applying. Think about what they are being denied.'
+        clue: 'A group of citizens cannot apply. Think about what they are being denied.'
       },
       {
         text: 'The government announces a new award called Bharat Shri — a title for outstanding citizens.',
         answer: 'titles',
         width: 200,
-        right: 'The government cannot give out titles.',
-        wrong: 'The government is giving out a title to citizens. Think about what that makes them.'
+        clue: 'The government is giving citizens a title. Is that allowed?'
       },
       {
         text: 'A state government reserves 30% of seats in government medical colleges for women from rural areas.',
         answer: 'discrimination',
         width: 200,
-        right: 'The Constitution allows special provisions for women. Giving more to those who need it is equity, not discrimination.',
-        wrong: 'The government is treating one group differently. Is this a violation, or is the government allowed to do this? Think carefully before placing.'
+        clue: 'The government is treating one group differently. Is this a violation, or is it allowed?'
       },
       {
         text: 'A government scheme provides free coaching only to students from families below the poverty line preparing for civil service exams.',
         answer: 'opportunity',
         width: 220,
-        right: 'Targeted support for those with fewer resources makes equal opportunity real.',
-        wrong: 'This scheme gives something only to one group. Is that unfair, or is it giving them a fair chance? Think about which drop zone fits.'
+        clue: 'This gives something to only one group. Is that unfair, or is it giving them a fair chance?'
       },
       {
         text: 'A government officer is dismissed from service because of his caste. His work record was clean.',
         answer: 'opportunity',
         width: 160,
-        right: 'No citizen can be dismissed from a government job on grounds of caste.',
-        wrong: 'A government job was taken away. The reason given is caste. Think about what was taken from him.'
+        clue: 'A government job was taken away because of caste. What was denied to him?'
       },
       {
         text: 'A government hospital turns away patients from another state, saying its services are only for local residents.',
         answer: 'discrimination',
         width: 200,
-        right: 'The state cannot deny access to a government service on grounds of place of birth.',
-        wrong: 'The hospital is treating people differently based on where they are from. Think about whether the state can do that.'
+        clue: 'The hospital is treating people differently based on where they are from. Can the state do that?'
       }
     ]
   },
@@ -248,9 +239,9 @@ window.EQUALITY_CONTENT = {
       { target: '#homeBtn', text: 'Tap Home to go back to the first screen. Your progress is kept.' }
     ],
     sort: [
-      { target: '#cards', text: 'Read a card and drag it to a box on the left. You can also tap the card and then tap the box.' },
+      { target: '#sortCard', text: 'Read the situation and drag the card to a box on the left. You can also tap the card and then tap the box.' },
       { target: '#rows', text: 'Drop the card in the box that fits. A box can hold more than one card.' },
-      { target: '#cards', text: 'A green card explains why you are right. A red card gives a hint, then you can try again.' },
+      { target: '#sortCard', text: 'If the box is right, the card goes into it and a new card comes. If not, an orange clue appears below the card. Try again.' },
       { target: '#summaryBtn', text: 'All ten cards are sorted. Tap here to see the summary.' },
       { target: '#homeBtn', text: 'Tap Home to go back to the first screen. Your progress is kept.' }
     ],

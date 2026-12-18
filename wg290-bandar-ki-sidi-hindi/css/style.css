@@ -1,0 +1,233 @@
+:root {
+  /* one unit of the 1920 x 1080 design, in screen pixels */
+  --u: min(100vw / 1920, 100vh / 1080);
+  --font: "Noto Sans Devanagari", "Nirmala UI", "Mangal", "Roboto", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  /* sky above and grass below, for screens that are not 16:9 */
+  background: linear-gradient(#8fd6ff 45%, #a1e28a 85%);
+  font-family: var(--font);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Title: blue tab, top centre */
+#wg290-widget .wdgetTitle {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  pointer-events: none;
+}
+
+#wg290-widget .wdgetTitle h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(335 * var(--u));
+  height: calc(82 * var(--u));
+  margin: 0;
+  padding: 0 calc(40 * var(--u));
+  border-radius: 0 0 calc(14 * var(--u)) calc(14 * var(--u));
+  background: #0095ff;
+  color: #fff;
+  font-size: calc(44 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+#wg290-widget .versionText {
+  position: absolute;
+  right: calc(20 * var(--u));
+  top: 2px;
+  color: rgb(255 255 255 / 45%);
+  font: 10px Roboto, sans-serif;
+}
+
+.svg-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+#master-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#master-svg text { font-family: var(--font); }
+
+#master-svg .is-hidden,
+#master-svg .ladder[hidden] { display: none; }
+
+#master-svg [role="button"] { cursor: pointer; outline: none; }
+#master-svg [role="button"].is-disabled { cursor: default; pointer-events: none; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* i-text */
+#itext-text { fill: #003658; font-size: 36px; font-style: italic; }
+#sound-btn circle { fill: #0095ff; }
+#sound-btn:is(:hover, :focus-visible) circle { fill: #0070c4; }
+#sound-btn:focus-visible circle { stroke: #ffc300; stroke-width: 5px; }
+
+/* Progress: one mango per example */
+.mango {
+  opacity: .3;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform .25s, opacity .3s;
+}
+.mango.is-current { opacity: .6; transform: scale(1.3); }
+.mango.is-done { opacity: 1; }
+.mango:focus-visible { filter: drop-shadow(0 0 4px #003658); }
+
+/* Ladder: a blank rung is faint, a filled one is solid */
+.plank { opacity: .55; transition: opacity .3s; }
+.plank.is-filled { opacity: 1; }
+/* the dark shade of a plank is only for filled rungs */
+.plank:not(.is-filled) > rect:last-child { opacity: 0; }
+#rung-words text { fill: #fff; font-size: 46px; font-weight: 700; }
+#rung-words,
+#flight-layer,
+#final-answer,
+#spark-lottie,
+#rung-glow { pointer-events: none; }
+#rung-glow {
+  fill: rgb(255 214 64 / 22%);
+  stroke: #ffd640;
+  stroke-width: 7px;
+  animation: rung-glow 1.4s ease-in-out infinite;
+}
+@keyframes rung-glow { 50% { opacity: .35; } }
+
+/* Monkey and basket */
+#monkey { pointer-events: none; }
+#monkey-act { transform-origin: 0 0; }
+.basket-mango { transform-box: fill-box; transform-origin: center; }
+
+/* Word cards */
+.word-card rect { fill: #ffd1a6; stroke: #da8f4b; stroke-width: 4px; }
+.word-card text { fill: #6b3300; font-size: 46px; font-weight: 700; }
+.word-card.is-used { visibility: hidden; }
+.card-face { transition: transform .12s; }
+.word-card:hover .card-face { transform: translateY(-3px); }
+.word-card:active .card-face { transform: translateY(3px); }
+.word-card:focus-visible rect { stroke: #0070c4; stroke-width: 6px; }
+
+/* Finished sentence */
+#final-text { fill: #6b3300; font-size: 66px; font-weight: 700; white-space: pre; }
+#final-text tspan { opacity: 0; fill-opacity: 0; transition: fill-opacity .3s; }
+#final-text tspan.is-in { opacity: 1; fill-opacity: 1; }
+#spark-lottie { visibility: hidden; }
+#spark-lottie.is-playing { visibility: visible; }
+
+/* Buttons */
+.pill-btn { transition: opacity .16s, filter .16s; }
+.pill-btn text { fill: #fff; font-size: 34px; font-weight: 500; }
+.pill-btn:hover { filter: brightness(1.08); }
+.pill-btn:active { filter: brightness(.92); }
+.pill-btn:focus-visible path { stroke: #003658; stroke-width: 5px; }
+.pill-btn.is-disabled { opacity: .45; }
+
+#help-btn:is(:hover, :focus-visible) { filter: brightness(1.15); }
+#help-btn:focus-visible { filter: drop-shadow(0 0 4px #003658); }
+#help-btn text { fill: #fff; font-size: 32px; font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* How to play tour */
+.tour { position: fixed; inset: 0; z-index: 300; display: none; font-family: "Noto Sans Devanagari", "Roboto", sans-serif; }
+.tour.is-open { display: block; animation: tour-in .3s ease both; }
+@keyframes tour-in { from { opacity: 0; } to { opacity: 1; } }
+.tour-spot {
+  position: fixed; border-radius: 14px; pointer-events: none;
+  box-shadow: 0 0 0 200vmax rgba(0, 20, 40, .75);
+  outline: 3px solid #fdcd02; outline-offset: 3px;
+  transition: left .45s cubic-bezier(.4, 0, .2, 1), top .45s cubic-bezier(.4, 0, .2, 1),
+              width .45s cubic-bezier(.4, 0, .2, 1), height .45s cubic-bezier(.4, 0, .2, 1);
+}
+.tour-spot[hidden] { display: none; }
+.tour.no-anim .tour-spot, .tour.no-anim .tour-card { transition: none; }
+.tour-demo { position: fixed; inset: 0; pointer-events: none; z-index: 2; }
+
+.tour-card {
+  position: fixed; z-index: 3; width: min(420px, calc(100vw - 24px));
+  background: #fff; color: #002e6d;
+  border: 3px solid #0296db; border-radius: 18px;
+  padding: 18px 22px 16px; box-shadow: 0 18px 40px rgba(0, 0, 0, .5);
+  transition: left .45s cubic-bezier(.4, 0, .2, 1), top .45s cubic-bezier(.4, 0, .2, 1);
+}
+.tour-count { font-size: 14px; font-weight: 700; color: #c45d00; }
+.tour-card h2 { margin: 4px 0 6px; font-size: 26px; line-height: 1.3; color: #006bd6; }
+.tour-card p { margin: 0; font-size: 18px; line-height: 1.55; color: #1d2b3a; }
+.tour-card p b { color: #006bd6; }
+.tour-card.enter .tour-count, .tour-card.enter h2, .tour-card.enter p { animation: tour-rise .45s ease both; }
+.tour-card.enter h2 { animation-delay: .07s; }
+.tour-card.enter p { animation-delay: .15s; }
+@keyframes tour-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.tour-skip {
+  position: absolute; top: -11px; right: -11px;
+  width: 38px; height: 38px; padding: 0; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #006bd6; color: #fff; border: 3px solid #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .4); cursor: pointer;
+  font-size: 26px; line-height: 1;
+}
+.tour-skip span { display: block; margin-top: 1px; }
+.tour-skip:hover { filter: brightness(1.15); }
+.tour-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; gap: 10px; }
+.tour-dots { display: flex; gap: 5px; }
+.tour-dots i { width: 8px; height: 8px; border-radius: 50%; background: #c9e4f5; transition: background .2s, width .2s; }
+.tour-dots i.on { background: #006bd6; width: 20px; border-radius: 4px; }
+.tour-btns { display: flex; gap: 8px; }
+.tour-btn {
+  font-family: inherit; font-size: 16px; font-weight: 700; line-height: 1.3; padding: 8px 18px; border-radius: 20px; cursor: pointer;
+  background: #006bd6; color: #fff; border: 2px solid #006bd6;
+}
+.tour-btn--ghost { background: transparent; color: #006bd6; }
+.tour-btn[hidden] { display: none; }
+.tour :focus-visible { outline: 3px solid #fdcd02; outline-offset: 2px; }
+
+/* animated hand */
+.tour-hand { position: fixed; z-index: 5; width: 0; height: 0; }
+.tour-hand svg { position: absolute; left: -8px; top: -4px; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .45)); transition: transform .15s; }
+.tour-hand.is-press svg { transform: scale(.85); }
+.tour-ripple {
+  position: fixed; z-index: 4; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+  border: 3px solid #fdcd02; animation: tour-ripple .7s ease-out forwards;
+}
+@keyframes tour-ripple { to { transform: scale(4); opacity: 0; } }
