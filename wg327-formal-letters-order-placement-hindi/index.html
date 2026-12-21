@@ -18,7 +18,7 @@
         <div id="stage">
           <div class="wdgetTitle">
             <h2>&ZeroWidthSpace;अनौपचारिक पत्र का प्रारूप&ZeroWidthSpace;</h2>
-            <span id="versionId" class="versionText">b4_wg327_261216_03</span>
+            <span id="versionId" class="versionText">b4_wg327_261221_01</span>
           </div>
 
           <!-- ============ 1. Home ============ -->
@@ -82,20 +82,25 @@
             <button class="popup-close" id="popupClose" type="button"></button>
           </div>
           <div class="fx" id="fx"></div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-          <!-- ============ Help: opens only from the help button ============ -->
-          <div class="tour" id="tour" hidden>
-            <div class="tour-spot" id="tourSpot"></div>
-            <div class="tour-card" id="tourCard" role="dialog" aria-modal="true" aria-label="कैसे करें">
-              <button class="tour-close" id="tourClose" type="button" aria-label="बंद कीजिए">&times;</button>
-              <p class="tour-step" id="tourStep"></p>
-              <p class="tour-text" id="tourText" aria-live="polite"></p>
-              <div class="tour-row">
-                <button class="tour-btn tour-btn--back" id="tourPrev" type="button">पीछे</button>
-                <button class="tour-btn" id="tourNext" type="button"></button>
-              </div>
-            </div>
-          </div>
+  <!-- ============ Help guide: opens only from the help button (js/how-to-play.js) ============ -->
+  <div class="tour" id="tour" aria-hidden="true">
+    <div class="tour-spot" id="tourSpot"></div>
+    <div class="tour-demo" id="tourDemo"></div>
+    <div class="tour-card" id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourText">
+      <button class="tour-skip" id="tourSkip" type="button" aria-label="मदद बंद कीजिए"><span aria-hidden="true">&times;</span></button>
+      <div class="tour-count" id="tourCount"></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="tour-nav">
+        <div class="tour-dots" id="tourDots"></div>
+        <div class="tour-btns">
+          <button class="tour-btn tour-btn--ghost" id="tourBack" type="button">पीछे</button>
+          <button class="tour-btn" id="tourNext" type="button">आगे</button>
         </div>
       </div>
     </div>
@@ -105,6 +110,7 @@
   <script src="./js/confetti-data.js"></script>
   <script src="./js/content-data.js"></script>
   <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
 </body>
 
 </html>
