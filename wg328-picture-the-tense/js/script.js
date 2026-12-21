@@ -228,10 +228,6 @@
     focus($('tiles').querySelector('.tile:not(.is-used)') || $('nextBtn'));
   });
 
-  /* ---------- focus ring: only for people moving with the Tab key ---------- */
-  document.addEventListener('keydown', (e) => { if (e.key === 'Tab') document.body.classList.add('is-tabbing'); }, true);
-  document.addEventListener('pointerdown', () => document.body.classList.remove('is-tabbing'), true);
-
   window.addEventListener('resize', fitStage);
   fitStage();
   // load the pictures early (after the fonts), so a comic never opens with empty panels
