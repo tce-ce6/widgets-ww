@@ -332,6 +332,10 @@
       "updatedAt": "2026-11-23T12:15:41+05:30",
       "author": "tce-ashishg"
     },
+    "wg249-the-long-profile-expedition": {
+      "updatedAt": "2026-12-21T18:37:45+05:30",
+      "author": "tce-ashishg"
+    },
     "wg250-varno-se-sabad-banaye-gujrati": {
       "updatedAt": "2026-11-23T12:15:41+05:30",
       "author": "tce-ashishg"
@@ -428,12 +432,25 @@
       "updatedAt": "2026-12-21T12:42:07+05:30",
       "author": "tce-ashishg"
     },
+    "wg328-picture-the-tense": {
+      "updatedAt": "2026-12-21T18:37:45+05:30",
+      "author": "tce-ashishg"
+    },
     "wg999-awg-test-maths-g1": {
       "updatedAt": "2026-11-19T17:36:49+05:30",
       "author": "tce-nitinc"
     }
   },
   "commits": [
+    {
+      "date": "2026-12-21T18:37:45+05:30",
+      "author": "tce-ashishg",
+      "message": "wg328 completed",
+      "widgets": [
+        249,
+        328
+      ]
+    },
     {
       "date": "2026-12-21T12:42:07+05:30",
       "author": "tce-ashishg",
@@ -700,17 +717,6 @@
       "widgets": [
         240,
         245
-      ]
-    },
-    {
-      "date": "2026-12-07T15:43:22+05:30",
-      "author": "tce-ashishg",
-      "message": "wg283 & 289 issues resolved",
-      "widgets": [
-        240,
-        241,
-        283,
-        289
       ]
     }
   ]
