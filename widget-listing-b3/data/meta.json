@@ -333,7 +333,7 @@
       "author": "tce-ashishg"
     },
     "wg249-the-long-profile-expedition": {
-      "updatedAt": "2026-12-21T18:37:45+05:30",
+      "updatedAt": "2026-12-21T18:51:42+05:30",
       "author": "tce-ashishg"
     },
     "wg250-varno-se-sabad-banaye-gujrati": {
@@ -433,7 +433,7 @@
       "author": "tce-ashishg"
     },
     "wg328-picture-the-tense": {
-      "updatedAt": "2026-12-21T18:37:45+05:30",
+      "updatedAt": "2026-12-21T18:51:42+05:30",
       "author": "tce-ashishg"
     },
     "wg999-awg-test-maths-g1": {
@@ -442,6 +442,15 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-21T18:51:42+05:30",
+      "author": "tce-ashishg",
+      "message": "wg328 completed",
+      "widgets": [
+        249,
+        328
+      ]
+    },
     {
       "date": "2026-12-21T18:37:45+05:30",
       "author": "tce-ashishg",
@@ -708,15 +717,6 @@
       "message": "wg280",
       "widgets": [
         280
-      ]
-    },
-    {
-      "date": "2026-12-07T19:10:10+05:30",
-      "author": "tce-ashishg",
-      "message": "wg240 lotties updated",
-      "widgets": [
-        240,
-        245
       ]
     }
   ]
