@@ -10,30 +10,36 @@ window.LETTER_CONTENT = {
     topicLabel: 'विषय: ',
     close: 'बंद कीजिए',
     done: 'पूरा हुआ',
+    helpStep: 'चरण',
     next: 'आगे',
     finish: 'समझ गए',
   },
 
-  // help steps for each page. A step whose target is not on screen at that moment is left out.
+  // Help guide for each page (js/how-to-play.js). A step whose target is not on screen at that moment is left out.
+  // tap: where the animated hand taps
+  // noPopup: left out while the pop-up is open, because the pop-up covers the target
   help: {
     'learn-page': [
-      { target: '#learnPaper .is-next', text: 'पहले चमकते बॉक्स पर टैप कीजिए।' },
-      { target: '#components', text: 'फिर उस बॉक्स के लिए पत्र के सही अंग पर टैप कीजिए।' },
-      { target: '#popup', text: 'यह जानकारी पढ़िए। इसे बंद करने के लिए × पर टैप कीजिए।' },
-      { target: '#learn-example-btn', text: 'पत्र लिखने का अभ्यास करने के लिए यहाँ टैप कीजिए।' },
-      { target: '#home-btn', text: 'पहले पृष्ठ पर लौटने के लिए यहाँ टैप कीजिए।' },
+      { target: '#learnPaper .is-next, #learnPaper .is-picked', tap: '#learnPaper .is-next, #learnPaper .is-picked', title: 'चमकता बॉक्स चुनिए', text: 'पत्र के अंग ऊपर से नीचे क्रम में भरे जाते हैं। पहले <b>चमकते बॉक्स</b> पर टैप कीजिए।' },
+      { target: '#components', tap: '#components .part:not(:disabled)', title: 'सही अंग चुनिए', text: 'अब उस बॉक्स के लिए पत्र के <b>सही अंग</b> पर टैप कीजिए। उत्तर गलत होने पर फिर से प्रयास कीजिए।' },
+      { target: '#learnPaper.is-final', noPopup: true, title: 'पूरा प्रारूप देखिए', text: 'अनौपचारिक पत्र के <b>सभी अंग</b> यहाँ सही क्रम में दिखते हैं।' },
+      { target: '#popup', tap: '#popupClose', title: 'जानकारी पढ़िए', text: 'यहाँ आपके उत्तर से जुड़ी जानकारी दिखती है। इसे बंद करने के लिए <b>×</b> पर टैप कीजिए।' },
+      { target: '#learn-example-btn', tap: '#learn-example-btn', title: 'अब अभ्यास कीजिए', text: 'पत्र लिखने का अभ्यास करने के लिए <b>उदाहरण से अभ्यास करें</b> पर टैप कीजिए।' },
+      { target: '#home-btn', tap: '#home-btn', title: 'पहले पृष्ठ पर लौटिए', text: 'पहले पृष्ठ पर लौटने के लिए <b>होम</b> बटन पर टैप कीजिए।' },
     ],
     'practice-examples': [
-      { target: '#topics', text: 'जिस पत्र का अभ्यास करना है, उसके विषय पर टैप कीजिए।' },
-      { target: '#home-btn', text: 'पहले पृष्ठ पर लौटने के लिए यहाँ टैप कीजिए।' },
+      { target: '#topics .topic:first-child', tap: '#topics .topic', title: 'पत्र का विषय चुनिए', text: 'जिस पत्र का अभ्यास करना है, उसके <b>विषय</b> पर टैप कीजिए।' },
+      { target: '#topics .tick', title: 'पूरे किए गए पत्र', text: 'जो पत्र आप पूरा कर लेते हैं, उसके विषय पर <b>सही का निशान</b> दिखता है।' },
+      { target: '#home-btn', tap: '#home-btn', title: 'पहले पृष्ठ पर लौटिए', text: 'पहले पृष्ठ पर लौटने के लिए <b>होम</b> बटन पर टैप कीजिए।' },
     ],
     'practice-page': [
-      { target: '#topicLine', text: 'पत्र का विषय यहाँ पढ़िए।' },
-      { target: '#letter .is-next', text: 'चमकते बॉक्स पर टैप कीजिए।' },
-      { target: '#options', text: 'बॉक्स पर टैप करने के बाद विकल्प यहाँ दिखते हैं। सही विकल्प पर टैप कीजिए।' },
-      { target: '#popup', text: 'यह संदेश पढ़िए। इसे बंद करने के लिए × पर टैप कीजिए।' },
-      { target: '#practice-some-more', text: 'दूसरा विषय चुनने के लिए यहाँ टैप कीजिए।' },
-      { target: '#home-btn', text: 'पहले पृष्ठ पर लौटने के लिए यहाँ टैप कीजिए।' },
+      { target: '#topicLine', title: 'पत्र का विषय पढ़िए', text: 'आपको इसी <b>विषय</b> पर पत्र पूरा करना है।' },
+      { target: '#letter .is-next, #letter .is-picked', tap: '#letter .is-next, #letter .is-picked', title: 'चमकता बॉक्स चुनिए', text: 'पत्र के अंग ऊपर से नीचे क्रम में भरे जाते हैं। पहले <b>चमकते बॉक्स</b> पर टैप कीजिए।' },
+      { target: '#options', tap: '#options .option:not(:disabled)', title: 'सही विकल्प चुनिए', text: 'बॉक्स पर टैप करने के बाद विकल्प यहाँ दिखते हैं। <b>सही विकल्प</b> पर टैप कीजिए। वह पत्र में अपने स्थान पर लिख जाएगा।' },
+      { target: '#popup', tap: '#popupClose', title: 'संदेश पढ़िए', text: 'विकल्प गलत होने पर उसका <b>कारण</b> यहाँ दिखता है। इसे बंद करने के लिए <b>×</b> पर टैप कीजिए।' },
+      { target: '#practicePaper.is-final', title: 'पूरा पत्र पढ़िए', text: 'आपका <b>पूरा पत्र</b> तैयार है। इसे ध्यान से पढ़िए।' },
+      { target: '#practice-some-more', tap: '#practice-some-more', title: 'और अभ्यास कीजिए', text: 'दूसरा विषय चुनने के लिए <b>और अभ्यास करें</b> पर टैप कीजिए।' },
+      { target: '#home-btn', tap: '#home-btn', title: 'पहले पृष्ठ पर लौटिए', text: 'पहले पृष्ठ पर लौटने के लिए <b>होम</b> बटन पर टैप कीजिए।' },
     ],
   },
 
@@ -143,7 +149,7 @@ window.LETTER_CONTENT = {
         ],
         signoff: [
           { text: 'तुम्हारा शुभचिंतक भैया,' },
-          { text: 'आपका आज्ञाकारी भाई,', feedback: '‘आपका आज्ञाकारी’ छोटे अपने बड़ों को लिखते हैं। बड़ा भाई छोटी बहन को ‘तुम्हारा शुभचिंतक भैया’ लिखता है।' },
+          { text: 'आपका आज्ञाकारी भाई,', feedback: '‘आपका आज्ञाकारी’ छोटे अपने बड़ों को लिखते हैं। बड़ा भाई छोटी बहन को ‘तुम्हारा शुभचिंतक भैया’ या  ‘तुम्हारा शुभचिंतक भाई’ लिखता है।' },
           { text: 'तुम्हारी शुभचिंतक दीदी,', feedback: 'पत्र में ‘आशा करता हूँ’ जैसे रूप से स्पष्ट है कि लिखने वाला बड़ा भाई है। इसलिए स्वनिर्देश में पुल्लिंग रूप ‘तुम्हारा शुभचिंतक भैया’ आएगा।' },
         ],
         name: [
@@ -175,7 +181,7 @@ window.LETTER_CONTENT = {
           { text: 'प्रिय मित्र कबीर।', feedback: 'संबोधन के बाद पूर्ण विराम (।) नहीं, अल्पविराम (,) लगाया जाता है।' },
         ],
         greeting: [
-          { text: 'शुभाशीर्वाद।', feedback: '‘शुभाशीर्वाद’ बड़े अपने से छोटों को लिखते हैं। मित्र के लिए ‘नमस्ते’ उचित है।' },
+          { text: 'शुभाशीर्वाद।', feedback: '‘शुभाशीर्वाद’ बड़े अपने से छोटों को लिखते हैं। मित्र के लिए ‘नमस्ते’ या ‘नमस्कार’ उचित है।' },
           { text: 'नमस्ते।' },
           { text: 'सादर चरण-स्पर्श।', feedback: '‘सादर चरण-स्पर्श’ माता-पिता या बड़ों को लिखा जाता है, मित्र को नहीं।' },
         ],
@@ -201,7 +207,7 @@ window.LETTER_CONTENT = {
         ],
         signoff: [
           { text: 'भवदीय,', feedback: '‘भवदीय’ औपचारिक पत्रों में लिखा जाता है, मित्र को लिखे पत्र में नहीं।' },
-          { text: 'आपका आज्ञाकारी शिष्य,', feedback: '‘आज्ञाकारी शिष्य’ विद्यार्थी अपने गुरु को लिखता है। मित्र के लिए ‘तुम्हारा अभिन्न मित्र’ उचित है।' },
+          { text: 'आपका आज्ञाकारी शिष्य,', feedback: '‘आज्ञाकारी शिष्य’ विद्यार्थी अपने गुरु को लिखता है। मित्र के लिए ‘तुम्हारा अभिन्न मित्र’ या ‘तुम्हारा प्रिय मित्र’ उचित है।' },
           { text: 'तुम्हारा अभिन्न मित्र,' },
         ],
         name: [
