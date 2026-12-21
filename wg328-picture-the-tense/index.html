@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&ZeroWidthSpace;Picture the Tense&ZeroWidthSpace;</title>
+
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body id="picture-tense-widget">
+  <div id="viewport">
+    <!-- Fixed 1920x1080 design stage, scaled to fit the window by script.js -->
+    <div id="stage" data-screen="home">
+
+      <div class="wdgetTitle">
+        <h2>&ZeroWidthSpace;Picture the Tense&ZeroWidthSpace;</h2>
+        <span id="versionId" class="versionText">b4_wg328_261221_01</span>
+      </div>
+
+      <!-- ============ HOME ============ -->
+      <section id="screen-home" class="screen" aria-label="Start">
+        <p id="homeText" class="itext itext--home"></p>
+        <img class="home-card home-card--1" src="assets/images/home-card-1.svg" alt="">
+        <img class="home-card home-card--2" src="assets/images/home-card-2.svg" alt="">
+        <img class="home-card home-card--3" src="assets/images/home-card-3.svg" alt="">
+        <button id="startBtn" class="start-btn" type="button"></button>
+      </section>
+
+      <!-- ============ COMIC ============ -->
+      <section id="screen-game" class="screen" aria-label="Comic" hidden>
+        <h3 id="comicTitle" class="comic-title"></h3>
+        <p id="itext" class="itext" aria-live="polite"></p>
+        <div id="panels"></div>
+        <div id="tiles" role="group" aria-label="Verbs"></div>
+        <div class="feedback-row" role="status"><p id="feedback" class="feedback"></p></div>
+        <button id="backBtn" class="pill pill--back" type="button"></button>
+        <button id="helpBtn" class="help-btn" type="button"><img src="assets/images/help-icon.svg" alt="">Help</button>
+        <button id="nextBtn" class="pill pill--next" type="button"></button>
+      </section>
+
+      <!-- ============ END ============ -->
+      <section id="screen-end" class="screen" aria-label="All comics finished" hidden>
+        <h3 id="endTitle" class="end-title" tabindex="-1"></h3>
+        <ul id="shelf"></ul>
+        <p id="endText" class="end-text"></p>
+        <button id="againBtn" class="pill pill--again" type="button"></button>
+        <div id="confetti" aria-hidden="true"></div>
+      </section>
+
+      <div id="stars" role="img" hidden></div>
+    </div>
+  </div>
+
+  <!-- ============ HOW TO PLAY TOUR (opened by Help) ============ -->
+  <div id="tour" class="tour" aria-hidden="true">
+    <div id="tourSpot" class="tour-spot"></div>
+    <div id="tourDemo" class="tour-demo"></div>
+    <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <button id="tourSkip" class="tour-skip" type="button" aria-label="Close how to play"><span aria-hidden="true">&times;</span></button>
+      <div id="tourCount" class="tour-count"></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="tour-nav">
+        <div id="tourDots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tourBack" class="tour-btn tour-btn--ghost" type="button">Back</button>
+          <button id="tourNext" class="tour-btn" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/lottie.js"></script>
+  <script src="./js/lottie-data.js"></script>
+  <script src="./js/content-data.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
+</body>
+
+</html>
