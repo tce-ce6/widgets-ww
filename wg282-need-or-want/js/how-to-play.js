@@ -12,11 +12,6 @@ document.addEventListener('DOMContentLoaded', () => {
     return section ? $(selector, section) : null;
   };
   const STEPS = {
-    'screen-example': [
-      ['Read the situation', 'The family must save this year. Compare Roy’s and Dadi’s suggestions.', '.wex'],
-      ['Work through the reasons', 'The six steps show how to count yearly cost and the cost of waiting.', '.wpts'],
-      ['Start the tasks', 'Use Start the tasks when you are ready to try the decisions yourself.', '.actions .btn'],
-    ],
     'screen-task-1': [
       ['Read the saving goal', 'Free ₹15,000 over twelve months without cutting a need.', '.q'],
       ['Tap a spend', 'Tap a card to cut it. Tap again to put it back.', '.pgrid .pk'],
