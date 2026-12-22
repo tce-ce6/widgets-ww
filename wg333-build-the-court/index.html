@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>&ZeroWidthSpace;Build the Court&ZeroWidthSpace;</title>
+  <link rel="stylesheet" href="css/global_style.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header class="wdgetTitle" aria-label="Build the Court">
+    <h2 id="widget-title">&ZeroWidthSpace;Build the Court&ZeroWidthSpace;</h2>
+    <span class="versionText" aria-hidden="true">b4_wg333_261222_01</span>
+  </header>
+
+  <main id="viewport">
+    <div id="stage">
+      <!-- Sky, sunburst rays, grass hills & corner bushes from XD -->
+      <img class="stage-bg" src="assets/svg/bg.svg" alt="" aria-hidden="true" draggable="false">
+
+      <!-- Instruction text -->
+      <p id="itext" class="instruction-text">Tap a court to start building it.</p>
+
+      <!-- SCREEN 1: Choose a Court -->
+      <section id="screen-home" class="screen screen-home" aria-label="Choose a court">
+        <div id="home-cards" class="court-cards"></div>
+        <div id="home-actions" class="home-actions" hidden>
+          <button id="compare-btn" class="cta-btn cta-magenta" type="button">
+            <span>Compare all three</span>
+            <span class="cta-arrow" aria-hidden="true">→</span>
+          </button>
+          <button id="reset-btn" class="cta-btn cta-ghost" type="button">Reset</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: Build the Court -->
+      <section id="screen-build" class="screen screen-build" hidden aria-label="Build the court">
+        <div id="build-banner" class="build-banner">
+          <h1 id="build-court-name" class="build-court-name">Supreme Court</h1>
+          <!-- Flanking decorative bushes from XD act-01 -->
+          <svg class="banner-bushes" viewBox="695 260 555 52" aria-hidden="true">
+            <path class="bush-dark"
+              d="M696.87,306.54c-.23-3.72,3.02-7.41,7.52-8.51,4.5-1.1,9.81.48,12.28,3.66-.27-2.47,2.97-5.14,6.03-5.67s6.46.97,7.51,3.31c-2.26-4.36,1.68-11.66,7.29-13.24s12.54,1.19,14.26,5.7c3.56-2.01,9.9-3.73,13.89-2.3s6.87,4.63,7.3,8.08c2.46-.78,3.88-.38,5.89.99,1.92,1.2,2.85,3.5,2.3,5.7v6.73h-84.55c0-1.11.35-3.33.28-4.45" />
+            <path class="bush-light"
+              d="M801.01,263.09c-5.23.93-8.57,7.32-6.94,11.36-3.42-3.21-9.49-4.46-14.46-2.99-4.97,1.48-8.5,5.58-8.42,9.79.06,3.06,2.37,7.08,5.57,9.57-1.94-.48-3.99-.39-5.87.28-3.24,1.22-4.77,3.84-4.05,6.62-4.56-2.79-10.17-3.26-15.13-1.29-4.75,2-7.72,6.39-7.16,10.63.17,1.3,1.28,2.63,1.28,3.94h66.87v-41.42c-.69-4.2-6.47-7.41-11.69-6.49" />
+            <path class="bush-dark"
+              d="M1246.36,311c2.82-.05-1.82-7.7-2.47-8.3-2.11-1.9-4.74-3.1-7.56-3.45-.75-.09-7.9.35-7.25,1.27-1.27-1.67-3.12-2.79-5.19-3.16-2.23-.49-4.56-.25-6.64.68-.27-2.14-1.41-4.08-3.14-5.36-2.02-1.44-4.59-1.87-6.97-1.16-1.74.58-3.13,1.89-3.84,3.57-.35.88-.54,1.81-.56,2.75-2.81.33-5.39,1.7-7.22,3.85.27-2.47-2.92-5.14-5.93-5.66s-6.37.97-7.4,3.31c2.22-4.37-1.66-11.67-7.18-13.25s-12.34,1.19-14.03,5.71c-3.51-2.02-9.75-3.74-13.67-2.3s-6.76,4.62-7.19,8.07c-2.42-.77-3.82-.38-5.8,1-1.9,1.21-2.82,3.51-2.27,5.7v6.73h114.3" />
+            <path class="bush-light"
+              d="M1112.51,263.09c5.14.93,8.43,7.32,6.82,11.36,3.37-3.21,9.34-4.46,14.24-2.99,4.89,1.48,8.37,5.58,8.29,9.79-.06,3.06-2.34,7.08-5.48,9.57,1.9-.48,3.92-.39,5.77.28,3.19,1.22,4.7,3.84,3.99,6.62,4.47-2.79,10.01-3.26,14.89-1.29,4.68,2,7.59,6.39,7.05,10.63-.17,1.3-1.26,2.63-1.26,3.94h-65.82v-41.42C1101.68,265.38,1107.36,262.17,1112.51,263.09" />
+          </svg>
+          <img id="build-court-img" class="banner-court-img" src="assets/images/01-supreme-court-a.png" alt=""
+            draggable="false">
+          <div id="build-progress" class="build-progress" aria-live="polite">0/4</div>
+        </div>
+
+        <div id="floors-card" class="floors-card">
+          <div id="floors-list" class="floors-list" role="list"></div>
+        </div>
+
+        <div id="proceed-wrap" class="proceed-wrap" hidden>
+          <button id="proceed-btn" class="cta-btn cta-magenta" type="button">Proceed</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 2b: Court Built Celebration -->
+      <section id="screen-celebrate" class="screen screen-celebrate" hidden aria-label="Court built celebration">
+        <img class="cel-stars cel-stars-left" src="assets/images/celebrations-stars.png" alt="" aria-hidden="true"
+          draggable="false">
+        <img class="cel-stars cel-stars-right" src="assets/images/celebrations-stars.png" alt="" aria-hidden="true"
+          draggable="false">
+        <div id="cel-card" class="court-card cel-card">
+          <div class="court-card-media">
+            <img id="cel-img" src="" alt="" draggable="false">
+          </div>
+          <div class="court-card-body cel-card-body">
+            <h2 id="cel-title" class="cel-title"></h2>
+            <p id="cel-sub" class="cel-sub"></p>
+          </div>
+        </div>
+        <div class="cel-actions">
+          <button id="cel-btn" class="cta-btn cta-magenta" type="button">Build another court</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: Compare the Courts -->
+      <section id="screen-compare" class="screen screen-compare" hidden aria-label="Compare the courts">
+        <div id="lens-row" class="lens-row" role="tablist" aria-label="Comparison dimensions"></div>
+        <div id="compare-cards" class="compare-cards"></div>
+      </section>
+
+      <!-- Bottom Global Controls -->
+      <nav id="global-controls" class="global-controls" aria-label="Global controls">
+        <button id="help-btn" class="btn-help" type="button" aria-label="Help">
+          <img class="help-icon" src="assets/svg/icon-help.svg" alt="" aria-hidden="true" draggable="false">
+          <span>Help</span>
+        </button>
+        <button id="home-btn" class="btn-home" type="button" aria-label="Home" title="Back to courts" hidden>
+          <img src="assets/svg/icon-home.svg" alt="" aria-hidden="true" draggable="false">
+        </button>
+      </nav>
+    </div>
+  </main>
+
+  <!-- Modal layer matching WIDGET-GUIDE.md contract -->
+  <div id="modal-layer" aria-hidden="true">
+    <div id="modal-stage">
+      <div id="help-modal" class="modal help-modal" hidden role="dialog" aria-modal="true"
+        aria-labelledby="help-modal-title">
+        <div class="help-modal-header">
+          <h3 id="help-modal-title">How to Play — Build the Court</h3>
+          <button id="help-close" class="modal-close" type="button" aria-label="Close help">✕</button>
+        </div>
+        <div class="help-modal-body">
+          <ol id="help-steps" class="help-steps"></ol>
+        </div>
+        <div class="help-modal-footer">
+          <button id="help-ok" class="cta-btn cta-blue" type="button">Got it</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/content-data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>
