@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&ZeroWidthSpace;Glucose Breakdown: Aerobic vs Anaerobic Respiration&ZeroWidthSpace;</title>
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body id="glucose-widget">
+  <div class="container">
+    <div class="mainContainerOuter">
+
+      <!-- Fixed header outside #stage so it stays crisp and above modal backdrops -->
+      <div class="wdgetTitle">
+        <h2>&ZeroWidthSpace;Glucose Breakdown: Aerobic vs Anaerobic Respiration&ZeroWidthSpace;</h2>
+      </div>
+      <span id="versionId" class="versionText">b4_wg267_261222_01</span>
+
+      <!-- 1920x1080 scaled activity stage -->
+      <div id="viewport">
+        <div id="stage">
+          <img class="stage-bg" src="./assets/svg/bg.svg" alt="" aria-hidden="true">
+
+          <!-- Instruction line -->
+          <p id="itext" class="i-text" aria-live="polite">Tap 'Break down glucose'</p>
+
+          <!-- Main interactive cell diagram SVG -->
+          <svg id="scene-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-label="Cell showing glucose broken down into pyruvate in the cytoplasm, and pyruvate converted according to oxygen level">
+            <defs>
+              <clipPath id="cell-clip">
+                <rect id="cell-clip-rect" x="25" y="145" width="1875" height="649" rx="30" ry="30"/>
+              </clipPath>
+            </defs>
+
+            <!-- Cell cytoplasm -->
+            <rect id="cell-rect" class="cell-rect" x="25" y="145" width="1875" height="649" rx="30" ry="30"/>
+            <g id="muscle-stripes" class="muscle-stripes" clip-path="url(#cell-clip)"></g>
+            <text id="cell-label" class="cell-label" x="68" y="194">Cytoplasm of a cell</text>
+
+            <!-- Mitochondrion (exact vector from en_bio_10_wg267.svg) -->
+            <g id="mito-group">
+              <g id="mito-body" class="mito-body">
+                <ellipse cx="1541" cy="472" rx="315" ry="201" fill="#ffeec0" stroke="#b3cbd4" stroke-width="12"/>
+                <path fill="#ffd7af" stroke="#fff4d6" stroke-width="9" stroke-miterlimit="4" d="M1246.72,483.94c-3.92-14.71,27.6-81.34,36.18-92.97,8.59-11.63,25.4-10.48,29.08,4.59,3.67,15.06,2.98,37.49,9.01,46.64,6.03,9.15,13.98,14.73,15.31-4.63s-10.67-63.15-2.74-71.68,33-14.17,35.99,9.89-5.4,78.18-.39,87.68,10.4,12.06,13.86-5.3c3.46-17.36,6.05-98.19,17.4-111.66s49.88-18.16,51.69,15.59c1.81,33.76-5.32,103.69,4.48,117.17s16.35,36.05,22.35,4.12c6-31.93-5.96-101.94,6.44-128.56,12.4-26.62,51.08-40.98,55.43-7.99,4.36,32.98,2.72,44.08,9.09,48.71,6.37,4.63,13.51,2.33,15.17-8.08s8.93-49.97,20-57.23c11.07-7.26,74.13-45.16,79.96,12.62,5.83,57.78-5.69,94.04-1.61,106.33,4.08,12.29,7.4,31.51,14.7,6.43,7.3-25.08,10.54-102.47,21.97-113.88,11.43-11.41,69.47-8.79,62.51,25.25-6.96,34.04-21.75,48.63-23.64,56.66s-1.35,18.68,14.59,3.67c15.94-15,15.3-23.24,26.56-25.67s18.14,6.98,19.83,24.18c1.69,17.2-11.09,131.67-32.28,157.89-21.19,26.21-32.15,2.76-32.43-11.38s-3.03-58.96-3.85-63.57-8.96-28.49-19.07.61c-10.11,29.1,2.09,95.17-19.23,117.93-21.32,22.77-58.89,39.16-63.82-8.99-4.94-48.15,3.68-133.31-1.52-161.09s-15.17-32.29-19.34-6.28,9.19,127.35-3.51,164.7c-12.7,37.36-52.11,41.01-57.22,1.84s-.41-103.53-.84-113.15c-.43-9.62-12.45-15.27-13.27.43s3.32,86.85-22.8,105.62c-26.12,18.78-63.67,22.06-69.19-14.34-5.52-36.4-1.07-75.33-5.44-88.16s-19.64-27.66-22.68.73c-3.04,28.39,9.12,56.29-4.22,68.46s-48.07,14.94-53.1-8.71c-5.03-23.65-2.69-29.81-5.09-38.6s-10.42-9.21-13.92.45.39,30.35-11.49,33.49-46.53-12.31-47.79-31.59,12.84-28.71,14.01-38.41-.79-20.68-8.34-15.6-17.16,20.42-21.49,21.94-11.4-1.36-15.32-16.07Z"/>
+              </g>
+              <text id="mito-label" class="mito-label" x="1541" y="330" text-anchor="middle">Mitochondrion</text>
+              <text id="aerobic-header" class="aerobic-header fadeable is-hidden" x="1541" y="218" text-anchor="middle">Aerobic respiration</text>
+              <g id="mito-content"></g>
+            </g>
+
+            <!-- Floating O2 dimers layer -->
+            <g id="o2-layer" clip-path="url(#cell-clip)"></g>
+
+            <!-- Glucose Card -->
+            <g id="glu-node" class="fadeable">
+              <rect x="60" y="352" width="354" height="247" rx="30" fill="#1f01b0" opacity="0.14"/>
+              <rect x="56" y="348" width="354" height="247" rx="30" fill="#fff" stroke="#76c5cb" stroke-width="2"/>
+              <path d="M86,348h294c16.57,0,30,13.43,30,30v41H56v-41c0-16.57,13.43-30,30-30Z" fill="#cac3f5" stroke="#76c5cb" stroke-width="2"/>
+              <text class="card-title" x="233" y="381" text-anchor="middle">Glucose</text>
+              <text class="card-sub" x="233" y="407" text-anchor="middle">C&#x2086;H&#x2081;&#x2082;O&#x2086;, <tspan fill="#4f4186" font-weight="700">6-carbon</tspan></text>
+              <g id="glu-mol"></g>
+            </g>
+
+            <!-- Arrow 1 (Glucose -> 2 Pyruvate) -->
+            <g id="arrow-1" class="fadeable is-hidden">
+              <path fill="#4ad2bb" d="M450.51,494.05c0,2.79,2.71,4.18,4.3,2.21l17.66-21.96c.98-1.31.98-3.11,0-4.43l-17.67-21.96c-1.58-1.97-4.3-.58-4.3,2.21v15.28h-29.11v13.36h29.11v15.28Z"/>
+            </g>
+
+            <!-- 2 Pyruvate Card -->
+            <g id="pyr-node" class="fadeable is-hidden">
+              <g id="pyr-dim" class="fadeable">
+                <rect x="489" y="274" width="301" height="402" rx="30" fill="#1f01b0" opacity="0.14"/>
+                <rect x="485" y="270" width="301" height="402" rx="30" fill="#fff" stroke="#76c5cb" stroke-width="2"/>
+                <path d="M515,270h241c16.57,0,30,13.43,30,30v43h-301v-43c0-16.57,13.43-30,30-30Z" fill="#cac3f5" stroke="#76c5cb" stroke-width="2"/>
+                <text class="card-title" x="635.5" y="302" text-anchor="middle">2 Pyruvate</text>
+                <text class="card-sub" x="635.5" y="329" text-anchor="middle">C&#x2083;H&#x2084;O&#x2083;, 3-carbon each</text>
+                <g id="pyr-mol"></g>
+                <text id="step-energy" class="step-energy" x="635.5" y="652" text-anchor="middle">+ Energy</text>
+              </g>
+            </g>
+
+            <!-- Arrow for Anaerobic conditions -->
+            <g id="arrow-anaerobic" class="fadeable is-hidden">
+              <path fill="#4ad2bb" d="M827.51,494.05c0,2.79,2.71,4.18,4.3,2.21l17.66-21.96c.98-1.31.98-3.11,0-4.43l-17.67-21.96c-1.58-1.97-4.3-.58-4.3,2.21v15.28h-29.11v13.36h29.11v15.28Z"/>
+            </g>
+
+            <!-- Long Arrow for Aerobic condition -->
+            <g id="arrow-aerobic" class="fadeable is-hidden">
+              <path fill="#4ad2bb" d="M1182,494.05c0,2.79,2.71,4.18,4.3,2.21l19.66-21.96c.98-1.31.98-3.11,0-4.43l-19.67-21.96c-1.58-1.97-4.3-.58-4.3,2.21v15.28h-383v13.36h383v15.28Z"/>
+            </g>
+
+            <!-- Anaerobic Respiration label -->
+            <g id="anaerobic-label" class="fadeable is-hidden">
+              <text class="anaerobic-title" x="1025" y="198" text-anchor="middle">Anaerobic respiration</text>
+              <text class="anaerobic-sub" x="1025" y="234" text-anchor="middle">(Fermentation)</text>
+            </g>
+
+            <!-- Anaerobic Product Card (Absent: Ethanol + CO2 / Low: Lactic acid) -->
+            <g id="anaerobic-node" class="fadeable is-hidden">
+              <rect x="860" y="274" width="338" height="402" rx="30" fill="#1f01b0" opacity="0.14"/>
+              <rect x="856" y="270" width="338" height="402" rx="30" fill="#fff" stroke="#76c5cb" stroke-width="2"/>
+              <path d="M886,270h278c16.57,0,30,13.43,30,30v44h-338v-44c0-16.57,13.43-30,30-30Z" fill="#cac3f5" stroke="#76c5cb" stroke-width="2"/>
+              <text id="anaerobic-card-title" class="card-title card-title--sm" x="1025" y="303" text-anchor="middle"></text>
+              <text id="anaerobic-card-sub" class="card-sub" x="1025" y="330" text-anchor="middle"></text>
+              <g id="cyto-content"></g>
+            </g>
+
+            <!-- Dynamic animated molecules & sparks -->
+            <g id="dyn-layer"></g>
+            <g id="fx-layer"></g>
+          </svg>
+
+          <!-- Aerobic Energy Bar Pill (uses extracted assets/svg/icon-energy.svg) -->
+          <div id="aerobic-energy-pill" class="aerobic-energy-pill" hidden>
+            <img class="energy-icon" src="./assets/svg/icon-energy.svg" alt="" aria-hidden="true">
+            <span class="energy-pill-label">Energy</span>
+            <div class="energy-pill-track">
+              <div id="aerobic-energy-fill" class="energy-pill-fill"></div>
+            </div>
+          </div>
+
+          <!-- Atom Key Legend (exact XD bottom-right edge of cell) -->
+          <div id="atom-legend" class="atom-legend" aria-label="Atom key">
+            <span class="leg-item"><i class="leg-dot leg-dot--c">C</i>Carbon</span>
+            <span class="leg-item"><i class="leg-dot leg-dot--o">O</i>Oxygen</span>
+            <span class="leg-item"><i class="leg-dot leg-dot--h">H</i>Hydrogen</span>
+          </div>
+
+          <!-- Oxygen Slider Panel (always takes space so nothing jumps when activated) -->
+          <div id="slider-panel" class="slider-panel is-locked">
+            <label class="slider-heading" for="o2-slider">Oxygen in the cell</label>
+            <div class="slider-track-wrap">
+              <div class="slider-track"></div>
+              <input id="o2-slider" type="range" min="0" max="2" step="1" value="1" disabled aria-valuetext="Lack of oxygen">
+            </div>
+            <div class="slider-stops">
+              <button type="button" class="stop-btn" data-v="0" disabled>
+                <b>Absent</b>
+                <span>in yeast</span>
+              </button>
+              <button type="button" class="stop-btn" data-v="1" disabled>
+                <b>Low</b>
+                <span>in our muscle cells</span>
+              </button>
+              <button type="button" class="stop-btn" data-v="2" disabled>
+                <b>Present</b>
+                <span>in mitochondria</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bottom Controls (exact XD positions) -->
+          <div id="bottom-bar" class="bottom-bar">
+            <button id="insights-btn" type="button" class="pill-btn btn-insights" aria-label="Insights: topic summary">
+              <img class="insights-icon" src="./assets/svg/icon-insights.svg" alt="" aria-hidden="true">
+              <span>Insights</span>
+            </button>
+
+            <button id="help-btn" type="button" class="pill-btn btn-help" aria-label="Help: how to use">
+              <span class="help-icon" aria-hidden="true">
+                <svg viewBox="334 998 60 60" width="50" height="50">
+                  <circle cx="361.6" cy="1027.86" r="25.4" fill="#d96f05"/>
+                  <path fill="#fdcd02" d="M355.51,1019.95l-6.8-3.27c.05-.35.13-.69.26-1.01.31-.75.68-1.47,1.12-2.15.58-.95,1.29-1.81,2.1-2.57,1.05-.92,2.27-1.63,3.59-2.1,1.67-.64,3.45-.94,5.25-.91,3.36-.08,6.63,1.03,9.24,3.14,2.49,1.87,3.93,4.8,3.9,7.91,0,3.92-2.62,6.98-7.82,9.18-.61.21-1.1.67-1.35,1.27-.21.73-.31,1.49-.29,2.26v2.59h-7.63v-5.05c-.02-.65.02-1.3.1-1.94.08-.56.29-1.1.6-1.58.38-.6.88-1.12,1.48-1.5.49-.31,1.17-.68,2-1.09s1.43-.75,1.84-.99c.45-.31.83-.72,1.11-1.2.35-.59.52-1.26.49-1.95.06-2.03-1.54-3.73-3.57-3.79-.06,0-.11,0-.17,0-1.36-.07-2.69.46-3.63,1.45-.88.92-1.51,2.06-1.82,3.3M360.86,1036.86c2.93,0,5.3,2.37,5.3,5.3s-2.37,5.3-5.3,5.3c-1.4.01-2.74-.55-3.71-1.56-2.07-2.06-2.08-5.41-.02-7.48,0,0,.01-.01.02-.02.97-1.01,2.31-1.57,3.71-1.56"/>
+                </svg>
+              </span>
+              <span>Help</span>
+            </button>
+
+            <button id="main-btn" type="button" class="pill-btn btn-main">Break down glucose</button>
+
+            <button id="reset-btn" type="button" class="pill-btn btn-reset" disabled>Restart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal layer synced to #stage -->
+      <div id="modal-layer">
+        <div id="modal-stage">
+          <div id="modal-insights" class="modal" role="dialog" aria-modal="true" aria-labelledby="insights-title" hidden>
+            <div class="insights-wrap">
+              <div class="insights-card">
+                <h3 id="insights-title" class="sr-only">Insights</h3>
+                <ul id="insights-list" class="insights-list"></ul>
+              </div>
+              <button id="insights-close" type="button" class="insights-close" aria-label="Close Insights">&times;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guided How-to-Play Tour (never auto-started; opened only by Help button) -->
+      <div id="tour" class="tour" role="dialog" aria-modal="true" aria-label="How to use" aria-hidden="true">
+        <div id="tourSpot" class="tour-spot" hidden></div>
+        <div id="tourDemo" class="tour-demo" aria-hidden="true"></div>
+        <div id="tourCard" class="tour-card">
+          <button id="tourSkip" type="button" class="tour-skip" aria-label="Close guide"><span>&times;</span></button>
+          <div id="tourCount" class="tour-count"></div>
+          <p id="tourText" class="tour-text"></p>
+          <div class="tour-nav">
+            <div id="tourDots" class="tour-dots" aria-hidden="true"></div>
+            <div class="tour-btns">
+              <button id="tourBack" type="button" class="tour-btn tour-btn--ghost">Back</button>
+              <button id="tourNext" type="button" class="tour-btn">Next</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="./js/content-data.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
+</body>
+
+</html>
