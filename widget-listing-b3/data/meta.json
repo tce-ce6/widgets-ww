@@ -97,8 +97,8 @@
       "author": "tce-ashishg"
     },
     "wg185-explore-different-amino-acids": {
-      "updatedAt": "2026-12-18T16:42:43+05:30",
-      "author": "ShyamsundarHait"
+      "updatedAt": "2026-12-22T15:27:41+05:30",
+      "author": "Shyamsunder Hait"
     },
     "wg186-the-satavahana-stronghold-jenga": {
       "updatedAt": "2026-08-24T12:52:42+05:30",
@@ -455,6 +455,14 @@
   },
   "commits": [
     {
+      "date": "2026-12-22T15:27:41+05:30",
+      "author": "Shyamsunder Hait",
+      "message": "Fix category selection in compare mode",
+      "widgets": [
+        185
+      ]
+    },
+    {
       "date": "2026-12-22T14:51:11+05:30",
       "author": "tce-ashishg",
       "message": "wg265 completed",
@@ -720,14 +728,6 @@
       "message": "wg315 completed",
       "widgets": [
         315
-      ]
-    },
-    {
-      "date": "2026-12-08T17:34:47+05:30",
-      "author": "tce-ashishg",
-      "message": "wg272 issue resolved",
-      "widgets": [
-        272
       ]
     }
   ]
