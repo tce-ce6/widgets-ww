@@ -16,16 +16,20 @@
 
   <div class="container">
     <div class="mainContainerOuter">
+      <!-- Header: Outside #viewport so it stays crisp and above modal backdrop -->
+      <header class="wdgetTitle" id="widgetHeader">
+        <h2>&ZeroWidthSpace;Population Lab&ZeroWidthSpace;</h2>
+      </header>
+      <span id="versionId" class="versionText">b4_wg217_261222_01</span>
 
       <div id="viewport">
         <!-- Fixed 1920x1080 stage scaled to fit window -->
         <div id="stage">
 
-          <!-- Header: Title centered at top -->
-          <header class="stage-title" id="widgetHeader">
-            <h2>&ZeroWidthSpace;Population Lab&ZeroWidthSpace;</h2>
-          </header>
-          <span id="versionId" class="versionText">b4_wg217_261119_01</span>
+          <!-- How-to-Play Help Button (inner screens only: lv1, lv2, lv3) -->
+          <button class="how-btn" id="howBtn" type="button" aria-label="How to play" hidden>
+            <img src="./assets/images/help-btn.svg" alt="">
+          </button>
 
           <!-- Level Navigation Track Pills (hidden on intro screen) -->
           <nav class="pills-track" id="pills" role="tablist" aria-label="Level selection" hidden>
@@ -45,21 +49,25 @@
 
           <!-- Floating Insights Button in bottom-left inside stage -->
           <button class="stage-btn-insight" id="insHead" type="button" aria-label="Open Insights">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <svg class="insight-btn-icon" viewBox="20 3 66 64" width="44" height="44" aria-hidden="true">
+              <path fill="#010101" d="M 46.089 7.052 C 55.162 7.107 62.990 12.842 65.483 21.407 C 67.428 28.088 66.231 34.231 61.930 39.731 C 61.706 40.018 61.706 40.161 61.983 40.390 C 62.330 40.675 62.579 41.135 62.965 41.301 C 63.363 41.472 63.795 41.082 64.232 40.998 C 65.878 40.682 67.297 40.969 68.544 42.218 C 72.304 45.980 76.113 49.693 79.910 53.418 C 81.483 54.960 82.036 56.806 81.436 58.913 C 80.824 61.067 79.294 62.349 77.142 62.807 C 75.247 63.210 73.551 62.756 72.131 61.353 C 68.183 57.449 64.200 53.580 60.263 49.665 C 59.119 48.528 59.118 47.079 59.454 45.607 C 59.547 45.197 59.712 44.806 59.924 44.444 C 60.043 44.243 60.010 44.119 59.847 43.971 C 59.503 43.657 59.219 43.152 58.826 43.049 C 58.412 42.941 58.077 43.490 57.697 43.734 C 50.874 48.114 43.733 48.692 36.541 44.969 C 30.165 41.668 26.623 36.169 25.928 29.017 C 24.886 18.280 32.679 8.609 43.343 7.220 C 44.254 7.101 45.171 7.061 46.089 7.052 Z"/>
+              <path fill="#f4df21" d="M 61.477 27.099 C 61.551 35.753 54.498 42.557 46.084 42.511 C 37.385 42.463 30.589 35.655 30.668 27.025 C 30.743 18.811 37.516 11.709 46.375 11.840 C 54.632 11.963 61.516 18.847 61.477 27.099 Z"/>
+              <path fill="#ffffff" d="M 56.194 24.963 C 55.525 24.941 55.036 24.593 54.752 23.915 C 53.407 20.706 50.999 18.810 47.592 18.183 C 46.279 17.942 44.961 17.997 43.652 18.261 C 43.379 18.316 43.108 18.396 42.823 18.356 C 42.171 18.263 41.660 17.737 41.587 17.080 C 41.514 16.430 41.948 15.759 42.629 15.541 C 43.297 15.327 43.993 15.229 44.689 15.155 C 50.267 14.563 55.413 17.637 57.553 22.832 C 57.988 23.889 57.325 24.978 56.194 24.963 Z"/>
+              <path fill="#ffffff" d="M 35.197 25.271 C 36.083 25.262 36.689 25.902 36.703 26.867 C 36.727 28.478 37.089 30.006 37.815 31.446 C 38.297 32.401 38.924 33.240 39.741 33.936 C 40.519 34.599 40.630 35.458 40.042 36.139 C 39.456 36.818 38.446 36.843 37.714 36.157 C 35.512 34.093 34.186 31.574 33.818 28.564 C 33.744 27.961 33.706 27.357 33.715 26.750 C 33.728 25.906 34.363 25.280 35.197 25.271 Z"/>
             </svg>
             <span>Insights</span>
           </button>
 
-          <!-- Stage Bottom Check / Reveal Buttons (Exact SVG layout coordinates) -->
+          <!-- Stage Bottom Check / See result / Reveal Buttons -->
           <button class="stage-btn-check" id="stageChkBtn" type="button" hidden>Check answer</button>
+          <button class="stage-btn-result" id="stageResBtn" type="button" hidden>See result</button>
           <button class="stage-btn-reveal" id="stageRevBtn" type="button" hidden>Reveal answer</button>
 
           <!-- ================= SCREEN 1: INTRO ================= -->
           <section id="screen-intro" class="screen is-active" data-screen="intro" aria-label="Introduction">
             <div class="intro-grid-bg" aria-hidden="true"></div>
             <div class="intro-crowd-bg" aria-hidden="true"></div>
+            <div class="intro-tint-bg" aria-hidden="true"></div>
             <div class="intro-center-card">
               <p>The Theory of Demographic Transition explains how birth and death rates change over time and how this affects population growth.<br>This can be understood by the three stages of demographic transition.</p>
             </div>
@@ -70,11 +78,10 @@
           <section id="screen-lv1" class="screen" data-screen="lv1" hidden aria-label="Level 1: Read the graph">
             <div class="cards-container">
               <!-- Left Column: Graph & Slider -->
-              <div class="card-left">
+              <div class="card-left card-left--lv1">
                 <div class="chartbox-wrap">
                   <svg id="chart1" viewBox="0 0 640 300" role="img" aria-label="Graph of birth and death rates over time"></svg>
                 </div>
-                <div class="axis-caption-center" aria-hidden="true">Time</div>
                 <div class="slider-container">
                   <div class="slider-track-wrap">
                     <input type="range" class="slider-input" id="time1" min="0" max="100" value="70" step="1" aria-label="Move through time slider">
@@ -94,18 +101,18 @@
               <!-- Right Column: Question Panel -->
               <div class="card-right">
                 <div class="card-right-bg" aria-hidden="true"></div>
-                <!-- Tutorial Swirl Arrow (shown on first task) -->
-                <svg class="tutorial-arrow-svg" id="tutorialArrow" viewBox="0 0 200 200" fill="none" aria-hidden="true" hidden>
-                  <defs>
-                    <marker id="arrowhead" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 0 0 L 10 5 L 0 10 z" fill="#00d2d2"/>
-                    </marker>
-                  </defs>
-                  <path d="M 170 10 C 185 80, 50 20, 70 85 C 90 145, 160 110, 150 70 C 135 15, 30 85, 10 170" 
-                        stroke="#00d2d2" stroke-width="3" stroke-dasharray="5 5" fill="none" marker-end="url(#arrowhead)"/>
-                </svg>
-                <div id="p1" style="height: 100%; display: flex; flex-direction: column;"></div>
+                <div id="p1" class="right-panel-host"></div>
               </div>
+            </div>
+
+            <!-- Tutorial Swirl Arrow at stage level so it spans from Right Card to Slider Thumb -->
+            <div class="tutorial-arrow-svg" id="tutorialArrow" aria-hidden="true" hidden>
+              <svg viewBox="0 0 1920 1080" width="1920" height="1080" fill="none">
+                <path d="M 1299.6 397.6 C 1361.2 518.75 1307.87 599.77 1242.8 621.18 C 1169.2 642.58 1116.2 601.11 1119.2 547.41 C 1122.2 493.72 1199.2 474.04 1242.8 523.34 C 1286.4 572.64 1250.8 694.55 1148.4 755.70 C 1066.17 804.81 946.8 745.38 872.8 744.62 C 823.6 740.80 781.2 745.38 712.4 771.37" stroke="#03d8d8" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round" fill="none"/>
+                <g transform="matrix(-0.34202015, -0.9396926, 0.9396926, -0.34202015, 677.22, 797.6)">
+                  <path d="M 13.45 -0.20 L 26.24 45.36 L -0.66 45.76 Z" fill="#03d8d8" stroke="#03d8d8" stroke-width="4" stroke-linejoin="round"/>
+                </g>
+              </svg>
             </div>
           </section>
 
@@ -113,25 +120,28 @@
           <section id="screen-lv2" class="screen" data-screen="lv2" hidden aria-label="Level 2: Name the stage">
             <div class="cards-container">
               <!-- Left Column: Graph, Stats & Info -->
-              <div class="card-left">
+              <div class="card-left card-left--lv2">
                 <div class="chartbox-wrap chartbox-wrap--small">
                   <svg id="chart2" viewBox="0 0 640 300" role="img" aria-label="Country position on demographic graph"></svg>
                 </div>
-                <div class="axis-caption-center" aria-hidden="true">Time</div>
-                <div class="l2-top-info">
-                  <span class="l2-tag" id="l2tag">Level 2: Country P</span>
-                  <p class="l2-context" id="l2ctx"></p>
+                <div class="l2-bottom-zone">
+                  <div class="l2-top-info">
+                    <span class="l2-tag" id="l2tag">Level 2: Country P</span>
+                    <p class="l2-context" id="l2ctx"></p>
+                  </div>
+                  <div class="l2-tables-row">
+                    <div class="l2-table-card" id="l2tab">
+                      <table class="stats-table" id="l2stats"></table>
+                    </div>
+                    <div class="char-card" id="l2char" hidden></div>
+                  </div>
                 </div>
-                <div class="l2-table-card" id="l2tab">
-                  <table class="stats-table" id="l2stats"></table>
-                </div>
-                <div class="char-card" id="l2char" hidden></div>
               </div>
 
               <!-- Right Column: Stage Choice & Clues -->
               <div class="card-right">
                 <div class="card-right-bg" aria-hidden="true"></div>
-                <div id="p2" style="height: 100%; display: flex; flex-direction: column;"></div>
+                <div id="p2" class="right-panel-host"></div>
               </div>
             </div>
           </section>
@@ -140,27 +150,34 @@
           <section id="screen-lv3" class="screen" data-screen="lv3" hidden aria-label="Level 3: Advise the minister">
             <div class="cards-container">
               <!-- Left Column: Stage Strip, Pointer, Situation & Savanna Image -->
-              <div class="card-left">
+              <div class="card-left card-left--lv3">
                 <div class="l3-container">
-                  <div class="l3-track-section">
+                  <div class="l3-track-card">
+                    <div class="l3-stage-labels">
+                      <span class="l3-stage-lbl l3-stage-lbl--1">Stage 1</span>
+                      <span class="l3-stage-lbl l3-stage-lbl--2">Stage 2</span>
+                      <span class="l3-stage-lbl l3-stage-lbl--3">Stage 3</span>
+                    </div>
                     <div class="l3-stage-bar">
-                      <div class="l3-stage-seg l3-stage-seg--1">Stage 1</div>
-                      <div class="l3-stage-seg l3-stage-seg--2">Stage 2</div>
-                      <div class="l3-stage-seg l3-stage-seg--3">Stage 3</div>
+                      <div class="l3-stage-seg l3-stage-seg--1"></div>
+                      <div class="l3-stage-seg l3-stage-seg--2"></div>
+                      <div class="l3-stage-seg l3-stage-seg--3"></div>
                     </div>
                     <div class="l3-pointer-track">
                       <div class="l3-country-pointer" id="ptr3">Country X</div>
                     </div>
                   </div>
                   <p class="l3-situation-text" id="l3brief"></p>
-                  <img class="l3-savanna-img" src="./assets/svg/savanna.svg" alt="African savanna village landscape">
+                  <div class="l3-savanna-wrap">
+                    <img class="l3-savanna-img" src="./assets/svg/savanna.svg" alt="African savanna village landscape">
+                  </div>
                 </div>
               </div>
 
               <!-- Right Column: Policy Decision Choices -->
               <div class="card-right">
                 <div class="card-right-bg" aria-hidden="true"></div>
-                <div id="p3" style="height: 100%; display: flex; flex-direction: column;"></div>
+                <div id="p3" class="right-panel-host"></div>
               </div>
             </div>
           </section>
@@ -187,7 +204,7 @@
         <div id="modal-stage">
 
           <!-- Level Summary Popup Card -->
-          <div class="level-summary-card" id="summaryCard" hidden role="dialog" aria-modal="true" aria-labelledby="summaryScoreHead">
+          <div class="modal level-summary-card" id="summaryCard" hidden role="dialog" aria-modal="true" aria-labelledby="summaryScoreHead">
             <img class="summary-rosette-icon" src="./assets/svg/rosette.svg" alt="Achievement rosette badge">
             <div class="summary-score-head" id="summaryScoreHead">Level <span class="badge-circle-num" id="sumLvlNum">1</span> score: <span id="sumScoreNum">5</span> out of <span id="sumMaxNum">6</span>.</div>
             <div class="summary-badge-earned" id="summaryBadge">Badge earned: Graph Reader.</div>
@@ -199,22 +216,15 @@
           </div>
 
           <!-- Insight Overlay Sheet -->
-          <div class="overlay" id="insightModal" hidden role="dialog" aria-modal="true" aria-label="Insight: the three stages">
+          <div class="modal overlay" id="insightModal" hidden role="dialog" aria-modal="true" aria-labelledby="insSheetTitle">
             <div class="sheet">
               <button class="sheet-close-btn" id="insClose" type="button" aria-label="Close insight">
-                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="18" y1="6" x2="6" y2="18"></line>
                   <line x1="6" y1="6" x2="18" y2="18"></line>
                 </svg>
               </button>
-              <div class="sheet-insights-badge">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="11" cy="11" r="8"></circle>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-                <span>Insights</span>
-              </div>
-              <h3 class="sheet-title">Insight: the three stages</h3>
+              <h3 class="sheet-title" id="insSheetTitle">Insight: the three stages</h3>
               <p class="sheet-intro-p">The birth rate is the number of babies born in a year for every 1,000 people. The death rate is the number of people who die in a year for every 1,000 people. As these two rates change, a country's population moves through three stages.</p>
               <div class="sheet-cards-grid">
                 <div class="sheet-card sheet-card--1">
@@ -234,6 +244,15 @@
                 </div>
               </div>
             </div>
+            <button class="stage-btn-insight sheet-insights-toggle" id="insToggle" type="button" aria-label="Close Insights">
+              <svg class="insight-btn-icon" viewBox="20 3 66 64" width="44" height="44" aria-hidden="true">
+                <path fill="#010101" d="M 46.089 7.052 C 55.162 7.107 62.990 12.842 65.483 21.407 C 67.428 28.088 66.231 34.231 61.930 39.731 C 61.706 40.018 61.706 40.161 61.983 40.390 C 62.330 40.675 62.579 41.135 62.965 41.301 C 63.363 41.472 63.795 41.082 64.232 40.998 C 65.878 40.682 67.297 40.969 68.544 42.218 C 72.304 45.980 76.113 49.693 79.910 53.418 C 81.483 54.960 82.036 56.806 81.436 58.913 C 80.824 61.067 79.294 62.349 77.142 62.807 C 75.247 63.210 73.551 62.756 72.131 61.353 C 68.183 57.449 64.200 53.580 60.263 49.665 C 59.119 48.528 59.118 47.079 59.454 45.607 C 59.547 45.197 59.712 44.806 59.924 44.444 C 60.043 44.243 60.010 44.119 59.847 43.971 C 59.503 43.657 59.219 43.152 58.826 43.049 C 58.412 42.941 58.077 43.490 57.697 43.734 C 50.874 48.114 43.733 48.692 36.541 44.969 C 30.165 41.668 26.623 36.169 25.928 29.017 C 24.886 18.280 32.679 8.609 43.343 7.220 C 44.254 7.101 45.171 7.061 46.089 7.052 Z"/>
+                <path fill="#f4df21" d="M 61.477 27.099 C 61.551 35.753 54.498 42.557 46.084 42.511 C 37.385 42.463 30.589 35.655 30.668 27.025 C 30.743 18.811 37.516 11.709 46.375 11.840 C 54.632 11.963 61.516 18.847 61.477 27.099 Z"/>
+                <path fill="#ffffff" d="M 56.194 24.963 C 55.525 24.941 55.036 24.593 54.752 23.915 C 53.407 20.706 50.999 18.810 47.592 18.183 C 46.279 17.942 44.961 17.997 43.652 18.261 C 43.379 18.316 43.108 18.396 42.823 18.356 C 42.171 18.263 41.660 17.737 41.587 17.080 C 41.514 16.430 41.948 15.759 42.629 15.541 C 43.297 15.327 43.993 15.229 44.689 15.155 C 50.267 14.563 55.413 17.637 57.553 22.832 C 57.988 23.889 57.325 24.978 56.194 24.963 Z"/>
+                <path fill="#ffffff" d="M 35.197 25.271 C 36.083 25.262 36.689 25.902 36.703 26.867 C 36.727 28.478 37.089 30.006 37.815 31.446 C 38.297 32.401 38.924 33.240 39.741 33.936 C 40.519 34.599 40.630 35.458 40.042 36.139 C 39.456 36.818 38.446 36.843 37.714 36.157 C 35.512 34.093 34.186 31.574 33.818 28.564 C 33.744 27.961 33.706 27.357 33.715 26.750 C 33.728 25.906 34.363 25.280 35.197 25.271 Z"/>
+              </svg>
+              <span>Insights</span>
+            </button>
           </div>
 
         </div><!-- /modal-stage -->
@@ -242,8 +261,29 @@
     </div><!-- /mainContainerOuter -->
   </div><!-- /container -->
 
+  <!-- How-to-Play Guided Tour Overlay -->
+  <div id="tour" class="tour" hidden role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+    <div class="tour-scrim"></div>
+    <div id="tourSpot" class="tour-spot" hidden></div>
+    <div id="tourDemo" class="tour-demo" hidden></div>
+    <div id="tourCard" class="tour-card">
+      <h3 id="tourTitle" class="tour-title"></h3>
+      <p id="tourText" class="tour-text"></p>
+      <div class="tour-foot">
+        <span id="tourCount" class="tour-count"></span>
+        <div id="tourDots" class="tour-dots" aria-hidden="true"></div>
+        <div class="tour-nav">
+          <button id="tourBack" class="tour-btn" type="button">Back</button>
+          <button id="tourNext" class="tour-btn tour-btn--pri" type="button">Next</button>
+        </div>
+      </div>
+      <button id="tourSkip" class="tour-close" type="button" aria-label="Close guide">&times;</button>
+    </div>
+  </div>
+
   <script src="./js/content-data.js"></script>
   <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
 </body>
 
 </html>

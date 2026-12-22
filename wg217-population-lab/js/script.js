@@ -31,10 +31,17 @@
   fitStage();
   window.addEventListener('resize', fitStage);
 
-  /* Modal backdrop synchronisation */
+  /* Modal backdrop & focus synchronisation */
+  var lastModalOpener = null;
   function syncModalBackdrop() {
-    var hasModal = !$('insightModal').hidden || !$('summaryCard').hidden;
+    var hasModal = !($('insightModal').hidden && $('summaryCard').hidden);
     body.classList.toggle('has-modal', hasModal);
+  }
+  if (typeof MutationObserver !== 'undefined') {
+    var modalObs = new MutationObserver(syncModalBackdrop);
+    [$('insightModal'), $('summaryCard')].forEach(function (m) {
+      if (m) modalObs.observe(m, { attributes: true, attributeFilter: ['hidden'] });
+    });
   }
 
   /* ==========================================================================
@@ -50,6 +57,12 @@
   var badgeNames = { 1: 'Graph Reader', 2: 'Stage Detective', 3: 'Policy Advisor' };
   var levelNames = { 1: 'Read the graph', 2: 'Name the stage', 3: 'Advise the minister' };
 
+  function hideStageActions() {
+    if ($('stageChkBtn')) $('stageChkBtn').hidden = true;
+    if ($('stageResBtn')) $('stageResBtn').hidden = true;
+    if ($('stageRevBtn')) $('stageRevBtn').hidden = true;
+  }
+
   function showScreen(id) {
     screens.forEach(function (s) {
       var scr = $(s);
@@ -64,11 +77,11 @@
     var pills = $('pills');
     if (pills) pills.hidden = id === 'screen-intro';
 
-    /* Hide stage check / reveal buttons on intro and results */
-    if (id === 'screen-intro' || id === 'screen-results') {
-      if ($('stageChkBtn')) $('stageChkBtn').hidden = true;
-      if ($('stageRevBtn')) $('stageRevBtn').hidden = true;
-    }
+    /* How-to-Play button shown only on inner activity screens (not intro or results) */
+    var howBtn = $('howBtn');
+    if (howBtn) howBtn.hidden = !(id === 'screen-lv1' || id === 'screen-lv2' || id === 'screen-lv3');
+
+    hideStageActions();
 
     /* Highlight active pill */
     ['nav1', 'nav2', 'nav3', 'nav4'].forEach(function (navId, i) {
@@ -80,16 +93,28 @@
       b.setAttribute('aria-selected', String(isCur));
     });
 
-    if (id === 'screen-results') renderResults();
+    /* Render / resync active level screen controls */
+    if (id === 'screen-lv1') render1();
+    else if (id === 'screen-lv2') render2();
+    else if (id === 'screen-lv3') render3(false);
+    else if (id === 'screen-results') renderResults();
+
+    $('liveRegion').textContent = 'Switched to ' + (id.replace('screen-', '') === 'intro' ? 'introduction' : id.replace('screen-', ''));
   }
 
   function earnBadge(lvl, isGold) {
     earned[lvl] = true;
     if (isGold) gold[lvl] = true;
-    var b = $('bdg' + lvl);
-    if (!b) return;
-    b.classList.add('earned');
-    b.classList.toggle('gold', !!gold[lvl]);
+    var b = $('nav' + lvl);
+    if (b) {
+      b.classList.add('earned');
+      b.classList.toggle('gold', !!gold[lvl]);
+    }
+    var circ = $('bdg' + lvl);
+    if (circ) {
+      circ.classList.add('earned');
+      circ.classList.toggle('gold', !!gold[lvl]);
+    }
   }
 
   /* Navigation pill events */
@@ -105,8 +130,16 @@
     showScreen('screen-lv1');
   });
 
+  function restoreFocusAfterModal() {
+    if (lastModalOpener && document.body.contains(lastModalOpener) && !lastModalOpener.hidden) {
+      try { lastModalOpener.focus(); } catch (err) {}
+    }
+    lastModalOpener = null;
+  }
+
   /* Insights Modal */
   function openInsights() {
+    lastModalOpener = document.activeElement;
     $('insightModal').hidden = false;
     syncModalBackdrop();
     $('insClose').focus();
@@ -116,28 +149,38 @@
     $('insightModal').hidden = true;
     syncModalBackdrop();
     $('liveRegion').textContent = '';
+    restoreFocusAfterModal();
   }
-  $('insHead').addEventListener('click', openInsights);
+  $('insHead').addEventListener('click', function () {
+    if ($('insightModal').hidden) openInsights();
+    else closeInsights();
+  });
   $('insClose').addEventListener('click', closeInsights);
-  $('insightModal').addEventListener('click', function (e) {
-    if (e.target === $('insightModal')) closeInsights();
+  if ($('insToggle')) $('insToggle').addEventListener('click', closeInsights);
+  $('modal-layer').addEventListener('click', function (e) {
+    if (!$('insightModal').hidden && (e.target === $('modal-layer') || e.target === $('modal-stage') || e.target === $('insightModal'))) {
+      closeInsights();
+    }
   });
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       if (!$('insightModal').hidden) closeInsights();
-      if (!$('summaryCard').hidden) closeSummary();
+      else if (!$('summaryCard').hidden) closeSummary();
     }
   });
 
   /* Summary Modal Popup */
   function openSummary(lvl, sc, max, badgeText, goldHint, onAgain, onNext) {
+    lastModalOpener = document.activeElement;
     $('sumLvlNum').textContent = lvl;
     $('sumScoreNum').textContent = sc;
     $('sumMaxNum').textContent = max;
     $('summaryBadge').textContent = badgeText;
     $('summaryGoldHint').textContent = goldHint;
-    
+    var sumRos = $('summaryCard').querySelector('.summary-rosette-icon');
+    if (sumRos) sumRos.classList.toggle('is-dim', !earned[lvl]);
+
     var nextLabel = lvl < 3 ? 'Go to level ' + (lvl + 1) : 'See my results';
     $('sumGoNext').textContent = nextLabel;
 
@@ -152,11 +195,13 @@
 
     $('summaryCard').hidden = false;
     syncModalBackdrop();
+    $('sumGoNext').focus();
   }
 
   function closeSummary() {
     $('summaryCard').hidden = true;
     syncModalBackdrop();
+    restoreFocusAfterModal();
   }
 
   /* ==========================================================================
@@ -171,12 +216,12 @@
     return elem;
   }
 
-  var W = 640, H_CH = 300, ML = 44, MR = 16, MT = 16, MB = 34;
+  var W = 640, H_CH = 300, ML = 54, MR = 22, MT = 16, MB = 36;
   var PW = W - ML - MR, PH = H_CH - MT - MB;
   var CUT1 = 0.16, CUT2 = 0.84;
 
   function toX(t) { return ML + t * PW; }
-  function toY(v) { return MT + (1 - v) * PH; }
+  function toY(v) { return MT + (1 - v / 1.05) * PH; }
 
   function buildCurveChart(svg) {
     svg.innerHTML = '';
@@ -193,30 +238,41 @@
       }).join(' ');
     }
 
+    var defs = createSvg(svg, 'defs', {});
+    var markerId = (svg.id || 'ch') + '-axis-arrow';
+    var mk = createSvg(defs, 'marker', {
+      id: markerId, viewBox: '0 0 10 10', refX: '7', refY: '5',
+      markerWidth: '6', markerHeight: '6', orient: 'auto'
+    });
+    createSvg(mk, 'path', { d: 'M 0 1 L 9 5 L 0 9 z', fill: '#e696eb' });
+
+    /* Warm cream plot background */
+    createSvg(svg, 'rect', { x: ML, y: MT, width: PW, height: PH, rx: '10', 'class': 'chart-plot-bg' });
+
     /* Grid lines */
     var gridG = createSvg(svg, 'g', { 'class': 'chart-grid-lines' });
     [0.2, 0.4, 0.6, 0.8].forEach(function (frac) {
-      createSvg(gridG, 'line', { x1: ML, y1: toY(frac), x2: ML + PW, y2: toY(frac), stroke: '#ebd9b8', 'stroke-width': '1' });
-      createSvg(gridG, 'line', { x1: toX(frac), y1: MT, x2: toX(frac), y2: MT + PH, stroke: '#ebd9b8', 'stroke-width': '1' });
+      createSvg(gridG, 'line', { x1: ML, y1: toY(frac), x2: ML + PW, y2: toY(frac), stroke: '#e8d7b8', 'stroke-width': '1', 'stroke-dasharray': '4 4' });
+      createSvg(gridG, 'line', { x1: toX(frac), y1: MT, x2: toX(frac), y2: MT + PH, stroke: '#e8d7b8', 'stroke-width': '1', 'stroke-dasharray': '4 4' });
     });
 
     /* Stage bands (hidden until revealed) */
     var bandsG = createSvg(svg, 'g', { 'class': 'stage-band' });
-    [[0, CUT1, 'rgba(31,111,178,0.12)', 'Stage 1'],
-     [CUT1, CUT2, 'rgba(214,69,42,0.12)', 'Stage 2'],
-     [CUT2, 1, 'rgba(46,157,107,0.15)', 'Stage 3']].forEach(function (b) {
+    [[0, CUT1, 'rgba(0,227,220,0.18)', 'Stage 1', 'stage-band-lbl--1'],
+     [CUT1, CUT2, 'rgba(230,118,174,0.14)', 'Stage 2', 'stage-band-lbl--2'],
+     [CUT2, 1, 'rgba(137,231,131,0.22)', 'Stage 3', 'stage-band-lbl--3']].forEach(function (b) {
       createSvg(bandsG, 'rect', { x: toX(b[0]), y: MT, width: toX(b[1]) - toX(b[0]), height: PH, fill: b[2] });
-      createSvg(bandsG, 'text', { x: (toX(b[0]) + toX(b[1])) / 2, y: MT + 18, 'class': 'stage-band-lbl' }, b[3]);
+      createSvg(bandsG, 'text', { x: (toX(b[0]) + toX(b[1])) / 2, y: MT + 18, 'class': 'stage-band-lbl ' + b[4] }, b[3]);
     });
     [CUT1, CUT2].forEach(function (c) {
       createSvg(bandsG, 'line', { x1: toX(c), y1: MT, x2: toX(c), y2: MT + PH, 'class': 'stage-divider' });
     });
 
-    /* Axes */
-    createSvg(svg, 'line', { x1: ML, y1: MT, x2: ML, y2: MT + PH, 'class': 'chart-axis-line' });
-    createSvg(svg, 'line', { x1: ML, y1: MT + PH, x2: ML + PW, y2: MT + PH, 'class': 'chart-axis-line' });
-    createSvg(svg, 'text', { x: 14, y: MT + PH / 2, 'class': 'chart-axis-label', 'text-anchor': 'middle',
-      transform: 'rotate(-90 14 ' + (MT + PH / 2) + ')' }, 'Birth and death rates');    ``
+    /* Axes (#e696eb with arrowheads matching XD) */
+    createSvg(svg, 'line', { x1: ML, y1: MT + PH, x2: ML, y2: MT, 'class': 'chart-axis-line', 'marker-end': 'url(#' + markerId + ')' });
+    createSvg(svg, 'line', { x1: ML, y1: MT + PH, x2: ML + PW, y2: MT + PH, 'class': 'chart-axis-line', 'marker-end': 'url(#' + markerId + ')' });
+    createSvg(svg, 'text', { x: 20, y: MT + PH / 2, 'class': 'chart-axis-label', 'text-anchor': 'middle',
+      transform: 'rotate(-90 20 ' + (MT + PH / 2) + ')' }, 'Birth and death rates');
     createSvg(svg, 'text', { x: ML + PW / 2, y: H_CH - 10, 'class': 'chart-axis-label', 'text-anchor': 'middle' }, 'Time');
 
     /* Gap fill polygon */
@@ -227,13 +283,13 @@
     createSvg(svg, 'path', { d: makePath(bPoints), 'class': 'curve curve--birth' });
     createSvg(svg, 'path', { d: makePath(dPoints), 'class': 'curve curve--death' });
 
-    /* Labels */
-    createSvg(svg, 'text', { x: toX(0.02), y: toY(H.birth(0.02)) - 10, 'class': 'curve-lbl curve-lbl--birth' }, 'Birth rate');
-    createSvg(svg, 'text', { x: toX(0.02), y: toY(H.death(0.02)) + 22, 'class': 'curve-lbl curve-lbl--death' }, 'Death rate');
+    /* Labels placed clear of Stage 1 / Stage 2 bands */
+    createSvg(svg, 'text', { x: toX(0.56), y: toY(H.birth(0.56)) - 14, 'class': 'curve-lbl curve-lbl--birth' }, 'Birth rate');
+    createSvg(svg, 'text', { x: toX(0.42), y: toY(H.death(0.42)) + 24, 'class': 'curve-lbl curve-lbl--death' }, 'Death rate');
 
     /* Labels for natural increase */
-    var gl1 = createSvg(svg, 'text', { x: toX(0.42), y: toY(0.70), 'class': 'gaplbl' }, 'Natural increase in population');
-    var gl3 = createSvg(svg, 'text', { x: toX(1.0) - 4, y: toY(0.12), 'class': 'gaplbl', style: 'text-anchor:end' }, 'More deaths than births');
+    var gl1 = createSvg(svg, 'text', { x: toX(0.48), y: toY(0.56), 'class': 'gaplbl' }, 'Natural increase in population');
+    var gl3 = createSvg(svg, 'text', { x: toX(0.98), y: toY(0.11), 'class': 'gaplbl', style: 'text-anchor:end' }, 'More deaths than births');
 
     /* Marker */
     var vline = createSvg(svg, 'line', { x1: 0, y1: MT, x2: 0, y2: MT + PH, 'class': 'marker-line' });
@@ -452,34 +508,60 @@
 
     /* Actions Bar (inside right white card) */
     var acts = el('div', 'right-actions-bar');
+    if (p.kind === 'find') {
+      var fbInline = $('p1FindFb');
+      if (fbInline && fbInline.parentNode) fbInline.parentNode.removeChild(fbInline);
+      fbInline = el('div', 'find-feedback-card');
+      fbInline.id = 'p1FindFb';
+      fbInline.hidden = true;
+      if (s.status === 'answered') {
+        fbInline.hidden = false;
+        fbInline.innerHTML = '<span class="feedback-tag-pill">Don\'t miss out</span><b>Correct.</b> ' + p.good;
+      } else if (s.status === 'revealed') {
+        fbInline.hidden = false;
+        fbInline.className = 'find-feedback-card find-feedback-card--hint';
+        fbInline.innerHTML = '<span class="feedback-tag-pill">Answer revealed</span><b>The marker has moved to a correct spot.</b> ' + p.good;
+      }
+      acts.appendChild(fbInline);
+    }
 
+    var btnGroup = el('div', 'right-btn-group');
+    var isLast1 = cur1 === steps1.length - 1;
     var nextBtn = el('button', 'btn-action btn--next-task');
-    nextBtn.textContent = cur1 === steps1.length - 1 ? 'See my result' : 'Next task';
+    nextBtn.textContent = 'Next task';
     nextBtn.type = 'button';
-    nextBtn.disabled = !isDone && s.status !== 'skipped';
-    if (isDone || s.status === 'skipped') nextBtn.classList.add('active');
+    nextBtn.disabled = isLast1 || (!isDone && s.status !== 'skipped');
+    if (!nextBtn.disabled) nextBtn.classList.add('active');
     nextBtn.addEventListener('click', next1);
-    acts.appendChild(nextBtn);
+    btnGroup.appendChild(nextBtn);
 
     var skipBtn = el('button', 'btn-action btn--skip');
     skipBtn.textContent = 'Skip';
     skipBtn.type = 'button';
     skipBtn.disabled = isDone;
     skipBtn.addEventListener('click', skip1);
-    acts.appendChild(skipBtn);
+    btnGroup.appendChild(skipBtn);
+    acts.appendChild(btnGroup);
 
     p1.appendChild(acts);
 
-    /* Stage Bottom Buttons (Exact coordinates from en_eco_8_wg217.svg) */
+    /* Stage Bottom Buttons */
     var stageChk = $('stageChkBtn');
+    var stageRes = $('stageResBtn');
+    var stageRev = $('stageRevBtn');
     if (stageChk) {
       stageChk.hidden = !(p.kind === 'find' && s.status === 'open');
       stageChk.textContent = 'Check answer';
+      stageChk.disabled = false;
       stageChk.onclick = check1;
     }
-    var stageRev = $('stageRevBtn');
+    if (stageRes) {
+      stageRes.hidden = !(isLast1 && (isDone || s.status === 'skipped'));
+      stageRes.onclick = finish1;
+    }
     if (stageRev) {
       stageRev.hidden = isDone || s.status === 'skipped';
+      stageRev.disabled = false;
       stageRev.onclick = reveal1;
     }
   }
@@ -610,7 +692,7 @@
       statsTb.appendChild(tr);
     });
 
-    $('l2tab').hidden = isLocked;
+    $('l2tab').hidden = false;
     $('l2char').hidden = !isLocked;
     if (isLocked) {
       $('l2char').innerHTML = '<b>Stage ' + c.answer + ': what to remember</b><ul>' +
@@ -711,46 +793,66 @@
       p2.appendChild(clueList);
     }
 
-    /* Result pill box if locked */
-    if (isLocked && s.status === 'answered') {
+    /* Actions Bar (inside right white card, note on left of Next/Skip per XD ab_09) */
+    var acts = el('div', 'right-actions-bar');
+    if (isLocked) {
       var pillBox = el('div', 'l2-result-pill-box');
-      var stOk = s.stageSel === c.answer;
-      var clOk = s.clueSel === c.key;
-      pillBox.textContent = 'Stage: ' + (stOk ? 'Correct' : 'Not quite') + '. Clue: ' + (clOk ? 'Correct' : 'Not quite');
-      p2.appendChild(pillBox);
+      if (s.status === 'revealed') {
+        pillBox.className = 'l2-result-pill-box l2-result-pill-box--warn';
+        pillBox.innerHTML = '<span class="feedback-tag-pill">Think about it</span>Answer revealed. This case scores 0.';
+      } else {
+        var stOk = s.stageSel === c.answer;
+        var clOk = s.clueSel === c.key;
+        if (stOk && clOk) {
+          pillBox.innerHTML = '<span class="feedback-tag-pill">Don\'t miss out</span>Stage: Correct';
+        } else if (stOk) {
+          pillBox.className = 'l2-result-pill-box l2-result-pill-box--warn';
+          pillBox.innerHTML = '<span class="feedback-tag-pill">Think about it</span>Stage: correct. Clue: not quite.';
+        } else {
+          pillBox.className = 'l2-result-pill-box l2-result-pill-box--warn';
+          pillBox.innerHTML = '<span class="feedback-tag-pill">Think about it</span>Stage: not quite. This country is in Stage ' + c.answer + '. Clue: ' + (clOk ? 'correct.' : 'not quite.');
+        }
+      }
+      acts.appendChild(pillBox);
     }
 
-    /* Actions Bar (inside right white card) */
-    var acts = el('div', 'right-actions-bar');
-
+    var btnGroup = el('div', 'right-btn-group');
+    var isLast2 = cur2 === cases2.length - 1;
     var nextBtn = el('button', 'btn-action btn--next-task');
-    nextBtn.textContent = cur2 === cases2.length - 1 ? 'See my result' : 'Next task';
+    nextBtn.textContent = 'Next task';
     nextBtn.type = 'button';
-    nextBtn.disabled = !isLocked && s.status !== 'skipped';
-    if (isLocked || s.status === 'skipped') nextBtn.classList.add('active');
+    nextBtn.disabled = isLast2 || (!isLocked && s.status !== 'skipped');
+    if (!nextBtn.disabled) nextBtn.classList.add('active');
     nextBtn.addEventListener('click', next2);
-    acts.appendChild(nextBtn);
+    btnGroup.appendChild(nextBtn);
 
     var skipBtn = el('button', 'btn-action btn--skip');
     skipBtn.textContent = 'Skip';
     skipBtn.type = 'button';
     skipBtn.disabled = isLocked;
     skipBtn.addEventListener('click', skip2);
-    acts.appendChild(skipBtn);
+    btnGroup.appendChild(skipBtn);
+    acts.appendChild(btnGroup);
 
     p2.appendChild(acts);
 
     /* Stage Bottom Buttons */
     var stageChk = $('stageChkBtn');
+    var stageRes = $('stageResBtn');
+    var stageRev = $('stageRevBtn');
     if (stageChk) {
       stageChk.hidden = isLocked;
       stageChk.textContent = 'Check answer';
       stageChk.disabled = !(s.stageSel !== null && s.clueSel !== null);
       stageChk.onclick = lock2;
     }
-    var stageRev = $('stageRevBtn');
+    if (stageRes) {
+      stageRes.hidden = !(isLast2 && (isLocked || s.status === 'skipped'));
+      stageRes.onclick = finish2;
+    }
     if (stageRev) {
       stageRev.hidden = isLocked || s.status === 'skipped';
+      stageRev.disabled = false;
       stageRev.onclick = reveal2;
     }
   }
@@ -821,7 +923,8 @@
   }
 
   function setCountryPointer(pos) {
-    $('ptr3').style.left = calcTrackPercent(pos).toFixed(1) + '%';
+    var pct = Math.max(9, Math.min(91, calcTrackPercent(pos)));
+    $('ptr3').style.left = pct.toFixed(1) + '%';
   }
 
   function reset3() {
@@ -909,32 +1012,58 @@
     });
     p3.appendChild(list);
 
-    /* Actions Bar (inside right white card) */
+    /* Actions Bar (inside right white card, including 1st-wrong-try note per XD ab_12) */
     var acts = el('div', 'right-actions-bar');
+    if (!isDone && s.tried.length > 0) {
+      var tryBox = el('div', 'l2-result-pill-box l2-result-pill-box--warn');
+      tryBox.innerHTML = '<span class="feedback-tag-pill">Think about it</span>Not quite. Read why above, then try another option. You have one more try.';
+      acts.appendChild(tryBox);
+    } else if (isDone) {
+      var resBox = el('div', 'l2-result-pill-box');
+      if (s.status === 'revealed' && s.tried.length >= 2) {
+        resBox.className = 'l2-result-pill-box l2-result-pill-box--warn';
+        resBox.innerHTML = '<span class="feedback-tag-pill">Think about it</span>Two tries used. The green option shows the best advice.';
+      } else if (s.status === 'revealed') {
+        resBox.className = 'l2-result-pill-box l2-result-pill-box--warn';
+        resBox.innerHTML = '<span class="feedback-tag-pill">Think about it</span>Answer revealed. This question scores 0.';
+      } else {
+        resBox.innerHTML = '<span class="feedback-tag-pill">Don\'t miss out</span>Well done! Look at how Country X moved along the track.';
+      }
+      acts.appendChild(resBox);
+    }
 
+    var btnGroup = el('div', 'right-btn-group');
+    var isLast3 = cur3 === rounds3.length - 1;
     var nextBtn = el('button', 'btn-action btn--next-task');
-    nextBtn.textContent = cur3 === rounds3.length - 1 ? 'See my result' : 'Next task';
+    nextBtn.textContent = 'Next task';
     nextBtn.type = 'button';
-    nextBtn.disabled = !isDone && s.status !== 'skipped';
-    if (isDone || s.status === 'skipped') nextBtn.classList.add('active');
+    nextBtn.disabled = isLast3 || (!isDone && s.status !== 'skipped');
+    if (!nextBtn.disabled) nextBtn.classList.add('active');
     nextBtn.addEventListener('click', next3);
-    acts.appendChild(nextBtn);
+    btnGroup.appendChild(nextBtn);
 
     var skipBtn = el('button', 'btn-action btn--skip');
     skipBtn.textContent = 'Skip';
     skipBtn.type = 'button';
     skipBtn.disabled = isDone;
     skipBtn.addEventListener('click', skip3);
-    acts.appendChild(skipBtn);
+    btnGroup.appendChild(skipBtn);
+    acts.appendChild(btnGroup);
 
     p3.appendChild(acts);
 
     /* Stage Bottom Buttons */
     var stageChk = $('stageChkBtn');
-    if (stageChk) stageChk.hidden = true;
+    var stageRes = $('stageResBtn');
     var stageRev = $('stageRevBtn');
+    if (stageChk) stageChk.hidden = true;
+    if (stageRes) {
+      stageRes.hidden = !(isLast3 && (isDone || s.status === 'skipped'));
+      stageRes.onclick = finish3;
+    }
     if (stageRev) {
       stageRev.hidden = isDone || s.status === 'skipped';
+      stageRev.disabled = false;
       stageRev.onclick = reveal3;
     }
   }
@@ -1015,10 +1144,12 @@
 
     [1, 2, 3].forEach(function (lvl) {
       var card = el('div', 'res-level-card');
-      
-      var rosette = el('img', 'res-rosette');
+      if (earned[lvl]) card.classList.add('earned');
+      if (gold[lvl]) card.classList.add('gold');
+
+      var rosette = el('img', 'res-rosette' + (earned[lvl] ? '' : ' dim'));
       rosette.src = './assets/svg/rosette.svg';
-      rosette.alt = 'Rosette';
+      rosette.alt = earned[lvl] ? badgeNames[lvl] + ' rosette badge' : 'Badge not yet earned';
       card.appendChild(rosette);
 
       var lvlHead = el('div', 'res-level-head');
@@ -1036,11 +1167,15 @@
 
       var playBtn = el('button', 'res-btn-play');
       playBtn.type = 'button';
-      playBtn.textContent = earned[lvl] ? 'Play again' : 'Go to Level ' + lvl;
+      var isEarned = earned[lvl];
+      playBtn.textContent = isEarned ? 'Play again' : 'Go to Level ' + lvl;
       playBtn.addEventListener('click', function () {
-        if (lvl === 1) { reset1(); showScreen('screen-lv1'); }
-        else if (lvl === 2) { reset2(); showScreen('screen-lv2'); }
-        else { reset3(); showScreen('screen-lv3'); }
+        if (isEarned) {
+          if (lvl === 1) reset1();
+          else if (lvl === 2) reset2();
+          else reset3();
+        }
+        showScreen('screen-lv' + lvl);
       });
       card.appendChild(playBtn);
 
@@ -1055,6 +1190,8 @@
     [1, 2, 3].forEach(function (n) {
       var b = $('bdg' + n);
       if (b) { b.classList.remove('earned'); b.classList.remove('gold'); }
+      var nav = $('nav' + n);
+      if (nav) { nav.classList.remove('earned'); nav.classList.remove('gold'); }
     });
     reset1();
     reset2();

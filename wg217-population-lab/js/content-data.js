@@ -31,7 +31,7 @@ window.WIDGET_DATA = {
     steps: [
       {
         kind: 'find',
-        q: 'Move the marker to where the population grows fastest.',
+        q: 'Move the marker to the point where the population grows fastest.',
         hint: 'Look at the shaded gap between the two lines. Where is it tallest?',
         good: 'The gap between the lines is widest here. Deaths have already fallen, but births have not started to fall yet, so the population grows fastest. This is Stage 2.',
         pos: 48,
