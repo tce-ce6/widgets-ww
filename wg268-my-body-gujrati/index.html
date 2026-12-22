@@ -1,93 +1,166 @@
 <!DOCTYPE html>
 <html lang="gu">
-
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ચિત્ર જોઈને રૂઢિપ્રયોગ બનાવો</title>
-
-  <link rel="stylesheet" href="./css/global_style.css">
-  <link rel="stylesheet" href="./css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>&ZeroWidthSpace;મારું શરીર, મારી ઇન્દ્રિયો&ZeroWidthSpace;</title>
+  <link rel="stylesheet" href="css/global_style.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
+<body>
+  <header class="wdgetTitle" aria-label="મારું શરીર, મારી ઇન્દ્રિયો">
+    <h2 id="widget-title">&ZeroWidthSpace;મારું શરીર, મારી ઇન્દ્રિયો&ZeroWidthSpace;</h2>
+    <span class="versionText" aria-hidden="true">b4_wg268_261222_01</span>
+  </header>
 
-<body id="idiom-widget">
-  <!-- Polite live region so screen readers hear feedback messages -->
-  <div id="liveRegion" class="sr-only" aria-live="polite"></div>
+  <main id="viewport">
+    <div id="stage">
+      <!-- Diamond-lattice teal background from XD -->
+      <img class="stage-bg" src="assets/svg/bg.svg" alt="" aria-hidden="true" draggable="false">
 
-  <div class="container">
-    <div class="mainContainerOuter">
-      <div class="wdgetTitle">
-        <h2>ચિત્ર જોઈને રૂઢિપ્રયોગ બનાવો</h2>
-        <span id="versionId" class="versionText">b4_wg307_261218_01</span>
-      </div>
-      <div id="viewport">
-        <!-- Fixed 1920x1080 design stage, scaled to fit the window by script.js -->
-        <div id="stage">
-          <img class="stage-bg" src="assets/svg/bg.svg" alt="">
+      <!-- Instruction line below title -->
+      <p id="itext" class="instruction-text">વસ્તુને સાચી ઇન્દ્રિય પર ખેંચો, અથવા ઇન્દ્રિય પર ટૅપ કરો.</p>
 
-          <!-- picture -->
-          <div class="pic" id="pic">
-            <img id="picImg" alt="">
-            <p class="pic__text" id="picText" hidden></p>
-          </div>
-
-          <!-- i-text -->
-          <p class="itext">સાચા શબ્દોને સ્પર્શ કરો અને યોગ્ય રૂઢિપ્રયોગ બનાવો.</p>
-
-          <!-- idiom tray: one blank per word -->
-          <div class="tray" id="tray">
-            <div class="slots" id="slots" aria-label="રૂઢિપ્રયોગ"></div>
-          </div>
-          <div class="stars" id="stars" aria-hidden="true">
-            <div class="stars__one" id="starsL"></div>
-            <div class="stars__one" id="starsR"></div>
-          </div>
-
-          <!-- word bank -->
-          <div class="bank" id="bank" role="group" aria-label="શબ્દો"></div>
-
-          <!-- result: meaning and usage -->
-          <div class="result" id="result" hidden>
-            <div class="panel panel--meaning">
-              <span class="tag tag--meaning">અર્થ</span>
-              <p id="meaning"></p>
-            </div>
-            <div class="panel panel--usage">
-              <span class="tag tag--usage">વાક્યપ્રયોગ</span>
-              <p id="usage"></p>
-            </div>
-          </div>
-
-          <button class="btn btn--answer" id="answerBtn" type="button">જવાબ જુઓ</button>
-          <button class="btn btn--next" id="nextBtn" type="button">આગળનું ઉદાહરણ</button>
+      <!-- Top-right Gujarati progress badge & bar (XD Group 7359) -->
+      <div id="progress-box" class="progress-box" aria-live="polite">
+        <span id="counter-text" class="counter-text">૧ / ૧૫</span>
+        <div class="progress-track" aria-hidden="true">
+          <div id="progress-fill" class="progress-fill"></div>
         </div>
+      </div>
+
+      <!-- Dark-teal rounded main play container (XD Rectangle 60) -->
+      <section id="play-area" class="play-area" aria-label="રમત વિસ્તાર">
+        <!-- Question pill overlapping top edge of object card (XD Group 7336) -->
+        <div id="question-pill" class="question-pill" role="heading" aria-level="1"></div>
+
+        <!-- White dashed object card (XD Rectangle 58 + Group 7342) -->
+        <div id="obj-card" class="obj-card" role="button" tabindex="0" aria-label="વસ્તુ કાર્ડ">
+          <div class="obj-visual">
+            <img id="obj-img" src="" alt="" draggable="false">
+          </div>
+          <div id="obj-name" class="obj-name"></div>
+        </div>
+
+        <!-- One-line feedback pill (XD Group 7349) -->
+        <div id="feedback-pill" class="feedback-pill" role="status" aria-live="polite" hidden></div>
+
+        <!-- 5 Hexagonal sense target cards (XD Group 7344..7348) -->
+        <div id="sense-row" class="sense-row" role="group" aria-label="પાંચ ઇન્દ્રિયો"></div>
+      </section>
+
+      <!-- End screen dim overlay (XD Artboard 7) -->
+      <div id="end-overlay" class="end-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="end-title">
+        <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+        <div class="end-card">
+          <img class="end-badge" src="assets/svg/end-badge.svg" alt="" aria-hidden="true" draggable="false">
+          <div class="end-text">
+            <h3 id="end-title" class="end-title">વાહ! રમત પૂરી!</h3>
+            <p id="end-score" class="end-score">પહેલા પ્રયત્ને સાચાં: ૦/૧૫</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Left Boy Character Hexagon Panel (stays bright on End Screen too) -->
+      <div id="boy-panel" class="boy-panel" aria-label="બાળકનું ચિત્ર">
+        <!-- Drop shadow hexagon (XD Group 7341) -->
+        <svg class="boy-hex-shadow" viewBox="0 0 490.2 667.1" aria-hidden="true">
+          <path d="M 122.55 0 L 0 333.53 L 122.55 667.07 L 367.65 667.07 L 490.2 333.53 L 367.65 0 Z" fill="#000000" fill-opacity="0.24"/>
+        </svg>
+        <!-- Main cyan hexagon + ground ellipse shadow (XD Group 215) -->
+        <div class="boy-hex-wrap">
+          <svg class="boy-hex" viewBox="0 0 440.8 620.8" aria-hidden="true">
+            <path d="M 110.2 0 L 0 310.4 L 110.2 620.8 L 330.6 620.8 L 440.8 310.4 L 330.6 0 Z" fill="#00a9a9" stroke="#00e6ff" stroke-width="5" stroke-linejoin="round"/>
+            <ellipse cx="219.1" cy="560.3" rx="117.5" ry="31.5" fill="#000000" fill-opacity="0.18"/>
+          </svg>
+          <img id="boy-img" class="boy-img" src="assets/svg/boy.svg" alt="બાળકનું ચિત્ર" draggable="false">
+          <!-- Pulsing cyan glow halos aligned to the boy's body parts in 440.8x620.8 frame -->
+          <svg id="boy-halos" class="boy-halos" viewBox="0 0 440.8 620.8" aria-hidden="true">
+            <g class="boy-halo" data-sense="eye">
+              <ellipse cx="187" cy="158" rx="22" ry="18"/>
+              <ellipse cx="253" cy="158" rx="22" ry="18"/>
+            </g>
+            <g class="boy-halo" data-sense="ear">
+              <ellipse cx="141" cy="172" rx="24.5" ry="31.5"/>
+              <ellipse cx="300" cy="172" rx="24.5" ry="31.5"/>
+            </g>
+            <g class="boy-halo" data-sense="nose">
+              <ellipse cx="220" cy="174" rx="18" ry="16"/>
+            </g>
+            <g class="boy-halo" data-sense="tongue">
+              <ellipse cx="220" cy="197" rx="28" ry="19"/>
+            </g>
+            <g class="boy-halo" data-sense="skin">
+              <ellipse cx="124" cy="382" rx="29" ry="34"/>
+              <ellipse cx="316" cy="382" rx="29" ry="34"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Bottom Control Bar (XD exact buttons + Sound toggle) -->
+      <nav id="controls-bar" class="controls-bar" aria-label="રમત નિયંત્રણો">
+        <button id="help-btn" class="ctrl-btn btn-help" type="button" aria-label="મદદ">
+          <span class="help-badge" aria-hidden="true">?</span>
+          <span class="btn-label">મદદ</span>
+        </button>
+
+        <button id="sound-btn" class="ctrl-btn btn-sound" type="button" aria-label="અવાજ બંધ કરો" aria-pressed="true" title="અવાજ">
+          <svg id="sound-icon-on" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">
+            <path d="M3 9v6h4l5 5V4L7 9H3z" fill="currentColor"/>
+            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" fill="currentColor"/>
+          </svg>
+          <svg id="sound-icon-off" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" hidden>
+            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z" fill="currentColor"/>
+          </svg>
+        </button>
+
+        <button id="prev-btn" class="ctrl-btn btn-prev" type="button" aria-label="પાછળ">
+          <span aria-hidden="true" class="btn-arrow">◀</span>
+          <span class="btn-label">પાછળ</span>
+        </button>
+
+        <button id="next-btn" class="ctrl-btn btn-next" type="button" aria-label="આગળ">
+          <span class="btn-label">આગળ</span>
+          <span aria-hidden="true" class="btn-arrow">▶</span>
+        </button>
+
+        <button id="answer-btn" class="ctrl-btn btn-answer" type="button" aria-label="જવાબ બતાવો" aria-pressed="false">
+          <span class="btn-label" id="answer-btn-label">જવાબ બતાવો</span>
+        </button>
+
+        <button id="reset-btn" class="ctrl-btn btn-reset" type="button" aria-label="ફરી શરૂ">
+          <span aria-hidden="true" class="btn-arrow">↺</span>
+          <span class="btn-label">ફરી શરૂ</span>
+        </button>
+      </nav>
+    </div>
+  </main>
+
+  <!-- Modal layer matching WIDGET-GUIDE.md contract -->
+  <div id="modal-layer" aria-hidden="true">
+    <div id="modal-stage"></div>
+  </div>
+
+  <!-- Guided spotlight tour (never auto-started; opened only by મદદ) -->
+  <div id="tour" class="tour" hidden role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+    <div id="tourSpot" class="tour-spot" aria-hidden="true"></div>
+    <div id="tourDemo" class="tour-demo" aria-hidden="true"></div>
+    <div id="tourCard" class="tour-card">
+      <button id="tourClose" class="tour-close" type="button" aria-label="બંધ કરો">✕</button>
+      <div id="tourStep" class="tour-step"></div>
+      <h3 id="tourTitle" class="tour-title"></h3>
+      <p id="tourBody" class="tour-body"></p>
+      <div class="tour-dots" id="tourDots" aria-hidden="true"></div>
+      <div class="tour-actions">
+        <button id="tourPrev" class="tour-btn tour-btn-sec" type="button">પાછળ</button>
+        <button id="tourNext" class="tour-btn tour-btn-pri" type="button">આગળ</button>
       </div>
     </div>
   </div>
 
-  <!-- How to play tour (shown over the stage; positioned in viewport coordinates) -->
-  <div id="tour" class="tour" aria-hidden="true">
-    <div id="tourSpot" class="tour-spot"></div>
-    <div id="tourDemo" class="tour-demo"></div>
-    <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
-      <button id="tourSkip" class="tour-skip" type="button" aria-label="મદદ બંધ કરો"><span aria-hidden="true">&times;</span></button>
-      <div id="tourCount" class="tour-count"></div>
-      <h2 id="tourTitle"></h2>
-      <p id="tourText"></p>
-      <div class="tour-nav">
-        <div id="tourDots" class="tour-dots"></div>
-        <div class="tour-btns">
-          <button id="tourBack" class="tour-btn tour-btn--ghost" type="button">પાછળ</button>
-          <button id="tourNext" class="tour-btn" type="button">આગળ</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script src="./js/lottie.js"></script>
-  <script src="./js/lottie-data.js"></script>
-  <script src="./js/script.js"></script>
-  <script src="./js/how-to-play.js"></script>
+  <script src="js/content-data.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/how-to-play.js"></script>
 </body>
-
 </html>
