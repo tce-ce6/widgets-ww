@@ -102,8 +102,9 @@
   }
 
   function onCategoryClick(catId) {
+    if (compareMode && catId === 'all') return;
     if (compareMode && compareType === 'across') {
-      if (catId === 'all' || (activeCategorySlot === 1 && catId === activeCategory2) ||
+      if ((activeCategorySlot === 1 && catId === activeCategory2) ||
           (activeCategorySlot === 2 && catId === activeCategory)) return;
       if (activeCategorySlot === 1) {
         activeCategory = catId;
@@ -130,8 +131,10 @@
       const slot1 = catId === activeCategory;
       const slot2 = compareMode && compareType === 'across' && catId === activeCategory2;
       const active = slot1 || slot2;
-      const unavailable = compareMode && compareType === 'across' &&
-        (catId === 'all' || (activeCategorySlot === 1 && slot2) || (activeCategorySlot === 2 && slot1));
+      const unavailable = compareMode && (
+        catId === 'all' ||
+        (compareType === 'across' && ((activeCategorySlot === 1 && slot2) || (activeCategorySlot === 2 && slot1)))
+      );
       btn.classList.toggle('is-active', active);
       btn.classList.toggle('is-slot-1', compareMode && compareType === 'across' && slot1);
       btn.classList.toggle('is-slot-2', slot2);
@@ -141,6 +144,7 @@
         : slot2 ? '2' : '');
       btn.setAttribute('aria-pressed', String(active));
       btn.setAttribute('aria-disabled', String(unavailable));
+      btn.disabled = unavailable;
     });
   }
 
@@ -272,8 +276,13 @@
   });
 
   function applyCompareMode() {
+    stage.classList.toggle('is-compare', compareMode);
     if (compareMode) {
       card2.hidden      = false;
+      if (activeCategory === 'all') {
+        activeCategory = selectedAA1 ? selectedAA1.categories[0] : CATS[1].id;
+        repopulateDropdown1();
+      }
       compareTabs.hidden = !selectedAA1;
       ddWrapper2.hidden  = !selectedAA1;
       if (selectedAA1) repopulateDropdown2();
@@ -1099,6 +1108,7 @@
   /* ============================================================
      Boot
      ============================================================ */
+  compareChk.checked = false;
   buildCategoryPills();
   buildInsightsList();
   repopulateDropdown1();
