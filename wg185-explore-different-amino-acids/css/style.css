@@ -295,7 +295,8 @@ input:focus-visible,
   font-weight: 700;
 }
 
-.cat-pill.is-unavailable {
+.cat-pill.is-unavailable,
+.cat-pill:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
@@ -613,6 +614,10 @@ input:focus-visible,
   background: transparent;
   padding: 0;
   border-radius: 0;
+}
+
+#stage:not(.is-compare) #card-header-1 .card-amino-label {
+  display: none;
 }
 
 .card-slot-num {

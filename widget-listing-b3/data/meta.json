@@ -97,8 +97,8 @@
       "author": "tce-ashishg"
     },
     "wg185-explore-different-amino-acids": {
-      "updatedAt": "2026-12-18T16:42:43+05:30",
-      "author": "ShyamsundarHait"
+      "updatedAt": "2026-12-22T15:27:41+05:30",
+      "author": "Shyamsunder Hait"
     },
     "wg186-the-satavahana-stronghold-jenga": {
       "updatedAt": "2026-08-24T12:52:42+05:30",
@@ -368,6 +368,18 @@
       "updatedAt": "2026-12-15T19:03:29+05:30",
       "author": "tce-ashishg"
     },
+    "wg265-symbol-archery": {
+      "updatedAt": "2026-12-22T14:51:11+05:30",
+      "author": "tce-ashishg"
+    },
+    "wg267-glucose-breakdown": {
+      "updatedAt": "2026-12-22T14:51:11+05:30",
+      "author": "tce-ashishg"
+    },
+    "wg268-my-body-gujrati": {
+      "updatedAt": "2026-12-22T14:51:11+05:30",
+      "author": "tce-ashishg"
+    },
     "wg272-near-or-far": {
       "updatedAt": "2026-12-08T17:34:47+05:30",
       "author": "tce-ashishg"
@@ -442,6 +454,24 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-22T15:27:41+05:30",
+      "author": "Shyamsunder Hait",
+      "message": "Fix category selection in compare mode",
+      "widgets": [
+        185
+      ]
+    },
+    {
+      "date": "2026-12-22T14:51:11+05:30",
+      "author": "tce-ashishg",
+      "message": "wg265 completed",
+      "widgets": [
+        265,
+        267,
+        268
+      ]
+    },
     {
       "date": "2026-12-22T13:00:39+05:30",
       "author": "Shyamsunder Hait",
@@ -698,25 +728,6 @@
       "message": "wg315 completed",
       "widgets": [
         315
-      ]
-    },
-    {
-      "date": "2026-12-08T17:34:47+05:30",
-      "author": "tce-ashishg",
-      "message": "wg272 issue resolved",
-      "widgets": [
-        272
-      ]
-    },
-    {
-      "date": "2026-12-08T16:09:56+05:30",
-      "author": "tce-ashishg",
-      "message": "wg192 json replaced",
-      "widgets": [
-        184,
-        192,
-        272,
-        289
       ]
     }
   ]
