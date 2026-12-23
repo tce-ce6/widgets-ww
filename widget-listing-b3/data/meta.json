@@ -189,7 +189,7 @@
       "author": "tce-ashishg"
     },
     "wg209-poppulation-density-simulator": {
-      "updatedAt": "2026-12-23T15:08:46+05:30",
+      "updatedAt": "2026-12-23T16:03:04+05:30",
       "author": "ShyamsundarHait"
     },
     "wg210-fool-khilao": {
@@ -440,6 +440,10 @@
       "updatedAt": "2026-12-18T13:24:46+05:30",
       "author": "tce-ashishg"
     },
+    "wg295-the-architect-challenge": {
+      "updatedAt": "2026-12-23T16:03:04+05:30",
+      "author": "ShyamsundarHait"
+    },
     "wg307-chitra-dekh-kar-muhavare-banaye-gujrati": {
       "updatedAt": "2026-12-18T13:24:46+05:30",
       "author": "tce-ashishg"
@@ -482,6 +486,15 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-23T16:03:04+05:30",
+      "author": "ShyamsundarHait",
+      "message": "implemented wg295",
+      "widgets": [
+        209,
+        295
+      ]
+    },
     {
       "date": "2026-12-23T15:08:46+05:30",
       "author": "ShyamsundarHait",
@@ -747,14 +760,6 @@
       "widgets": [
         255,
         281
-      ]
-    },
-    {
-      "date": "2026-12-14T12:19:50+05:30",
-      "author": "tce-ashishg",
-      "message": "wg315 missing image added",
-      "widgets": [
-        315
       ]
     }
   ]
