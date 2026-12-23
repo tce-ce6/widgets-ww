@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>चित्रों से कहानी बनाओ</title>
+  <link rel="icon" href="data:,">
+
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body id="story-widget">
+  <div class="container" id="container">
+    <!-- Top center title banner & version stamp, fixed to window top and scaled with --s -->
+    <div class="wdgetTitle">
+      <h2>&#x200B;चित्रों से कहानी बनाओ&#x200B;</h2>
+      <span id="versionId" class="versionText">b4_wg206_261223_01</span>
+    </div>
+
+    <div class="mainContainerOuter" id="outer">
+      <!-- Main 1920x1080 stage -->
+      <main id="stage">
+        <!-- Top-right example progress indicator (1 / 7 .. 7 / 7) -->
+        <div class="progress-pill" id="progressPill" aria-live="polite" aria-label="उदाहरण 1 / 7">1 / 7</div>
+
+        <!-- Primary instruction line -->
+        <p class="itext" id="iText">चित्र देखो। वाक्य सही जगह रखो।</p>
+
+        <!-- Upper 4-card story sequence panel -->
+        <section class="story-panel" id="storyPanel" aria-label="कहानी के चित्र और वाक्य रखने की जगह">
+          <div class="story-cards" id="storyCards"></div>
+        </section>
+
+        <!-- Lower sentence bank with tab -->
+        <section class="bank-section" id="bankSection" aria-label="वाक्य चुनने की पट्टी">
+          <div class="bank-tab" id="bankTab">वाक्य</div>
+          <div class="bank-panel" id="bankPanel">
+            <div class="bank-grid" id="bankCards"></div>
+          </div>
+        </section>
+
+        <!-- Bottom action bar -->
+        <div class="bottom-actions">
+          <button id="howBtn" class="help-btn" type="button" aria-label="मदद (Help)">
+            <img class="help-icon" src="./assets/svg/help-icon.svg" alt="" aria-hidden="true">
+            <span class="help-text">Help</span>
+          </button>
+
+          <button id="showAnsBtn" class="btn-action btn-secondary" type="button" aria-pressed="false">उत्तर देखें</button>
+          <button id="nextBtn" class="btn-action btn-primary" type="button">अगला उदाहरण</button>
+        </div>
+
+        <!-- Screen reader announcement region -->
+        <div id="srLive" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+      </main>
+    </div>
+
+    <!-- Modal Overlay Layer (centered 1920x1080 modal stage scaled with --s) -->
+    <div class="modal-overlay" id="modalLayer" hidden>
+      <div class="modal-stage-wrap" id="modalStageWrap">
+        <div class="modal-stage" id="modalStage">
+          <!-- Per-story completion modal -->
+          <div class="modal-panel celebrate-modal" id="celebrateModal" role="dialog" aria-modal="true" aria-labelledby="celebrateHeading" hidden>
+            <div class="confetti-layer" id="celebrateLottie" aria-hidden="true"></div>
+            <div class="celebrate-card">
+              <h3 id="celebrateHeading" class="celebrate-title">बिलकुल सही,</h3>
+              <p class="celebrate-sub">बहुत बढ़िया काम</p>
+            </div>
+            <button id="celebrateNextBtn" class="btn-action btn-primary modal-action-btn" type="button">अगला उदाहरण</button>
+          </div>
+
+          <!-- Final 7/7 completion modal -->
+          <div class="modal-panel finish-modal" id="finishModal" role="dialog" aria-modal="true" aria-labelledby="finishHeading" hidden>
+            <div class="confetti-layer" id="finishLottie" aria-hidden="true"></div>
+            <div class="finish-card-wrap">
+              <img class="finish-card-bg" src="./assets/svg/final-card.svg" alt="" aria-hidden="true">
+              <div class="finish-copy">
+                <h3 id="finishHeading" class="finish-title">गतिविधि पूरी हुई!</h3>
+                <p class="finish-sub">बहुत अच्छा! तुमने सातों<br>कहानियाँ देख लीं।</p>
+              </div>
+            </div>
+            <button id="finishReplayBtn" class="btn-action btn-primary modal-action-btn finish-action-btn" type="button">फिर से खेलें</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Help Tour Layer -->
+    <div id="tour" class="tour" role="dialog" aria-modal="true" aria-labelledby="tourTitle" hidden>
+      <div class="tour-backdrop" id="tourBackdrop"></div>
+      <div class="tour-spot" id="tourSpot" aria-hidden="true"></div>
+      <div class="tour-card" id="tourCard">
+        <div class="tour-head">
+          <span class="tour-step-badge" id="tourBadge">चरण 1 / 4</span>
+          <button type="button" class="tour-close" id="tourClose" aria-label="मदद बंद करें">&#10005;</button>
+        </div>
+        <h3 class="tour-title" id="tourTitle"></h3>
+        <p class="tour-body" id="tourBody"></p>
+        <div class="tour-demo" id="tourDemo" aria-hidden="true"></div>
+        <div class="tour-foot">
+          <div class="tour-dots" id="tourDots" aria-hidden="true"></div>
+          <div class="tour-nav">
+            <button type="button" class="tour-btn tour-prev" id="tourPrev">पीछे</button>
+            <button type="button" class="tour-btn tour-next" id="tourNext">आगे</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/lottie.js"></script>
+  <script src="./js/anim-data.js"></script>
+  <script src="./js/content-data.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
+</body>
+
+</html>
