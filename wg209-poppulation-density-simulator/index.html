@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
-  <title>Population Density Simulator</title>
+  <title>&ZeroWidthSpace;Population Density Simulator&ZeroWidthSpace;</title>
 
   <link rel="stylesheet" href="./css/global_style.css">
   <link rel="stylesheet" href="./css/style.css">
@@ -15,8 +15,8 @@
   <div class="container" id="container">
     <!-- Top center title banner & version stamp, fixed to window top and scaled with --s -->
     <div class="wdgetTitle">
-      <h2>Population Density Simulator</h2>
-      <span id="versionId" class="versionText">b1_wg209_261218_01</span>
+      <h2>&ZeroWidthSpace;Population Density Simulator&ZeroWidthSpace;</h2>
+      <span id="versionId" class="versionText">b4_wg209_261223_01</span>
     </div>
 
     <div class="mainContainerOuter" id="outer">
@@ -127,6 +127,11 @@
             </div>
           </aside>
         </div>
+
+        <!-- Bottom-right Help tour button beside Insights -->
+        <button class="how-btn" id="howBtn" type="button" aria-label="Help">
+          <img src="./assets/images/help-btn.svg" alt="">
+        </button>
       </main>
     </div>
 
@@ -165,8 +170,28 @@
     </div>
   </div>
 
+  <!-- How-to-play guided tour (opened on Help click; viewport coordinates) -->
+  <div id="tour" class="tour" aria-hidden="true">
+    <div id="tourSpot" class="tour-spot"></div>
+    <div id="tourDemo" class="tour-demo"></div>
+    <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <button id="tourSkip" class="tour-skip" type="button" aria-label="Close how to play"><span aria-hidden="true">&times;</span></button>
+      <div id="tourCount" class="tour-count"></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="tour-nav">
+        <div id="tourDots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tourBack" class="tour-btn tour-btn--ghost" type="button">Back</button>
+          <button id="tourNext" class="tour-btn" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="./js/content-data.js"></script>
   <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
 </body>
 
 </html>
