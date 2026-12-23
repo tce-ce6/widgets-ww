@@ -176,6 +176,10 @@
       "updatedAt": "2026-11-13T14:32:11+05:30",
       "author": "tce-nitinc"
     },
+    "wg206-chitro-se-kahani-banao": {
+      "updatedAt": "2026-12-23T15:01:55+05:30",
+      "author": "ShyamsundarHait"
+    },
     "wg207-i-aur-ee-kee-maatra-mein-antar-gujrati": {
       "updatedAt": "2026-11-25T16:50:52+05:30",
       "author": "tce-ashishg"
@@ -185,7 +189,7 @@
       "author": "tce-ashishg"
     },
     "wg209-poppulation-density-simulator": {
-      "updatedAt": "2026-12-18T18:22:45+05:30",
+      "updatedAt": "2026-12-23T15:08:46+05:30",
       "author": "ShyamsundarHait"
     },
     "wg210-fool-khilao": {
@@ -413,7 +417,7 @@
       "author": "tce-ashishg"
     },
     "wg284-what-do-you-see": {
-      "updatedAt": "2026-12-16T13:16:09+05:30",
+      "updatedAt": "2026-12-23T15:01:55+05:30",
       "author": "ShyamsundarHait"
     },
     "wg285-sound-effect-studio": {
@@ -478,6 +482,23 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-23T15:08:46+05:30",
+      "author": "ShyamsundarHait",
+      "message": "Added Help workflow on wg209",
+      "widgets": [
+        209
+      ]
+    },
+    {
+      "date": "2026-12-23T15:01:55+05:30",
+      "author": "ShyamsundarHait",
+      "message": "wg206 implementation and wg284 review sheet fixes",
+      "widgets": [
+        206,
+        284
+      ]
+    },
     {
       "date": "2026-12-23T12:04:40+05:30",
       "author": "tce-ashishg",
@@ -733,26 +754,6 @@
       "author": "tce-ashishg",
       "message": "wg315 missing image added",
       "widgets": [
-        315
-      ]
-    },
-    {
-      "date": "2026-12-14T11:38:16+05:30",
-      "author": "tce-ashishg",
-      "message": "wg275 completed",
-      "widgets": [
-        240,
-        275,
-        320
-      ]
-    },
-    {
-      "date": "2026-12-11T16:23:19+05:30",
-      "author": "tce-ashishg",
-      "message": "wg285 completed",
-      "widgets": [
-        255,
-        285,
         315
       ]
     }
