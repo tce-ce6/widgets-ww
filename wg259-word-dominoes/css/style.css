@@ -123,9 +123,19 @@ ol { list-style: none; }
 .btn--teal { background: #06878b; }
 .btn--purple { background: #ce1ec3; }
 .btn--pink { background: #ff508a; }
-.help-btn {
+.home-btn {
   position: absolute;
   left: 36px;
+  top: 982px;
+  width: 67px;
+  height: 67px;
+  border-radius: 10px;
+  transition: filter .15s;
+}
+.home-btn img { display: block; width: 100%; height: 100%; }
+.help-btn {
+  position: absolute;
+  left: 121px;
   top: 981px;
   display: flex;
   align-items: center;
@@ -137,8 +147,10 @@ ol { list-style: none; }
   border-radius: 35px;
   font-size: 35px;
   font-weight: 500;
+  transition: filter .15s;
 }
 .help-btn img { width: 51px; }
+.home-btn:hover, .help-btn:hover { filter: brightness(1.08); }
 
 /* ---------- domino ---------- */
 .domino {
@@ -308,7 +320,7 @@ ol { list-style: none; }
   border-radius: 47px;
   font-size: 35px;
   font-weight: 500;
-  text-align: left;
+  text-align: center;
   white-space: nowrap;
   transition: background .15s;
 }

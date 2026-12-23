@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&ZeroWidthSpace;मूँगफली की दावत&ZeroWidthSpace;</title>
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body id="moongfali-ki-dawat-widget">
+  <div class="container">
+    <div class="mainContainerOuter">
+      <div class="wdgetTitle">
+        <h2>&ZeroWidthSpace;मूँगफली की दावत&ZeroWidthSpace;</h2>
+        <span id="versionId" class="versionText">b4_wg325_261222_01</span>
+      </div>
+
+      <div id="viewport">
+        <div id="stage">
+          <p class="itext" id="itext"></p>
+          <img class="tree" src="assets/images/tree.svg" alt="">
+          <span class="hollow"></span>
+
+          <div class="word" id="word">
+            <h3 id="wordText"></h3>
+            <button class="say" id="wordSay" type="button"><img src="assets/images/audio-icon.svg" alt=""></button>
+          </div>
+
+          <div id="seats"></div>
+
+          <img class="pile" id="pile" src="assets/images/peanut-pile.svg" alt="">
+          <div class="board" id="board">
+            <span id="boardText"></span>
+            <button class="say" id="boardSay" type="button"><img src="assets/images/audio-icon.svg" alt=""></button>
+          </div>
+          <div class="mother" id="mother" aria-hidden="true"><div class="mother-body" id="motherBody"></div></div>
+          <div id="effects" aria-hidden="true"></div>
+          <div class="grass"></div>
+          <div class="night" aria-hidden="true"></div>
+          <div class="moon" aria-hidden="true"></div>
+
+          <p class="sr-only" id="announcer" role="status"></p>
+          <button class="help-btn" id="helpBtn" type="button" aria-label="Help: कैसे खेलें"><img src="assets/images/help-icon.svg" alt="">Help</button>
+          <button class="nav-btn nav-btn--retry" id="retryBtn" type="button"></button>
+          <button class="nav-btn nav-btn--next" id="nextBtn" type="button"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tour" class="tour" aria-hidden="true">
+    <div id="tourSpot" class="tour-spot"></div>
+    <div id="tourDemo" class="tour-demo"></div>
+    <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <button id="tourSkip" class="tour-skip" type="button" aria-label="बंद करो">&times;</button>
+      <div id="tourCount" class="tour-count"></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="tour-nav">
+        <div id="tourDots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tourBack" class="tour-btn tour-btn--ghost" type="button">पीछे</button>
+          <button id="tourNext" class="tour-btn" type="button">आगे</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/content-data.js"></script>
+  <script src="./js/art-data.js"></script>
+  <script src="./js/lottie.min.js"></script>
+  <script src="./js/lottie-data.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
+</body>
+</html>

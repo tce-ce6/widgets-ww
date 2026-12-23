@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Set a Savings Goal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EDF2F5; --surface:#FFFFFF; --ink:#1B2B3F; --muted:#5A6B7C; --line:#D2DDE4;
+  --accent:#0F7B7F; --on-accent:#FFFFFF; --amber:#E59A1F; --on-amber:#2A1C00;
+  --ok:#1F7A4D; --bad:#B8403A; --okbg:#DDF1E5; --badbg:#F8E2E0; --warnbg:#FCEFD3; --infobg:#E3EBF8;
+  --need:#3C6E9F; --ortext:#B85F0B;
+  --k1:#4C9F70; --k2:#E59A1F; --k3:#3E8EDE; --k5:#9B6BC9;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1B26; --surface:#172A3A; --ink:#E6EEF4; --muted:#A3B6C5; --line:#2B4357;
+    --accent:#3FB5B8; --on-accent:#0B1A24; --amber:#F0B04A; --on-amber:#2A1C00;
+    --ok:#66C48D; --bad:#F28C84; --okbg:#173A2A; --badbg:#43211F; --warnbg:#43361A; --infobg:#1E2D4A;
+    --need:#7FB0E0; --ortext:#F0B04A;
+    --k1:#5CC48C; --k2:#F0B04A; --k3:#6FB0F0; --k5:#B792E0;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1B26; --surface:#172A3A; --ink:#E6EEF4; --muted:#A3B6C5; --line:#2B4357;
+  --accent:#3FB5B8; --on-accent:#0B1A24; --amber:#F0B04A; --on-amber:#2A1C00;
+  --ok:#66C48D; --bad:#F28C84; --okbg:#173A2A; --badbg:#43211F; --warnbg:#43361A; --infobg:#1E2D4A;
+  --need:#7FB0E0; --ortext:#F0B04A;
+  --k1:#5CC48C; --k2:#F0B04A; --k3:#6FB0F0; --k5:#B792E0;
+}
+*{box-sizing:border-box}
+html{font-size:clamp(14px,1.9vh,22px);scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{margin:0;min-height:100%}
+body{background:var(--paper);color:var(--ink);font-family:"Lexend","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.4}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--need);outline-offset:2px}
+.app{max-width:78rem;margin:0 auto;padding:.9rem 1.2rem 1.2rem}
+.top{display:flex;align-items:center;gap:1rem;margin-bottom:.8rem;flex-wrap:wrap}
+h1{font-size:1.4rem;margin:0;font-weight:700;line-height:1.1}
+.subt{font-size:.85rem;color:var(--muted);margin:.15rem 0 0}
+.dots{display:flex;gap:.45rem;margin-left:auto;align-items:center}
+.dot{width:.9rem;height:.9rem;border-radius:50%;border:2px solid var(--line);background:var(--surface)}
+.dot.now{border-color:var(--ink)} .dot.solved{background:var(--accent);border-color:var(--accent)} .dot.shown{background:var(--muted);border-color:var(--muted)}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:1.1rem;padding:1.1rem 1.4rem}
+.count{font-size:.85rem;color:var(--muted);font-weight:500}
+.q{font-size:1.45rem;font-weight:600;margin:.2rem 0 .7rem;line-height:1.3}
+.todo{background:var(--infobg);border-radius:.7rem;padding:.55rem .95rem;font-size:1.02rem;line-height:1.5;margin-bottom:.8rem}
+.todo b{display:block;font-size:.8rem;color:var(--accent);margin-bottom:.1rem}
+.btn{min-height:2.9rem;padding:.5rem 1.2rem;border-radius:.7rem;border:2px solid var(--ink);background:var(--surface);font-weight:600;font-size:.95rem}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.help{border-color:var(--need);background:var(--infobg)}
+.btn:disabled{opacity:.4}
+.actions{display:flex;gap:.7rem;margin-top:.9rem;flex-wrap:wrap;align-items:center}
+.actions .sp{flex:1}
+.feedback{margin-top:.7rem;border-radius:.8rem;padding:.65rem 1rem;font-size:1.02rem;min-height:3rem;background:var(--paper);color:var(--muted)}
+.feedback.ok{background:var(--okbg);color:var(--ink)} .feedback.bad{background:var(--badbg);color:var(--ink)}
+.feedback.info{background:var(--infobg);color:var(--ink)} .feedback.warn{background:var(--warnbg);color:var(--ink)}
+.ico{width:3.2rem;height:3.2rem;border-radius:50%;background:#FFF4DC;border:2px solid #F0D9A8;display:grid;place-items:center;flex:none}
+.ico.sm{width:2.6rem;height:2.6rem}
+.ico svg{display:block}
+/* intro */
+.igrid{display:grid;grid-template-columns:1fr 1.25fr;gap:1.2rem}
+.ipanel{background:var(--paper);border-radius:1rem;padding:1rem 1.2rem}
+.ipanel h2{margin:0 0 .6rem;font-size:1.2rem;display:flex;align-items:center;gap:.7rem}
+.ipanel p{margin:.4rem 0;font-size:1.08rem}
+.isteps{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.isteps li{display:flex;gap:.7rem;align-items:flex-start;font-size:1.08rem}
+.isteps i{font-style:normal;flex:none;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:700;display:grid;place-items:center;font-size:.95rem}
+.ieg{margin-top:.8rem;background:var(--okbg);border-radius:.8rem;padding:.6rem 1rem;font-size:1.05rem}
+/* part 1 */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.tk{border:2px solid var(--line);border-radius:.9rem;padding:.6rem .6rem .7rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.3rem;background:var(--surface)}
+.tk.ok{border-color:var(--ok);background:var(--okbg)} .tk.bad{border-color:var(--bad);background:var(--badbg)} .tk.rev{border-color:var(--need);background:var(--infobg)}
+.tn{font-weight:700;font-size:.95rem}
+.ts{font-size:1.1rem;line-height:1.35;min-height:3.2rem;display:flex;align-items:center}
+.tb{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;width:100%}
+.tg{min-height:2.4rem;border-radius:.6rem;border:2px solid var(--line);background:var(--surface);font-weight:600;font-size:.88rem;line-height:1.1;padding:.2rem .3rem}
+.tg.on{background:var(--need);border-color:var(--need);color:#fff}
+.tg:not(:disabled):not(.on):hover{background:var(--paper)}
+.tg.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.why{font-size:.88rem;color:var(--ink);line-height:1.3}
+/* part 2 */
+.fm{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:var(--infobg);border-radius:.8rem;padding:.5rem 1rem;margin-bottom:.7rem}
+.fm b{font-size:1.5rem}
+.fm small{color:var(--muted);font-size:.88rem}
+.grows{display:grid;gap:.5rem;margin-bottom:.7rem}
+.grow{display:grid;grid-template-columns:3rem 1.5fr 6.2rem 11rem 12.5rem 9.5rem;gap:.7rem;align-items:center;border:2px solid var(--line);border-radius:1rem;padding:.55rem .8rem}
+.grow.off{opacity:.65;background:var(--paper)}
+.gn{font-weight:700;font-size:1.1rem}
+.gn small{display:block;font-weight:400;color:var(--muted);font-size:.88rem}
+.gtog{min-height:2.4rem;border-radius:.6rem;border:2px solid var(--line);background:var(--surface);font-weight:600;font-size:.85rem}
+.gtog.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.gstep{display:flex;align-items:center;gap:.4rem;justify-content:center}
+.gm{min-width:5.2rem;text-align:center;font-size:.85rem;color:var(--muted);line-height:1.1}
+.gm b{display:block;font-size:1.3rem;color:var(--ink)}
+.stp{width:2.4rem;height:2.4rem;border-radius:50%;border:2.5px solid var(--ink);background:var(--surface);position:relative;color:var(--ink);flex:none}
+.stp::before{content:"";position:absolute;left:28%;right:28%;top:calc(50% - 1.5px);height:3px;background:currentColor;border-radius:2px}
+.stp::after{content:"";position:absolute;top:28%;bottom:28%;left:calc(50% - 1.5px);width:3px;background:currentColor;border-radius:2px}
+.stp.minus::after{display:none}
+.stp:disabled{opacity:.3}
+.stp:not(:disabled):hover{background:var(--paper)}
+.gchip{border-radius:2rem;padding:.25rem .6rem;font-size:.8rem;font-weight:700;text-align:center;color:#fff;line-height:1.2}
+.gchip.ok{background:var(--ok)} .gchip.bad{background:var(--bad)} .gchip.off{background:var(--muted)}
+.pw{padding-top:1.6rem}
+.plot{position:relative;display:grid;gap:.3rem;height:12rem;align-items:stretch;border-bottom:2px solid var(--ink)}
+.stack{position:relative;display:flex;flex-direction:column-reverse}
+.sg{width:100%}
+.stack.over{outline:3px solid var(--bad);outline-offset:1px;border-radius:.3rem}
+.tv{position:absolute;left:0;right:0;text-align:center;font-size:.72rem;font-weight:700;color:var(--ink)}
+.fline{position:absolute;left:0;right:0;border-top:3px dashed var(--ink);pointer-events:none}
+.fline span{position:absolute;right:0;top:-1.4rem;background:var(--surface);padding:0 .4rem;font-size:.78rem;font-weight:700}
+.mlab{display:grid;gap:.3rem;text-align:center;font-size:.82rem;font-weight:600;margin-top:.2rem}
+.mdots{display:flex;gap:2px;justify-content:center;min-height:.6rem}
+.mdots i{width:.55rem;height:.55rem;border-radius:50%;display:inline-block}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.85rem;margin-top:.4rem;align-items:center}
+.legend span{display:flex;align-items:center;gap:.35rem}
+.legend i{width:.85rem;height:.85rem;border-radius:.2rem;display:inline-block}
+.axisnote{font-size:.82rem;color:var(--muted);margin-top:.2rem}
+/* end */
+ul.pts{margin:.4rem 0 1rem;padding-left:1.3rem;font-size:1.2rem}
+ul.pts li{margin:.45rem 0}
+dialog{border:2px solid var(--ink);border-radius:1.2rem;background:var(--surface);color:var(--ink);padding:1.3rem 1.6rem;width:min(48rem,94vw);font-family:inherit;max-height:90vh;overflow:auto}
+dialog::backdrop{background:rgba(10,20,30,.55)}
+dialog h2{margin:0 0 .7rem;font-size:1.4rem}
+.flow{display:grid;gap:.5rem;margin-bottom:1rem}
+.fbox{display:grid;grid-template-columns:2rem 1fr;gap:.2rem .8rem;border:2px solid var(--line);border-radius:.9rem;padding:.6rem .9rem}
+.fbox i{font-style:normal;width:2rem;height:2rem;border-radius:50%;background:var(--muted);color:var(--surface);font-weight:700;display:grid;place-items:center;grid-row:span 2}
+.fbox b{font-size:1.05rem}
+.fbox span{font-size:.98rem}
+.fbox.cur{border-color:var(--accent);background:var(--okbg)}
+.fbox.cur i{background:var(--accent);color:var(--on-accent)}
+@media (max-width:900px){
+  .igrid,.tgrid{grid-template-columns:1fr}
+  .grow{grid-template-columns:3rem 1fr}
+  .grow>*:nth-child(n+3){grid-column:1 / -1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#tour{position:fixed;inset:0;z-index:50}
+.tshield{position:absolute;inset:0}
+.thl{position:fixed;border:3px solid #F28C28;border-radius:.9rem;box-shadow:0 0 0 100vmax rgba(8,16,28,.62);pointer-events:none;transition:left .25s,top .25s,width .25s,height .25s}
+.tpop{position:fixed;width:min(23rem,calc(100vw - 1.6rem));background:var(--surface);color:var(--ink);border:3px solid var(--need);border-radius:1rem;padding:.9rem 1.1rem 1rem;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.tstep{font-size:.8rem;font-weight:700;color:var(--ortext)}
+.ttitle{font-size:1.3rem;font-weight:700;color:var(--need);margin:.1rem 0 .3rem;line-height:1.2}
+.tpop p{margin:0 0 .8rem;font-size:1rem;line-height:1.45}
+.tpop b{color:var(--need)}
+.tfoot{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+.tdots{display:flex;gap:.3rem;align-items:center}
+.tdots i{display:inline-block;width:.5rem;height:.5rem;border-radius:1rem;background:var(--line)}
+.tdots i.on{width:1.4rem;background:var(--need)}
+.tbtns{display:flex;gap:.5rem}
+.tbtns .btn{min-height:2.5rem;padding:.3rem 1.1rem}
+.tx{position:absolute;top:-.9rem;right:-.9rem;width:2.1rem;height:2.1rem;border-radius:50%;border:3px solid var(--need);background:var(--surface);padding:0}
+.tx::before,.tx::after{content:"";position:absolute;left:25%;right:25%;top:calc(50% - 1.5px);height:3px;background:var(--need);border-radius:2px;transform:rotate(45deg)}
+.tx::after{transform:rotate(-45deg)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div><h1>Set a Savings Goal</h1><p class="subt">Step 2 of budgeting</p></div>
+    <div class="dots" id="dots" aria-label="Progress"></div>
+  </header>
+  <main id="stage"></main>
+</div>
+
+<script>
+(function(){
+"use strict";
+var fmt=function(n){return "\u20B9"+Math.round(n).toLocaleString("en-IN");};
+var rnd=function(n){return Math.floor(Math.random()*n);};
+var pick=function(a){return a[rnd(a.length)];};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var K="#23364D";
+var ICONS={
+ game:'<rect x="5" y="19" width="54" height="30" rx="15" fill="#5B6BC0" stroke="'+K+'" stroke-width="2.5"/><path d="M20 28v12M14 34h12" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="43" cy="30" r="3.8" fill="#F2A33A"/><circle cx="50" cy="38" r="3.8" fill="#E86A5C"/>',
+ drop:'<path d="M32 6C22 20 14 29 14 40a18 18 0 0 0 36 0C50 29 42 20 32 6z" fill="#6FB6E8" stroke="'+K+'" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 42a8 8 0 0 0 8 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+ coin:'<circle cx="32" cy="32" r="22" fill="#F2A33A" stroke="'+K+'" stroke-width="2.5"/><circle cx="32" cy="32" r="15.5" fill="none" stroke="'+K+'" stroke-width="1.8" stroke-dasharray="3 3"/><text x="32" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="'+K+'" font-family="Lexend,Segoe UI,sans-serif">₹</text>',
+ house:'<path d="M9 30L32 10l23 20v25H9z" fill="#F2D9A6" stroke="'+K+'" stroke-width="2.5" stroke-linejoin="round"/><path d="M5 33L32 7l27 26" fill="none" stroke="'+K+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="27" y="38" width="11" height="17" rx="1.5" fill="#E86A5C" stroke="'+K+'" stroke-width="2"/><rect x="14" y="35" width="9" height="9" rx="1" fill="#fff" stroke="'+K+'" stroke-width="2"/>',
+ basket:'<circle cx="24" cy="26" r="7" fill="#6BBF59" stroke="'+K+'" stroke-width="2"/><circle cx="38" cy="24" r="7" fill="#E86A5C" stroke="'+K+'" stroke-width="2"/><path d="M8 30h48l-6 26H14z" fill="#F2A33A" stroke="'+K+'" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 38v10M32 38v10M44 38v10" stroke="'+K+'" stroke-width="2" stroke-linecap="round"/>',
+ bolt:'<path d="M37 5L14 36h14l-4 23 26-34H36z" fill="#F2C94C" stroke="'+K+'" stroke-width="2.5" stroke-linejoin="round"/>',
+ health:'<rect x="8" y="8" width="48" height="48" rx="11" fill="#fff" stroke="'+K+'" stroke-width="2.5"/><path d="M26 15h12v11h11v12H38v11H26V38H15V26h11z" fill="#E86A5C" stroke="'+K+'" stroke-width="2" stroke-linejoin="round"/>',
+ shirt:'<path d="M22 8L6 18l6 12 8-4v28h24V26l8 4 6-12L42 8c-2 5-6 7-10 7s-8-2-10-7z" fill="#5B6BC0" stroke="'+K+'" stroke-width="2.5" stroke-linejoin="round"/>',
+ tv:'<rect x="6" y="10" width="52" height="36" rx="5" fill="#1F9C9C" stroke="'+K+'" stroke-width="2.5"/><rect x="11" y="15" width="42" height="26" rx="2" fill="#EAF4F7"/><path d="M28 21l13 7-13 7z" fill="#E86A5C"/><path d="M22 55h20M32 46v9" stroke="'+K+'" stroke-width="3" stroke-linecap="round"/>',
+ scooter:'<circle cx="14" cy="47" r="8" fill="#fff" stroke="'+K+'" stroke-width="3"/><circle cx="50" cy="47" r="8" fill="#fff" stroke="'+K+'" stroke-width="3"/><path d="M14 47h24l7-20h-7M42 27l-3-13h10" fill="none" stroke="'+K+'" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 39h18c4 0 6-3 6-6H20z" fill="#E86A5C" stroke="'+K+'" stroke-width="2"/>',
+ laptop:'<rect x="12" y="10" width="40" height="30" rx="3" fill="#EAF4F7" stroke="'+K+'" stroke-width="2.5"/><rect x="17" y="15" width="30" height="20" rx="1" fill="#5B6BC0"/><path d="M5 44h54l-4 9H9z" fill="#7C8EA0" stroke="'+K+'" stroke-width="2.5" stroke-linejoin="round"/>',
+ thread:'<rect x="18" y="8" width="28" height="7" rx="2" fill="#F2D9A6" stroke="'+K+'" stroke-width="2.5"/><rect x="18" y="49" width="28" height="7" rx="2" fill="#F2D9A6" stroke="'+K+'" stroke-width="2.5"/><rect x="22" y="15" width="20" height="34" fill="#E86A5C" stroke="'+K+'" stroke-width="2.5"/><path d="M22 24h20M22 32h20M22 40h20" stroke="#fff" stroke-width="2"/>',
+ shoe:'<path d="M7 42c0-9 4-15 10-17l8-15 9 7c2 8 11 10 19 14 4 2 5 7 5 10v5H7z" fill="#5B6BC0" stroke="'+K+'" stroke-width="2.5" stroke-linejoin="round"/><path d="M7 50h50" stroke="'+K+'" stroke-width="3"/><path d="M26 23l6 6M30 18l6 6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>',
+ bus:'<rect x="7" y="14" width="50" height="34" rx="7" fill="#F2A33A" stroke="'+K+'" stroke-width="2.5"/><rect x="12" y="20" width="12" height="11" rx="2" fill="#fff" stroke="'+K+'" stroke-width="2"/><rect x="26" y="20" width="12" height="11" rx="2" fill="#fff" stroke="'+K+'" stroke-width="2"/><rect x="40" y="20" width="12" height="11" rx="2" fill="#fff" stroke="'+K+'" stroke-width="2"/><path d="M7 38h50" stroke="'+K+'" stroke-width="2"/><circle cx="19" cy="50" r="5.5" fill="'+K+'"/><circle cx="45" cy="50" r="5.5" fill="'+K+'"/>',
+ notebook:'<rect x="14" y="8" width="32" height="46" rx="4" fill="#5B6BC0" stroke="'+K+'" stroke-width="2.5"/><rect x="21" y="16" width="19" height="10" rx="2" fill="#fff"/><path d="M14 16h-4M14 26h-4M14 36h-4M14 46h-4" stroke="'+K+'" stroke-width="3" stroke-linecap="round"/><path d="M44 46l11-22 4 2-11 22z" fill="#F2A33A" stroke="'+K+'" stroke-width="2" stroke-linejoin="round"/>',
+ lunch:'<circle cx="32" cy="34" r="22" fill="#fff" stroke="'+K+'" stroke-width="2.5"/><circle cx="32" cy="34" r="14" fill="#F6D58E" stroke="'+K+'" stroke-width="2"/><circle cx="27" cy="31" r="4.5" fill="#6BBF59"/><circle cx="37" cy="30" r="4" fill="#E86A5C"/><circle cx="32" cy="39" r="4.5" fill="#fff" stroke="'+K+'" stroke-width="1.5"/>',
+ data:'<rect x="18" y="5" width="28" height="54" rx="6" fill="#1F9C9C" stroke="'+K+'" stroke-width="2.5"/><rect x="22" y="12" width="20" height="32" rx="2" fill="#fff"/><circle cx="32" cy="51" r="2.6" fill="#fff"/><path d="M26 30q6-7 12 0M29 34q3-3.5 6 0" fill="none" stroke="'+K+'" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="38" r="1.5" fill="'+K+'"/>',
+ ticket:'<path d="M5 16h54v11a5 5 0 0 0 0 10v11H5V37a5 5 0 0 0 0-10z" fill="#E86A5C" stroke="'+K+'" stroke-width="2.5" stroke-linejoin="round"/><path d="M42 16v32" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 3"/><rect x="12" y="25" width="20" height="4" rx="2" fill="#fff"/><rect x="12" y="34" width="14" height="4" rx="2" fill="#fff"/>',
+ shield:'<path d="M32 5l21 8v15c0 14-9 25-21 31C20 53 11 42 11 28V13z" fill="#5B6BC0" stroke="'+K+'" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="29" r="11" fill="#F2A33A" stroke="'+K+'" stroke-width="2"/><text x="32" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="'+K+'" font-family="Lexend,Segoe UI,sans-serif">₹</text>',
+ gift:'<rect x="9" y="27" width="46" height="29" rx="3" fill="#E86A5C" stroke="'+K+'" stroke-width="2.5"/><rect x="5" y="19" width="54" height="10" rx="3" fill="#F2A33A" stroke="'+K+'" stroke-width="2.5"/><path d="M32 19v37" stroke="#fff" stroke-width="5"/><path d="M32 19c-9-12-20-5-13 0zM32 19c9-12 20-5 13 0z" fill="#F2A33A" stroke="'+K+'" stroke-width="2" stroke-linejoin="round"/>',
+ jar:'<rect x="14" y="6" width="36" height="9" rx="3" fill="#7C8EA0" stroke="'+K+'" stroke-width="2.5"/><path d="M16 15h32v36a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8z" fill="#EAF4F7" stroke="'+K+'" stroke-width="2.5"/><ellipse cx="26" cy="52" rx="8" ry="4" fill="#F2A33A" stroke="'+K+'" stroke-width="1.8"/><ellipse cx="38" cy="50" rx="8" ry="4" fill="#F2A33A" stroke="'+K+'" stroke-width="1.8"/><ellipse cx="32" cy="45" rx="8" ry="4" fill="#F2A33A" stroke="'+K+'" stroke-width="1.8"/>',
+ calendar:'<rect x="7" y="11" width="50" height="46" rx="6" fill="#fff" stroke="'+K+'" stroke-width="2.5"/><path d="M7 17a6 6 0 0 1 6-6h38a6 6 0 0 1 6 6v6H7z" fill="#E86A5C" stroke="'+K+'" stroke-width="2.5"/><path d="M19 6v10M45 6v10" stroke="'+K+'" stroke-width="3" stroke-linecap="round"/><rect x="14" y="30" width="9" height="8" rx="2" fill="#F2A33A"/><rect x="27" y="30" width="9" height="8" rx="2" fill="#F2A33A"/><rect x="40" y="30" width="9" height="8" rx="2" fill="#E8EEF2"/><rect x="14" y="42" width="9" height="8" rx="2" fill="#E8EEF2"/><rect x="27" y="42" width="9" height="8" rx="2" fill="#E8EEF2"/>'
+};
+function icon(n,s){return '<svg viewBox="0 0 64 64" width="'+s+'" height="'+s+'" aria-hidden="true">'+ICONS[n]+'</svg>';}
+function ico(n,cls,s){return '<div class="ico '+(cls||"")+'">'+icon(n,s)+'</div>';}
+var COLORS=["var(--k3)","var(--k2)","var(--k1)","var(--k5)"];
+/* ---------- Part 1 data ---------- */
+var PURP=[
+ {n:"a laptop",ic:"laptop",p:24000},{n:"a mobile phone",ic:"data",p:12000},{n:"a school trip",ic:"bus",p:4500},
+ {n:"sports shoes",ic:"shoe",p:2400},{n:"a television",ic:"tv",p:15000},{n:"a water purifier",ic:"drop",p:9000},
+ {n:"a family trip",ic:"ticket",p:20000},{n:"a gaming console",ic:"game",p:18000},{n:"a sewing machine",ic:"thread",p:10000},
+ {n:"a gift for Dadi",ic:"gift",p:3000},{n:"an emergency fund",ic:"shield",p:6000},{n:"exam guides and notebooks",ic:"notebook",p:1800}
+];
+var WHENS=["in 5 months","in 6 months","in 8 months","in 10 months","by March","by December","by Diwali"];
+var VAGUE={what:["something nice","something special","a few things"],much:["some money","enough money","a good amount"],when:["soon","someday","when I can"]};
+var OPT=[["clear","Clear goal"],["what","Missing: what for"],["much","Missing: how much"],["when","Missing: by when"]];
+var TYPES=["clear","what","much","when"];
+function makeCard(type,p){
+  var has={what:type!=="what",much:type!=="much",when:type!=="when"};
+  var vag=Math.random()<0.5;
+  var amt=has.much?fmt(p.p):(vag?pick(VAGUE.much):null);
+  var wh=has.what?p.n:(vag?pick(VAGUE.what):null);
+  var wn=has.when?pick(WHENS):(vag?pick(VAGUE.when):null);
+  var s;
+  if(Math.random()<0.6){s=pick(["Save","Put aside","Collect"]);if(amt)s+=" "+amt;if(wh)s+=" for "+wh;if(wn)s+=" "+wn;s+=".";}
+  else{s="I need "+(amt||"money");if(wh)s+=" for "+wh;if(wn)s+=" "+wn;s+=".";}
+  var why;
+  if(type==="clear")why="It says what the money is for, how much is needed and by when.";
+  else if(type==="what")why=vag?"\u201C"+wh+"\u201D does not say what the money is for.":"It does not say what the money is for.";
+  else if(type==="much")why=vag?"\u201C"+amt+"\u201D is not an amount.":"It does not say how much is needed.";
+  else why=vag?"\u201C"+wn+"\u201D is not a date or a number of months.":"It does not say by when.";
+  return {type:type,text:s,why:why,ic:type==="what"?"jar":p.ic};
+}
+function newSet(){
+  var types=shuffle(TYPES.concat([pick(TYPES),pick(TYPES)]));
+  var ps=shuffle(PURP);
+  return {cards:types.map(function(t,i){return makeCard(t,ps[i]);}),pick:[null,null,null,null,null,null],res:[null,null,null,null,null,null],tries:0,status:"play",fb:null};
+}
+/* ---------- Part 2 data ---------- */
+function Gl(name,ic,price,due,must){return {name:name,ic:ic,price:price,due:due,must:must!==false};}
+var SC={
+ E1:{F:4000,head:"Nandini wants a laptop for Class 10. The family has \u20B94,000 of free money each month.",
+  goals:[Gl("Nandini\u2019s laptop","laptop",24000,8)],
+  def:[{start:1,amt:2000}],sol:[{on:1,start:1,amt:3000}]},
+ E2:{F:4000,head:"Rohan\u2019s class tour and Mummy\u2019s sewing machine both need saving. The family has \u20B94,000 of free money each month.",
+  goals:[Gl("Rohan\u2019s class tour","bus",6000,4),Gl("Mummy\u2019s sewing machine","thread",10000,5)],
+  def:[{start:1,amt:1000},{start:1,amt:1000}],sol:[{on:1,start:1,amt:1500},{on:1,start:1,amt:2000}]},
+ E3:{F:2000,head:"Dadi\u2019s birthday gift and Nandini\u2019s sports shoes both need saving. The family has \u20B92,000 of free money each month.",
+  goals:[Gl("Dadi\u2019s birthday gift","gift",3000,3),Gl("Nandini\u2019s sports shoes","shoe",2400,6)],
+  def:[{start:1,amt:2000},{start:1,amt:2000}],sol:[{on:1,start:1,amt:1000},{on:1,start:1,amt:500}]},
+ M1:{F:5000,head:"Nandini\u2019s laptop and Dadi\u2019s trip are both needed. The family has \u20B95,000 of free money each month. Can both be done?",
+  goals:[Gl("Nandini\u2019s laptop","laptop",24000,8),Gl("Dadi\u2019s trip","ticket",15000,6)],
+  def:[{start:1,amt:2000},{start:1,amt:2000}],sol:[{on:1,start:4,amt:5000},{on:1,start:1,amt:5000}]},
+ M2:{F:4000,head:"Mummy needs a sewing machine soon, and Rohan wants a gaming console later. The family has \u20B94,000 of free money each month.",
+  goals:[Gl("Mummy\u2019s sewing machine","thread",12000,4),Gl("Rohan\u2019s gaming console","game",18000,9)],
+  def:[{start:1,amt:2000},{start:1,amt:2000}],sol:[{on:1,start:1,amt:3000},{on:1,start:5,amt:4000}]},
+ M3:{F:6000,head:"Three goals compete for \u20B96,000 of free money each month: Rohan\u2019s science camp, Nandini\u2019s laptop and Papa\u2019s television.",
+  goals:[Gl("Rohan\u2019s science camp","ticket",12000,4),Gl("Nandini\u2019s laptop","laptop",24000,8),Gl("Papa\u2019s television","tv",30000,15)],
+  def:[{start:1,amt:2000},{start:1,amt:2000},{start:1,amt:2000}],sol:[{on:1,start:1,amt:6000},{on:1,start:3,amt:6000},{on:1,start:7,amt:6000}]},
+ T1:{F:3000,head:"Class 10 coaching must be paid within 4 months. Rohan would also like a phone. The family has \u20B93,000 of free money each month. Decide what comes first.",
+  goals:[Gl("Class 10 coaching","notebook",12000,4),Gl("Rohan\u2019s phone","data",9000,6,false)],
+  def:[{start:1,amt:1000},{start:1,amt:1000}],sol:[{on:1,start:1,amt:3000},{on:0,start:1,amt:1000}],
+  drop:"Coaching comes first. Rohan\u2019s phone has to wait, because the free money cannot cover both."},
+ T2:{F:2500,head:"Mummy\u2019s emergency fund must be ready within 4 months. Rohan\u2019s headphones would be nice to have. The family has \u20B92,500 of free money each month.",
+  goals:[Gl("Mummy\u2019s emergency fund","shield",6000,4),Gl("Rohan\u2019s headphones","data",5000,5,false)],
+  def:[{start:1,amt:1000},{start:1,amt:1000}],sol:[{on:1,start:1,amt:1500},{on:1,start:1,amt:1000}],
+  fit:"Rohan\u2019s headphones can fit as well. Try adding them."},
+ T3:{F:2000,head:"Nandini\u2019s exam guides must be bought within 3 months. Rohan\u2019s gaming console is only nice to have. The family has \u20B92,000 of free money each month.",
+  goals:[Gl("Nandini\u2019s exam guides","notebook",6000,3),Gl("Rohan\u2019s gaming console","game",8000,6,false)],
+  def:[{start:1,amt:1000},{start:1,amt:1000}],sol:[{on:1,start:1,amt:2000},{on:0,start:1,amt:1000}],
+  drop:"The exam guides come first. Rohan\u2019s console has to wait, because the free money cannot cover both."}
+};
+var POOL={easy:["E1","E2","E3"],mid:["M1","M2","M3"],trade:["T1","T2","T3"]};
+Object.keys(SC).forEach(function(k){var s=SC[k];s.H=Math.min(16,Math.max.apply(null,s.goals.map(function(g){return g.due;}))+1);});
+function newPlan(sc){return {goals:sc.def.map(function(d){return {on:true,start:d.start,amt:d.amt};}),tries:0,status:"play",fb:null};}
+function evaluate(sc,pl){
+  var out={ready:[],cont:[],tot:{},late:[],mustOff:[],over:[]};
+  sc.goals.forEach(function(g,i){
+    var p=pl.goals[i];out.cont[i]={};out.ready[i]=null;
+    if(!p.on){if(g.must)out.mustOff.push(i);return;}
+    var rem=g.price,m=p.start;
+    while(rem>0&&m<=60){var c=Math.min(p.amt,rem);out.cont[i][m]=c;out.tot[m]=(out.tot[m]||0)+c;rem-=c;if(rem<=0)out.ready[i]=m;m++;}
+    if(out.ready[i]===null||out.ready[i]>g.due)out.late.push(i);
+  });
+  Object.keys(out.tot).map(Number).sort(function(a,b){return a-b;}).forEach(function(m){if(out.tot[m]>sc.F)out.over.push(m);});
+  return out;
+}
+/* ---------- state ---------- */
+var S;
+function startGame(first,skipIntro){
+  var ids=first?["E1","M1","T1"]:[pick(POOL.easy),pick(POOL.mid),pick(POOL.trade)];
+  S={screen:skipIntro?"p1":"intro",dots:[skipIntro?"solved":"todo","todo","todo","todo","todo"],p1:newSet(),p2:{i:0,ids:ids,plans:ids.map(function(id){return newPlan(SC[id]);})}};
+}
+startGame(true,false);
+var stage=document.getElementById("stage"),dotsEl=document.getElementById("dots");
+/* ---------- helpers ---------- */
+function ico(n,cls,s){return '<div class="ico '+(cls||"")+'">'+icon(n,s)+'</div>';}
+function helpBtn(){return '<button class="btn help" data-act="help">Help</button>';}
+function compact(n){return n>=1000?(Math.round(n/100)/10)+"k":String(n);}
+function curDot(){return S.screen==="intro"?0:(S.screen==="p1"?1:(S.screen==="p2"?2+S.p2.i:-1));}
+function renderDots(){
+  var h="",c=curDot();
+  for(var k=0;k<5;k++)h+='<span class="dot'+(S.dots[k]==="solved"?" solved":(S.dots[k]==="shown"?" shown":""))+(k===c?" now":"")+'"></span>';
+  dotsEl.innerHTML=h;
+}
+/* ---------- views ---------- */
+function vIntro(){
+  var steps=["Decide what you are saving for.","Decide how much money you need.","Decide by when you need it, as a date or a number of months.","Divide the amount by the number of months to find your monthly saving.","Check that the monthly saving fits within your free money."];
+  var h='<section class="card"><div class="count">Before you start</div><h2 class="q">Saving and savings goals</h2><div class="igrid">';
+  h+='<div class="ipanel"><h2>'+ico("jar","sm",34)+'What is saving?</h2><p>Saving means keeping part of your money aside instead of spending all of it.</p><p>Saved money helps you buy bigger things later, meet sudden needs and avoid borrowing.</p><p>You can only save from your free money, which is the money left from your income after your expenses.</p></div>';
+  h+='<div class="ipanel"><h2>'+ico("calendar","sm",34)+'How to set a savings goal</h2><ul class="isteps">';
+  steps.forEach(function(s,i){h+='<li><i>'+(i+1)+'</i><span>'+s+'</span></li>';});
+  h+='</ul><div class="ieg">Example: sports shoes cost \u20B92,400 and are needed in 6 months. \u20B92,400 \u00F7 6 = \u20B9400 to save each month.</div></div></div>';
+  h+='<div class="actions">'+helpBtn()+'<span class="sp"></span><button class="btn primary" data-act="start">Start</button></div></section>';
+  return h;
+}
+function vP1(){
+  var P=S.p1,done=P.status!=="play";
+  var h='<section class="card"><div class="count">Task 1 of 4</div><h2 class="q">Is each goal clear?</h2>';
+  h+='<div class="todo"><b>Do this</b>1. Each card is a goal someone wrote down.<br>2. A clear goal says what the money is for, how much is needed and by when.<br>3. Tap the answer that fits each card, then press Check my answer.</div><div class="tgrid">';
+  P.cards.forEach(function(c,i){
+    var cls="tk";
+    if(P.status==="solved")cls+=" ok";else if(P.status==="shown")cls+=" rev";else if(P.res[i]==="ok")cls+=" ok";else if(P.res[i]==="bad")cls+=" bad";
+    h+='<div class="'+cls+'">'+ico(c.ic,"",38)+'<div class="tn">Goal '+(i+1)+'</div><div class="ts">\u201C'+c.text+'\u201D</div><div class="tb">';
+    OPT.forEach(function(o){
+      var k="tg"+(P.pick[i]===o[0]?" on":"")+(done&&c.type===o[0]?" right":"");
+      h+='<button class="'+k+'" data-act="opt" data-i="'+i+'" data-k="'+o[0]+'"'+(done?" disabled":"")+' aria-pressed="'+(P.pick[i]===o[0])+'">'+o[1]+'</button>';
+    });
+    h+='</div>'+(done?'<div class="why">'+c.why+'</div>':'')+'</div>';
+  });
+  h+='</div>';
+  var f=P.fb||{c:"",h:"Tap an answer on every card, then check."};
+  h+='<div class="feedback '+f.c+'" aria-live="polite">'+f.h+'</div><div class="actions">'+helpBtn();
+  if(!done)h+='<button class="btn" data-act="p1reveal">Reveal answer</button><button class="btn" data-act="p1check">Check my answer</button>';
+  h+='<span class="sp"></span>';
+  if(done)h+='<button class="btn" data-act="p1new">Try another set</button><button class="btn primary" data-act="p1next">Next</button>';
+  else h+='<button class="btn primary" data-act="p1next">Skip</button>';
+  return h+'</div></section>';
+}
+function chartHTML(sc,ev){
+  var H=sc.H,mx=0,m;
+  for(m=1;m<=H;m++)mx=Math.max(mx,ev.tot[m]||0);
+  var scale=Math.max(sc.F,mx)*1.15;
+  var h='<div class="pw"><div class="plot" style="grid-template-columns:repeat('+H+',1fr)">';
+  for(m=1;m<=H;m++){
+    var tot=ev.tot[m]||0,segs="";
+    sc.goals.forEach(function(g,k){var c=ev.cont[k][m];if(c)segs+='<div class="sg" style="height:'+(c/scale*100)+'%;background:'+COLORS[k]+'"></div>';});
+    h+='<div class="stack'+(tot>sc.F?" over":"")+'">'+segs+(tot?'<span class="tv" style="bottom:calc('+(tot/scale*100)+'% + 3px)">'+compact(tot)+'</span>':'')+'</div>';
+  }
+  h+='<div class="fline" style="bottom:'+(sc.F/scale*100)+'%"><span>Free money '+fmt(sc.F)+'</span></div></div></div>';
+  h+='<div class="mlab" style="grid-template-columns:repeat('+H+',1fr)">';
+  for(m=1;m<=H;m++){
+    var d="";sc.goals.forEach(function(g,k){if(g.due===m)d+='<i style="background:'+COLORS[k]+'"></i>';});
+    h+='<div>'+m+'<div class="mdots">'+d+'</div></div>';
+  }
+  h+='</div><div class="axisnote">Months. A dot under a month shows when that goal is needed.</div>';
+  h+='<div class="legend">';
+  sc.goals.forEach(function(g,k){h+='<span><i style="background:'+COLORS[k]+'"></i>'+g.name+'</span>';});
+  return h+'</div>';
+}
+function vP2(){
+  var i=S.p2.i,sc=SC[S.p2.ids[i]],pl=S.p2.plans[i],ev=evaluate(sc,pl),done=pl.status!=="play";
+  var h='<section class="card"><div class="count">Task '+(i+2)+' of 4</div><h2 class="q">'+sc.head+'</h2>';
+  h+='<div class="todo"><b>Do this</b>1. For each goal, tap + and - to choose the month it starts and the amount saved each month.<br>2. Every goal must be ready within its time, and a month\u2019s total saving cannot go above the free money.<br>3. Press Check my answer.</div>';
+  h+='<div class="fm"><span>Free money each month <small>(income minus expenses)</small></span><b>'+fmt(sc.F)+'</b></div><div class="grows">';
+  sc.goals.forEach(function(g,k){
+    var gp=pl.goals[k],off=!gp.on,dis=done||off;
+    h+='<div class="grow'+(off?" off":"")+'">'+ico(g.ic,"",38)+'<div class="gn">'+g.name+'<small>'+fmt(g.price)+', needed within '+g.due+' months'+(g.must?"":" (nice to have)")+'</small></div>';
+    h+='<button class="gtog'+(gp.on?" on":"")+'" data-act="tog" data-k="'+k+'" aria-pressed="'+gp.on+'"'+(done?" disabled":"")+'>'+(gp.on?"In plan":"Left out")+'</button>';
+    h+='<div class="gstep"><button class="stp minus" data-act="sdn" data-k="'+k+'" aria-label="Start one month earlier"'+(dis||gp.start<=1?" disabled":"")+'></button><span class="gm">Starts in<b>Month '+gp.start+'</b></span><button class="stp" data-act="sup" data-k="'+k+'" aria-label="Start one month later"'+(dis||gp.start>=g.due?" disabled":"")+'></button></div>';
+    h+='<div class="gstep"><button class="stp minus" data-act="adn" data-k="'+k+'" aria-label="Save less each month"'+(dis||gp.amt<=500?" disabled":"")+'></button><span class="gm">Saves each month<b>'+fmt(gp.amt)+'</b></span><button class="stp" data-act="aup" data-k="'+k+'" aria-label="Save more each month"'+(dis||gp.amt>=sc.F?" disabled":"")+'></button></div>';
+    if(off)h+='<div class="gchip off">Not in plan</div>';
+    else{var r=ev.ready[k],ok=r!==null&&r<=g.due;h+='<div class="gchip '+(ok?"ok":"bad")+'">Ready in month '+r+'<br>'+(ok?"On time":"Too late")+'</div>';}
+    h+='</div>';
+  });
+  h+='</div>'+chartHTML(sc,ev);
+  var f=pl.fb||{c:"",h:"Set the plan. Watch the chart and the Ready labels."};
+  h+='<div class="feedback '+f.c+'" aria-live="polite">'+f.h+'</div><div class="actions">'+helpBtn();
+  if(!done)h+='<button class="btn" data-act="p2reveal">Reveal answer</button><button class="btn" data-act="p2check">Check my answer</button>';
+  h+='<span class="sp"></span><button class="btn primary" data-act="p2next">'+(done?(i===2?"Finish":"Next"):"Skip")+'</button></div></section>';
+  return h;
+}
+function vEnd(){
+  return '<section class="card"><h2 class="q">Points to remember</h2><ul class="pts">'+
+  '<li>Saving means keeping part of your money aside instead of spending all of it.</li>'+
+  '<li>A clear savings goal says what the money is for, how much is needed and by when.</li>'+
+  '<li>Monthly saving = amount \u00F7 number of months.</li>'+
+  '<li>The savings for all your goals together must fit within your free money each month.</li>'+
+  '<li>When free money is short, finish one goal before starting another, or leave out a goal that is only nice to have.</li></ul>'+
+  '<div class="actions">'+helpBtn()+'<span class="sp"></span><button class="btn primary" data-act="again">Play again</button></div></section>';
+}
+function render(){
+  renderDots();
+  stage.innerHTML=S.screen==="intro"?vIntro():(S.screen==="p1"?vP1():(S.screen==="p2"?vP2():vEnd()));
+}
+/* ---------- Part 2 messages ---------- */
+function summary(sc,ev,pl){
+  var parts=[];
+  sc.goals.forEach(function(g,k){if(pl.goals[k].on)parts.push(g.name+" is ready in month "+ev.ready[k]);});
+  return parts.join(". ")+".";
+}
+function noteFor(sc,pl){
+  var off=false;sc.goals.forEach(function(g,k){if(!pl.goals[k].on&&!g.must)off=true;});
+  if(!off)return "";
+  return " "+(sc.drop?sc.drop:(sc.fit||""));
+}
+/* ---------- handlers ---------- */
+var H={
+ help:function(){startTour();},
+ start:function(){S.dots[0]="solved";S.screen="p1";render();window.scrollTo(0,0);},
+ opt:function(b){
+  var P=S.p1;if(P.status!=="play")return;
+  var i=+b.dataset.i;P.pick[i]=b.dataset.k;P.res[i]=null;P.fb=null;render();
+ },
+ p1check:function(){
+  var P=S.p1;
+  if(P.pick.some(function(x){return x===null;})){P.fb={c:"info",h:"Tap an answer on every card first."};render();return;}
+  var n=0;P.cards.forEach(function(c,i){var ok=P.pick[i]===c.type;P.res[i]=ok?"ok":"bad";if(ok)n++;});
+  if(n===6){P.status="solved";P.fb={c:"ok",h:"All six are right. Read why each goal is clear or not."};}
+  else{P.tries++;P.fb={c:"bad",h:n+" of 6 are right. Read the red cards again."};}
+  render();
+ },
+ p1reveal:function(){var P=S.p1;P.cards.forEach(function(c,i){P.pick[i]=c.type;});P.status="shown";P.fb={c:"info",h:"Answers shown. Read why each goal is clear or not."};render();},
+ p1new:function(){S.p1=newSet();render();window.scrollTo(0,0);},
+ p1next:function(){S.dots[1]=S.p1.status==="play"?"shown":S.p1.status;S.screen="p2";render();window.scrollTo(0,0);},
+ tog:function(b){var pl=S.p2.plans[S.p2.i];if(pl.status!=="play")return;var g=pl.goals[+b.dataset.k];g.on=!g.on;pl.fb=null;render();},
+ sdn:function(b){var pl=S.p2.plans[S.p2.i],g=pl.goals[+b.dataset.k];g.start=Math.max(1,g.start-1);pl.fb=null;render();},
+ sup:function(b){var sc=SC[S.p2.ids[S.p2.i]],pl=S.p2.plans[S.p2.i],k=+b.dataset.k,g=pl.goals[k];g.start=Math.min(sc.goals[k].due,g.start+1);pl.fb=null;render();},
+ adn:function(b){var pl=S.p2.plans[S.p2.i],g=pl.goals[+b.dataset.k];g.amt=Math.max(500,g.amt-500);pl.fb=null;render();},
+ aup:function(b){var sc=SC[S.p2.ids[S.p2.i]],pl=S.p2.plans[S.p2.i],g=pl.goals[+b.dataset.k];g.amt=Math.min(sc.F,g.amt+500);pl.fb=null;render();},
+ p2check:function(){
+  var sc=SC[S.p2.ids[S.p2.i]],pl=S.p2.plans[S.p2.i],ev=evaluate(sc,pl),msgs=[];
+  ev.mustOff.forEach(function(k){msgs.push(sc.goals[k].name+" must be in the plan.");});
+  ev.late.forEach(function(k){
+    var r=ev.ready[k];
+    msgs.push(sc.goals[k].name+" is ready in month "+r+", but it is needed within "+sc.goals[k].due+" months.");
+  });
+  if(ev.over.length){var m=ev.over[0];msgs.push("In month "+m+" the plan saves "+fmt(ev.tot[m])+", but only "+fmt(sc.F)+" is free.");}
+  if(!msgs.length){
+    pl.status="solved";
+    pl.fb={c:"ok",h:"Your plan works. "+summary(sc,ev,pl)+noteFor(sc,pl)};
+  }else{
+    pl.tries++;
+    var hint="";
+    if(ev.over.length&&ev.late.length)hint=pl.tries>=2?" Try finishing one goal before the next one starts, or leave out a goal that is only nice to have.":"";
+    else if(ev.over.length)hint=" Try starting one goal later, or saving less each month.";
+    else if(ev.late.length)hint=" Start earlier or save more each month.";
+    pl.fb={c:"bad",h:"Not yet. "+msgs.join(" ")+hint};
+  }
+  render();
+ },
+ p2reveal:function(){
+  var sc=SC[S.p2.ids[S.p2.i]],pl=S.p2.plans[S.p2.i];
+  pl.goals=sc.sol.map(function(s){return {on:!!s.on,start:s.start,amt:s.amt};});
+  pl.status="shown";
+  var ev=evaluate(sc,pl);
+  pl.fb={c:"info",h:"One working plan is shown. "+summary(sc,ev,pl)+noteFor(sc,pl)};
+  render();
+ },
+ p2next:function(){
+  var i=S.p2.i,pl=S.p2.plans[i];
+  S.dots[2+i]=pl.status==="play"?"shown":pl.status;
+  if(i<2){S.p2.i++;}else{S.screen="end";}
+  render();window.scrollTo(0,0);
+ },
+ again:function(){startGame(false,true);render();window.scrollTo(0,0);}
+};
+/* ---------- Help tour ---------- */
+var tour=null;
+function tdefs(){
+  if(S.screen==="intro")return [
+    {sel:".igrid>.ipanel:nth-child(1)",t:"What is saving?",x:"Read what <b>saving</b> means. You can only save from your <b>free money</b>."},
+    {sel:".igrid>.ipanel:nth-child(2)",t:"Steps to set a goal",x:"Follow the five steps. The example shows how to find the <b>monthly saving</b>."},
+    {sel:"[data-act=start]",t:"Start",x:"Press <b>Start</b> to begin Task 1."}];
+  if(S.screen==="p1")return [
+    {sel:".tgrid",t:"Read the goals",x:"Each card is a goal someone wrote down. A clear goal says <b>what</b> the money is for, <b>how much</b> is needed and <b>by when</b>."},
+    {sel:".tk:first-child .tb",t:"Tap an answer",x:"On each card, tap <b>Clear goal</b> or the part that is missing."},
+    {sel:"[data-act=p1check]",t:"Check your answers",x:"Press <b>Check my answer</b>. Cards with a wrong answer turn red."},
+    {sel:"[data-act=p1reveal]",t:"Stuck?",x:"<b>Reveal answer</b> shows the answers and the reasons. A revealed task is not counted as solved."},
+    {sel:"[data-act=p1new]",t:"New goals",x:"<b>Try another set</b> gives six new goals."},
+    {sel:"[data-act=p1next]",t:"Move on",x:"<b>Skip</b> moves on. When the task is done it becomes <b>Next</b>."}];
+  if(S.screen==="p2")return [
+    {sel:".fm",t:"Free money",x:"<b>Free money</b> is the income left after expenses. The saving in any month must fit within it."},
+    {sel:".grows>.grow:first-child",t:"The goals",x:"Each row is a goal with its price and the time it is needed within. Tap <b>In plan</b> or <b>Left out</b> to include a goal or leave it out."},
+    {sel:".grows>.grow:first-child>.gstep",all:true,t:"Start and amount",x:"Tap + and - to choose the <b>month the goal starts</b> and the <b>amount saved each month</b>."},
+    {sel:".grows>.grow:first-child>.gchip",t:"Ready month",x:"This shows the <b>month the goal is ready</b> and whether it is <b>on time</b>."},
+    {sel:".pw, .mlab",all:true,t:"Read the chart",x:"Each bar is the total saved in a month. It must not go above the <b>dashed free money line</b>. The coloured dot under a month shows the last month by which that goal must be ready."},
+    {sel:"[data-act=p2check]",t:"Check your plan",x:"Press <b>Check my answer</b>. <b>Reveal answer</b> shows one working plan, but it is not counted as solved."}];
+  return [
+    {sel:".pts",t:"Points to remember",x:"Read the points before you finish."},
+    {sel:"[data-act=again]",t:"Play again",x:"Press <b>Play again</b> for new goals and new situations."}];
+}
+function tEls(d){return Array.prototype.slice.call(d.all?document.querySelectorAll(d.sel):[document.querySelector(d.sel)]);}
+function tRect(els){
+  var l=1e9,t=1e9,r=-1e9,b=-1e9;
+  els.forEach(function(e){var q=e.getBoundingClientRect();l=Math.min(l,q.left);t=Math.min(t,q.top);r=Math.max(r,q.right);b=Math.max(b,q.bottom);});
+  return {left:l,top:t,right:r,bottom:b,width:r-l,height:b-t};
+}
+function tClamp(v,lo,hi){return Math.max(lo,Math.min(hi,v));}
+function tPlace(){
+  if(!tour)return;
+  var d=tour.steps[tour.i],r=tRect(tEls(d)),hl=document.querySelector("#tour .thl"),pop=document.querySelector("#tour .tpop");
+  var pad=6;
+  hl.style.left=(r.left-pad)+"px";hl.style.top=(r.top-pad)+"px";hl.style.width=(r.width+2*pad)+"px";hl.style.height=(r.height+2*pad)+"px";
+  var vw=window.innerWidth,vh=window.innerHeight,pw=pop.offsetWidth,ph=pop.offsetHeight,g=18,x,y;
+  if(r.right+g+pw<=vw-8){x=r.right+g;y=tClamp(r.top+r.height/2-ph/2,8,vh-ph-8);}
+  else if(r.left-g-pw>=8){x=r.left-g-pw;y=tClamp(r.top+r.height/2-ph/2,8,vh-ph-8);}
+  else if(r.bottom+g+ph<=vh-8){x=tClamp(r.left+r.width/2-pw/2,8,vw-pw-8);y=r.bottom+g;}
+  else if(r.top-g-ph>=8){x=tClamp(r.left+r.width/2-pw/2,8,vw-pw-8);y=r.top-g-ph;}
+  else{x=vw-pw-16;y=vh-ph-16;}
+  pop.style.left=x+"px";pop.style.top=y+"px";
+}
+function tShow(){
+  var d=tour.steps[tour.i],n=tour.steps.length,i=tour.i,pop=document.querySelector("#tour .tpop"),dots="",k;
+  tEls(d)[0].scrollIntoView({block:"center",inline:"nearest"});
+  for(k=0;k<n;k++)dots+='<i'+(k===i?' class="on"':'')+'></i>';
+  pop.innerHTML='<button class="tx" data-t="close" aria-label="Close help"></button><div class="tstep">Step '+(i+1)+' of '+n+'</div><div class="ttitle" id="ttitle">'+d.t+'</div><p>'+d.x+'</p><div class="tfoot"><div class="tdots">'+dots+'</div><div class="tbtns">'+(i>0?'<button class="btn" data-t="back">Back</button>':'')+'<button class="btn primary" data-t="next">'+(i===n-1?tour.last:"Next")+'</button></div></div>';
+  tPlace();
+  var nb=pop.querySelector('[data-t=next]');if(nb)nb.focus();
+}
+function tKey(e){
+  if(!tour)return;
+  if(e.key==="Escape")tClose();
+  else if(e.key==="ArrowRight")tGo(1);
+  else if(e.key==="ArrowLeft")tGo(-1);
+}
+function tGo(dir){
+  if(!tour)return;
+  var j=tour.i+dir;
+  if(j<0)return;
+  if(j>=tour.steps.length){tClose();return;}
+  tour.i=j;tShow();
+}
+function tClose(){
+  var r=document.getElementById("tour");if(r)r.parentNode.removeChild(r);
+  window.removeEventListener("resize",tPlace);window.removeEventListener("scroll",tPlace,true);window.removeEventListener("keydown",tKey);
+  tour=null;
+  var hb=document.querySelector('[data-act=help]');if(hb)hb.focus();
+}
+function startTour(){
+  if(tour)return;
+  var defs=tdefs().filter(function(d){return document.querySelector(d.sel);});
+  if(!defs.length)return;
+  tour={i:0,steps:defs,last:S.screen==="end"?"Close":"Start playing"};
+  var root=document.createElement("div");root.id="tour";
+  root.innerHTML='<div class="tshield"></div><div class="thl"></div><div class="tpop" role="dialog" aria-modal="true" aria-labelledby="ttitle"></div>';
+  document.body.appendChild(root);
+  root.addEventListener("click",function(e){
+    var b=e.target.closest("[data-t]");if(!b)return;
+    var a=b.dataset.t;
+    if(a==="close")tClose();else if(a==="next")tGo(1);else if(a==="back")tGo(-1);
+  });
+  window.addEventListener("resize",tPlace);window.addEventListener("scroll",tPlace,true);window.addEventListener("keydown",tKey);
+  tShow();
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-act]");
+  if(!b||b.disabled)return;
+  var f=H[b.dataset.act];if(f)f(b);
+});
+render();
+})();
+</script>
+</body>
+</html>

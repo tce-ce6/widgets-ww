@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Float and Sink Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#E6F0F4; --surface:#FFFFFF; --ink:#13304A; --ink-soft:#4B6579; --line:#C8DBE4;
+  --tile:#F2F8FA; --tile-line:#D6E5EC;
+  --glass:rgba(255,255,255,.22); --glass-edge:rgba(255,255,255,.85);
+  --water-top:#76CFE8; --water-bot:#1E79A5; --water-tint:rgba(38,148,194,.34);
+  --float-text:#13709E;
+  --float-bg:#1A77A6; --float-fg:#FFFFFF; --float-shadow:#0F5072;
+  --sink-bg:#13304A; --sink-fg:#FFFFFF; --sink-shadow:#06192A;
+  --sun:#FFC23D; --sun-shadow:#C98F12;
+  --clay:#E5427A; --ok:#22865A; --miss:#B4552A;
+  --wood1:#D9AB72; --wood2:#A8733F;
+  --btn:#F1F7FA; --btn-on:#DDEDF5; --btn-shadow:#B6CDD9;
+  --rule:#D3E4ED; --banner:rgba(255,255,255,.92);
+  --focus:#F2A100;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0B1B28; --surface:#132A3C; --ink:#E3EFF5; --ink-soft:#9DB6C6; --line:#23445B;
+    --tile:#0F2536; --tile-line:#18344A;
+    --glass:rgba(255,255,255,.06); --glass-edge:rgba(190,225,240,.45);
+    --water-top:#2E8CB2; --water-bot:#0C4564; --water-tint:rgba(30,120,170,.40);
+    --float-text:#6CC4EC;
+    --float-bg:#3EA7D7; --float-fg:#08202F; --float-shadow:#1C6A90;
+    --sink-bg:#E3EFF5; --sink-fg:#0B1B28; --sink-shadow:#8FA9BA;
+    --sun-shadow:#A87508;
+    --ok:#47B884; --miss:#E08A5E;
+    --wood1:#9C7246; --wood2:#6B4A28;
+    --btn:#1A374D; --btn-on:#22496A; --btn-shadow:#081622;
+    --rule:#21405A; --banner:rgba(19,42,60,.92);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0B1B28; --surface:#132A3C; --ink:#E3EFF5; --ink-soft:#9DB6C6; --line:#23445B;
+  --tile:#0F2536; --tile-line:#18344A;
+  --glass:rgba(255,255,255,.06); --glass-edge:rgba(190,225,240,.45);
+  --water-top:#2E8CB2; --water-bot:#0C4564; --water-tint:rgba(30,120,170,.40);
+  --float-text:#6CC4EC;
+  --float-bg:#3EA7D7; --float-fg:#08202F; --float-shadow:#1C6A90;
+  --sink-bg:#E3EFF5; --sink-fg:#0B1B28; --sink-shadow:#8FA9BA;
+  --sun-shadow:#A87508;
+  --ok:#47B884; --miss:#E08A5E;
+  --wood1:#9C7246; --wood2:#6B4A28;
+  --btn:#1A374D; --btn-on:#22496A; --btn-shadow:#081622;
+  --rule:#21405A; --banner:rgba(19,42,60,.92);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Baloo 2","Trebuchet MS","Segoe UI",system-ui,sans-serif;font-size:17px;line-height:1.45}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[hidden]{display:none !important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.screen{max-width:1120px;margin:0 auto;padding:20px 20px 48px}
+
+/* raised buttons */
+.btn3d{border:0;border-radius:14px;min-height:52px;padding:8px 14px;background:var(--btn);
+  box-shadow:0 4px 0 var(--btn-shadow), inset 0 0 0 2px var(--line);
+  transition:transform .08s, box-shadow .08s, background .15s;font-weight:700}
+.btn3d:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--btn-shadow), inset 0 0 0 2px var(--line)}
+.btn3d[aria-pressed="true"]{transform:translateY(3px);background:var(--btn-on);
+  box-shadow:0 1px 0 var(--btn-shadow), inset 0 0 0 3px var(--ink)}
+.btn3d:disabled{opacity:.5;cursor:not-allowed}
+
+/* home */
+.home-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px;align-items:center;min-height:min(86vh,700px)}
+.title{font-size:clamp(2.5rem,5.6vw,4.4rem);line-height:1.02;font-weight:800;margin:0 0 6px;letter-spacing:-.01em}
+.title span{display:inline-block}
+.title .t1{white-space:nowrap}
+.w-float{transform:translateY(-.12em)}
+.w-sink{transform:translateY(.16em)}
+.waterline{display:block;width:min(100%,420px);height:18px;margin:2px 0 18px;color:var(--float-text)}
+.tag{font-size:1.4rem;font-weight:700;margin:0 0 6px;line-height:1.25}
+.intro{margin:0 0 26px;color:var(--ink-soft);font-size:1.1rem;max-width:34ch}
+.start{background:var(--sun);color:#13304A;box-shadow:0 5px 0 var(--sun-shadow);font-size:1.25rem;font-weight:800;padding:10px 30px;min-height:60px}
+.start:active{box-shadow:0 2px 0 var(--sun-shadow) !important}
+.home-art{border-radius:28px;overflow:hidden;background-color:var(--tile);
+  background-image:linear-gradient(var(--tile-line) 1px,transparent 1px),linear-gradient(90deg,var(--tile-line) 1px,transparent 1px);
+  background-size:36px 36px;box-shadow:inset 0 0 0 2px var(--line)}
+.home-art svg{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion: no-preference){
+  .w-float{animation:bobIn 1.6s ease-out both}
+  .w-sink{animation:sinkIn 1.4s cubic-bezier(.5,0,.6,1) .2s both}
+}
+@keyframes bobIn{0%{transform:translateY(.25em)}45%{transform:translateY(-.22em)}70%{transform:translateY(-.08em)}100%{transform:translateY(-.12em)}}
+@keyframes sinkIn{from{transform:translateY(-.12em)}to{transform:translateY(.16em)}}
+@media (max-width:780px){
+  .home-grid{grid-template-columns:1fr;gap:24px;min-height:0;padding-top:8px}
+  .home-art{order:-1}
+}
+
+/* lab bar */
+.labbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.labbar h1{font-size:1.65rem;margin:0;flex:1;font-weight:800;line-height:1.1}
+.home-btn{display:inline-flex;align-items:center;gap:6px;min-height:46px;font-weight:700}
+.why-btn{min-height:46px;background:var(--sun);color:#13304A;box-shadow:0 4px 0 var(--sun-shadow)}
+.why-btn:active{box-shadow:0 1px 0 var(--sun-shadow) !important}
+.why-btn.nudge{animation:nudge 1s ease-in-out 3}
+@keyframes nudge{50%{transform:scale(1.07)}}
+.lead{margin:6px 0 16px;color:var(--ink-soft);font-size:1.1rem;text-align:center}
+
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);gap:24px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr;gap:16px}}
+@media (max-width:560px){
+  .labbar h1{order:3;flex-basis:100%;font-size:1.45rem}
+  .why-btn{margin-left:auto}
+  .notebook{padding-left:34px}
+  .notebook::before{left:22px}
+  table{min-width:380px}
+}
+
+/* stage */
+.stage{position:relative;isolation:isolate;height:clamp(300px,52vh,440px);border-radius:24px;overflow:hidden;
+  background-color:var(--tile);
+  background-image:linear-gradient(var(--tile-line) 1px,transparent 1px),linear-gradient(90deg,var(--tile-line) 1px,transparent 1px);
+  background-size:36px 36px;box-shadow:inset 0 0 0 2px var(--line)}
+.bench{position:absolute;left:0;right:0;bottom:0;height:24px;background:linear-gradient(var(--wood1),var(--wood2));
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.3)}
+.tub{position:absolute;top:32%;left:8%;right:8%;bottom:24px;border:6px solid var(--glass-edge);border-top:0;
+  border-radius:0 0 30px 30px;overflow:hidden;background:var(--glass);
+  box-shadow:0 6px 14px -6px rgba(0,0,0,.25)}
+.tub::before{content:"";position:absolute;top:8%;bottom:10%;left:4%;width:9px;border-radius:6px;background:rgba(255,255,255,.4);z-index:4}
+.water{position:absolute;left:0;right:0;top:20%;bottom:0}
+.water.back{z-index:1;background:linear-gradient(var(--water-top),var(--water-bot))}
+.water.front{z-index:3;background:var(--water-tint);box-shadow:inset 0 3px 0 rgba(255,255,255,.7)}
+.rim{position:absolute;top:calc(32% - 5px);left:calc(8% - 3px);right:calc(8% - 3px);height:10px;border-radius:6px;background:var(--glass-edge);z-index:4}
+.piece{position:absolute;left:50%;top:0;z-index:2;will-change:transform}
+.piece-inner{line-height:0;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}
+.piece-inner svg{display:block}
+.bob{animation:bob 2.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(3px) rotate(.8deg)}}
+.ripple{position:absolute;left:50%;z-index:4;width:44px;height:10px;margin:-5px 0 0 -22px;border:2px solid rgba(255,255,255,.9);border-radius:50%;pointer-events:none}
+.bubble{position:absolute;z-index:2;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:rgba(255,255,255,.25);pointer-events:none}
+.banner{position:absolute;top:10px;left:10px;right:10px;z-index:5;text-align:center;pointer-events:none;
+  opacity:0;transform:translateY(-8px);transition:opacity .25s, transform .25s}
+.banner.show{opacity:1;transform:none}
+.banner-card{display:inline-block;max-width:100%;background:var(--banner);border-radius:16px;padding:6px 16px 8px;box-shadow:0 2px 0 var(--line)}
+.b-title{display:block;font-size:1.65rem;font-weight:800;line-height:1.1}
+.b-title.ok{color:var(--ok)} .b-title.miss{color:var(--miss)}
+.b-why{display:block;font-size:1rem;line-height:1.3}
+.b-check{display:block;font-size:.95rem;font-weight:700;margin-top:2px}
+.b-check.ok{color:var(--ok)} .b-check.miss{color:var(--miss)}
+.same-weight{display:flex;gap:10px;align-items:center;margin:10px 4px 0;color:var(--ink-soft);font-weight:600}
+.same-weight svg{flex:none}
+@media (max-width:480px){.b-title{font-size:1.35rem}.b-why{font-size:.92rem}.b-check{font-size:.88rem}}
+
+/* panel */
+.panel{background:var(--surface);border-radius:24px;padding:18px 18px 20px;box-shadow:inset 0 0 0 2px var(--line)}
+.step{display:flex;align-items:center;gap:10px;font-size:1.15rem;font-weight:700;margin:0 0 10px;line-height:1.2}
+.step .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--surface);display:grid;place-items:center;font-size:.95rem;font-weight:800}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.mat-btn{display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.1rem}
+.sw{width:24px;height:24px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.sw-foil{background:linear-gradient(135deg,#FAFCFD,#9CA7B2 55%,#DCE2E8)}
+.sw-clay{background:radial-gradient(circle at 35% 30%,#FF9DBE,#E5427A 50%,#9E1F4B)}
+.shapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:20px}
+.shape-btn{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:10px 4px 8px;font-size:.92rem;font-weight:600;line-height:1.1;min-height:84px}
+.shape-btn .ic{height:36px;display:grid;place-items:center}
+.shape-btn svg{display:block}
+@media (max-width:380px){.shapes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.predict{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.p-btn{display:flex;align-items:center;justify-content:center;gap:8px;font-size:1.25rem;font-weight:800;min-height:60px}
+.p-float{background:var(--float-bg);color:var(--float-fg);box-shadow:0 4px 0 var(--float-shadow)}
+.p-sink{background:var(--sink-bg);color:var(--sink-fg);box-shadow:0 4px 0 var(--sink-shadow)}
+.p-float:active:not(:disabled){box-shadow:0 1px 0 var(--float-shadow)}
+.p-sink:active:not(:disabled){box-shadow:0 1px 0 var(--sink-shadow)}
+.p-float[aria-pressed="true"]{background:var(--float-bg);box-shadow:0 1px 0 var(--float-shadow), 0 0 0 4px var(--sun)}
+.p-sink[aria-pressed="true"]{background:var(--sink-bg);box-shadow:0 1px 0 var(--sink-shadow), 0 0 0 4px var(--sun)}
+.p-btn[aria-pressed="true"]:disabled{opacity:1}
+.predict.has-pick .p-btn[aria-pressed="false"]{opacity:.55}
+.step4{margin-top:20px}
+.hint{margin:8px 2px 0;color:var(--ink-soft);font-size:.98rem}
+.take-out{width:100%;background:var(--sun);color:#13304A;box-shadow:0 4px 0 var(--sun-shadow);font-size:1.2rem;font-weight:800;min-height:58px}
+.take-out:active{box-shadow:0 1px 0 var(--sun-shadow) !important}
+
+.tracker{margin-top:22px;padding-top:16px;border-top:2px dashed var(--line)}
+.tracker h2{font-size:1.08rem;margin:0 0 10px;line-height:1.25}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--btn);font-weight:600;font-size:.98rem}
+.chip .box{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--ink-soft);display:grid;place-items:center;color:#fff}
+.chip.got .box{background:var(--ok);border-color:var(--ok)}
+.done-msg{margin:10px 0 0;font-weight:700;color:var(--ok)}
+
+/* notebook */
+.notebook{margin-top:24px;position:relative;background:var(--surface);border-radius:8px 24px 24px 8px;padding:14px 18px 18px 54px;box-shadow:inset 0 0 0 2px var(--line)}
+.notebook::before{content:"";position:absolute;top:0;bottom:0;left:40px;width:2px;background:var(--clay);opacity:.55}
+.nb-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+.nb-head h2{margin:0;font-size:1.25rem}
+.clear-btn{min-height:44px;font-size:.95rem;padding:4px 14px}
+.tbl-wrap{overflow:auto;max-height:280px}
+table{width:100%;border-collapse:collapse;min-width:440px}
+th,td{text-align:left;padding:0 10px 0 0;height:36px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{font-size:.92rem;color:var(--ink-soft);font-weight:700}
+.res-f{color:var(--float-text);font-weight:800}
+.res-s{font-weight:800}
+.mk{font-weight:800;margin-left:6px}
+.mk.ok{color:var(--ok)} .mk.miss{color:var(--miss)}
+.empty{margin:10px 0 0;color:var(--ink-soft)}
+
+/* modal */
+.backdrop{position:fixed;inset:0;z-index:50;background:rgba(8,22,34,.58);display:grid;place-items:center;padding:20px}
+.dialog{position:relative;background:var(--surface);color:var(--ink);border-radius:24px;width:100%;max-width:580px;max-height:86vh;overflow:auto;padding:22px 24px 24px}
+.dialog h2{margin:0 52px 12px 0;font-size:1.55rem;line-height:1.15}
+.dialog p{margin:0 0 10px}
+.close{position:absolute;top:12px;right:12px;width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;display:grid;place-items:center}
+.ins-list{margin:0;padding-left:1.2em}
+.ins-list li{margin-bottom:8px}
+.dialog .big{font-weight:700}
+
+@media (prefers-reduced-motion: reduce){
+  .btn3d{transition:none}
+  .banner{transition:none}
+  .why-btn.nudge{animation:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gFoil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FAFCFD"/><stop offset=".3" stop-color="#C3CBD3"/>
+      <stop offset=".52" stop-color="#EEF2F5"/><stop offset=".76" stop-color="#99A4AF"/>
+      <stop offset="1" stop-color="#DCE2E8"/>
+    </linearGradient>
+    <linearGradient id="gFoilIn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8A95A0"/><stop offset="1" stop-color="#C8CFD6"/>
+    </linearGradient>
+    <radialGradient id="gClayR" cx=".38" cy=".32" r=".72">
+      <stop offset="0" stop-color="#FF9DBE"/><stop offset=".45" stop-color="#E5427A"/><stop offset="1" stop-color="#9E1F4B"/>
+    </radialGradient>
+    <linearGradient id="gClayL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF86AE"/><stop offset=".45" stop-color="#E5427A"/><stop offset="1" stop-color="#A3214E"/>
+    </linearGradient>
+    <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:var(--water-top)"/><stop offset="1" style="stop-color:var(--water-bot)"/>
+    </linearGradient>
+    <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:var(--wood1)"/><stop offset="1" style="stop-color:var(--wood2)"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- HOME -->
+<main id="home" class="screen">
+  <div class="home-grid">
+    <div class="home-copy">
+      <h1 class="title"><span class="t1"><span class="w-float">Float</span> and <span class="w-sink">Sink</span></span><br>Lab</h1>
+      <svg class="waterline" viewBox="0 0 420 18" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 9 Q17.5 1 35 9 T70 9 T105 9 T140 9 T175 9 T210 9 T245 9 T280 9 T315 9 T350 9 T385 9 T420 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <p class="tag">Same piece. New shape. Will it float or sink?</p>
+      <p class="intro">Reshape a piece of foil or clay. Drop it in water. Watch what happens.</p>
+      <button class="btn3d start" id="startBtn">Start the lab</button>
+    </div>
+    <div class="home-art" id="homeArt" role="img" aria-label="A tub of water. A clay boat and a foil ball float. A clay ball rests at the bottom."></div>
+  </div>
+</main>
+
+<!-- LAB -->
+<main id="lab" class="screen" hidden>
+  <div class="labbar">
+    <button class="btn3d home-btn" id="homeBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h5v-5h3v5h5V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      Home
+    </button>
+    <h1>Float and Sink Lab</h1>
+    <button class="btn3d why-btn" id="whyBtn">Insights</button>
+  </div>
+  <p class="lead">Pick a piece and a shape. Predict and then test it by dropping it in the water tank!</p>
+
+  <div class="grid">
+    <section aria-label="Water tub">
+      <div class="stage" id="stage">
+        <div class="tub"><div class="water back" id="waterBack"></div><div class="water front"></div></div>
+        <div class="rim"></div>
+        <div class="bench"></div>
+        <div class="piece" id="piece" aria-hidden="true"><div class="piece-inner" id="pieceInner"></div></div>
+        <div class="banner" id="banner" aria-live="polite"></div>
+      </div>
+      <p class="same-weight">
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3v19M7 22h12M4 7h18M4 7l-3 7h6zM22 7l-3 7h6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span>Same material, same weight.<br>Only the shape changes.</span>
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Controls">
+      <h2 class="step"><span class="n">1</span>Pick a piece</h2>
+      <div class="seg" id="materials" role="group" aria-label="Piece"></div>
+
+      <h2 class="step"><span class="n">2</span>Shape it</h2>
+      <div class="shapes" id="shapes" role="group" aria-label="Shape"></div>
+
+      <h2 class="step"><span class="n">3</span>Predict: Will it float or sink?</h2>
+      <div id="predictWrap">
+        <div class="predict">
+          <button class="btn3d p-btn p-float" data-p="float">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11h10l-2 4H9z" fill="currentColor"/><path d="M2 17q2.5-2 5 0t5 0 5 0 5 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Float
+          </button>
+          <button class="btn3d p-btn p-sink" data-p="sink">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6q2.5-2 5 0t5 0 5 0 5 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="18" r="4" fill="currentColor"/></svg>
+            Sink
+          </button>
+        </div>
+      </div>
+      <h2 class="step step4"><span class="n">4</span>Drop it in the water and check</h2>
+      <button class="btn3d take-out" id="dropBtn" disabled>Drop it in</button>
+      <p class="hint" id="hint">Pick Float or Sink first.</p>
+      <button class="btn3d take-out" id="takeOut" hidden>Take it out</button>
+
+    </section>
+  </div>
+
+  <section class="notebook" aria-label="Observation log">
+    <div class="nb-head">
+      <h2>Observation log</h2>
+      <button class="btn3d clear-btn" id="clearLog" disabled>Clear log</button>
+    </div>
+    <div class="tbl-wrap" id="tblWrap" hidden>
+      <table>
+        <thead><tr><th scope="col">Test</th><th scope="col">Piece</th><th scope="col">Shape</th><th scope="col">You said</th><th scope="col">Result</th></tr></thead>
+        <tbody id="logBody"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="logEmpty">No tests yet. Your results will appear here.</p>
+  </section>
+</main>
+
+<!-- WHY MODAL -->
+<div class="backdrop" id="modal" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="whyTitle">
+    <button class="btn3d close" id="closeModal" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+    </button>
+    <h2 id="whyTitle">Insights</h2>
+    <p>Floating or sinking of an object cannot be decided based just on whether it is heavy or light. It also depends on other factors like the material it is made of, its shape, whether it is hollow or solid, and the liquid it is placed in:</p>
+    <ul class="ins-list">
+      <li><strong>Material:</strong> A big wooden log floats, but a small iron nail sinks.</li>
+      <li><strong>Shape:</strong> A ball of aluminium foil sinks, but the same foil shaped like a boat floats.</li>
+      <li><strong>Hollow or solid:</strong> An empty plastic bottle floats, but a bottle filled with sand sinks.</li>
+      <li><strong>Liquid:</strong> An egg sinks in plain water but floats in very salty water.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- data ---------- */
+const MATS = { foil:{name:"Foil"}, clay:{name:"Clay"} };
+const SHAPES = {
+  foil:[
+    {id:"sheet", name:"Flat sheet", vb:[120,16], floats:true,  sub:.5,  why:"Spread out flat, it pushes aside enough water to stay on top."},
+    {id:"boat",  name:"Boat",       vb:[110,42], floats:true,  sub:.3,  why:"Its hollow boat shape pushes aside lots of water, so it stays up."},
+    {id:"loose", name:"Loose ball", vb:[64,60],  floats:true,  sub:.55, why:"Air trapped in its folds makes it light for its size, so it stays up."},
+    {id:"tight", name:"Tight ball", vb:[30,30],  floats:false,          why:"Squeezed tight with no air inside, it pushes aside too little water."}
+  ],
+  clay:[
+    {id:"ball",  name:"Ball",       vb:[48,48],  floats:false,          why:"Solid and packed tight, it pushes aside too little water to stay up."},
+    {id:"roll",  name:"Roll",       vb:[100,30], floats:false,          why:"It is still solid, so it pushes aside too little water to stay up."},
+    {id:"sheet", name:"Flat sheet", vb:[120,16], floats:false,          why:"With no raised sides to keep water out, it pushes aside too little water."},
+    {id:"boat",  name:"Boat",       vb:[104,42], floats:true,  sub:.62, why:"Its hollow shape with raised sides pushes aside lots of water, so it stays up."}
+  ]
+};
+const FS = 'stroke="#7E8A96" stroke-linejoin="round"';
+const INNER = {
+  foil:{
+    sheet:`<path d="M2 7 L22 5 L40 8 L60 5 L80 8 L98 5 L118 7 L118 11 L98 10 L80 12 L60 10 L40 12 L22 10 L2 11 Z" fill="url(#gFoil)" ${FS} stroke-width="1"/>
+           <path d="M22 5 L24 10 M60 5 L58 10 M98 5 L96 10" stroke="#8E99A4" stroke-width=".8" fill="none"/>`,
+    boat:`<path d="M3 9 L107 9 L93 39 L17 39 Z" fill="url(#gFoil)" ${FS} stroke-width="1.2"/>
+          <path d="M31 15 L34 37 M55 16 L55 38 M79 15 L76 37" stroke="#A3ADB7" stroke-width=".9" fill="none"/>
+          <ellipse cx="55" cy="9" rx="52" ry="6" fill="url(#gFoilIn)" ${FS} stroke-width="1.2"/>`,
+    loose:`<path d="M30 3 L43 7 L54 4 L60 16 L57 28 L61 39 L53 51 L41 56 L29 58 L17 53 L8 45 L4 33 L8 21 L6 11 L18 6 Z" fill="url(#gFoil)" ${FS} stroke-width="1.2"/>
+           <path d="M18 6 L26 22 L14 34 M43 7 L36 24 L48 36 L41 56 M26 22 L36 24 M14 34 L29 46 L48 36 M57 28 L48 36" stroke="#8E99A4" stroke-width=".9" fill="none" stroke-linejoin="round"/>`,
+    tight:`<path d="M15 2 L22 4 L27 9 L28 17 L25 24 L17 28 L9 27 L4 21 L2 13 L6 6 Z" fill="url(#gFoil)" stroke="#6F7B87" stroke-linejoin="round" stroke-width="1.1"/>
+           <path d="M9 9 L15 14 L22 10 M15 14 L13 22 M15 14 L23 19" stroke="#808B96" stroke-width=".8" fill="none"/>`
+  },
+  clay:{
+    ball:`<circle cx="24" cy="24" r="21.5" fill="url(#gClayR)"/><ellipse cx="17" cy="15" rx="6" ry="4" fill="#fff" opacity=".35"/>`,
+    roll:`<rect x="2" y="3" width="96" height="24" rx="12" fill="url(#gClayL)"/><rect x="14" y="7" width="58" height="5" rx="2.5" fill="#fff" opacity=".3"/>`,
+    sheet:`<rect x="2" y="3" width="116" height="10" rx="5" fill="url(#gClayL)"/><rect x="10" y="4.5" width="80" height="2" rx="1" fill="#fff" opacity=".35"/>`,
+    boat:`<path d="M3 10 Q6 41 52 41 Q98 41 101 10 Z" fill="url(#gClayL)"/>
+          <path d="M16 22 Q28 31 44 33" stroke="#fff" stroke-opacity=".3" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <ellipse cx="52" cy="10" rx="49" ry="7" fill="#B8285A"/>
+          <ellipse cx="52" cy="11" rx="42" ry="4.5" fill="#8A1A40"/>`
+  }
+};
+const shapeOf = (m,id) => SHAPES[m].find(s => s.id === id);
+
+/* ---------- elements ---------- */
+const $ = s => document.querySelector(s);
+const home=$("#home"), lab=$("#lab"), stage=$("#stage"), piece=$("#piece"), pieceInner=$("#pieceInner"),
+      waterBack=$("#waterBack"), banner=$("#banner"), matsEl=$("#materials"), shapesEl=$("#shapes"),
+      predictWrap=$("#predictWrap"), takeOutBtn=$("#takeOut"), dropBtn=$("#dropBtn"), hint=$("#hint"),
+      logBody=$("#logBody"),
+      tblWrap=$("#tblWrap"), logEmpty=$("#logEmpty"), clearBtn=$("#clearLog"),
+      whyBtn=$("#whyBtn"), modal=$("#modal"), closeBtn=$("#closeModal");
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+const state = { mat:"foil", shape:{foil:"sheet", clay:"ball"}, phase:"held", pred:null, curY:0,
+                log:[], found:{}, allShown:false };
+
+/* ---------- helpers ---------- */
+const cur = () => shapeOf(state.mat, state.shape[state.mat]);
+const kScale = () => Math.max(.8, Math.min(1.35, stage.clientWidth / 470));
+const hOf = sh => sh.vb[1] * kScale();
+const svg = (m, sh, w, h) =>
+  `<svg viewBox="0 0 ${sh.vb[0]} ${sh.vb[1]}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" aria-hidden="true" focusable="false">${INNER[m][sh.id]}</svg>`;
+const T = (y, r=0) => `translateX(-50%) translateY(${y}px) rotate(${r}deg)`;
+function setY(y){ piece.style.transform = T(y); state.curY = y; }
+function metrics(){
+  const sr = stage.getBoundingClientRect(), wr = waterBack.getBoundingClientRect();
+  return { S: wr.top - sr.top, F: wr.bottom - sr.top };
+}
+function heldY(sh){ const {S} = metrics(); return Math.max(10, (S - hOf(sh)) / 2 - 2); }
+function restY(sh){ const {S,F} = metrics(), h = hOf(sh); return sh.floats ? S - h * (1 - sh.sub) : F - h - 1; }
+
+/* ---------- scenes (home art + modal) ---------- */
+function scene(W, H, pcs, bubbles){
+  const top = H * .3, L = W * .08, R = W * .92, floor = H - 20, bench = H - 14, r = 22;
+  const S = top + (floor - top) * .22;
+  const bottomPath = (y0) => `M${L} ${y0} L${R} ${y0} L${R} ${floor-r} Q${R} ${floor} ${R-r} ${floor} L${L+r} ${floor} Q${L} ${floor} ${L} ${floor-r} Z`;
+  let out = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false">`;
+  out += `<path d="${bottomPath(top)}" fill="var(--glass)"/>`;
+  out += `<path d="${bottomPath(S)}" fill="url(#gWater)"/>`;
+  pcs.forEach(p => {
+    const sh = shapeOf(p.mat, p.id), w = sh.vb[0]*p.k, h = sh.vb[1]*p.k;
+    const y = sh.floats ? S - h*(1 - sh.sub) : floor - h - 1;
+    out += `<svg x="${p.cx - w/2}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${sh.vb[0]} ${sh.vb[1]}">${INNER[p.mat][p.id]}</svg>`;
+  });
+  (bubbles||[]).forEach(b => { out += `<circle cx="${b[0]}" cy="${b[1]}" r="${b[2]}" fill="rgba(255,255,255,.25)" stroke="rgba(255,255,255,.85)" stroke-width="1.5"/>`; });
+  out += `<path d="${bottomPath(S)}" fill="var(--water-tint)"/>`;
+  out += `<line x1="${L}" y1="${S+1.5}" x2="${R}" y2="${S+1.5}" stroke="rgba(255,255,255,.75)" stroke-width="3"/>`;
+  out += `<path d="M${L} ${top} L${L} ${floor-r} Q${L} ${floor} ${L+r} ${floor} L${R-r} ${floor} Q${R} ${floor} ${R} ${floor-r} L${R} ${top}" fill="none" stroke="var(--glass-edge)" stroke-width="6"/>`;
+  out += `<rect x="${L-6}" y="${top-4}" width="${R-L+12}" height="8" rx="4" fill="var(--glass-edge)"/>`;
+  out += `<rect x="0" y="${bench}" width="${W}" height="${H-bench}" fill="url(#gWood)"/>`;
+  return out + `</svg>`;
+}
+
+/* ---------- render ---------- */
+function renderMaterials(){
+  matsEl.innerHTML = Object.keys(MATS).map(m =>
+    `<button class="btn3d mat-btn" data-m="${m}" aria-pressed="${m===state.mat}"><span class="sw sw-${m}"></span>${MATS[m].name}</button>`
+  ).join("");
+}
+function renderShapes(){
+  shapesEl.innerHTML = SHAPES[state.mat].map(sh => {
+    const k = Math.min(56/sh.vb[0], 34/sh.vb[1], 1.15);
+    return `<button class="btn3d shape-btn" data-s="${sh.id}" aria-pressed="${sh.id===state.shape[state.mat]}">
+      <span class="ic">${svg(state.mat, sh, sh.vb[0]*k, sh.vb[1]*k)}</span>${sh.name}</button>`;
+  }).join("");
+}
+function renderPiece(squish){
+  const sh = cur(), k = kScale();
+  pieceInner.innerHTML = svg(state.mat, sh, sh.vb[0]*k, sh.vb[1]*k);
+  if (squish && !reduced.matches){
+    pieceInner.animate([{transform:"scale(.5,.75)"},{transform:"scale(1.1,.94)",offset:.6},{transform:"scale(1)"}],
+                       {duration:380, easing:"ease-out"});
+  }
+}
+function updateControls(){
+  const p = state.phase, busy = (p === "testing" || p === "lifting");
+  matsEl.querySelectorAll("button").forEach(b => b.disabled = busy);
+  shapesEl.querySelectorAll("button").forEach(b => b.disabled = busy);
+  predictWrap.querySelectorAll(".p-btn").forEach(b => {
+    b.disabled = (p !== "held");
+    b.setAttribute("aria-pressed", String(b.dataset.p === state.pred));
+  });
+  predictWrap.querySelector(".predict").classList.toggle("has-pick", !!state.pred);
+  dropBtn.hidden = (p === "done");
+  dropBtn.disabled = !(p === "held" && state.pred);
+  hint.hidden = !(p === "held" && !state.pred);
+  takeOutBtn.hidden = (p !== "done");
+}
+function renderLog(){
+  const has = state.log.length > 0;
+  tblWrap.hidden = !has; logEmpty.hidden = has; clearBtn.disabled = !has;
+  logBody.innerHTML = state.log.map((e,i) => ({e, n:i+1})).reverse().map(({e,n}) => {
+    const ok = (e.pred === "float") === e.fl;
+    return `<tr><td>${n}</td><td>${MATS[e.mat].name}</td><td>${e.name}</td>
+      <td>${e.pred === "float" ? "Float" : "Sink"}<span class="mk ${ok?"ok":"miss"}" aria-hidden="true">${ok?"✓":"✗"}</span><span class="sr">${ok?", correct":", not correct"}</span></td>
+      <td class="${e.fl?"res-f":"res-s"}">${e.fl?"Floats":"Sinks"}</td></tr>`;
+  }).join("");
+}
+function showBanner(sh){
+  const ok = (state.pred === "float") === sh.floats;
+  const title = ok ? (sh.floats ? "Correct! It floats!" : "Correct! It sinks!")
+                   : (state.pred === "float" ? "Incorrect! It does not float!" : "Incorrect! It does not sink!");
+  banner.className = "banner " + (sh.floats ? "floats" : "sinks");
+  banner.innerHTML = `<div class="banner-card"><span class="b-title ${ok?"ok":"miss"}">${title}</span>
+    <span class="b-why">${sh.why}</span></div>`;
+  requestAnimationFrame(() => banner.classList.add("show"));
+}
+function hideBanner(){ banner.classList.remove("show"); }
+
+/* ---------- effects ---------- */
+function ripple(S){
+  const el = document.createElement("div"); el.className = "ripple"; el.style.top = S + "px";
+  stage.appendChild(el);
+  el.animate([{transform:"scale(.4)",opacity:1},{transform:"scale(4.5,3)",opacity:0}],{duration:900,easing:"ease-out"}).onfinish = () => el.remove();
+}
+function entryBubbles(S, w){
+  for (let i = 0; i < 5; i++){
+    const b = document.createElement("span"); b.className = "bubble";
+    const size = 5 + Math.random()*6; b.style.width = b.style.height = size + "px";
+    b.style.left = `calc(50% + ${((Math.random()-.5)*w*.8).toFixed(1)}px)`;
+    const y0 = S + 26 + Math.random()*30; b.style.top = y0 + "px";
+    stage.appendChild(b);
+    b.animate([{transform:"translateY(0)",opacity:0},{opacity:1,offset:.2},{transform:`translate(${((Math.random()-.5)*10).toFixed(1)}px, ${S - y0}px)`,opacity:0}],
+      {duration:900 + Math.random()*500, delay:i*110, easing:"ease-in", fill:"both"}).onfinish = () => b.remove();
+  }
+}
+
+/* ---------- actions ---------- */
+function drop(){
+  if (state.phase !== "held" || !state.pred) return;
+  state.phase = "testing"; updateControls(); hideBanner();
+  const sh = cur(), h = hOf(sh), w = sh.vb[0]*kScale(), {S,F} = metrics();
+  const y0 = state.curY, rest = restY(sh);
+  if (reduced.matches){ setY(rest); finish(); return; }
+  let frames, dur, hitAt;
+  if (sh.floats){
+    const dip = Math.min(16, h*.6);
+    frames = [
+      {transform:T(y0), easing:"cubic-bezier(.5,0,.9,.6)"},
+      {transform:T(S - h*.4), offset:.3, easing:"ease-out"},
+      {transform:T(rest + dip, 2), offset:.55, easing:"ease-in-out"},
+      {transform:T(rest - 5, -1), offset:.78, easing:"ease-in-out"},
+      {transform:T(rest)}
+    ];
+    dur = 1500; hitAt = .28;
+  } else {
+    const wob = sh.vb[0] > 90 ? 7 : 4;
+    frames = [
+      {transform:T(y0), easing:"cubic-bezier(.5,0,.9,.6)"},
+      {transform:T(S - h*.4), offset:.2, easing:"ease-out"},
+      {transform:T(S + (rest - S)*.45, wob), offset:.6, easing:"ease-in-out"},
+      {transform:T(rest, 0)}
+    ];
+    dur = 2300; hitAt = .18;
+  }
+  setTimeout(() => { ripple(S); entryBubbles(S, w); }, dur*hitAt);
+  const a = piece.animate(frames, {duration:dur, fill:"forwards"});
+  a.onfinish = () => { setY(rest); a.cancel(); finish(); };
+}
+function finish(){
+  state.phase = "done";
+  const sh = cur(), fl = sh.floats;
+  state.log.push({mat:state.mat, name:sh.name, pred:state.pred, fl});
+  if (fl && !reduced.matches) pieceInner.classList.add("bob");
+  showBanner(sh); renderLog(); updateControls();
+  if (document.activeElement === dropBtn || document.activeElement === document.body) takeOutBtn.focus();
+}
+function takeOut(after){
+  if (state.phase !== "done") return;
+  state.phase = "lifting"; pieceInner.classList.remove("bob"); hideBanner(); updateControls();
+  const target = heldY(cur());
+  const done = () => { state.phase = "held"; state.pred = null; updateControls(); if (after) after(); };
+  if (reduced.matches){ setY(target); done(); return; }
+  const a = piece.animate([{transform:T(state.curY)},{transform:T(target)}],
+                          {duration:550, easing:"cubic-bezier(.3,.7,.3,1)", fill:"forwards"});
+  a.onfinish = () => { setY(target); a.cancel(); done(); };
+}
+function reshapeTo(fn){
+  const go = () => { fn(); state.pred = null; renderMaterials(); renderShapes(); renderPiece(true); setY(heldY(cur())); updateControls(); };
+  if (state.phase === "done") takeOut(go); else if (state.phase === "held") go();
+}
+
+/* ---------- events ---------- */
+matsEl.addEventListener("click", e => {
+  const b = e.target.closest("button[data-m]"); if (!b || b.disabled) return;
+  const m = b.dataset.m; if (m === state.mat && state.phase === "held") return;
+  reshapeTo(() => { state.mat = m; });
+});
+shapesEl.addEventListener("click", e => {
+  const b = e.target.closest("button[data-s]"); if (!b || b.disabled) return;
+  const s = b.dataset.s; if (s === state.shape[state.mat] && state.phase === "held") return;
+  reshapeTo(() => { state.shape[state.mat] = s; });
+});
+predictWrap.addEventListener("click", e => {
+  const b = e.target.closest(".p-btn"); if (!b || b.disabled) return;
+  state.pred = b.dataset.p; updateControls();
+});
+dropBtn.addEventListener("click", () => {
+  if (dropBtn.disabled) return;
+  const r = stage.getBoundingClientRect();
+  if (r.top < 0 || r.bottom > window.innerHeight) stage.scrollIntoView({block:"nearest", behavior: reduced.matches ? "auto" : "smooth"});
+  drop();
+});
+takeOutBtn.addEventListener("click", () => takeOut(() => {
+  const first = predictWrap.querySelector(".p-btn"); if (first) first.focus();
+}));
+clearBtn.addEventListener("click", () => { state.log = []; renderLog(); });
+
+$("#startBtn").addEventListener("click", () => {
+  home.hidden = true; lab.hidden = false; window.scrollTo(0,0);
+  requestAnimationFrame(() => { renderPiece(false); setY(heldY(cur())); });
+});
+$("#homeBtn").addEventListener("click", () => { lab.hidden = true; home.hidden = false; window.scrollTo(0,0); });
+
+let lastFocus = null;
+function openModal(){ lastFocus = document.activeElement; modal.hidden = false; closeBtn.focus(); }
+function closeModal(){ modal.hidden = true; if (lastFocus) lastFocus.focus(); }
+whyBtn.addEventListener("click", openModal);
+closeBtn.addEventListener("click", closeModal);
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+document.addEventListener("keydown", e => {
+  if (modal.hidden) return;
+  if (e.key === "Escape") closeModal();
+  if (e.key === "Tab"){ e.preventDefault(); closeBtn.focus(); }
+});
+
+new ResizeObserver(() => {
+  if (lab.hidden || state.phase === "testing" || state.phase === "lifting") return;
+  renderPiece(false);
+  setY(state.phase === "done" ? restY(cur()) : heldY(cur()));
+}).observe(stage);
+
+/* ---------- init ---------- */
+$("#homeArt").innerHTML = scene(400, 300, [
+  {mat:"clay", id:"boat",  cx:118, k:1.2},
+  {mat:"foil", id:"loose", cx:212, k:.95},
+  {mat:"clay", id:"ball",  cx:292, k:1.15}
+], [[284,204,4],[297,178,3],[288,154,2.5]]);
+renderMaterials(); renderShapes(); renderLog(); updateControls();
+})();
+</script>
+</body>
+</html>

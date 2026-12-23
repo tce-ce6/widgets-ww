@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>&ZeroWidthSpace;The Personification Workshop&ZeroWidthSpace;</title>
+  <link rel="stylesheet" href="css/global_style.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="wdgetTitle" aria-label="The Personification Workshop">
+    <h2 id="widget-title">&ZeroWidthSpace;The Personification Workshop&ZeroWidthSpace;</h2>
+    <span class="versionText" aria-hidden="true">b4_wg274_261223_01</span>
+  </header>
+
+  <main id="viewport">
+    <div id="stage">
+      <!-- Teal wavy blob wallpaper from AI SVG -->
+      <img class="stage-bg" src="assets/svg/bg.svg" alt="" aria-hidden="true" draggable="false">
+
+      <!-- SCREEN 1: Home Hub -->
+      <section id="screen-home" class="screen screen-home" aria-label="Choose a level">
+        <p class="home-intro">
+          Climb two levels. First identify personification, then swap in the verb that fits a writer’s goal.<br>
+          You’ll meet three things brought to life: the sea, time and an old house.
+        </p>
+
+        <div class="hub-panel">
+          <h1 class="hub-heading">Choose a level</h1>
+          <div id="hub-cards" class="hub-cards"></div>
+        </div>
+      </section>
+
+      <!-- LEVEL SHELL: Shared Top Bar + Level 1 / Level 2 -->
+      <section id="level-shell" class="screen level-shell" hidden aria-label="Active level">
+        <div class="level-bar">
+          <div id="lv-ribbon" class="lv-ribbon" data-lv="1">1</div>
+          <div id="lv-meta" class="lv-meta">
+            <span id="lv-tag" class="lv-tag">Easy</span>
+            <span class="lv-sep" aria-hidden="true">–</span>
+            <strong id="lv-name" class="lv-name">Identify</strong>
+            <span id="lv-bloom" class="lv-bloom">Remember and understand</span>
+          </div>
+          <div class="lv-progress-wrap">
+            <span id="lv-item-count" class="lv-item-count">Item 1 of 9</span>
+            <div id="lv-dots" class="lv-dots" role="progressbar" aria-label="Level progress"></div>
+          </div>
+          <div class="lv-score-pill">
+            <img src="assets/svg/icon-trophy.svg" alt="" aria-hidden="true" draggable="false">
+            <span id="lv-score">Score 0</span>
+          </div>
+        </div>
+
+        <p id="lv-itext" class="lv-itext"></p>
+
+        <!-- LEVEL 1: Identify -->
+        <div id="l1-view" class="level-grid" hidden>
+          <div class="col-left">
+            <div class="q-card">
+              <div class="q-card-head q-card-head-l1">
+                <img class="q-head-icon" src="assets/svg/icon-identify.svg" alt="" aria-hidden="true" draggable="false">
+                <h2 class="q-head-title">Spot the personification</h2>
+              </div>
+              <div class="q-card-body">
+                <div id="l1-line" class="l1-line" role="group" aria-label="Tap the personified phrase"></div>
+                <p id="l1-inline-msg" class="inline-msg" role="status" aria-live="polite" hidden></p>
+                <div id="l1-btns" class="l1-btns">
+                  <button id="l1-check-btn" class="pill-action btn-lime" type="button">Check my answer</button>
+                  <button id="l1-none-btn" class="pill-action btn-slate" type="button">No personification here</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="l1-wrong-box" class="wrong-box" role="alert" hidden></div>
+
+            <div id="l1-next-wrap" class="next-wrap" hidden>
+              <button id="l1-next-btn" class="pill-action btn-black" type="button">Next line</button>
+            </div>
+          </div>
+
+          <div class="col-right">
+            <div id="l1-placeholder" class="placeholder-card">
+              <img class="binoculars-img" src="assets/svg/binoculars.svg" alt="" aria-hidden="true" draggable="false">
+            </div>
+
+            <div id="l1-result-card" class="result-card" role="status" aria-live="polite" hidden>
+              <div id="l1-verdict" class="verdict-row"></div>
+              <p id="l1-why" class="result-why"></p>
+              <p id="l1-meta-note" class="result-meta" hidden></p>
+              <div id="l1-scene-host" class="scene-host" hidden></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEVEL 2: Swap to fit -->
+        <div id="l2-view" class="level-grid" hidden>
+          <div class="col-left">
+            <div class="q-card">
+              <div class="q-card-head q-card-head-l2">
+                <h2 id="l2-title" class="q-head-title q-head-title-center"></h2>
+                <p id="l2-goal" class="q-head-goal"></p>
+              </div>
+              <div class="q-card-body q-card-body-l2">
+                <p id="l2-sentence" class="l2-sentence" aria-live="polite"></p>
+                <div id="l2-tray" class="verb-tray" role="group" aria-label="Verb cards"></div>
+              </div>
+            </div>
+
+            <div id="l2-next-wrap" class="next-wrap" hidden>
+              <button id="l2-next-btn" class="pill-action btn-black" type="button">Next</button>
+            </div>
+          </div>
+
+          <div class="col-right">
+            <div id="l2-scene-card" class="scene-card">
+              <div id="l2-scene-host" class="scene-host"></div>
+
+              <div id="l2-correct-panel" class="correct-panel" role="status" aria-live="polite" hidden>
+                <div id="l2-verdict" class="verdict-row verdict-compact"></div>
+                <div id="l2-pee" class="pee-block"></div>
+                <p id="l2-alts" class="alts-line"></p>
+              </div>
+            </div>
+
+            <div id="l2-wrong-box" class="wrong-box wrong-box-l2" role="alert" hidden>
+              <p id="l2-wrong-text" class="wrong-text"></p>
+              <button id="l2-hint-btn" class="btn-hint" type="button">Show hint</button>
+              <p id="l2-hint-text" class="hint-text" hidden></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Global Controls -->
+      <nav id="global-controls" class="global-controls" aria-label="Global controls">
+        <button id="home-btn" class="btn-home" type="button" aria-label="Back to all levels" title="All levels" hidden>
+          <img src="assets/svg/home-icon.svg" alt="" aria-hidden="true" draggable="false">
+        </button>
+
+        <button id="help-btn" class="btn-help" type="button" aria-label="Help">
+          <img class="help-icon" src="assets/images/help-icon.svg" alt="" aria-hidden="true" draggable="false">
+          <span>Help</span>
+        </button>
+
+        <button id="notebook-btn" class="btn-notebook" type="button" aria-label="Open analysis notebook" hidden>
+          <span>Analysis notebook</span>
+          <span id="notebook-count" class="nb-count">0</span>
+        </button>
+      </nav>
+    </div>
+  </main>
+
+  <!-- Modal layer matching WIDGET-GUIDE.md contract -->
+  <div id="modal-layer" aria-hidden="true">
+    <div id="modal-stage">
+      <!-- Level Complete Modal -->
+      <div id="complete-modal" class="modal complete-modal" hidden role="dialog" aria-modal="true" aria-labelledby="complete-points">
+        <div class="complete-ribbon" aria-hidden="true">
+          <img src="assets/svg/icon-trophy.svg" alt="" draggable="false">
+        </div>
+        <div class="complete-body">
+          <p id="complete-badge" class="complete-badge"></p>
+          <div class="complete-score-wrap">
+            <span id="complete-points" class="complete-points">80</span>
+            <span class="complete-points-label">points</span>
+          </div>
+          <p id="complete-summary" class="complete-summary"></p>
+          <blockquote id="complete-takeaway" class="complete-takeaway"></blockquote>
+          <div class="complete-actions">
+            <button id="complete-replay-btn" class="pill-action btn-slate" type="button">Replay this level</button>
+            <button id="complete-next-btn" class="pill-action btn-lime" type="button">Go to Level 2: Swap to fit</button>
+            <button id="complete-nb-btn" class="pill-action btn-nb-modal" type="button" hidden>View notebook</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analysis Notebook Modal -->
+      <div id="notebook-modal" class="modal dialog-modal notebook-modal" hidden role="dialog" aria-modal="true" aria-labelledby="nb-modal-title">
+        <div class="dialog-header">
+          <h3 id="nb-modal-title">Your analysis notebook</h3>
+          <button id="nb-close" class="modal-close" type="button" aria-label="Close notebook">✕</button>
+        </div>
+        <p class="nb-sub">Each verb you lock in during Level 2 writes a Point, Evidence, Effect paragraph here.</p>
+        <div id="nb-list" class="nb-list"></div>
+        <div class="dialog-footer">
+          <button id="nb-ok" class="pill-action btn-lime" type="button">Close</button>
+        </div>
+      </div>
+
+      <!-- Help Modal -->
+      <div id="help-modal" class="modal dialog-modal help-modal" hidden role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+        <div class="dialog-header">
+          <h3 id="help-modal-title">How to Play — The Personification Workshop</h3>
+          <button id="help-close" class="modal-close" type="button" aria-label="Close help">✕</button>
+        </div>
+        <div class="dialog-body">
+          <ol id="help-steps" class="help-steps"></ol>
+        </div>
+        <div class="dialog-footer">
+          <button id="help-ok" class="pill-action btn-lime" type="button">Got it</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/content-data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

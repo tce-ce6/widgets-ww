@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fact Check Desk – English, Grades 6–8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Oswald:wght@500;600;700&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --bg1: #EAF0F7; --bg2: #D6E0EE;
+  --surface: #FFFFFF; --ink: #15233B;
+  --mast: #16233C; --mast2: #223457;
+  --fact: #1C9C5E; --fact-deep: #137A47;
+  --fake: #D83A3A; --fake-deep: #A82A2A;
+  --live: #E23B3B;
+  --marker: #FFD84D; --marker-soft: #FFF2BE;
+  --blue: #2E6FB7;
+  --gold: #F4B41A;
+  --good-bg: #E7F6EE; --warn-bg: #FBECEC;
+  --shadow: rgba(18,34,60,.28);
+  --head: 'Oswald', 'Arial Narrow', sans-serif;
+  --body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+html.big { font-size: 115%; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; color: var(--ink); font-family: var(--body); line-height: 1.5;
+  background: linear-gradient(160deg, var(--bg1), var(--bg2)) fixed; }
+button { font: inherit; color: inherit; }
+button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+svg { display: block; }
+
+/* Masthead */
+.bar { background: linear-gradient(100deg, var(--mast), var(--mast2)); color: #fff; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; padding: .7rem 1.5rem; }
+.bar-left, .bar-right { display: flex; align-items: center; gap: .6rem .9rem; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: .55rem; font-family: var(--head); font-weight: 700; font-size: 1.7rem; letter-spacing: .02em; text-transform: uppercase; line-height: 1; }
+.brand .seal { width: 32px; height: 32px; color: var(--gold); }
+.live { display: inline-flex; align-items: center; gap: .4rem; background: var(--live); color: #fff; font-family: var(--head); font-weight: 600; letter-spacing: .1em; font-size: .78rem; padding: .22rem .6rem; border-radius: 6px; }
+.live .dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; }
+.badges { display: flex; gap: .5rem; align-items: center; }
+.badge { width: 30px; height: 30px; border-radius: 8px; border: 2px solid #3c4d72; display: inline-flex; align-items: center; justify-content: center; color: #8595b7; background: #1b2a49; }
+.badge svg { width: 16px; height: 16px; }
+.badge.now { border-color: var(--live); color: #fff; }
+.badge.done { border-color: var(--fact); color: #fff; background: var(--fact); }
+.icon-btn { width: 44px; height: 44px; border-radius: 11px; border: none; background: #2a3a5e; color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.icon-btn svg { width: 22px; height: 22px; }
+.icon-btn:hover { background: #354770; }
+
+.wrap { max-width: 1240px; margin: 0 auto; padding: 1rem 1.5rem 2.5rem; }
+.primary { min-height: 54px; padding: 0 1.5rem; border-radius: 13px; border: none; background: var(--mast); color: #fff; font-family: var(--head); font-weight: 600; font-size: 1.2rem; letter-spacing: .02em; cursor: pointer; box-shadow: 0 5px 0 #0c1526; }
+.primary:active { transform: translateY(2px); box-shadow: 0 3px 0 #0c1526; }
+.primary:disabled { background: #9aa6bb; color: #eef1f6; box-shadow: 0 5px 0 #7a8599; cursor: not-allowed; }
+.ghost { min-height: 44px; padding: 0 .9rem; border-radius: 9px; border: 2px solid #cdd6e4; background: #fff; color: var(--ink); font-weight: 700; font-size: .92rem; cursor: pointer; display: inline-flex; align-items: center; gap: .45rem; }
+.ghost svg { width: 18px; height: 18px; }
+
+/* Front page */
+.cover { max-width: 660px; margin: 1.5rem auto 0; }
+.frontpage { background: var(--surface); border-radius: 16px; box-shadow: 0 20px 40px var(--shadow); overflow: hidden; }
+.fp-top { background: var(--mast); color: #fff; padding: 1rem 1.6rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.fp-top .name { font-family: var(--head); font-weight: 700; font-size: 1.5rem; letter-spacing: .04em; text-transform: uppercase; }
+.fp-body { padding: 1.6rem 1.8rem 2rem; }
+.fp-body .brief { font-family: var(--head); letter-spacing: .14em; font-size: .85rem; color: var(--blue); text-transform: uppercase; }
+.fp-body h1 { margin: .3rem 0 .4rem; font-family: var(--head); font-weight: 700; font-size: 2.6rem; line-height: 1.04; }
+.fp-body p { margin: 0; font-size: 1.2rem; max-width: 46ch; }
+.steps-mini { display: grid; gap: .5rem; margin: 1.2rem 0 1.5rem; }
+.stepline { display: flex; align-items: center; gap: .7rem; font-size: 1.1rem; font-weight: 700; }
+.stepline .n { flex-shrink: 0; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--blue); color: #fff; font-family: var(--head); font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+
+/* i-text bar */
+.itext { background: var(--surface); border-radius: 12px; box-shadow: 0 6px 16px rgba(18,34,60,.14); padding: .7rem 1rem; margin-bottom: 1.1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; border-left: 6px solid var(--blue); }
+.itext .rep { font-family: var(--head); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); font-size: .9rem; margin-right: .3rem; }
+.itext .steps { display: flex; flex-wrap: wrap; gap: .5rem .9rem; }
+.itext .st { display: inline-flex; align-items: center; gap: .45rem; font-weight: 700; font-size: 1.02rem; }
+.itext .st .n { flex-shrink: 0; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--mast); color: #fff; font-family: var(--head); font-weight: 600; font-size: .9rem; display: inline-flex; align-items: center; justify-content: center; }
+.itext .st .fa { color: var(--fact); } .itext .st .fk { color: var(--fake); }
+
+/* Play — STORY is the larger column */
+.play { display: grid; grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+
+/* report (left, dominant) */
+.report { background: var(--surface); border-radius: 12px; box-shadow: 0 12px 26px rgba(18,34,60,.22); overflow: hidden; }
+.report-head { background: var(--mast); color: #fff; padding: .8rem 1.1rem; }
+.report-head .kick { font-family: var(--head); letter-spacing: .14em; font-size: .74rem; text-transform: uppercase; color: #aebbd6; }
+.report-head .hl-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.report-head h2 { margin: .05rem 0 0; font-family: var(--head); font-weight: 600; font-size: 1.5rem; line-height: 1.1; }
+.report-head .ghost { border-color: #44557a; background: #223457; color: #fff; }
+.report-body { padding: 1rem 1.1rem 1.2rem; }
+.pick-note { display: none; align-items: center; gap: .5rem; background: var(--marker-soft); border: 1px solid var(--gold); border-radius: 8px; padding: .55rem .8rem; color: var(--ink); font-weight: 700; font-size: 1.05rem; margin-bottom: .7rem; }
+.pick-note svg { width: 20px; height: 20px; color: #9a7a06; }
+.pick-mode .pick-note { display: flex; }
+.lines { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.line { display: flex; gap: .7rem; align-items: flex-start; width: 100%; text-align: left; font-size: 1.3rem; font-weight: 700; line-height: 1.5; color: var(--ink); padding: .55rem .7rem; border-radius: 9px; border: 2px solid transparent; background: transparent; position: relative; }
+.line .num, .line .txt { position: relative; z-index: 1; }
+.line .num { flex-shrink: 0; width: 1.9rem; height: 1.9rem; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-family: var(--head); font-weight: 600; font-size: .95rem; background: #eef2f8; color: #5a6782; }
+.line .txt { flex: 1; padding-top: .08rem; }
+.line .mark { position: absolute; right: .5rem; top: .5rem; width: 24px; height: 24px; z-index: 2; }
+.line:disabled { cursor: default; }
+.pick-mode .line:not(:disabled) { cursor: pointer; background: #f6f9fd; border-color: #dbe3ef; }
+.pick-mode .line:not(:disabled):hover { border-color: var(--gold); transform: translateX(2px); }
+.line.picked { background: var(--marker-soft); border-color: var(--marker); }
+.line.picked .num { background: var(--marker); color: #5a4300; }
+.line.picked .mark { color: #9a7a06; }
+.line.glow { background: var(--good-bg); border-color: var(--fact); }
+.line.glow .num { background: var(--fact); color: #fff; }
+.line.glow .mark { color: var(--fact); }
+
+/* console (right) */
+.side { display: grid; gap: 1rem; }
+.console { background: var(--surface); border-radius: 14px; padding: 1.2rem 1.3rem 1.4rem; color: var(--ink); position: relative; box-shadow: 0 10px 24px rgba(18,34,60,.2); border-top: 5px solid var(--live); }
+.reporter { display: flex; align-items: flex-start; gap: .7rem; margin-bottom: .55rem; }
+.reporter .face { width: 44px; height: 44px; flex-shrink: 0; }
+.bubble { position: relative; background: #f3f6fb; border: 2px solid var(--mast); border-radius: 12px; padding: .5rem .75rem; font-weight: 700; font-size: 1rem; min-height: 44px; display: flex; align-items: center; }
+.bubble::before { content: ""; position: absolute; left: -9px; top: 14px; border: 6px solid transparent; border-right-color: var(--mast); }
+.bubble::after { content: ""; position: absolute; left: -6px; top: 14px; border: 6px solid transparent; border-right-color: #f3f6fb; }
+.ask { margin: .2rem 0 0; font-family: var(--head); letter-spacing: .1em; text-transform: uppercase; font-size: .82rem; color: var(--blue); }
+.statement { margin: .25rem 0 .35rem; font-family: var(--body); font-weight: 700; font-size: 1.95rem; line-height: 1.2; }
+.answers { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: .5rem; }
+.ans { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; min-height: 104px; border-radius: 16px; border: 3px solid var(--c); background: #fff; color: var(--c); font-family: var(--head); font-weight: 700; font-size: 1.8rem; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; box-shadow: 0 6px 0 var(--d); }
+.ans svg { width: 34px; height: 34px; }
+.ans:hover { transform: translateY(-1px); }
+.ans:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--d); }
+.ans[aria-pressed="true"] { background: var(--c); color: #fff; }
+.ans:disabled { cursor: default; }
+.ans.right { box-shadow: 0 0 0 4px rgba(28,156,94,.35), 0 6px 0 var(--d); }
+.a-fact { --c: var(--fact); --d: var(--fact-deep); }
+.a-fake { --c: var(--fake); --d: var(--fake-deep); }
+.step2 { margin-top: .9rem; padding-top: .8rem; border-top: 2px dashed #d7dee9; display: grid; gap: .6rem; }
+.step2 p { margin: 0; font-size: 1.08rem; }
+
+/* result */
+.result { border-radius: 14px; padding: 1rem 1.2rem; display: grid; gap: .5rem; border: 3px solid; background: var(--surface); position: relative; overflow: hidden; }
+.result.good { border-color: var(--fact); background: var(--good-bg); }
+.result.warn { border-color: var(--fake); background: var(--warn-bg); }
+.result h2 { margin: 0; font-family: var(--head); font-weight: 600; font-size: 1.55rem; line-height: 1.2; }
+.result p { margin: 0; font-size: 1.08rem; }
+.result:focus { outline: none; }
+.ticks { display: flex; gap: .5rem; flex-wrap: wrap; }
+.tk { display: inline-flex; align-items: center; gap: .4rem; border-radius: 999px; padding: .25rem .8rem; font-weight: 700; font-size: .98rem; border: 2px solid; background: #fff; }
+.tk svg { width: 16px; height: 16px; }
+.tk.ok { color: var(--fact); border-color: var(--fact); }
+.tk.no { color: var(--fake); border-color: var(--fake); }
+.hintline { background: var(--marker-soft); border: 1px solid var(--gold); border-radius: 10px; padding: .55rem .8rem; display: flex; gap: .5rem; font-size: 1.05rem; }
+.hintline svg { width: 20px; height: 20px; flex-shrink: 0; color: #9a7a06; margin-top: .1rem; }
+.result .row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; margin-top: .25rem; }
+.earned { display: flex; align-items: center; gap: .2rem; font-weight: 700; }
+.mini { width: 28px; height: 28px; }
+.mini.on { color: var(--gold); } .mini.off { color: #cfd6e2; }
+
+/* filed + done */
+.center { max-width: 680px; margin: 1rem auto 0; }
+.summary { position: relative; border-radius: 16px; padding: 2.2rem 2rem; display: grid; justify-items: center; text-align: center; gap: 1rem; color: #fff; overflow: hidden;
+  background: linear-gradient(160deg, var(--mast), var(--mast2)); box-shadow: 0 18px 34px var(--shadow); }
+.filed-stamp { border: 5px solid var(--live); color: var(--live); font-family: var(--head); font-weight: 700; font-size: 1.7rem; letter-spacing: .08em; padding: .3rem 1rem; border-radius: 10px; transform: rotate(-6deg); text-transform: uppercase; }
+.summary h1 { margin: 0; font-family: var(--head); font-weight: 700; font-size: 2.4rem; line-height: 1.05; }
+.bigstar { width: 84px; height: 84px; color: var(--gold); filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+.starrow { display: flex; gap: .3rem; }
+.starrow .mini { width: 34px; height: 34px; }
+.total { font-family: var(--head); font-weight: 700; font-size: 2rem; line-height: 1.1; }
+.summary .sub { color: #c3cde0; font-size: 1.05rem; }
+.unlock { width: 100%; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.3); border-radius: 14px; padding: .85rem 1rem; display: flex; gap: .75rem; align-items: center; text-align: left; }
+.unlock svg { width: 36px; height: 36px; color: var(--gold); flex-shrink: 0; }
+.summary .primary { background: var(--gold); color: #3a2c02; box-shadow: 0 5px 0 #b9850a; width: 100%; }
+.review { margin-top: 1.2rem; display: grid; gap: .6rem; }
+.review h2 { margin: 0 0 .2rem; font-family: var(--head); font-weight: 600; font-size: 1.4rem; color: var(--ink); }
+.rv { background: var(--surface); border-radius: 12px; padding: .7rem 1rem; display: grid; grid-template-columns: 1fr auto auto; gap: .2rem .9rem; align-items: center; box-shadow: 0 4px 10px rgba(18,34,60,.1); }
+.rv .c { font-weight: 700; }
+.rv .s { display: flex; gap: 2px; }
+
+.confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.confetti i { position: absolute; top: -12px; width: 10px; height: 14px; border-radius: 2px; opacity: 0; }
+
+dialog { border: none; border-radius: 16px; padding: 1.5rem 1.75rem; max-width: 520px; width: calc(100% - 2rem); background: var(--surface); color: var(--ink); }
+dialog::backdrop { background: rgba(10, 16, 32, .55); }
+dialog h2 { margin: 0 0 .5rem; font-family: var(--head); font-weight: 600; font-size: 1.5rem; }
+dialog ol { padding-left: 1.3rem; margin: .25rem 0 1rem; }
+dialog .settings { display: grid; gap: .75rem; margin-bottom: 1.25rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 900px) { .play { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .wrap { padding: .75rem 1rem 2rem; }
+  .fp-body h1 { font-size: 2rem; }
+  .statement { font-size: 1.65rem; }
+  .line { font-size: 1.15rem; }
+  .console { padding: 1.1rem; }
+  .badges { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .report.intro { animation: panelIn .5s cubic-bezier(.2,.7,.3,1) both; }
+  .console.intro { animation: panelIn .45s cubic-bezier(.2,.7,.3,1) both; }
+  .intro .line { animation: lineIn .4s ease both; }
+  .ans.press { animation: press .4s cubic-bezier(.3,1.3,.5,1) both; }
+  .line.hl::before { content: ""; position: absolute; inset: 0; border-radius: 9px; background: var(--marker); z-index: 0; animation: wipe .4s ease both; }
+  .result { animation: pop .4s cubic-bezier(.2,1.2,.4,1) both; }
+  .result .mini, .starrow .mini { animation: starpop .45s cubic-bezier(.3,1.5,.5,1) both; }
+  .summary .bigstar { animation: starpop .6s cubic-bezier(.3,1.6,.5,1) both; }
+  .filed-stamp { animation: slam .5s cubic-bezier(.3,1.2,.5,1) both; }
+  .confetti i { animation: fall 1.5s ease-in forwards; }
+  .live .dot { animation: blink 1.4s ease-in-out infinite; }
+  .line, .ans, .primary { transition: transform .12s, background-color .15s, border-color .15s, color .15s; }
+}
+@keyframes panelIn { from { opacity: 0; transform: translateY(18px); } }
+@keyframes lineIn { from { opacity: 0; transform: translateY(8px); } }
+@keyframes press { 0% { transform: scale(1.35) rotate(-3deg); } 60% { transform: scale(.95) rotate(1deg); } 100% { transform: scale(1); } }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+@keyframes starpop { 0% { transform: scale(0); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@keyframes slam { 0% { transform: scale(2.3) rotate(-6deg); opacity: 0; } 55% { transform: scale(.9) rotate(-6deg); opacity: 1; } 100% { transform: scale(1) rotate(-6deg); } }
+@keyframes fall { 0% { opacity: 1; top: -12px; } 100% { opacity: 1; top: 108%; transform: translateX(var(--dx)) rotate(540deg); } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-left">
+    <div class="brand">
+      <svg class="seal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 1.8 3-.2 1 2.8 2.4 1.7-1 2.9 1 2.9-2.4 1.7-1 2.8-3-.2L12 22l-2.4-1.8-3 .2-1-2.8L3.2 16l1-2.9-1-2.9 2.4-1.7 1-2.8 3 .2z"/><path d="M8.5 12l2.3 2.3 4.7-4.7"/></svg>
+      Fact Check Desk
+    </div>
+    <span class="live"><span class="dot"></span>LIVE</span>
+  </div>
+  <div class="bar-right">
+    <div class="badges" id="badges" role="img"></div>
+    <button class="icon-btn" id="readBtn" aria-label="Read aloud">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>
+    </button>
+    <button class="icon-btn" id="setBtn" aria-label="Settings and help">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap"><main id="app"></main></div>
+
+<dialog id="settings" aria-labelledby="setTitle">
+  <h2 id="setTitle">How to play</h2>
+  <ol>
+    <li>Read the report on the left.</li>
+    <li>Is the claim a fact or fake? Tap your answer.</li>
+    <li>Highlight the line in the report that proves it.</li>
+    <li>Tap Check. If it isn’t right, you get a hint and one more try.</li>
+  </ol>
+  <h2>Settings</h2>
+  <div class="settings">
+    <button class="ghost" id="sizeBtn" aria-pressed="false">Larger text: off</button>
+  </div>
+  <button class="primary" id="setClose">Back to the desk</button>
+</dialog>
+
+<div class="sr" aria-live="polite" id="live"></div>
+
+<script>
+(function () {
+  // ---------- Content: 5 cases, each a story + 3 claims ----------
+  // verdict: 'true' (Fact) | 'false' (Fake)   accepted: line numbers that prove it
+  const CASES = [
+    { number:1, title:'Green Lake Clean-Up', level:'Level 1 · Rookie',
+      story:[
+        'On Saturday morning, sixty students met at Green Lake.',
+        'They came to pick up the plastic bottles and bags on the shore.',
+        'The clean-up was Class 7’s idea, after they studied pollution.',
+        'By lunchtime, they had filled forty big bags with trash.',
+        'The city sent a truck to take the trash away to be recycled.',
+        '“The lake looks better already,” said Meera from Class 7.',
+        'The school will clean the lake again every three months.'
+      ],
+      claims:[
+        { text:'The clean-up was Class 7’s idea.', verdict:'true', accepted:[3], hint:'Whose idea was the clean-up?', explain:'Line 3 says the clean-up was Class 7’s idea.' },
+        { text:'The students worked at the lake at night.', verdict:'false', accepted:[1], hint:'When did the students go to the lake?', explain:'Line 1 says they met on Saturday morning, not at night.' },
+        { text:'The trash was taken away to be recycled.', verdict:'true', accepted:[5], hint:'What did the city’s truck do?', explain:'Line 5 says the truck took the trash away to be recycled.' }
+      ]},
+    { number:2, title:'The New School Library', level:'Level 1 · Rookie',
+      story:[
+        'The new library at Hill View School opened last Monday.',
+        'It has more than three thousand books on open shelves.',
+        'Students in Grades 6 to 8 can borrow two books at a time.',
+        'Each book can be kept for two weeks before it must be returned.',
+        'A quiet reading corner has been set up near the window.',
+        'The library stays open until five o’clock on school days.',
+        '“I come here every lunch break now,” said Arav, a Grade 6 student.'
+      ],
+      claims:[
+        { text:'Students can borrow two books at a time.', verdict:'true', accepted:[3], hint:'How many books can a student borrow?', explain:'Line 3 says students in Grades 6 to 8 can borrow two books at a time.' },
+        { text:'The library is only for Grade 8 students.', verdict:'false', accepted:[3], hint:'Who is allowed to use the library?', explain:'Line 3 says Grades 6 to 8 can use it, not only Grade 8.' },
+        { text:'A borrowed book must be returned after two weeks.', verdict:'true', accepted:[4], hint:'How long can a book be kept?', explain:'Line 4 says each book can be kept for two weeks before it must be returned.' }
+      ]},
+    { number:3, title:'The School Garden', level:'Level 2 · Reporter',
+      story:[
+        'Last year, Grade 7 turned the empty plot behind the canteen into a garden.',
+        'They planted tomatoes, spinach and marigolds in neat rows.',
+        'Because the soil was poor, the students added compost from kitchen waste.',
+        'The marigolds were planted at the edges to keep harmful insects away.',
+        'Within three months, the first tomatoes were ready to pick.',
+        'The vegetables are now used in the school kitchen on Fridays.',
+        'The garden club meets every Wednesday after class.'
+      ],
+      claims:[
+        { text:'The students added compost because the soil was poor.', verdict:'true', accepted:[3], hint:'Why did they add compost?', explain:'Line 3 says they added compost because the soil was poor.' },
+        { text:'The marigolds were grown to be sold for money.', verdict:'false', accepted:[4], hint:'Why were the marigolds planted?', explain:'Line 4 says the marigolds were planted to keep harmful insects away, not to be sold.' },
+        { text:'The garden club meets on Fridays.', verdict:'false', accepted:[7], hint:'Which day does the club meet?', explain:'Line 7 says the club meets on Wednesdays. Fridays (line 6) is when the vegetables are used in the kitchen.' }
+      ]},
+    { number:4, title:'The Science Fair', level:'Level 2 · Reporter',
+      story:[
+        'On Friday, Grade 8 held the school science fair in the main hall.',
+        'Twenty teams showed their projects to parents and teachers.',
+        'Nisha’s team built a model that turned sunlight into electricity.',
+        'Their model lit up a small bulb when a lamp was shone on it.',
+        'The first prize went to a project on cleaning dirty water.',
+        'Nisha’s team came second and won a box of science books.',
+        'The principal said the fair would be held again next year.'
+      ],
+      claims:[
+        { text:'Nisha’s team won first prize.', verdict:'false', accepted:[5,6], hint:'What prize did Nisha’s team get?', explain:'Line 6 says Nisha’s team came second, and line 5 says first prize went to the water-cleaning project.' },
+        { text:'The science fair was held in the main hall.', verdict:'true', accepted:[1], hint:'Where was the fair held?', explain:'Line 1 says the fair was held in the main hall.' },
+        { text:'Nisha’s team’s model made electricity from sunlight.', verdict:'true', accepted:[3], hint:'What did Nisha’s model do?', explain:'Line 3 says their model turned sunlight into electricity.' }
+      ]},
+    { number:5, title:'The Lost Phone', level:'Level 3 · Editor (Challenge)',
+      story:[
+        'On Tuesday, Riya found a phone on the bus to school.',
+        'The screen was cracked, but the phone still switched on.',
+        'She handed it to the class teacher as soon as she reached school.',
+        'The teacher announced the lost phone in every classroom that morning.',
+        'By the afternoon, a Grade 8 boy named Kabir had claimed it.',
+        '“I thought I would never see it again,” Kabir said with a smile.',
+        'The principal thanked Riya for being honest.'
+      ],
+      claims:[
+        { text:'Riya kept the phone for herself.', verdict:'false', accepted:[3], hint:'What did Riya do with the phone?', explain:'Line 3 says she handed it to the class teacher as soon as she reached school.' },
+        { text:'The phone was broken and could not be switched on.', verdict:'false', accepted:[2], hint:'Did the phone work?', explain:'Trap: line 2 says the screen was cracked but the phone still switched on. “Cracked” does not mean it stopped working.' },
+        { text:'Kabir got his phone back on the same day it was found.', verdict:'true', accepted:[1,5], hint:'When was the phone found, and when was it claimed?', explain:'Line 1 says Riya found it on Tuesday and line 5 says Kabir claimed it by that afternoon — the same day.' }
+      ]}
+  ];
+
+  const I = {
+    tick: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>',
+    cross: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    marker: '<svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l5 5-9 9H6v-5z"/><path d="M12 7l5 5"/><path d="M4 21h16"/></svg>',
+    checkmark: '<svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>',
+    lamp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
+    doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>',
+    speaker: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>',
+    badge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 1.8 3-.2 1 2.8L20.8 8l-1 2.9 1 2.9-2.4 1.7-1 2.8-3-.2L12 20l-2.4-1.8-3 .2-1-2.8L3.2 13.8l1-2.9-1-2.9 2.4-1.7 1-2.8 3 .2z"/><path d="M8.5 12l2.3 2.3 4.7-4.7"/></svg>'
+  };
+  const STAR = 'M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z';
+  function star(cls, on, i) {
+    return '<svg class="' + cls + ' ' + (on ? 'on' : 'off') + '" style="animation-delay:' + (i ? i * 0.1 : 0) + 's" viewBox="0 0 24 24" fill="' + (on ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="' + STAR + '"/></svg>';
+  }
+  function reporter(mood) {
+    const base = '<svg class="face" viewBox="0 0 48 48" aria-hidden="true">' +
+      '<rect x="6" y="14" width="36" height="5" rx="2.5" fill="#16233C"/>' +
+      '<path d="M12 14 Q24 4 36 14 Z" fill="#223457"/>' +
+      '<rect x="20" y="8.5" width="10" height="5" rx="1" fill="#fff"/>' +
+      '<rect x="21" y="10" width="8" height="2" rx="1" fill="#E23B3B"/>' +
+      '<circle cx="24" cy="30" r="12" fill="#F6E3C5" stroke="#16233C" stroke-width="2"/>';
+    let f;
+    if (mood === 'happy') f = '<path d="M19 29q1.6 2 3.2 0" stroke="#16233C" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M26 29q1.6 2 3.2 0" stroke="#16233C" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M20 34q4 3.5 8 0" stroke="#D83A3A" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+    else if (mood === 'oops') f = '<circle cx="20.5" cy="30" r="1.7" fill="#16233C"/><circle cx="27.5" cy="30" r="1.7" fill="#16233C"/><path d="M20 35q2-2 4 0t4 0" stroke="#16233C" stroke-width="2" fill="none" stroke-linecap="round"/>';
+    else f = '<circle cx="20.5" cy="30" r="1.7" fill="#16233C"/><circle cx="27.5" cy="30" r="1.7" fill="#16233C"/><path d="M20 35h8" stroke="#16233C" stroke-width="2" fill="none" stroke-linecap="round"/>';
+    return base + f + '</svg>';
+  }
+
+  const ANSWERS = [
+    { key: 'true', label: 'Fact', cls: 'a-fact', icon: I.tick },
+    { key: 'false', label: 'Fake', cls: 'a-fake', icon: I.cross }
+  ];
+  const answerLabel = function (k) { return k === 'true' ? 'Fact' : 'Fake'; };
+
+  // ---------- State ----------
+  const S = { screen: 'start', ci: 0, i: 0, stars: [] };
+  function resetTry() { S.choice = null; S.picked = null; S.res = null; S.pressNow = null; S.hlNow = null; }
+  function resetClaim() { resetTry(); S.attempt = 1; }
+  resetClaim();
+
+  const app = document.getElementById('app');
+  const esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  const theCase = function () { return CASES[S.ci]; };
+  const claim = function () { return theCase().claims[S.i]; };
+  const caseStars = function (ci) { return (S.stars[ci] || []).reduce(function (a, b) { return a + b; }, 0); };
+  const caseMax = function (ci) { return CASES[ci].claims.length * 2; };
+  const grandTotal = function () { let s = 0; for (let k = 0; k < CASES.length; k++) s += caseStars(k); return s; };
+  const grandMax = function () { let s = 0; for (let k = 0; k < CASES.length; k++) s += caseMax(k); return s; };
+  const firstTry = function (ci) { return (S.stars[ci] || []).filter(function (x) { return x === 2; }).length; };
+  function canCheck() { return !S.res && S.choice && S.picked !== null; }
+
+  function check() {
+    const c = claim();
+    const answerOk = S.choice === c.verdict;
+    const clueOk = c.accepted.indexOf(S.picked) > -1;
+    const solved = answerOk && clueOk;
+    let title, body;
+    if (solved) { title = 'Correct — verified!'; body = c.explain; }
+    else if (answerOk) { title = 'Right answer! But that line doesn’t prove it.'; body = 'Find the line that shows it.'; }
+    else if (clueOk) { title = 'Good line to check!'; body = 'Now look again: is the claim a fact or fake?'; }
+    else { title = 'Not quite.'; body = 'Read the report again, slowly.'; }
+    const final = solved || S.attempt === 2;
+    if (final && !solved) { title = 'Here’s the answer.'; body = 'This claim is “' + answerLabel(c.verdict) + '”. ' + c.explain; }
+    const stars = solved ? (S.attempt === 1 ? 2 : 1) : 0;
+    S.res = { answerOk: answerOk, clueOk: clueOk, solved: solved, final: final, title: title, body: body, stars: stars };
+    if (final) { S.stars[S.ci] = S.stars[S.ci] || []; S.stars[S.ci][S.i] = stars; }
+    announce(title + ' ' + body);
+  }
+
+  // ---------- Actions ----------
+  function act(a, d) {
+    switch (a) {
+      case 'start': S.screen = 'play'; S.ci = 0; S.i = 0; S.stars = []; resetClaim(); S.fileIntro = true; S.cardIntro = true; S.focus = 'statement'; break;
+      case 'answer': if (S.res) return; S.choice = d.k; S.pressNow = d.k; break;
+      case 'pick': {
+        if (S.res || !S.choice) return;
+        const n = Number(d.n);
+        if (S.picked === n) { S.picked = null; } else { S.picked = n; S.hlNow = n; }
+        break;
+      }
+      case 'check': if (!canCheck()) return; check(); S.focus = 'result'; break;
+      case 'retry': S.attempt = 2; resetTry(); S.cardIntro = true; S.focus = 'statement'; break;
+      case 'next':
+        S.i++;
+        if (S.i < theCase().claims.length) { resetClaim(); S.cardIntro = true; S.focus = 'statement'; }
+        else if (S.ci < CASES.length - 1) { S.screen = 'filed'; S.focus = 'filedTitle'; }
+        else { S.screen = 'done'; S.focus = 'doneTitle'; }
+        break;
+      case 'nextcase': S.ci++; S.i = 0; resetClaim(); S.screen = 'play'; S.fileIntro = true; S.cardIntro = true; S.focus = 'statement'; break;
+      case 'replay': S.screen = 'start'; S.ci = 0; S.i = 0; S.stars = []; resetClaim(); break;
+      case 'readstory': speak(theCase().story.join(' ')); return;
+    }
+    render();
+  }
+
+  // ---------- Views ----------
+  function viewStart() {
+    return '<section class="cover"><div class="frontpage">' +
+      '<div class="fp-top"><span class="name">Fact Check Desk</span><span class="live"><span class="dot"></span>LIVE</span></div>' +
+      '<div class="fp-body">' +
+        '<div class="brief">' + CASES.length + ' reports to check</div>' +
+        '<h1>Can you spot Fact from Fake?</h1>' +
+        '<p>You are the fact-checker. Read each report, then decide the truth and prove it.</p>' +
+        '<div class="steps-mini">' +
+          '<div class="stepline"><span class="n">1</span>Read the report.</div>' +
+          '<div class="stepline"><span class="n">2</span>Is the claim <span style="color:var(--fact)">Fact</span> or <span style="color:var(--fake)">Fake</span>?</div>' +
+          '<div class="stepline"><span class="n">3</span>Tap the line that proves it.</div>' +
+        '</div>' +
+        '<button class="primary" data-action="start" data-key="start">Start checking</button>' +
+      '</div></div></section>';
+  }
+
+  function iTextBar() {
+    const c = theCase();
+    return '<div class="itext">' +
+      '<span class="rep">Report ' + (S.ci + 1) + ' of ' + CASES.length + ' · ' + esc(c.title) + '</span>' +
+      '<div class="steps">' +
+        '<span class="st"><span class="n">1</span>Read the report</span>' +
+        '<span class="st"><span class="n">2</span>Is it <span class="fa">Fact</span> or <span class="fk">Fake</span>?</span>' +
+        '<span class="st"><span class="n">3</span>Tap the line that proves it</span>' +
+      '</div></div>';
+  }
+
+  function viewPlay() {
+    const c = theCase();
+    const cl = claim();
+    const res = S.res;
+    const reveal = res && res.final;
+    const pickMode = !res && !!S.choice;
+
+    const lines = c.story.map(function (t, k) {
+      const n = k + 1;
+      const picked = S.picked === n;
+      const glow = reveal && cl.accepted.indexOf(n) > -1;
+      const hl = S.hlNow === n;
+      const cls = 'line' + (glow ? ' glow' : picked ? ' picked' : '') + (hl ? ' hl' : '');
+      const delay = S.fileIntro ? ' style="animation-delay:' + (k * 0.06) + 's"' : '';
+      const icon = glow ? I.checkmark : (picked ? I.marker : '');
+      return '<li><button class="' + cls + '" data-action="pick" data-n="' + n + '" data-key="line-' + n + '" aria-pressed="' + picked + '"' + delay + (pickMode ? '' : ' disabled') + '>' +
+        '<span class="num" aria-label="Line ' + n + '">' + n + '</span><span class="txt">' + esc(t) + '</span>' + icon + '</button></li>';
+    }).join('');
+
+    let mood = 'think', say;
+    if (res) { mood = res.solved ? 'happy' : 'oops'; say = res.solved ? 'Great work!' : (res.final ? 'Here’s the answer.' : 'Hmm, look again…'); }
+    else if (!S.choice) { say = S.ci === 0 && S.i === 0 && S.attempt === 1 ? 'Read the report. Fact or fake?' : 'Fact or fake?'; }
+    else { say = S.ci === 0 && S.i === 0 && S.attempt === 1 ? 'Good! Now highlight the line that proves it.' : 'Now highlight the proof, then Check.'; }
+
+    const answers = ANSWERS.map(function (a) {
+      const right = reveal && !res.solved && a.key === cl.verdict;
+      const pressCls = S.pressNow === a.key ? ' press' : '';
+      return '<button class="ans ' + a.cls + (right ? ' right' : '') + pressCls + '" data-action="answer" data-k="' + a.key + '" data-key="ans-' + a.key + '" aria-pressed="' + (S.choice === a.key) + '"' + (res ? ' disabled' : '') + '>' +
+        a.icon + '<span>' + a.label + '</span></button>';
+    }).join('');
+
+    let step2 = '';
+    if (S.choice && !res) {
+      step2 = '<div class="step2"><p><strong>Now find the proof.</strong> Highlight the line in the report that proves it.</p>' +
+        '<button class="primary" data-action="check" data-key="check"' + (canCheck() ? '' : ' disabled') + '>Check it</button></div>';
+    }
+
+    let result = '';
+    if (res) {
+      const ticks = '<span class="tk ' + (res.answerOk ? 'ok' : 'no') + '">' + (res.answerOk ? I.tick : I.cross) + 'Your answer</span>' +
+        '<span class="tk ' + (res.clueOk ? 'ok' : 'no') + '">' + (res.clueOk ? I.tick : I.cross) + 'Your proof</span>';
+      const last = S.i === c.claims.length - 1;
+      const lastCase = S.ci === CASES.length - 1;
+      const btnLabel = res.final ? (last ? (lastCase ? 'See results' : 'File this report') : 'Next claim') : 'Try again';
+      const btnAct = res.final ? 'next' : 'retry';
+      const btn = '<button class="primary" data-action="' + btnAct + '" data-key="' + btnAct + '">' + btnLabel + '</button>';
+      const earned = res.final
+        ? '<span class="earned" aria-label="' + res.stars + ' of 2 stars">' + star('mini', res.stars >= 1, 0) + star('mini', res.stars >= 2, 1) + '</span>'
+        : '<span class="earned">One more try!</span>';
+      const conf = res.solved ? confetti() : '';
+      result = '<div class="result ' + (res.solved ? 'good' : 'warn') + '" id="result" tabindex="-1">' + conf +
+        '<h2>' + esc(res.title) + '</h2><div class="ticks">' + ticks + '</div><p>' + esc(res.body) + '</p>' +
+        (!res.final ? '<div class="hintline">' + I.lamp + '<span><strong>Hint:</strong> ' + esc(cl.hint) + '</span></div>' : '') +
+        '<div class="row">' + earned + btn + '</div></div>';
+    }
+
+    return iTextBar() + '<div class="play">' +
+      '<section class="report' + (S.fileIntro ? ' intro' : '') + (pickMode ? ' pick-mode' : '') + '" aria-label="The report">' +
+        '<div class="report-head"><div class="kick">The report</div><div class="hl-row"><h2>' + esc(c.title) + '</h2>' +
+          '<button class="ghost" data-action="readstory" data-key="readstory">' + I.speaker + 'Read aloud</button></div></div>' +
+        '<div class="report-body">' +
+          '<div class="pick-note">' + I.marker + 'Highlight the line that proves your answer.</div>' +
+          '<ol class="lines">' + lines + '</ol>' +
+        '</div>' +
+      '</section>' +
+      '<section class="side">' +
+        '<div class="console' + (S.cardIntro ? ' intro' : '') + '">' +
+          '<div class="reporter">' + reporter(mood) + '<div class="bubble">' + esc(say) + '</div></div>' +
+          '<p class="ask">Claim ' + (S.i + 1) + ' of ' + c.claims.length + (S.attempt === 2 && !res ? ' · second try' : '') + '</p>' +
+          '<p class="statement" id="statement" tabindex="-1">' + esc(cl.text) + '</p>' +
+          '<div class="answers">' + answers + '</div>' + step2 +
+        '</div>' + result +
+      '</section></div>';
+  }
+
+  function viewFiled() {
+    const ci = S.ci;
+    const tot = caseStars(ci), mx = caseMax(ci), ft = firstTry(ci);
+    const starsRow = (S.stars[ci] || []).map(function (s, k) { return star('mini', s >= 1, k) + star('mini', s >= 2, k); }).join('');
+    return '<section class="center summary">' + confetti() +
+      '<div class="filed-stamp">Report filed</div>' +
+      '<h1 id="filedTitle" tabindex="-1">' + esc(CASES[ci].title) + ' — done!</h1>' +
+      '<div class="starrow" role="img" aria-label="' + tot + ' of ' + mx + ' stars">' + starsRow + '</div>' +
+      '<div><div class="total">' + tot + ' of ' + mx + ' stars</div><div class="sub">' + ft + ' of ' + CASES[ci].claims.length + ' right on the first try</div></div>' +
+      '<button class="primary" data-action="nextcase" data-key="nextcase">Next report → (' + (ci + 2) + ' of ' + CASES.length + ')</button>' +
+      '</section>';
+  }
+
+  function viewDone() {
+    const t = grandTotal(), mx = grandMax();
+    const pct = Math.round(t / mx * 100);
+    const rank = pct >= 85 ? 'Editor' : pct >= 60 ? 'Reporter' : 'Cub Reporter';
+    const rows = CASES.map(function (c, k) {
+      return '<div class="rv"><span class="c">Report ' + (k + 1) + ': ' + esc(c.title) + '</span>' +
+        '<span class="s" aria-label="' + caseStars(k) + ' of ' + caseMax(k) + ' stars">' +
+          star('mini', caseStars(k) >= 2, 0) + star('mini', caseStars(k) >= 4, 0) + star('mini', caseStars(k) >= 6, 0) +
+        '</span><span class="c" style="color:var(--mast)">' + caseStars(k) + '/' + caseMax(k) + '</span></div>';
+    }).join('');
+    return '<div class="center">' +
+      '<section class="summary">' + confetti() +
+        '<div class="filed-stamp">All reports filed</div>' +
+        star('bigstar', true, 0) +
+        '<div><div class="total">' + t + ' of ' + mx + ' stars</div><div class="sub">Across all ' + CASES.length + ' reports</div></div>' +
+        '<div class="unlock">' + I.badge + '<div><strong id="doneTitle" tabindex="-1">Reporter rank: ' + rank + '</strong>' +
+          '<div class="sub">' + (rank === 'Editor' ? 'Outstanding fact-checking!' : rank === 'Reporter' ? 'Strong work — keep going!' : 'Good start — try again to climb the ranks.') + '</div></div></div>' +
+        '<button class="primary" data-action="replay" data-key="replay">Play again</button>' +
+      '</section>' +
+      '<section class="review"><h2>Your newsroom record</h2>' + rows + '</section>' +
+      '</div>';
+  }
+
+  function confetti() {
+    const cols = ['var(--gold)', 'var(--fact)', 'var(--fake)', '#fff'];
+    let s = '<div class="confetti" aria-hidden="true">';
+    for (let k = 0; k < 16; k++) {
+      const left = (k * 6.1 + 3) % 98;
+      const dx = ((k % 5) - 2) * 18 + 'px';
+      s += '<i style="left:' + left + '%;background:' + cols[k % 4] + ';--dx:' + dx + ';animation-delay:' + ((k % 6) * 0.08) + 's"></i>';
+    }
+    return s + '</div>';
+  }
+
+  // ---------- Render ----------
+  function render() {
+    const keep = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.key : null;
+    app.innerHTML = S.screen === 'start' ? viewStart() : S.screen === 'play' ? viewPlay() : S.screen === 'filed' ? viewFiled() : viewDone();
+
+    const badges = document.getElementById('badges');
+    if (S.screen === 'play') {
+      badges.innerHTML = theCase().claims.map(function (_, k) {
+        const done = k < S.i, now = k === S.i;
+        return '<span class="badge' + (done ? ' done' : '') + (now ? ' now' : '') + '">' + (done ? I.tick : I.doc) + '</span>';
+      }).join('');
+      badges.setAttribute('aria-label', 'Claim ' + (S.i + 1) + ' of ' + theCase().claims.length);
+    } else { badges.innerHTML = ''; }
+
+    let target = null;
+    if (S.focus) target = document.getElementById(S.focus);
+    else if (keep) target = app.querySelector('[data-key="' + keep + '"]');
+    if (target && !target.disabled) target.focus();
+
+    S.focus = null; S.fileIntro = false; S.cardIntro = false; S.pressNow = null; S.hlNow = null;
+  }
+
+  function announce(t) { const l = document.getElementById('live'); l.textContent = ''; setTimeout(function () { l.textContent = t; }, 50); }
+  function speak(text) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-IN'; u.rate = 0.95;
+    window.speechSynthesis.speak(u);
+  }
+
+  // ---------- Wiring ----------
+  document.addEventListener('click', function (e) {
+    const b = e.target.closest('[data-action]');
+    if (!b || b.disabled) return;
+    act(b.dataset.action, b.dataset);
+  });
+  document.getElementById('readBtn').addEventListener('click', function () {
+    if (S.screen === 'start') speak('Fact Check Desk. Read each report. Decide if the claim is a fact or fake, then tap the line that proves it.');
+    else if (S.screen === 'play') {
+      let t = 'Fact or fake? ' + claim().text;
+      if (S.res) { t += ' ' + S.res.title + ' ' + S.res.body; if (!S.res.final) t += ' Hint: ' + claim().hint; }
+      speak(t);
+    } else if (S.screen === 'filed') speak('Report filed. ' + caseStars(S.ci) + ' of ' + caseMax(S.ci) + ' stars.');
+    else speak('All reports filed. You collected ' + grandTotal() + ' of ' + grandMax() + ' stars.');
+  });
+  const dlg = document.getElementById('settings');
+  document.getElementById('setBtn').addEventListener('click', function () { dlg.showModal(); });
+  document.getElementById('setClose').addEventListener('click', function () { dlg.close(); });
+  document.getElementById('sizeBtn').addEventListener('click', function () {
+    const on = document.documentElement.classList.toggle('big');
+    this.setAttribute('aria-pressed', String(on));
+    this.textContent = 'Larger text: ' + (on ? 'on' : 'off');
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

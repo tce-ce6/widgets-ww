@@ -25,7 +25,6 @@ window.WIDGET_DATA = {
     present: { name: 'Simple Present', why: ' tells us this happens again and again, so we use the simple present: ' },
     now: { name: 'Present Continuous', why: ' tells us this is happening now, so we use the present continuous: ' }
   },
-  comicDone: ' The comic is finished!',
   wrong: 'Think again! This panel needs a different verb. Look at the time word: ',
 
   sounds: { right: 'assets/audio/correct-ans.mp3', wrong: 'assets/audio/incorrect.mp3' },

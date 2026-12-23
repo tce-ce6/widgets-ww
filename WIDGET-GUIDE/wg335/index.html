@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&ZeroWidthSpace;औपचारिक पत्र का प्रारूप&ZeroWidthSpace;</title>
+
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body id="formal-letter-widget">
+  <div class="container">
+    <div class="mainContainerOuter">
+      <div class="wdgetTitle">
+        <h2>&ZeroWidthSpace;औपचारिक पत्र का प्रारूप&ZeroWidthSpace;</h2>
+        <span id="versionId" class="versionText">b4_wg335_261222_01</span>
+      </div>
+
+      <div id="viewport">
+        <!-- Fixed 1920x1080 design stage, scaled to fit the window by script.js -->
+        <div id="stage">
+          <!-- ============ 1. Home ============ -->
+          <section class="screen" id="home-page">
+            <div class="intro-panel">
+              <h3>औपचारिक पत्र</h3>
+              <ul>
+                <li>प्रधानाचार्य, सरकारी अधिकारियों, संपादकों, व्यापारियों आदि को लिखे जाते हैं।</li>
+                <li>इनमें केवल काम की बात होती है, निजी बातें या भावनाएँ नहीं।</li>
+                <li>भाषा शिष्ट, स्पष्ट और संक्षिप्त होती है।</li>
+                <li>औपचारिक पत्रों के कुछ रूप: आवेदन-पत्र, शिकायती-पत्र, व्यावसायिक-पत्र, संपादक के नाम पत्र और कार्यालयी पत्र।</li>
+              </ul>
+              <img src="assets/images/writing.svg" alt="">
+            </div>
+            <div class="intro-btns">
+              <button class="pill pill--learn" id="learn-btn" type="button">प्रारूप सीखें</button>
+              <button class="pill" id="example-btn" type="button">उदाहरण से अभ्यास करें</button>
+            </div>
+          </section>
+
+          <!-- ============ 2. Learn the format ============ -->
+          <section class="screen" id="learn-page" hidden>
+            <p class="instruction" id="learnInstruction"></p>
+            <div class="paper" id="learnPaper"></div>
+            <div class="components" id="components"></div>
+          </section>
+
+          <!-- ============ 3. Topics ============ -->
+          <section class="screen" id="practice-examples" hidden>
+            <div class="topics-panel">
+              <p class="topics-head">किसी एक पत्र के विषय पर टैप कीजिए।</p>
+              <div class="topics" id="topics"></div>
+            </div>
+          </section>
+
+          <!-- ============ 4. Build a letter ============ -->
+          <section class="screen" id="practice-page" hidden>
+            <p class="instruction" id="practiceInstruction"></p>
+            <div class="paper" id="practicePaper">
+              <div class="letter" id="letter"></div>
+            </div>
+            <div class="task" id="task">
+              <p class="topic-line" id="topicLine"></p>
+              <div class="options" id="options"></div>
+            </div>
+          </section>
+
+          <button class="pill pill--end" id="learn-example-btn" type="button" hidden>उदाहरण से अभ्यास करें</button>
+          <button class="pill pill--end" id="practice-some-more" type="button" hidden>और अभ्यास करें</button>
+
+          <button class="home-btn" id="home-btn" type="button" aria-label="होम" hidden>
+            <img src="assets/images/home-btn.svg" alt="">
+          </button>
+
+          <button class="help-btn" id="help-btn" type="button" aria-label="मदद: कैसे करें" hidden>
+            <img src="assets/images/help-btn.svg" alt="">
+          </button>
+
+          <div class="popup" id="popup" role="status" hidden>
+            <div id="popupText"></div>
+            <button class="popup-close" id="popupClose" type="button"></button>
+          </div>
+          <div class="fx" id="fx"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Help guide: opens only from the help button (js/how-to-play.js) ============ -->
+  <div class="tour" id="tour" aria-hidden="true">
+    <div class="tour-spot" id="tourSpot"></div>
+    <div class="tour-demo" id="tourDemo"></div>
+    <div class="tour-card" id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourText">
+      <button class="tour-skip" id="tourSkip" type="button" aria-label="मदद बंद कीजिए"><span aria-hidden="true">&times;</span></button>
+      <div class="tour-count" id="tourCount"></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="tour-nav">
+        <div class="tour-dots" id="tourDots"></div>
+        <div class="tour-btns">
+          <button class="tour-btn tour-btn--ghost" id="tourBack" type="button">पीछे</button>
+          <button class="tour-btn" id="tourNext" type="button">आगे</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/lottie.min.js"></script>
+  <script src="./js/confetti-data.js"></script>
+  <script src="./js/content-data.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
+</body>
+
+</html>

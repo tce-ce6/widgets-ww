@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1343.66 367.32">
+  <!-- Generator: Adobe Illustrator 31.0.0, SVG Export Plug-In . SVG Version: 2.1.5 Build 84)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 3px;
+      }
+
+      .st1 {
+        fill: #dcb39b;
+      }
+
+      .st2 {
+        fill: #0b2405;
+        isolation: isolate;
+        opacity: .54;
+      }
+
+      .st3 {
+        fill: #fffde3;
+      }
+    </style>
+  </defs>
+  <g id="Group_1228">
+    <g id="Group_119">
+      <rect id="Rectangle_62" class="st2" x="6.89" y="38.88" width="1315" height="311" rx="12" ry="12"/>
+      <rect id="Rectangle_61" class="st1" x="13.89" y="29.88" width="1315" height="310" rx="12" ry="12"/>
+      <g id="Rectangle_60">
+        <rect class="st3" x="13.89" y="18.88" width="1315" height="311" rx="12" ry="12"/>
+        <rect class="st0" x="15.39" y="20.38" width="1312" height="308" rx="10.5" ry="10.5"/>
+      </g>
+    </g>
+  </g>
+</svg>

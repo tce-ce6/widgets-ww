@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&ZeroWidthSpace;Set a Savings Goal&ZeroWidthSpace;</title>
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body id="savings-goal-widget">
+  <div class="container">
+    <div class="mainContainerOuter">
+      <div class="wdgetTitle">
+        <h2>&ZeroWidthSpace;Set a Savings Goal&ZeroWidthSpace;</h2>
+        <span id="versionId" class="versionText">b4_wg303_261223_01</span>
+      </div>
+
+      <div id="viewport">
+        <div id="stage">
+          <div id="main">
+            <p class="step-name" id="stepName"></p>
+            <div class="progress" id="progress" hidden><span id="taskCount"></span><i></i><i></i><i></i><i></i></div>
+
+            <section id="intro">
+              <div class="intro-card saving">
+                <img src="assets/images/saving-art.svg" alt="">
+                <h3 id="savingTitle"></h3>
+                <p id="savingText"></p>
+                <p class="sum" id="freeMoneySum"></p>
+              </div>
+              <div class="intro-card questions">
+                <h3 id="questionsTitle"></h3>
+                <ol id="questionList"></ol>
+                <p class="formula" id="formula"></p>
+                <div class="example">
+                  <img src="assets/images/shoe.svg" alt="">
+                  <p id="exampleText"></p>
+                  <p class="fits"><img src="assets/images/right-badge.svg" alt=""><span id="fitsText"></span></p>
+                </div>
+              </div>
+              <button class="btn start-btn" id="startBtn" type="button"></button>
+            </section>
+
+            <section id="goals" hidden>
+              <h3 class="goals-title" id="goalsTitle" tabindex="-1"></h3>
+              <div class="cards" id="cards"></div>
+              <p class="feedback" id="goalsFeedback" role="status"></p>
+              <div class="actions">
+                <button class="btn" id="goalsReveal" type="button"></button>
+                <button class="btn" id="goalsCheck" type="button"></button>
+                <button class="btn again-btn" id="goalsNew" type="button"></button>
+                <button class="btn" id="goalsNext" type="button"></button>
+              </div>
+            </section>
+
+            <section id="plan" hidden>
+              <h3 class="situation" id="situation" tabindex="-1"></h3>
+              <p class="free-money" id="freeMoney"></p>
+              <div class="board">
+                <div class="rows" id="rows"></div>
+                <div class="chart" id="chart"></div>
+                <div class="chart-foot">
+                  <div><p id="chartNote"></p><p class="legend" id="legend"></p></div>
+                  <p class="feedback" id="planFeedback" role="status"></p>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="btn" id="planReveal" type="button"></button>
+                <button class="btn" id="planCheck" type="button"></button>
+                <button class="btn" id="planNext" type="button"></button>
+              </div>
+            </section>
+
+            <section id="end" hidden>
+              <div class="points">
+                <img src="assets/images/money-plant.svg" alt="">
+                <h3 id="pointsTitle" tabindex="-1"></h3>
+                <ol id="pointsList"></ol>
+              </div>
+              <button class="btn play-again-btn" id="againBtn" type="button"></button>
+            </section>
+
+            <button class="pill insights-btn" id="insightsBtn" type="button"><img src="assets/images/insights-icon.svg" alt=""><span></span></button>
+            <button class="pill help-btn" id="helpBtn" type="button"><img src="assets/images/help-icon.svg" alt="">Help</button>
+          </div>
+
+          <div class="modal" id="insights" hidden>
+            <div class="insights-box" role="dialog" aria-modal="true" aria-labelledby="insightsTitle">
+              <h3 class="sr-only" id="insightsTitle"></h3>
+              <button class="close-btn" id="closeBtn" type="button"><img src="assets/images/close-btn.svg" alt=""></button>
+              <div class="do-this"><b id="doThis"></b><ol id="doThisList"></ol></div>
+              <table id="terms"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tour" class="tour" aria-hidden="true">
+    <div id="tourSpot" class="tour-spot"></div>
+    <div id="tourDemo" class="tour-demo"></div>
+    <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <button id="tourSkip" class="tour-skip" type="button" aria-label="Close help">&times;</button>
+      <div id="tourCount" class="tour-count"></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="tour-nav">
+        <div id="tourDots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tourBack" class="tour-btn tour-btn--ghost" type="button">Back</button>
+          <button id="tourNext" class="tour-btn" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/content-data.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
+</body>
+</html>

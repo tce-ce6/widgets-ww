@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 326.98 139.57">
+  <!-- Generator: Adobe Illustrator 31.0.0, SVG Export Plug-In . SVG Version: 2.1.5 Build 84)  -->
+  <defs>
+    <style>
+      .st0, .st1 {
+        fill: #fff;
+      }
+
+      .st2, .st1 {
+        isolation: isolate;
+      }
+
+      .st1 {
+        font-family: Roboto-ExtraBold, Roboto;
+        font-size: 50px;
+        font-weight: 700;
+      }
+
+      .st3 {
+        opacity: .2;
+      }
+
+      .st4, .st5 {
+        fill: #49ba62;
+      }
+
+      .st5 {
+        stroke: #fff;
+        stroke-width: 3px;
+      }
+    </style>
+  </defs>
+  <g id="Group_798">
+    <g class="st3">
+      <rect id="Rectangle_5-2" x="3.99" y="11.11" width="313" height="124" rx="16" ry="16"/>
+    </g>
+    <rect id="Rectangle_5-21" data-name="Rectangle_5-2" class="st4" x="9.99" y="5.11" width="313" height="124" rx="16" ry="16"/>
+    <g id="True" class="st2">
+      <text class="st1" transform="translate(166.99 85.11)"><tspan x="0" y="0">True</tspan></text>
+    </g>
+    <g id="_368319806_1c87bd8c-3da5-4247-8efa-f3bffaaf3fbd">
+      <g id="check_mark">
+        <g id="Group_796">
+          <path id="Path_4158-2" class="st5" d="M75.11,26.61c22.46-.02,40.69,18.17,40.72,40.63.03,22.46-18.16,40.69-40.62,40.72-22.47.02-40.7-18.17-40.72-40.63t0-.04c-.02-22.45,18.17-40.66,40.62-40.68C75.11,26.61,75.11,26.61,75.11,26.61Z"/>
+          <path id="Path_4157" class="st0" d="M93.62,53.26c-1.53-1.53-4.01-1.53-5.54,0,0,0,0,0,0,0l-21.01,21-5.39-5.39c-1.56-1.51-4.04-1.47-5.55.09-1.47,1.52-1.47,3.93,0,5.45l8.16,8.15c.73.74,1.73,1.15,2.77,1.15h.03c1.04,0,2.03-.41,2.77-1.15l23.76-23.76C95.15,57.27,95.15,54.79,93.62,53.26Z"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

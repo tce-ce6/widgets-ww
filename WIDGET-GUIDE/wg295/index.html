@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&ZeroWidthSpace;The Architect’s Challenge: Maratha Forts&ZeroWidthSpace;</title>
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body id="architects-challenge-widget">
+  <div class="container">
+    <div class="mainContainerOuter">
+      <div class="wdgetTitle">
+        <h2>&ZeroWidthSpace;The Architect’s Challenge: Maratha Forts&ZeroWidthSpace;</h2>
+        <span id="versionId" class="versionText">b4_wg295_261223_01</span>
+      </div>
+
+      <div id="viewport">
+        <div id="stage">
+          <div id="main">
+            <section class="home" id="home">
+              <p class="i-text" id="homeText"></p>
+              <ul class="part-list" id="partList"></ul>
+              <div class="cards" id="cards"></div>
+              <p class="compare-note" id="compareNote"></p>
+              <button class="pill compare-btn" id="compareBtn" type="button"></button>
+              <p class="disclaimer" id="disclaimer"></p>
+            </section>
+
+            <section class="site" id="site" hidden>
+              <h3 class="site-name" id="siteName"></h3>
+              <p class="i-text" id="siteText"></p>
+              <p class="count" id="count"></p>
+
+              <div class="plan" id="plan">
+                <svg class="lines" id="lines" viewBox="26 156 1200 900" aria-hidden="true"></svg>
+                <div class="layer" id="names" aria-hidden="true"></div>
+                <div class="layer" id="enemy" aria-hidden="true"></div>
+                <div class="layer" id="tiles" aria-hidden="true"></div>
+                <div class="layer" id="zones" aria-hidden="true"></div>
+              </div>
+
+              <div class="panel">
+                <div class="tabs" id="tabs"></div>
+                <div class="question" id="question">
+                  <h4 id="partName" tabindex="-1"></h4>
+                  <p id="ask"></p>
+                  <p class="hint" id="hint"></p>
+                  <div class="options" id="options"></div>
+                </div>
+                <div class="ready" id="ready" hidden>
+                  <h4 id="readyTitle" tabindex="-1"></h4>
+                  <p id="readyText"></p>
+                  <ul class="chosen" id="chosen"></ul>
+                  <p class="alarm" id="alarm"></p>
+                  <button class="pill" id="siegeBtn" type="button"></button>
+                </div>
+                <div class="siege" id="siege" hidden>
+                  <h4 id="siegeTitle" tabindex="-1"></h4>
+                  <p class="day" id="day"></p>
+                  <p id="siegeText"></p>
+                </div>
+                <div class="report" id="report" hidden>
+                  <div class="held" id="held"></div>
+                  <h4 id="verdict" tabindex="-1"></h4>
+                  <div class="results" id="results"></div>
+                  <div class="detail" id="detail" role="status"></div>
+                  <div class="report-buttons">
+                    <button class="pill is-line" id="fixBtn" type="button"></button>
+                    <button class="pill" id="onwardBtn" type="button"></button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="compare" id="compare" hidden>
+              <h3 class="i-text" id="compareText" tabindex="-1"></h3>
+              <div class="table">
+                <div class="scores" id="scores"></div>
+                <table>
+                  <thead id="tableHead"></thead>
+                  <tbody id="tableBody"></tbody>
+                </table>
+              </div>
+              <div class="ideas" id="ideas"></div>
+              <button class="pill is-line start-btn" id="startBtn" type="button"></button>
+            </section>
+
+            <button class="pill help-btn" id="helpBtn" type="button"><img src="assets/images/help-icon.svg" alt="">Help</button>
+            <button class="home-btn" id="homeBtn" type="button"><img src="assets/images/home-icon.svg" alt=""></button>
+            <p class="sr-only" id="say" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tour" class="tour" aria-hidden="true">
+    <div id="tourSpot" class="tour-spot"></div>
+    <div id="tourDemo" class="tour-demo"></div>
+    <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <button id="tourSkip" class="tour-skip" type="button" aria-label="Close help">&times;</button>
+      <div id="tourCount" class="tour-count"></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="tour-nav">
+        <div id="tourDots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tourBack" class="tour-btn tour-btn--ghost" type="button">Back</button>
+          <button id="tourNext" class="tour-btn" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/content-data.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
+</body>
+</html>

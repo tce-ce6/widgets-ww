@@ -39,7 +39,7 @@
   function play(name) {
     Object.values(sounds).forEach((a) => a.pause());
     sounds[name].currentTime = 0;
-    sounds[name].play().catch(() => {}); // no sound available: the feedback line still says it
+    sounds[name].play().catch(() => { }); // no sound available: the feedback line still says it
   }
 
   /* ---------- state ---------- */
@@ -175,7 +175,7 @@
     renderCaption(i);
     refresh();
     const done = finished(entry);
-    feedback('good', time, TENSES[p.tense].why, make('b', 'verb', p.verb), '.', done ? DATA.comicDone : '');
+    feedback('good', time, TENSES[p.tense].why, make('b', 'verb', p.verb), '.');
     play('right');
     if (done) say(UI.finished, nextLabel()); else say(UI.pick);
     focus(done ? $('nextBtn') : $('tiles').querySelector('.tile:not(.is-used)'));
