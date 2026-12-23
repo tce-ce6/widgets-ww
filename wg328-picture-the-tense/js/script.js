@@ -35,7 +35,11 @@
   const focus = (el) => el && el.focus({ preventScroll: true });
 
   const sounds = {};
-  Object.entries(DATA.sounds).forEach(([name, src]) => { sounds[name] = new Audio(src); });
+  Object.entries(DATA.sounds).forEach(([name, src]) => {
+    const audio = new Audio(src);
+    audio.preload = 'auto';
+    sounds[name] = audio;
+  });
   function play(name) {
     Object.values(sounds).forEach((a) => a.pause());
     sounds[name].currentTime = 0;
@@ -62,10 +66,34 @@
       return part[0] === '[' ? make('b', '', text.slice(1, -1)) : text;
     }));
   }
+  const preloaded = new Map();
+  const scheduleIdle = window.requestIdleCallback
+    ? (fn) => window.requestIdleCallback(fn, { timeout: 1000 })
+    : (fn) => setTimeout(fn, 150);
+  function preloadImages(names) {
+    scheduleIdle(() => {
+      names.forEach((name) => {
+        if (preloaded.has(name)) return;
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = imgUrl(name);
+        preloaded.set(name, img);
+      });
+    });
+  }
+
   function renderStars() {
-    const done = game.filter(finished).length;
-    $('stars').replaceChildren(...game.map((entry) => make('i', finished(entry) ? 'is-lit' : '')));
-    $('stars').setAttribute('aria-label', `${done} of ${game.length} comics finished`);
+    const stars = $('stars');
+    if (stars.children.length !== game.length) {
+      stars.replaceChildren(...game.map(() => make('i')));
+    }
+    let done = 0;
+    game.forEach((entry, i) => {
+      const lit = finished(entry);
+      if (lit) done += 1;
+      stars.children[i].classList.toggle('is-lit', lit);
+    });
+    stars.setAttribute('aria-label', `${done} of ${game.length} comics finished`);
   }
   function feedback(kind, ...parts) {
     $('feedback').className = `feedback${kind ? ` is-${kind}` : ''}`;
@@ -106,7 +134,9 @@
       panel.type = 'button';
       panel.innerHTML = '<span class="card"><span class="caption"></span><img class="art" alt=""></span>'
         + '<svg class="frame" viewBox="0 0 500 452" aria-hidden="true"><rect x="4" y="4" width="492" height="444" rx="56"/></svg>';
-      panel.querySelector('.art').src = imgUrl(p.img);
+      const art = panel.querySelector('.art');
+      art.decoding = 'async';
+      art.src = imgUrl(p.img);
       panel.addEventListener('click', () => drop(i));
       const badge = make('span', `badge badge--${p.tense}`, TENSES[p.tense].name);
       badge.setAttribute('aria-hidden', 'true'); // the panel label already says it
@@ -127,6 +157,8 @@
     $('backBtn').disabled = at === 0;
     $('nextBtn').textContent = nextLabel();
     refresh();
+    if (at + 1 < game.length) preloadImages(game[at + 1].comic.panels.map((p) => p.img));
+    if (at >= game.length - 2) preloadImages(game.map((item) => item.comic.cover));
   }
 
   // everything that depends on what is picked and what is solved
@@ -172,9 +204,10 @@
 
     entry.solved[i] = true;
     selected = -1;
+    const done = finished(entry);
+    $('nextBtn').disabled = !done;
     renderCaption(i);
     refresh();
-    const done = finished(entry);
     feedback('good', time, TENSES[p.tense].why, make('b', 'verb', p.verb), '.');
     play('right');
     if (done) say(UI.finished, nextLabel()); else say(UI.pick);
@@ -230,8 +263,4 @@
 
   window.addEventListener('resize', fitStage);
   fitStage();
-  // load the pictures early (after the fonts), so a comic never opens with empty panels
-  document.fonts.ready.then(() => {
-    COMICS.forEach((c) => [c.cover, ...c.panels.map((p) => p.img)].forEach((name) => { new Image().src = imgUrl(name); }));
-  });
 }());

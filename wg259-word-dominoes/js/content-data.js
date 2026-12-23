@@ -38,8 +38,8 @@ window.WIDGET_DATA = {
   end: {
     messages: [
       { min: 0.9, text: "Excellent! You know your pairs inside out." },
-      { min: 0.7, text: "Well done! Try a new pairs." },
-      { min: 0.5, text: "A good start. Try a new pairs." },
+      { min: 0.7, text: "Well done! Try new pairs." },
+      { min: 0.5, text: "A good start. Try new pairs." },
       { min: 0, text: "These pairs take practice. Play again and see how many stick." }
     ],
     matching: "Matching",

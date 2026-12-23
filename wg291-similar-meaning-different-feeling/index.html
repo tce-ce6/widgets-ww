@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&ZeroWidthSpace;Similar Meaning, Different Feeling&ZeroWidthSpace;</title>
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body id="similar-meaning-widget">
+  <div class="container">
+    <div class="mainContainerOuter">
+      <div class="wdgetTitle">
+        <h2>&ZeroWidthSpace;Similar Meaning, Different Feeling&ZeroWidthSpace;</h2>
+        <span id="versionId" class="versionText">b4_wg291_261223_01</span>
+      </div>
+
+      <div id="viewport">
+        <div id="stage">
+          <div id="main">
+            <p class="tab" id="tab"></p>
+            <p class="counter" id="counter"></p>
+
+            <section class="screen" id="home">
+              <img class="home-art" src="assets/images/intro.svg" alt="">
+              <button class="big-card learn-card" id="learnBtn" type="button"></button>
+              <button class="big-card practise-card" id="practiseBtn" type="button"></button>
+            </section>
+
+            <section class="screen" id="learn" hidden>
+              <p class="i-text" id="learnText" role="status" tabindex="-1"></p>
+              <div class="concept" id="concept" hidden><b></b><p></p></div>
+              <div class="sentences" id="sentences"></div>
+              <button class="pill go-btn" id="goBtn" type="button" hidden></button>
+            </section>
+
+            <section class="screen" id="sets" hidden>
+              <p class="i-text" id="setsText" tabindex="-1"></p>
+              <div class="set-list" id="setList"></div>
+              <p class="stars" id="setStars" role="img"></p>
+            </section>
+
+            <section class="screen" id="sort" hidden>
+              <p class="i-text" id="sortText"></p>
+              <div class="desk">
+                <p class="sentence" id="sentence" tabindex="-1"></p>
+                <div class="words" id="words"></div>
+                <div class="feedback" id="feedback"><p role="status"></p><button class="pill" id="nextBtn" type="button" hidden></button></div>
+              </div>
+              <div class="shelf"><img src="assets/images/shelf.svg" alt=""><div class="jars" id="jars"></div></div>
+            </section>
+
+            <section class="screen" id="done" hidden>
+              <p class="stars" id="doneStars" role="img"></p>
+              <div class="banner"><h3 id="doneTitle" tabindex="-1"></h3><p id="doneText"></p></div>
+              <div class="shelf"><img src="assets/images/shelf.svg" alt=""><div class="jars" id="fullJars"></div></div>
+              <button class="pill" id="setsBtn" type="button"></button>
+              <div class="confetti" id="confetti" aria-hidden="true"></div>
+            </section>
+
+            <button class="pill help-btn" id="helpBtn" type="button"><img src="assets/images/help-icon.svg" alt="">Help</button>
+            <button class="home-btn" id="homeBtn" type="button"><img src="assets/images/home-icon.svg" alt=""></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tour" class="tour" aria-hidden="true">
+    <div id="tourSpot" class="tour-spot"></div>
+    <div id="tourDemo" class="tour-demo"></div>
+    <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <button id="tourSkip" class="tour-skip" type="button" aria-label="Close help">&times;</button>
+      <div id="tourCount" class="tour-count"></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="tour-nav">
+        <div id="tourDots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tourBack" class="tour-btn tour-btn--ghost" type="button">Back</button>
+          <button id="tourNext" class="tour-btn" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/lottie.min.js"></script>
+  <script src="./js/lottie-data.js"></script>
+  <script src="./js/content-data.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
+</body>
+</html>
