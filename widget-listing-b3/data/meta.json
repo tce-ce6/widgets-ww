@@ -368,6 +368,10 @@
       "updatedAt": "2026-12-22T15:56:09+05:30",
       "author": "tce-ashishg"
     },
+    "wg261-fact-check-desk": {
+      "updatedAt": "2026-12-23T12:04:40+05:30",
+      "author": "tce-ashishg"
+    },
     "wg262-linear-inequalities-in-real-life": {
       "updatedAt": "2026-12-15T19:03:29+05:30",
       "author": "tce-ashishg"
@@ -444,6 +448,14 @@
       "updatedAt": "2026-12-18T17:18:01+05:30",
       "author": "tce-ashishg"
     },
+    "wg325-mungfali-ki-dawat": {
+      "updatedAt": "2026-12-23T12:04:40+05:30",
+      "author": "tce-ashishg"
+    },
+    "wg326-vyanjan-progyshala": {
+      "updatedAt": "2026-12-23T12:04:40+05:30",
+      "author": "tce-ashishg"
+    },
     "wg327-formal-letters-order-placement-hindi": {
       "updatedAt": "2026-12-21T12:42:07+05:30",
       "author": "tce-ashishg"
@@ -456,12 +468,27 @@
       "updatedAt": "2026-12-22T18:37:43+05:30",
       "author": "tce-ashishg"
     },
+    "wg335-apocharik-patr": {
+      "updatedAt": "2026-12-23T12:04:40+05:30",
+      "author": "tce-ashishg"
+    },
     "wg999-awg-test-maths-g1": {
       "updatedAt": "2026-11-19T17:36:49+05:30",
       "author": "tce-nitinc"
     }
   },
   "commits": [
+    {
+      "date": "2026-12-23T12:04:40+05:30",
+      "author": "tce-ashishg",
+      "message": "wg261, 325, 326 completed",
+      "widgets": [
+        261,
+        325,
+        326,
+        335
+      ]
+    },
     {
       "date": "2026-12-22T18:37:43+05:30",
       "author": "tce-ashishg",
@@ -727,15 +754,6 @@
         255,
         285,
         315
-      ]
-    },
-    {
-      "date": "2026-12-10T15:53:49+05:30",
-      "author": "tce-ashishg",
-      "message": "wg220 lottie replaced",
-      "widgets": [
-        220,
-        275
       ]
     }
   ]
