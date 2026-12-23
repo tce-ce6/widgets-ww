@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="415.3 421.8 64.2 64.2">
+  <defs>
+    <style>
+      .st34 { fill: none; }
+      .st54 { fill: #9fd873; }
+      .st85 { clip-path: url(#clippath-8); }
+      .st95 { fill: #329b4b; }
+    </style>
+    <clipPath id="clippath-8" xmlns="http://www.w3.org/2000/svg"><rect class="st34" x="415.4" y="421.9" width="64" height="64" /></clipPath>
+  </defs>
+<g id="correct_sign" xmlns="http://www.w3.org/2000/svg"><g id="Group_7980"><g class="st85"><g id="Group_7979"><path id="Path_13627" class="st54" d="M447.4,421.8c17.7,0,32.1,14.4,32.1,32.1s-14.4,32.1-32.1,32.1-32.1-14.4-32.1-32.1h0c0-17.7,14.4-32.1,32.1-32.1" /><path id="Path_13628" class="st95" d="M464.9,442c0,.4-.3.8-.6,1.1-8.1,6.8-14.1,15.9-20,27.2-.4.7-1.1,1.2-2,1.3-.8,0-1.7.2-2.5.4-1.1.3-2.3-.2-2.9-1.2-2.4-4.1-5.4-7.7-9.1-10.7-.5-.5-.7-1.2-.3-1.8,0,0,0,0,0,0,1.7-2.5,5.1-3.2,7.6-1.5.5.3.9.8,1.3,1.2,1.1,1.5,2.3,3,3.3,4.6,5.2-8.2,13.8-18,22.6-22.3.8-.4,1.9,0,2.3.8.2.3.2.7.2,1" /></g></g></g></g>
+</svg>
