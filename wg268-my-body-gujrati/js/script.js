@@ -1,416 +1,658 @@
-'use strict';
-
 /* ==========================================================================
-   wg307 — ચિત્ર જોઈને રૂઢિપ્રયોગ બનાવો  (widget logic)
-
-   From reference/gu_gu_05_wg307.docx and the XD / AI layout:
-     - A picture on the left, an empty idiom tray (one blank per word) and a
-       bank of words (the idiom's words + distractors, in random order).
-     - The student taps the words of the idiom in the right order. A wrong
-       word, or a right word out of order, turns red and shakes.
-     - When every word is placed, sparkles play and the meaning (અર્થ) and an
-       example sentence (વાક્યપ્રયોગ) replace the word bank.
-     - જવાબ જુઓ / જવાબ છુપાવો shows or hides the answer at any point
-       (hiding puts the student's own progress back).
-     - આગળનું ઉદાહરણ goes to the next idiom (ફરીથી રમો after the last).
+   wg268 — મારું શરીર, મારી ઇન્દ્રિયો (My Body, My Senses)
+   Vanilla JS gameplay engine (zero fetch calls, file:// compatible).
    ========================================================================== */
-
 (function () {
-  // ---------------------------------------------------------------------
-  // Content (docx data tables). In `use`, the idiom is in [brackets]
-  // and shown in bold.
-  // ---------------------------------------------------------------------
-  const ROUNDS = [
-    {
-      idiom: 'આંખનો તારો',
-      words: ['આંખનો', 'આંખમાં', 'નયનનો', 'તારો', 'સિતારો', 'આંખનું', 'ચાંદો', 'તારા'],
-      meaning: 'અત્યંત પ્રિય વ્યક્તિ',
-      use: 'રામ તેનાં માતા-પિતાની [આંખનો તારો] છે.'
-    },
-    {
-      idiom: 'બળતામાં ઘી હોમવું',
-      words: ['બળતામાં', 'આગમાં', 'ઘી', 'તેલ', 'પાણી', 'હોમવું', 'રેડવું', 'ઠરતામાં'],
-      meaning: 'ગુસ્સો કે ઝઘડો વધારવો',
-      use: 'ઝઘડા વચ્ચે બોલીને તેં [બળતામાં ઘી હોમ્યું].'
-    },
-    {
-      idiom: 'આંખમાં ધૂળ નાખવી',
-      words: ['આંખમાં', 'નાકમાં', 'આંખે', 'ધૂળ', 'માટી', 'રેતી', 'નાખવી', 'ઉડાડવી'],
-      meaning: 'છેતરવું',
-      use: 'ચોર પોલીસની [આંખમાં ધૂળ નાખીને] ભાગી ગયો.'
-    },
-    {
-      idiom: 'ઘર માથે લેવું',
-      words: ['ઘર', 'ઘરને', 'આભ', 'માથે', 'ખભે', 'લેવું', 'મૂકવું', 'ઉપાડવું'],
-      meaning: 'ખૂબ ઘોંઘાટ કરવો',
-      use: 'રમતાં રમતાં બાળકોએ [ઘર માથે લીધું].'
-    },
-    {
-      idiom: 'ઈંટનો જવાબ પથ્થરથી આપવો',
-      words: ['ઈંટનો', 'ઈંટથી', 'જવાબ', 'ઉત્તર', 'પથ્થરથી', 'પથ્થરનો', 'માટીથી', 'આપવો', 'લેવો'],
-      meaning: 'સખત જવાબ આપવો, વળતો પ્રહાર કરવો',
-      use: 'દુશ્મને હુમલો કર્યો ત્યારે સૈનિકોએ [ઈંટનો જવાબ પથ્થરથી આપ્યો].'
-    },
-    {
-      idiom: 'મોંમાં પાણી આવવું',
-      words: ['મોંમાં', 'મોઢે', 'આંખમાં', 'પાણી', 'જળ', 'દૂધ', 'આવવું', 'લાવવું'],
-      meaning: 'ખાવાની ઇચ્છા થવી',
-      use: 'ગરમાગરમ સમોસા જોઈને મારા [મોંમાં પાણી આવી ગયું].'
-    },
-    {
-      idiom: 'પોતાના પગ પર કુહાડો મારવો',
-      words: ['પોતાના', 'બીજાના', 'પગ', 'હાથ', 'પર', 'કુહાડો', 'તીર', 'મારવો', 'ચલાવવો'],
-      meaning: 'જાતે જ પોતાનું નુકસાન કરવું',
-      use: 'સારી નોકરી છોડીને તેણે [પોતાના પગ પર કુહાડો માર્યો].'
-    },
-    {
-      idiom: 'આકાશના તારા તોડી લાવવા',
-      words: ['આકાશના', 'ધરતીના', 'તારા', 'ચાંદ', 'ફૂલ', 'તોડી', 'ગણી', 'લાવવા', 'મૂકવા'],
-      meaning: 'અશક્ય કામ કરવું',
-      use: 'મારા માટે પરીક્ષામાં પ્રથમ આવવું એ [આકાશના તારા તોડી લાવવા] જેવું છે.'
-    },
-    {
-      idiom: 'દૂધ પાઈને સાપ ઉછેરવો',
-      words: ['દૂધ', 'પાણી', 'ઘી', 'પાઈને', 'ખવડાવીને', 'સાપ', 'બિલાડી', 'ઉછેરવો', 'મારવો'],
-      meaning: 'દગાબાજ પર ઉપકાર કરવો',
-      use: 'મોહનને મદદ કરીને મેં [દૂધ પાઈને સાપ ઉછેર્યો]; આજે તે જ મારી વિરુદ્ધ છે.'
-    },
-    {
-      idiom: 'એક ને એક અગિયાર',
-      words: ['એક', 'ને', 'એક', 'થી', 'બે', 'ત્રણ', 'અગિયાર', 'દસ', 'બાર'],
-      meaning: 'એકતામાં બળ છે',
-      use: 'બંને ભાઈઓએ સાથે મળીને વેપાર કર્યો, એટલે ખરેખર [એક ને એક અગિયાર] થયા.',
-      picText: '૧ + ૧ = ૧૧'
-    },
-    {
-      idiom: 'એક પગે ઊભા રહેવું',
-      words: ['એક', 'બે', 'પગે', 'હાથે', 'ઊભા', 'બેસી', 'રહેવું', 'દોડવું'],
-      meaning: 'સદા તત્પર રહેવું, આતુરતાથી રાહ જોવી',
-      use: 'મિત્રને મદદ કરવા રમેશ હંમેશાં [એક પગે ઊભો રહે] છે.'
-    },
-    {
-      idiom: 'કાદવ ઉછાળવો',
-      words: ['કાદવ', 'કચરો', 'ધૂળ', 'ઉછાળવો', 'નાખવો', 'ફેંકવો'],
-      meaning: 'બદનામી કરવી, આક્ષેપ કરવા',
-      use: 'ચૂંટણી વખતે નેતાઓ એકબીજા પર [કાદવ ઉછાળે] છે.'
-    },
-    {
-      idiom: 'ડૂબતાને તણખાનો સહારો',
-      words: ['ડૂબતાને', 'તરતાને', 'તણખાનો', 'લાકડાનો', 'હોડીનો', 'દોરડાનો', 'સહારો', 'મદદ'],
-      meaning: 'મુશ્કેલીમાં થોડી મદદ પણ ઘણી લાગે',
-      use: 'ગરીબીમાં મળેલા થોડા રૂપિયા [ડૂબતાને તણખાનો સહારો] બન્યા.'
-    },
-    {
-      idiom: 'મોંમાં આંગળાં નાખી જવાં',
-      words: ['મોંમાં', 'નાકમાં', 'આંગળાં', 'હાથ', 'દાંત', 'નાખી', 'મૂકી', 'જવાં', 'આવવાં'],
-      meaning: 'ખૂબ નવાઈ પામવું',
-      use: 'જાદુગરના ખેલ જોઈને સૌ [મોંમાં આંગળાં નાખી ગયા].'
-    },
-    {
-      idiom: 'બે હોડીમાં પગ રાખવા',
-      words: ['બે', 'એક', 'ત્રણ', 'હોડીમાં', 'લોટામાં', 'પગ', 'હાથ', 'રાખવા', 'મૂકવા'],
-      meaning: 'બંને પક્ષે રહેવું, બેવડી નીતિ અપનાવવી',
-      use: '[બે હોડીમાં પગ રાખનાર] અંતે ક્યાંયનો રહેતો નથી.'
-    },
-    {
-      idiom: 'પેટમાં ઉંદર દોડવા',
-      words: ['પેટમાં', 'માથામાં', 'ઉંદર', 'બિલાડી', 'કીડી', 'દોડવા', 'ચાલવા', 'કૂદવા'],
-      meaning: 'ખૂબ ભૂખ લાગવી',
-      use: 'સવારથી કંઈ ખાધું નથી, [પેટમાં ઉંદર દોડે] છે.'
-    },
-    {
-      idiom: 'ગાગરમાં સાગર ભરવો',
-      words: ['ગાગરમાં', 'ઘડામાં', 'લોટામાં', 'સાગર', 'સમુદ્ર', 'નદી', 'ભરવો', 'ઠાલવવો'],
-      meaning: 'થોડા શબ્દોમાં ઘણી વાત કહેવી',
-      use: 'કવિએ નાનકડી કવિતામાં [ગાગરમાં સાગર ભર્યો] છે.'
-    },
-    {
-      idiom: 'દિવસે તારા દેખાવા',
-      words: ['દિવસે', 'રાત્રે', 'તારા', 'સૂરજ', 'ચાંદ', 'સપનાં', 'દેખાવા', 'જોવા'],
-      meaning: 'ખૂબ દુઃખ કે તકલીફ પડવી',
-      use: 'સખત તાવમાં મને [દિવસે તારા દેખાયા].'
-    },
-    {
-      idiom: 'ઘાણીનો બળદ',
-      words: ['ઘાણીનો', 'ખેતરનો', 'ગાડાનો', 'બળદ', 'ઘોડો', 'ભેંસ', 'ગધેડો'],
-      meaning: 'સતત કામમાં જોતરાયેલો માણસ',
-      use: 'તે દિવસ-રાત કામ કરે છે, જાણે [ઘાણીનો બળદ].'
-    },
-    {
-      idiom: 'પાંચે આંગળીઓ ઘીમાં હોવી',
-      words: ['પાંચે', 'દસે', 'આંગળીઓ', 'હાથ', 'ઘીમાં', 'તેલમાં', 'દૂધમાં', 'હોવી', 'બોળવી'],
-      meaning: 'બધી રીતે લાભ થવો',
-      use: 'દિવાળીની સીઝનમાં વેપારીની [પાંચે આંગળીઓ ઘીમાં હોય] છે.'
-    },
-    {
-      idiom: 'આંગળીના ઇશારે નચાવવું',
-      words: ['આંગળીના', 'હાથના', 'આંખના', 'ઇશારે', 'કહેવાથી', 'નચાવવું', 'ચલાવવું', 'દોરવું'],
-      meaning: 'પોતાની મરજી મુજબ ચલાવવું',
-      use: 'માલિકે બધા કર્મચારીઓને [આંગળીના ઇશારે નચાવ્યા] છે.'
-    }
-  ];
+  'use strict';
 
-  const TXT = {
-    answerShow: 'જવાબ જુઓ',
-    answerHide: 'જવાબ છુપાવો',
-    next: 'આગળનું ઉદાહરણ',
-    again: 'ફરીથી રમો',
-    wrong: 'આ શબ્દ અહીં નથી આવતો. ફરી પ્રયાસ કરો.',
-    good: (w) => `સાચું! ‘${w}’`,
-    done: (idiom, meaning) => `સરસ! રૂઢિપ્રયોગ: ${idiom}. અર્થ: ${meaning}.`,
-    picAlt: (n) => `ચિત્ર ${n}: આ ચિત્ર પરથી રૂઢિપ્રયોગ બનાવો.`
-  };
+  const DATA = window.WIDGET_DATA;
+  if (!DATA) return;
 
-  const reduceMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-  const reduced = () => !!reduceMQ.matches;
+  const HEX_PATH = 'M 181.23 0 L 70.83 0 C 65.25 0 60.09 2.98 57.29 7.82 L 2.09 103.42 C -0.7 108.26 -0.7 114.22 2.09 119.06 L 57.29 214.67 C 60.09 219.5 65.25 222.48 70.83 222.48 L 181.23 222.48 C 186.82 222.48 191.98 219.5 194.77 214.67 L 249.97 119.06 C 252.76 114.22 252.76 108.26 249.97 103.42 L 194.77 7.82 C 191.98 2.98 186.82 0 181.23 0 Z';
+  const GU_DIGITS = ['૦', '૧', '૨', '૩', '૪', '૫', '૬', '૭', '૮', '૯'];
 
-  // ---------------------------------------------------------------------
-  // DOM
-  // ---------------------------------------------------------------------
-  const $ = (s) => document.querySelector(s);
-  const viewport = $('#viewport');
-  const stage = $('#stage');
-  const picImg = $('#picImg');
-  const picText = $('#picText');
-  const tray = $('#tray');
-  const slotsEl = $('#slots');
-  const bank = $('#bank');
-  const result = $('#result');
-  const meaningEl = $('#meaning');
-  const usageEl = $('#usage');
-  const answerBtn = $('#answerBtn');
-  const nextBtn = $('#nextBtn');
-  const live = $('#liveRegion');
+  const $ = (id) => document.getElementById(id);
 
-  const pad = (n) => String(n).padStart(2, '0');
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  function shuffle(a) {
-    a = a.slice();
-    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-    return a;
+  /* Elements */
+  const stageEl = $('stage');
+  const playArea = $('play-area');
+  const questionPill = $('question-pill');
+  const objCard = $('obj-card');
+  const objImg = $('obj-img');
+  const objName = $('obj-name');
+  const feedbackPill = $('feedback-pill');
+  const senseRow = $('sense-row');
+  const counterText = $('counter-text');
+  const progressFill = $('progress-fill');
+  const endOverlay = $('end-overlay');
+  const endTitle = $('end-title');
+  const endScore = $('end-score');
+  const confettiLayer = $('confetti-layer');
+  const prevBtn = $('prev-btn');
+  const nextBtn = $('next-btn');
+  const answerBtn = $('answer-btn');
+  const answerBtnLabel = $('answer-btn-label');
+  const resetBtn = $('reset-btn');
+  const soundBtn = $('sound-btn');
+  const soundIconOn = $('sound-icon-on');
+  const soundIconOff = $('sound-icon-off');
+  const modalStage = $('modal-stage');
+
+  /* State */
+  let soundOn = true;
+  let queue = [];
+  let qi = 0;
+  let results = [];
+  let tried = false;
+  let locked = false;
+  let revealed = false;
+  let selected = false;
+  let blinkDone = false;
+  let advanceTimer = null;
+  let ended = false;
+  let audioCtx = null;
+
+  /* ---------- Stage Scaling ---------- */
+  function scaleStage() {
+    const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    document.documentElement.style.setProperty('--s', String(s));
   }
-  function announce(msg) { live.textContent = ''; setTimeout(() => { live.textContent = msg; }, 30); }
+  window.addEventListener('resize', scaleStage);
+  scaleStage();
 
-  // ---------------------------------------------------------------------
-  // Stage scaling: fixed 1920x1080 design, fitted to the window
-  // ---------------------------------------------------------------------
-  function fitStage() {
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    const s = Math.min(vw / 1920, vh / 1080);
-    stage.style.transform = `translate(${(vw - 1920 * s) / 2}px, ${(vh - 1080 * s) / 2}px) scale(${s})`;
+  /* Keep body.has-modal synced with any visible modal inside #modal-stage */
+  function syncModalClass() {
+    const hasOpen = modalStage && Array.from(modalStage.querySelectorAll('.modal')).some((el) => !el.hidden);
+    document.body.classList.toggle('has-modal', Boolean(hasOpen));
   }
-  window.addEventListener('resize', fitStage);
-  fitStage();
-
-  // Shrinks an element's font until its text fits its box.
-  function fitText(el, max, min) {
-    let size = max;
-    el.style.fontSize = size + 'px';
-    while (size > min && (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1)) {
-      size -= 2;
-      el.style.fontSize = size + 'px';
-    }
-  }
-
-  // ---------------------------------------------------------------------
-  // Sparkles (reference/Animation/stars points.json via js/lottie-data.js)
-  // ---------------------------------------------------------------------
-  const stars = [];
-  if (window.lottie && window.STARS_ANIM) {
-    ['#starsL', '#starsR'].forEach((sel) => {
-      const data = JSON.parse(JSON.stringify(window.STARS_ANIM));
-      data.layers = data.layers.filter((l) => l.ty !== 1); // drop the white backdrop layer
-      stars.push(lottie.loadAnimation({ container: $(sel), renderer: 'svg', loop: false, autoplay: false, animationData: data }));
+  if (modalStage && 'MutationObserver' in window) {
+    new MutationObserver(syncModalClass).observe(modalStage, {
+      attributes: true,
+      childList: true,
+      subtree: true,
+      attributeFilter: ['hidden']
     });
   }
-  function playStars() {
-    if (reduced()) return;
-    stars.forEach((a, i) => setTimeout(() => a.goToAndPlay(0, true), i * 180));
+
+  /* ---------- Helpers ---------- */
+  function toGuNum(val) {
+    return String(val).replace(/\d/g, (d) => GU_DIGITS[Number(d)]);
   }
-  function stopStars() { stars.forEach((a) => a.goToAndStop(0, true)); }
 
-  // ---------------------------------------------------------------------
-  // State
-  // ---------------------------------------------------------------------
-  const state = {
-    r: 0,          // round index
-    words: [],     // the idiom's words, in order
-    placed: 0,     // how many words the student has placed
-    done: false,   // the student built the whole idiom
-    showing: false // the answer is shown with જવાબ જુઓ
-  };
-  let wrongTimers = new Map();
-
-  function round() { return ROUNDS[state.r]; }
-
-  // ---------------------------------------------------------------------
-  // Rendering
-  // ---------------------------------------------------------------------
-  function loadRound(r) {
-    state.r = r;
-    const R = round();
-    state.words = R.idiom.split(' ');
-    state.placed = 0;
-    state.done = false;
-    state.showing = false;
-    wrongTimers.forEach((t) => clearTimeout(t));
-    wrongTimers = new Map();
-    stopStars();
-
-    // picture
-    if (R.picText) {
-      picImg.removeAttribute('src');
-      picImg.alt = '';
-      picText.textContent = R.picText;
-      picText.hidden = false;
-      picText.setAttribute('aria-label', TXT.picAlt(r + 1));
-    } else {
-      picText.hidden = true;
-      picImg.src = `assets/images/idiom-${pad(r + 1)}.svg`;
-      picImg.alt = TXT.picAlt(r + 1);
+  function shuffle(arr) {
+    const out = arr.slice();
+    for (let i = out.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
     }
+    return out;
+  }
 
-    // tray: one blank per word
-    tray.classList.remove('is-done');
-    slotsEl.innerHTML = state.words.map((_, i) => `<span class="slot" data-i="${i}" aria-label="ખાલી જગ્યા ${i + 1}"></span>`).join('');
+  function clearAdvanceTimer() {
+    if (advanceTimer !== null) {
+      clearTimeout(advanceTimer);
+      advanceTimer = null;
+    }
+  }
 
-    // word bank, in random order
-    bank.innerHTML = '';
-    shuffle(R.words).forEach((w) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'chip';
-      b.textContent = w;
-      b.dataset.word = w;
-      bank.appendChild(b);
+  function stopBlink() {
+    if (!blinkDone) {
+      blinkDone = true;
+      objCard.classList.remove('is-blink');
+    }
+  }
+
+  /* ---------- Audio & Gujarati Speech ---------- */
+  function getAudioCtx() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      try { audioCtx.resume(); } catch (e) { /* ignore */ }
+    }
+    return audioCtx;
+  }
+
+  function playTone(freqs, dur, type) {
+    if (!soundOn) return;
+    try {
+      const c = getAudioCtx();
+      if (!c) return;
+      freqs.forEach((f, idx) => {
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        const start = c.currentTime + idx * dur * 0.8;
+        osc.type = type || 'sine';
+        osc.frequency.value = f;
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.24, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+        osc.connect(gain).connect(c.destination);
+        osc.start(start);
+        osc.stop(start + dur + 0.03);
+      });
+    } catch (e) { /* ignore audio errors */ }
+  }
+
+  const chime = () => playTone([660, 880, 1320], 0.18, 'sine');
+  const buzz = () => playTone([220, 180], 0.2, 'triangle');
+
+  function bellSound() {
+    const c = getAudioCtx();
+    if (!c) return;
+    const t0 = c.currentTime;
+    [[1, 0.3], [2.76, 0.12], [5.4, 0.06], [2, 0.1]].forEach(([mult, vol]) => {
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.frequency.value = 740 * mult;
+      gain.gain.setValueAtTime(vol, t0);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.8);
+      osc.connect(gain).connect(c.destination);
+      osc.start(t0);
+      osc.stop(t0 + 1.9);
     });
-
-    // result
-    meaningEl.textContent = R.meaning;
-    // one inner span, so the spaces around the bold part are kept
-    usageEl.innerHTML = '<span>' + esc(R.use).replace(/\[([^\]]+)\]/g, '<b>$1</b>') + '</span>';
-    showResult(false);
-
-    answerBtn.disabled = false;
-    setAnswerBtn(false);
-    updateNext();
-    nextBtn.textContent = r === ROUNDS.length - 1 ? TXT.again : TXT.next;
   }
 
-  function fillSlot(i, word, isAnswer) {
-    const s = slotsEl.querySelector(`.slot[data-i="${i}"]`);
-    s.classList.add('is-filled');
-    s.classList.toggle('is-answer', !!isAnswer);
-    s.innerHTML = `<span>${esc(word)}</span>`;
-    s.setAttribute('aria-label', word);
-  }
-
-  function clearSlot(i) {
-    const s = slotsEl.querySelector(`.slot[data-i="${i}"]`);
-    s.classList.remove('is-filled', 'is-answer');
-    s.innerHTML = '';
-    s.setAttribute('aria-label', `ખાલી જગ્યા ${i + 1}`);
-  }
-
-  function showResult(on) {
-    result.hidden = !on;
-    bank.hidden = on;
-    tray.classList.toggle('is-done', on);
-    if (on) {
-      fitText(meaningEl, 48, 32);
-      fitText(usageEl, 44, 30);
+  function pluck(freq, t0, vol) {
+    const c = getAudioCtx();
+    if (!c) return;
+    const sr = c.sampleRate;
+    const len = Math.floor(sr * 1.5);
+    const buf = c.createBuffer(1, len, sr);
+    const data = buf.getChannelData(0);
+    const period = Math.max(1, Math.round(sr / freq));
+    for (let i = 0; i < period; i += 1) data[i] = Math.random() * 2 - 1;
+    for (let i = period; i < len; i += 1) {
+      data[i] = 0.497 * (data[i - period] + data[Math.min(len - 1, i - period + 1)]);
     }
+    const src = c.createBufferSource();
+    const gain = c.createGain();
+    gain.gain.value = vol;
+    src.buffer = buf;
+    src.connect(gain).connect(c.destination);
+    src.start(t0);
   }
 
-  // આગળનું ઉદાહરણ stays disabled until the idiom is built or the answer is shown.
-  function updateNext() {
-    nextBtn.disabled = !(state.done || state.showing);
+  function guitarSound() {
+    const c = getAudioCtx();
+    if (!c) return;
+    const t0 = c.currentTime;
+    [196, 247, 294, 392, 494].forEach((f, idx) => pluck(f, t0 + idx * 0.045, 0.32));
   }
 
-  function setAnswerBtn(showing) {
-    answerBtn.textContent = showing ? TXT.answerHide : TXT.answerShow;
-    answerBtn.classList.toggle('is-hide', showing);
-    answerBtn.setAttribute('aria-pressed', showing ? 'true' : 'false');
+  function tuneSound() {
+    const c = getAudioCtx();
+    if (!c) return;
+    const t0 = c.currentTime;
+    [523, 659, 784, 659, 880, 784].forEach((f, idx) => {
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      const s = t0 + idx * 0.17;
+      osc.type = 'triangle';
+      osc.frequency.value = f;
+      gain.gain.setValueAtTime(0.0001, s);
+      gain.gain.exponentialRampToValueAtTime(0.22, s + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, s + 0.16);
+      osc.connect(gain).connect(c.destination);
+      osc.start(s);
+      osc.stop(s + 0.18);
+    });
   }
 
-  // ---------------------------------------------------------------------
-  // Playing
-  // ---------------------------------------------------------------------
-  function choose(chip) {
-    if (state.done || state.showing || chip.classList.contains('is-used')) return;
-    const want = state.words[state.placed];
-    if (chip.dataset.word === want) {
-      chip.classList.remove('is-wrong');
-      chip.classList.add('is-used');
-      chip.disabled = true;
-      fillSlot(state.placed, want, false);
-      state.placed++;
-      if (state.placed === state.words.length) complete();
-      else {
-        announce(TXT.good(want));
-        // keep keyboard focus in the bank
-        const nextChip = bank.querySelector('.chip:not(.is-used)');
-        if (nextChip && document.activeElement === chip) nextChip.focus({ preventScroll: true });
-      }
+  function radioSound() {
+    const c = getAudioCtx();
+    if (!c) return;
+    const t0 = c.currentTime;
+    const len = Math.floor(c.sampleRate * 0.35);
+    const buf = c.createBuffer(1, len, c.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i += 1) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const src = c.createBufferSource();
+    const gain = c.createGain();
+    const bp = c.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = 1800;
+    gain.gain.value = 0.24;
+    src.buffer = buf;
+    src.connect(bp).connect(gain).connect(c.destination);
+    src.start(t0);
+    setTimeout(() => { if (soundOn) tuneSound(); }, 350);
+  }
+
+  const SOUND_MAP = {
+    bell: bellSound,
+    guitar: guitarSound,
+    tune: tuneSound,
+    radio: radioSound
+  };
+
+  function playObjectSound(key) {
+    if (!soundOn) return;
+    const fn = SOUND_MAP[key];
+    if (!fn) {
+      chime();
       return;
     }
-    // wrong word, or right word in the wrong order
-    clearTimeout(wrongTimers.get(chip));
-    chip.classList.remove('is-wrong');
-    void chip.offsetWidth; // restart the shake
-    chip.classList.add('is-wrong');
-    wrongTimers.set(chip, setTimeout(() => chip.classList.remove('is-wrong'), 900));
-    announce(TXT.wrong);
+    try { fn(); } catch (e) { /* ignore */ }
   }
 
-  function complete() {
-    state.done = true;
-    answerBtn.disabled = true;
-    updateNext();
-    announce(TXT.done(round().idiom, round().meaning));
-    playStars();
-    setTimeout(() => {
-      if (!state.done) return;
-      showResult(true);
-      nextBtn.focus({ preventScroll: true });
-    }, reduced() ? 0 : 550);
+  function speakGujarati(text) {
+    if (!soundOn || !('speechSynthesis' in window)) return;
+    try {
+      const voices = window.speechSynthesis.getVoices();
+      const guVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('gu'));
+      if (!guVoice) return;
+      window.speechSynthesis.cancel();
+      const utt = new SpeechSynthesisUtterance(text);
+      utt.voice = guVoice;
+      utt.lang = guVoice.lang;
+      utt.rate = 0.9;
+      window.speechSynthesis.speak(utt);
+    } catch (e) { /* ignore */ }
+  }
+  try {
+    if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
+  } catch (e) { /* ignore */ }
+
+  /* ---------- UI Helpers ---------- */
+  function setBoyHalo(senseId) {
+    document.querySelectorAll('.boy-halo').forEach((g) => {
+      g.classList.toggle('is-on', g.dataset.sense === senseId);
+    });
+  }
+
+  function setFeedback(text, kind) {
+    if (!text) {
+      feedbackPill.hidden = true;
+      feedbackPill.textContent = '';
+      feedbackPill.className = 'feedback-pill';
+      return;
+    }
+    feedbackPill.hidden = false;
+    feedbackPill.textContent = text;
+    feedbackPill.className = 'feedback-pill' + (kind ? ' ' + kind : '');
+  }
+
+  function clearSenseMarks() {
+    senseRow.querySelectorAll('.sense-btn').forEach((btn) => {
+      btn.classList.remove('is-correct', 'is-wrong', 'is-over');
+    });
+    setBoyHalo(null);
+  }
+
+  function renderSenseTargets() {
+    senseRow.innerHTML = '';
+    DATA.senseOrder.forEach((senseId) => {
+      const s = DATA.senses[senseId];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sense-btn';
+      btn.dataset.sense = senseId;
+      btn.setAttribute('aria-label', s.label);
+      btn.innerHTML =
+        `<svg class="sense-hex" viewBox="0 0 252.1 222.5" aria-hidden="true">` +
+        `<path class="sense-hex-path" d="${HEX_PATH}"/>` +
+        `</svg>` +
+        `<img class="sense-img" src="${s.img}" alt="" draggable="false">` +
+        `<span class="sense-label">${s.label}</span>`;
+      btn.addEventListener('click', () => checkAnswer(senseId, btn));
+      senseRow.appendChild(btn);
+    });
+  }
+
+  function updateBar() {
+    answerBtn.hidden = ended;
+    nextBtn.hidden = ended;
+    prevBtn.hidden = false;
+    prevBtn.disabled = !ended && qi === 0;
+    answerBtn.disabled = locked;
+    answerBtn.setAttribute('aria-pressed', String(revealed));
+    answerBtnLabel.textContent = revealed ? DATA.ui.hideAnswer : DATA.ui.showAnswer;
+    answerBtn.setAttribute('aria-label', answerBtnLabel.textContent);
+  }
+
+  function updateProgress(displayIndex, total) {
+    counterText.textContent = `${toGuNum(displayIndex)} / ${toGuNum(total)}`;
+    const pct = total > 0 ? Math.min(100, (displayIndex / total) * 100) : 0;
+    progressFill.style.width = `${Math.max(15, pct)}%`;
+  }
+
+  function buildQueue() {
+    const picked = [];
+    DATA.senseOrder.forEach((senseId) => {
+      const pool = shuffle(DATA.objects.filter((o) => o.sense === senseId));
+      picked.push(...pool.slice(0, DATA.roundPerSense));
+    });
+    return shuffle(picked);
+  }
+
+  /* ---------- Confetti Burst (End Screen) ---------- */
+  function spawnConfetti() {
+    confettiLayer.innerHTML = '';
+    const colors = ['#15dcf2', '#ffd54f', '#ff6ec7', '#73e08c', '#c78cff', '#ff9800', '#ffffff'];
+    for (let i = 0; i < 64; i += 1) {
+      const p = document.createElement('span');
+      p.className = 'confetti-piece';
+      const left = Math.random() * 100;
+      const delay = Math.random() * 1.4;
+      const dur = 2.6 + Math.random() * 2.2;
+      const size = 10 + Math.random() * 12;
+      p.style.left = `${left}%`;
+      p.style.width = `${size}px`;
+      p.style.height = `${size * 1.4}px`;
+      p.style.backgroundColor = colors[i % colors.length];
+      p.style.animationDelay = `${delay}s`;
+      p.style.animationDuration = `${dur}s`;
+      confettiLayer.appendChild(p);
+    }
+  }
+
+  /* ---------- Game Flow ---------- */
+  function renderItem() {
+    clearAdvanceTimer();
+    clearSenseMarks();
+    ended = false;
+    endOverlay.hidden = true;
+    playArea.classList.remove('is-ended');
+    confettiLayer.innerHTML = '';
+
+    const item = queue[qi];
+    if (!item) return;
+
+    tried = false;
+    locked = false;
+    revealed = false;
+    selected = false;
+
+    objCard.classList.remove('is-gone', 'is-lift', 'is-locked', 'is-revealed', 'is-selected');
+    objCard.classList.toggle('is-blink', !blinkDone);
+
+    questionPill.textContent = item.question;
+    objImg.src = item.img;
+    objImg.alt = item.name;
+    objName.textContent = item.name;
+    objCard.setAttribute('aria-label', `${item.name} — ${item.question}`);
+
+    setFeedback('');
+    updateProgress(qi + 1, queue.length);
+    updateBar();
+  }
+
+  function startGame() {
+    clearAdvanceTimer();
+    queue = buildQueue();
+    qi = 0;
+    results = [];
+    blinkDone = false;
+    ended = false;
+    renderSenseTargets();
+    renderItem();
+  }
+
+  function showEndScreen() {
+    clearAdvanceTimer();
+    ended = true;
+    setBoyHalo(null);
+    const score = results.filter(Boolean).length;
+    endTitle.textContent = DATA.ui.endTitle;
+    endScore.textContent = `${DATA.ui.endScorePrefix}${toGuNum(score)}/${toGuNum(queue.length)}`;
+    updateProgress(queue.length, queue.length);
+    playArea.classList.add('is-ended');
+    endOverlay.hidden = false;
+    spawnConfetti();
+    chime();
+    updateBar();
+  }
+
+  function prevItem() {
+    clearAdvanceTimer();
+    stopBlink();
+    if (ended) {
+      qi = queue.length - 1;
+      renderItem();
+      return;
+    }
+    if (qi > 0) {
+      qi -= 1;
+      renderItem();
+    }
+  }
+
+  function nextItem() {
+    clearAdvanceTimer();
+    stopBlink();
+    if (ended) return;
+    if (qi < queue.length - 1) {
+      qi += 1;
+      renderItem();
+    } else {
+      showEndScreen();
+    }
+  }
+
+  function checkAnswer(senseId, btnEl) {
+    if (ended || locked || revealed) return;
+    stopBlink();
+    selected = false;
+    objCard.classList.remove('is-selected');
+
+    const item = queue[qi];
+    const btn = btnEl || senseRow.querySelector(`[data-sense="${senseId}"]`);
+    if (!item || !btn) return;
+
+    if (item.sense === senseId) {
+      locked = true;
+      if (results[qi] === undefined) results[qi] = !tried;
+      senseRow.querySelectorAll('.sense-btn').forEach((b) => b.classList.remove('is-wrong'));
+      btn.classList.add('is-correct');
+      objCard.classList.add('is-gone', 'is-locked');
+      setBoyHalo(senseId);
+      setFeedback(`✔ ${item.okFeedback}`, 'is-ok');
+
+      if (item.snd) {
+        playObjectSound(item.snd);
+      } else {
+        chime();
+        speakGujarati(item.okFeedback);
+      }
+
+      updateBar();
+      advanceTimer = setTimeout(nextItem, item.snd ? 2600 : 2200);
+    } else {
+      tried = true;
+      buzz();
+      btn.classList.remove('is-wrong');
+      void btn.offsetWidth;
+      btn.classList.add('is-wrong');
+      const line = DATA.senses[senseId].wrongFeedback;
+      setFeedback(line, 'is-bad');
+      speakGujarati(line.replace(/^✘\s*/, ''));
+    }
   }
 
   function toggleAnswer() {
-    if (state.done) return;
-    state.showing = !state.showing;
-    setAnswerBtn(state.showing);
-    updateNext();
-    if (state.showing) {
-      for (let i = state.placed; i < state.words.length; i++) fillSlot(i, state.words[i], true);
-      showResult(true);
-      announce(`${round().idiom}. અર્થ: ${round().meaning}.`);
+    if (ended || locked || !queue.length) return;
+    stopBlink();
+    const item = queue[qi];
+    if (!revealed) {
+      revealed = true;
+      tried = true;
+      selected = false;
+      if (results[qi] === undefined) results[qi] = false;
+      objCard.classList.remove('is-selected');
+      objCard.classList.add('is-revealed');
+      clearSenseMarks();
+      const rightBtn = senseRow.querySelector(`[data-sense="${item.sense}"]`);
+      if (rightBtn) rightBtn.classList.add('is-correct');
+      setBoyHalo(item.sense);
+      const fact = item.okFeedback.replace(/^સાચું!\s*/, '');
+      setFeedback(`${DATA.ui.answerPrefix}: ${DATA.senses[item.sense].label} – ${fact}`, 'is-ans');
+      if (item.snd) playObjectSound(item.snd);
     } else {
-      // put the student's own progress back
-      for (let i = state.placed; i < state.words.length; i++) clearSlot(i);
-      showResult(false);
+      revealed = false;
+      objCard.classList.remove('is-revealed');
+      clearSenseMarks();
+      setFeedback('');
+    }
+    updateBar();
+  }
+
+  function toggleSound() {
+    soundOn = !soundOn;
+    soundBtn.setAttribute('aria-pressed', String(soundOn));
+    const label = soundOn ? DATA.ui.soundOn : DATA.ui.soundOff;
+    soundBtn.setAttribute('aria-label', label);
+    soundIconOn.hidden = !soundOn;
+    soundIconOff.hidden = soundOn;
+    if (!soundOn) {
+      try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } catch (e) { /* ignore */ }
+    } else {
+      chime();
     }
   }
 
-  bank.addEventListener('click', (e) => {
-    const chip = e.target.closest('.chip');
-    if (chip) choose(chip);
-  });
+  /* ---------- Drag & Drop + Keyboard ---------- */
+  (function setupDrag() {
+    let ghost = null;
+    let startX = 0;
+    let startY = 0;
+    let dragging = false;
+    let activePointerId = null;
+    let hoveredBtn = null;
+
+    function senseAt(x, y) {
+      const node = document.elementFromPoint(x, y);
+      return node && node.closest ? node.closest('.sense-btn') : null;
+    }
+
+    function cleanup() {
+      if (ghost) {
+        ghost.remove();
+        ghost = null;
+      }
+      objCard.classList.remove('is-lift');
+      if (hoveredBtn) {
+        hoveredBtn.classList.remove('is-over');
+        hoveredBtn = null;
+      }
+      dragging = false;
+      activePointerId = null;
+    }
+
+    objCard.addEventListener('dragstart', (e) => e.preventDefault());
+
+    objCard.addEventListener('pointerdown', (e) => {
+      if (ended || locked || revealed) return;
+      if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+      stopBlink();
+      activePointerId = e.pointerId;
+      startX = e.clientX;
+      startY = e.clientY;
+      dragging = false;
+      try { objCard.setPointerCapture(activePointerId); } catch (err) { /* ignore */ }
+    });
+
+    objCard.addEventListener('pointermove', (e) => {
+      if (activePointerId !== e.pointerId) return;
+      if (!dragging && Math.hypot(e.clientX - startX, e.clientY - startY) > 8) {
+        dragging = true;
+        ghost = objCard.cloneNode(true);
+        ghost.removeAttribute('id');
+        ghost.classList.remove('is-blink', 'is-selected', 'is-lift');
+        ghost.classList.add('drag-ghost');
+        ghost.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(ghost);
+        objCard.classList.add('is-lift');
+      }
+      if (dragging && ghost) {
+        ghost.style.left = `${e.clientX}px`;
+        ghost.style.top = `${e.clientY}px`;
+        const target = senseAt(e.clientX, e.clientY);
+        if (target !== hoveredBtn) {
+          if (hoveredBtn) hoveredBtn.classList.remove('is-over');
+          hoveredBtn = target;
+          if (hoveredBtn) hoveredBtn.classList.add('is-over');
+        }
+      }
+    });
+
+    function onEnd(e) {
+      if (activePointerId !== e.pointerId) return;
+      const wasDragging = dragging;
+      const target = wasDragging ? senseAt(e.clientX, e.clientY) : null;
+      cleanup();
+      if (wasDragging && target && target.dataset.sense) {
+        checkAnswer(target.dataset.sense, target);
+      }
+    }
+
+    objCard.addEventListener('pointerup', onEnd);
+    objCard.addEventListener('pointercancel', cleanup);
+
+    objCard.addEventListener('keydown', (e) => {
+      if (ended || locked || revealed) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        stopBlink();
+        selected = !selected;
+        objCard.classList.toggle('is-selected', selected);
+      }
+    });
+  }());
+
+  /* ---------- Event Wiring ---------- */
+  prevBtn.addEventListener('click', prevItem);
+  nextBtn.addEventListener('click', nextItem);
   answerBtn.addEventListener('click', toggleAnswer);
-  nextBtn.addEventListener('click', () => {
-    loadRound((state.r + 1) % ROUNDS.length);
-    const first = bank.querySelector('.chip');
-    if (first && document.activeElement === nextBtn) first.focus({ preventScroll: true });
+  resetBtn.addEventListener('click', startGame);
+  soundBtn.addEventListener('click', toggleSound);
+
+  document.addEventListener('keydown', (e) => {
+    const tourOpen = !$('tour').hidden;
+    if (tourOpen) return;
+    if (e.key === 'ArrowLeft') prevItem();
+    else if (e.key === 'ArrowRight') nextItem();
   });
 
-  // ---------------------------------------------------------------------
-  // Go
-  // ---------------------------------------------------------------------
-  loadRound(0);
+  /* Stop opening blink on first interaction anywhere in document */
+  document.addEventListener('pointerdown', stopBlink, { passive: true });
 
-  // Fonts can arrive after the first layout: re-fit the result text then.
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => { if (!result.hidden) showResult(true); });
-  }
-})();
+  /* Lightweight debug/QA helper for visual verification */
+  window.wg268Debug = {
+    getCurrent: () => queue[qi],
+    getState: () => ({ qi, total: queue.length, ended, locked, revealed, score: results.filter(Boolean).length }),
+    showWrong: () => {
+      const item = queue[qi];
+      const wrongId = DATA.senseOrder.find((id) => id !== item.sense);
+      checkAnswer(wrongId);
+    },
+    showCorrect: () => {
+      const item = queue[qi];
+      checkAnswer(item.sense);
+      clearAdvanceTimer();
+    },
+    showAnswer: () => {
+      if (!revealed) toggleAnswer();
+    },
+    showEnd: () => {
+      results = queue.map((_, i) => i < 12);
+      showEndScreen();
+    },
+    setObject: (id) => {
+      const idx = DATA.objects.findIndex((o) => o.id === id);
+      if (idx >= 0) {
+        queue[qi] = DATA.objects[idx];
+        stopBlink();
+        renderItem();
+      }
+    },
+    haloSense: (senseId) => setBoyHalo(senseId),
+    reset: () => startGame()
+  };
+
+  /* Initialize */
+  startGame();
+}());

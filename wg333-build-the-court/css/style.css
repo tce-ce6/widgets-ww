@@ -1,0 +1,936 @@
+/* ==========================================================================
+   wg333 — Build the Court (Grade 8 Social Science · The Judiciary)
+   Matches en_ps_08_wg333.xd 1920x1080 layout with WIDGET-GUIDE.md scaling.
+   ========================================================================== */
+:root {
+  --s: 1;
+  --stage-w: 1920px;
+  --stage-h: 1080px;
+  --header-blue: #0073c4;
+  --itext-purple: #640053;
+  --magenta: #ff2c68;
+  --card-body: #f3f3f3;
+  --desc-grey: #606575;
+  --ok-bg: #ccffd5;
+  --ok-border: #00ae16;
+  --bad-bg: #ffcfcf;
+  --bad-border: #dd0000;
+
+  /* Active court theme defaults (Supreme Court) */
+  --court-primary: #0366d2;
+  --court-border: #0467dc;
+  --court-dark: #004590;
+  --court-answer: #0055b1;
+  --court-tick: #004da0;
+  --court-bush-dark: #4b7d28;
+  --court-bush-light: #619c38;
+  --court-tint: rgba(3, 102, 210, 0.10);
+  --court-tint-open: rgba(3, 102, 210, 0.24);
+  --court-num-tint: rgba(3, 102, 210, 0.30);
+}
+
+/* Modal backdrop rule (WIDGET-GUIDE.md contract) */
+body.has-modal::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 24, 42, 0.58);
+  z-index: 30;
+}
+
+/* Fixed Header (outside #stage, above modal backdrop, scaled with --s) */
+.wdgetTitle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(68px * var(--s));
+  pointer-events: none;
+  z-index: 35;
+}
+
+.wdgetTitle h2 {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  min-width: calc(345px * var(--s));
+  height: calc(60px * var(--s));
+  padding: 0 calc(32px * var(--s));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--header-blue);
+  color: #ffffff;
+  font-size: calc(40px * var(--s));
+  font-weight: 500;
+  line-height: 1;
+  border-radius: 0 0 calc(25px * var(--s)) calc(25px * var(--s));
+  box-shadow: 0 calc(6px * var(--s)) calc(18px * var(--s)) rgba(0, 0, 0, 0.2);
+  white-space: nowrap;
+}
+
+.versionText {
+  position: absolute;
+  left: calc(22px * var(--s));
+  top: calc(14px * var(--s));
+  font-size: calc(16px * var(--s));
+  font-weight: 500;
+  color: rgba(14, 45, 78, 0.36);
+  letter-spacing: 0.4px;
+}
+
+/* Viewport & uniformly scaled 1920x1080 stage */
+#viewport {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #84ccfa;
+}
+
+#stage {
+  position: relative;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  flex: none;
+  transform: scale(var(--s));
+  transform-origin: center center;
+  overflow: hidden;
+}
+
+.stage-bg {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Instruction line */
+.instruction-text {
+  position: absolute;
+  top: 86px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 30px;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--itext-purple);
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* Screen containers */
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.screen[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   Shared Court Card Style (Home, Celebrate, Compare)
+   ========================================================================== */
+.court-card {
+  position: relative;
+  width: 600px;
+  height: 650px;
+  background: var(--card-body);
+  border: 4px solid var(--court-border);
+  border-radius: 20px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+}
+
+.court-card-media {
+  width: 100%;
+  height: 368px;
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+  flex: none;
+  background: #dcefff;
+}
+
+.court-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.court-card-body {
+  flex: 1;
+  background: var(--card-body);
+  border-radius: 0 0 16px 16px;
+  padding: 28px 30px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* ==========================================================================
+   SCREEN 1 — Choose a Court
+   ========================================================================== */
+.court-cards {
+  position: absolute;
+  top: 176px;
+  left: 37px;
+  width: 1846px;
+  display: flex;
+  gap: 23px;
+  justify-content: center;
+}
+
+.home-card {
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.25, 1.3, 0.5, 1), box-shadow 0.2s ease;
+}
+
+.home-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 20px 36px rgba(0, 0, 0, 0.2);
+}
+
+.home-card:focus-visible {
+  outline: 5px solid #ffd54f;
+  outline-offset: 4px;
+}
+
+.home-card-title {
+  margin: 0 0 10px;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--court-primary);
+}
+
+.home-card-desc {
+  margin: 0 0 28px;
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--desc-grey);
+}
+
+.btn-build {
+  min-width: 236px;
+  height: 70px;
+  padding: 0 38px;
+  border: none;
+  border-radius: 50px;
+  background: var(--court-primary);
+  color: #ffffff;
+  font-size: 35px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.btn-build:hover {
+  filter: brightness(1.08);
+  transform: scale(1.03);
+}
+
+.btn-build-arrow {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.card-tick-badge {
+  position: absolute;
+  left: 50%;
+  bottom: -44px;
+  transform: translateX(-50%);
+  width: 88px;
+  height: 88px;
+  display: none;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2));
+  z-index: 3;
+}
+
+.home-card.is-done .card-tick-badge {
+  display: block;
+}
+
+.home-actions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 892px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* Shared CTA Buttons */
+.cta-btn {
+  height: 70px;
+  padding: 0 42px;
+  border: none;
+  border-radius: 50px;
+  font-size: 34px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.cta-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+}
+
+.cta-btn:active {
+  transform: translateY(1px);
+}
+
+.cta-btn:focus-visible {
+  outline: 4px solid #ffd54f;
+  outline-offset: 4px;
+}
+
+.cta-magenta {
+  background: var(--magenta);
+  color: #ffffff;
+}
+
+.cta-blue {
+  background: var(--header-blue);
+  color: #ffffff;
+}
+
+.cta-ghost {
+  background: #ffffff;
+  color: #1f2937;
+  border: 3px solid rgba(0, 0, 0, 0.18);
+}
+
+.cta-arrow {
+  font-size: 30px;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   SCREEN 2 — Build the Court
+   ========================================================================== */
+.build-banner {
+  position: absolute;
+  left: 85px;
+  top: 196px;
+  width: 1750px;
+  height: 132px;
+  background: var(--court-primary);
+  border-radius: 20px 20px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 38px 24px 52px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+  z-index: 5;
+}
+
+.build-court-name {
+  margin: 0;
+  font-size: 52px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.1;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.banner-bushes {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  width: 555px;
+  height: 52px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.banner-bushes .bush-dark {
+  fill: var(--court-bush-dark);
+}
+
+.banner-bushes .bush-light {
+  fill: var(--court-bush-light);
+}
+
+.banner-court-img {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  height: 172px;
+  width: auto;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2));
+}
+
+.build-progress {
+  min-width: 84px;
+  height: 46px;
+  padding: 0 18px;
+  background: var(--court-dark);
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 500;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floors-card {
+  position: absolute;
+  left: 85px;
+  top: 300px;
+  width: 1750px;
+  background: #ffffff;
+  border: 4px solid var(--court-border);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.14);
+  z-index: 6;
+}
+
+.floors-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.floor {
+  background: var(--court-tint);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.floor.is-open {
+  background: var(--court-tint-open);
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.04);
+}
+
+.floor-header {
+  width: 100%;
+  min-height: 84px;
+  padding: 14px 32px 14px 28px;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  text-align: left;
+  color: #000000;
+  transition: filter 0.15s ease;
+}
+
+.floor:not(.is-done):not(.is-open) .floor-header:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.floor.is-done .floor-header {
+  cursor: default;
+}
+
+.floor-header:focus-visible {
+  outline: 4px solid #ffd54f;
+  outline-offset: -4px;
+  border-radius: 20px;
+}
+
+.floor-badge {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--court-num-tint);
+  color: #000000;
+  font-size: 32px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.floor.is-open .floor-badge {
+  background: var(--court-primary);
+  color: #ffffff;
+}
+
+.floor.is-done .floor-badge {
+  background: var(--court-tick);
+  color: #ffffff;
+}
+
+.floor-badge svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.floor-title {
+  flex: 0 0 510px;
+  font-size: 31px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #000000;
+}
+
+.floor:not(.is-done) .floor-title {
+  flex: 1;
+}
+
+.floor-locked-ans {
+  flex: 1;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--court-answer);
+  padding-right: 12px;
+}
+
+.floor-chevron {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  transition: transform 0.2s ease;
+}
+
+.floor.is-open .floor-chevron {
+  transform: rotate(90deg);
+}
+
+.floor.is-done .floor-chevron {
+  display: none;
+}
+
+.floor-body {
+  padding: 0 32px 20px 102px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.floor-question {
+  margin: 0 0 2px;
+  font-size: 24px;
+  font-weight: 500;
+  color: #243040;
+}
+
+.opt-btn {
+  width: 100%;
+  min-height: 58px;
+  padding: 10px 28px;
+  border: 2px solid var(--court-primary);
+  border-radius: 10px;
+  background: #ffffff;
+  color: #000000;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.25;
+  text-align: left;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.opt-btn:hover:not(:disabled) {
+  background: #f4f9ff;
+}
+
+.opt-btn:focus-visible {
+  outline: 4px solid #ffd54f;
+  outline-offset: 2px;
+}
+
+.opt-btn.is-correct {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  font-weight: 500;
+}
+
+.opt-btn.is-wrong {
+  background: var(--bad-bg);
+  border-color: var(--bad-border);
+  animation: optShake 0.42s ease;
+}
+
+@keyframes optShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-7px); }
+  80% { transform: translateX(7px); }
+}
+
+.proceed-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 766px;
+  display: flex;
+  justify-content: center;
+  z-index: 7;
+}
+
+/* ==========================================================================
+   SCREEN 2b — Court Built Celebration
+   ========================================================================== */
+.cel-card {
+  position: absolute;
+  left: 660px;
+  top: 120px;
+  animation: popIn 0.32s cubic-bezier(0.25, 1.35, 0.5, 1);
+}
+
+.cel-card-body {
+  justify-content: center;
+  padding: 26px 36px 32px;
+}
+
+.cel-title {
+  margin: 0 0 16px;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--court-primary);
+}
+
+.cel-sub {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--desc-grey);
+}
+
+.cel-stars {
+  position: absolute;
+  width: 345px;
+  height: 225px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.cel-stars-left {
+  left: 368px;
+  top: 204px;
+  transform: rotate(-8deg);
+}
+
+.cel-stars-right {
+  left: 1218px;
+  top: 320px;
+  transform: scaleX(-1) rotate(-8deg);
+}
+
+.cel-actions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 812px;
+  display: flex;
+  justify-content: center;
+  z-index: 6;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==========================================================================
+   SCREEN 3 — Compare the Courts
+   ========================================================================== */
+.lens-row {
+  position: absolute;
+  top: 162px;
+  left: 37px;
+  width: 1846px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.lens-btn {
+  height: 70px;
+  padding: 0 34px;
+  border: 3px solid #000000;
+  border-radius: 35px;
+  background: #ffffff;
+  color: #000000;
+  font-size: 29px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.lens-btn:hover:not(.is-active) {
+  background: #f0f7ff;
+  transform: translateY(-2px);
+}
+
+.lens-btn.is-active {
+  background: #000000;
+  color: #ffffff;
+}
+
+.lens-btn:focus-visible {
+  outline: 4px solid #ffd54f;
+  outline-offset: 3px;
+}
+
+.compare-cards {
+  position: absolute;
+  top: 274px;
+  left: 37px;
+  width: 1846px;
+  display: flex;
+  gap: 23px;
+  justify-content: center;
+}
+
+.compare-card-title {
+  margin: 0 0 22px;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--court-primary);
+}
+
+.compare-card-val {
+  margin: 0;
+  font-size: 29px;
+  font-weight: 500;
+  line-height: 1.42;
+  color: #1a1a18;
+  max-width: 500px;
+  animation: fadeSlide 0.24s ease;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Bottom Global Controls (Help & Home)
+   ========================================================================== */
+.global-controls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.btn-help {
+  position: absolute;
+  left: 85px;
+  top: 995px;
+  width: 176px;
+  height: 70px;
+  padding: 0 24px 0 9px;
+  border: none;
+  border-radius: 35px;
+  background: #fdcd02;
+  color: #000000;
+  font-size: 35px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  pointer-events: auto;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.btn-help:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+.btn-help:focus-visible {
+  outline: 4px solid #ffffff;
+  outline-offset: 4px;
+}
+
+.help-icon {
+  width: 52px;
+  height: 52px;
+  display: block;
+  flex: none;
+}
+
+.btn-home {
+  position: absolute;
+  left: 927px;
+  top: 998px;
+  width: 66px;
+  height: 66px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  pointer-events: auto;
+  border-radius: 14px;
+  transition: transform 0.14s ease, filter 0.14s ease;
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.2));
+}
+
+.btn-home img {
+  width: 66px;
+  height: 66px;
+  display: block;
+}
+
+.btn-home:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+.btn-home:focus-visible {
+  outline: 4px solid #ffffff;
+  outline-offset: 4px;
+}
+
+/* ==========================================================================
+   Modal Layer & Help Dialog
+   ========================================================================== */
+#modal-layer {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 40;
+}
+
+#modal-stage {
+  position: relative;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  flex: none;
+  transform: scale(var(--s));
+  transform-origin: center center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal {
+  pointer-events: auto;
+}
+
+.help-modal {
+  width: 820px;
+  background: #ffffff;
+  border-radius: 28px;
+  border: 4px solid var(--header-blue);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.38);
+  overflow: hidden;
+  animation: popIn 0.22s ease;
+}
+
+.help-modal-header {
+  background: var(--header-blue);
+  color: #ffffff;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.help-modal-header h3 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.modal-close {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.help-modal-body {
+  padding: 30px 42px 22px;
+}
+
+.help-steps {
+  margin: 0;
+  padding-left: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 24px;
+  line-height: 1.45;
+  color: #1f2937;
+}
+
+.help-modal-footer {
+  padding: 8px 42px 30px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cel-card,
+  .help-modal,
+  .opt-btn.is-wrong,
+  .compare-card-val {
+    animation: none !important;
+  }
+}

@@ -1,253 +1,278 @@
 /* ==========================================================================
-   How to play (મદદ): a guided tour of the screen (same as wg287).
-   The help button at the bottom left opens a spotlight tour with short steps
-   and an animated hand showing the taps. Works in viewport coordinates, so it
-   is independent of the stage scale.
+   wg268 — How to play (મદદ): Gujarati spotlight guided tour.
+   Never auto-started; opened only when the user clicks #help-btn.
    ========================================================================== */
 (function () {
   'use strict';
 
-  const $ = (selector, root = document) => root.querySelector(selector);
-  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const DATA = window.WIDGET_DATA;
+  const $ = (sel) => document.querySelector(sel);
 
   const tour = $('#tour');
   const spot = $('#tourSpot');
-  const layer = $('#tourDemo');
+  const demo = $('#tourDemo');
   const card = $('#tourCard');
-  const stageEl = $('#stage');
-  const HAND = '<svg viewBox="0 0 24 24" width="40" height="40"><path d="M5 2L5 19L9.5 15L12.5 21.5L15.2 20.3L12.3 13.9L18.5 13.6Z" fill="#fff" stroke="#0b6b04" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+  const closeBtn = $('#tourClose');
+  const stepEl = $('#tourStep');
+  const titleEl = $('#tourTitle');
+  const bodyEl = $('#tourBody');
+  const dotsEl = $('#tourDots');
+  const prevBtn = $('#tourPrev');
+  const nextBtn = $('#tourNext');
+  const helpBtn = $('#help-btn');
 
-  const TXT = { step: (i, n) => `પગલું ${i} / ${n}`, next: 'આગળ', last: 'રમવાનું શરૂ કરો' };
+  if (!tour || !helpBtn) return;
 
-  let stepIndex = 0;
-  let token = 0;
-  let steps = [];
-  let opener = null;
-
-  /* ---------- helpers ---------- */
-
-  const wait = (ms, tok) => new Promise((resolve, reject) => setTimeout(() => (tok === token ? resolve() : reject(new Error('cancel'))), ms));
-  const visible = (el) => el && el.offsetParent !== null && getComputedStyle(el).visibility !== 'hidden';
-  const centre = (el) => {
-    const r = el.getBoundingClientRect();
-    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-  };
-
-  function unionRect(els) {
-    const list = els.filter(visible);
-    if (!list.length) return null;
-    let l = 1e9; let t = 1e9; let r = -1e9; let b = -1e9;
-    list.forEach((el) => {
-      const x = el.getBoundingClientRect();
-      if (!x.width || !x.height) return;
-      l = Math.min(l, x.left); t = Math.min(t, x.top); r = Math.max(r, x.right); b = Math.max(b, x.bottom);
-    });
-    if (l > r) return null;
-    return { left: l, top: t, right: r, bottom: b, width: r - l, height: b - t };
-  }
-
-  function make(cls, pt, html) {
-    const el = document.createElement('div');
-    el.className = cls;
-    el.innerHTML = html || '';
-    el.style.left = `${pt.x}px`;
-    el.style.top = `${pt.y}px`;
-    layer.appendChild(el);
-    return el;
-  }
-
-  const ripple = (pt) => {
-    const r = make('tour-ripple', pt);
-    setTimeout(() => r.remove(), 700);
-  };
-
-  const slide = (el, a, b, duration) => el.animate(
-    [{ left: `${a.x}px`, top: `${a.y}px` }, { left: `${b.x}px`, top: `${b.y}px` }],
-    { duration, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards' }
-  );
-
-  function clearDemo() {
-    layer.innerHTML = '';
-    $$('.tour-pop').forEach((el) => el.classList.remove('tour-pop'));
-  }
-
-  /* ---------- animated demos (each loops until the step changes) ---------- */
-
-  // Move the hand to each point and press it, over and over.
-  async function tapLoop(tok, getPoints) {
-    try {
-      while (true) {
-        const pts = getPoints();
-        if (!pts.length) return;
-        const first = pts[0];
-        const hand = make('tour-hand', { x: first.x + 70, y: first.y + 60 }, HAND);
-        let prev = { x: first.x + 70, y: first.y + 60 };
-        for (const p of pts) {
-          slide(hand, prev, p, 650);
-          await wait(700, tok);
-          hand.classList.add('is-press');
-          ripple(p);
-          await wait(200, tok);
-          hand.classList.remove('is-press');
-          prev = p;
-          await wait(500, tok);
-        }
-        await wait(700, tok);
-        layer.innerHTML = '';
-        await wait(400, tok);
-      }
-    } catch (e) { /* step changed */ }
-  }
-
-  // Briefly pulse each element in turn.
-  async function popLoop(tok, getEls) {
-    try {
-      while (true) {
-        const els = getEls();
-        for (const el of els) {
-          el.classList.remove('tour-pop');
-          void el.offsetWidth;
-          el.classList.add('tour-pop');
-          await wait(260, tok);
-        }
-        await wait(1300, tok);
-        els.forEach((el) => el.classList.remove('tour-pop'));
-      }
-    } catch (e) { /* step changed */ }
-  }
-
-  /* ---------- tour steps ---------- */
-
-  const chips = () => $$('#bank .chip').filter((c) => !c.classList.contains('is-used'));
-  const slots = () => $$('#slots .slot');
+  const HAND = '<svg viewBox="0 0 24 24" width="44" height="44"><path d="M5 2L5 19L9.5 15L12.5 21.5L15.2 20.3L12.3 13.9L18.5 13.6Z" fill="#fff" stroke="#0e3d85" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  const GU_DIGITS = ['૦', '૧', '૨', '૩', '૪', '૫', '૬', '૭', '૮', '૯'];
+  const toGu = (n) => String(n).replace(/\d/g, (d) => GU_DIGITS[Number(d)]);
 
   const STEPS = [
     {
-      title: 'ચિત્ર જુઓ',
-      text: 'આ ચિત્ર એક <b>રૂઢિપ્રયોગ</b> બતાવે છે. ધ્યાનથી જુઓ.',
-      target: () => unionRect([$('#pic')]),
-      anim: null
+      targets: ['#question-pill', '#obj-card'],
+      title: 'પ્રશ્ન અને વસ્તુ જુઓ',
+      body: 'ઉપરનો પ્રશ્ન વર્ગ સાથે વાંચો અને નીચેની વસ્તુનું ચિત્ર જુઓ.',
+      demo: 'none'
     },
     {
-      title: 'શબ્દો',
-      text: 'અહીં ઘણા શબ્દો છે. તેમાંથી કેટલાક જ રૂઢિપ્રયોગના <b>સાચા શબ્દો</b> છે.',
-      target: () => unionRect([$('#bank')]),
-      anim: (tok) => popLoop(tok, () => chips().slice(0, 5))
+      targets: ['#question-pill', '#obj-card', '#sense-row'],
+      title: 'ખેંચો અથવા ટૅપ કરો',
+      body: 'વસ્તુને સાચી ઇન્દ્રિય પર ખેંચો, અથવા સાચી ઇન્દ્રિય પર સીધું ટૅપ કરો. ખોટું હોય તો બીજી ઇન્દ્રિય પર તરત ટૅપ કરો.',
+      demo: 'drag'
     },
     {
-      title: 'ક્રમમાં શબ્દો પસંદ કરો',
-      text: 'સાચા શબ્દોને <b>સાચા ક્રમમાં</b> સ્પર્શ કરો. શબ્દ ખાલી જગ્યામાં આવી જશે. ખોટો શબ્દ <b>લાલ</b> થઈને હલશે.',
-      target: () => unionRect([$('#tray'), $('#bank')]),
-      anim: (tok) => tapLoop(tok, () => chips().slice(0, 2).map(centre))
+      targets: ['#boy-panel'],
+      title: 'શરીરનો ભાગ ચમકશે',
+      body: 'સાચો જવાબ આપતાં બાળકના શરીરનો તે ભાગ ચમકશે અને નીચે એક લીટીમાં સાચું કે ખોટું દેખાશે.',
+      demo: 'none'
     },
     {
-      title: 'અર્થ અને વાક્યપ્રયોગ',
-      text: 'રૂઢિપ્રયોગ પૂરો થાય ત્યારે તેનો <b>અર્થ</b> અને <b>વાક્યપ્રયોગ</b> અહીં દેખાય છે.',
-      target: () => unionRect([$('#tray'), $('#bank').hidden ? $('#result .panel--usage') : $('#bank')]),
-      anim: (tok) => popLoop(tok, slots)
+      targets: ['#answer-btn'],
+      title: 'જવાબ બતાવો / છુપાવો',
+      body: '«જવાબ બતાવો» સાચો જવાબ બતાવે છે; ફરી દબાવતાં જવાબ છુપાય છે.',
+      demo: 'tap'
     },
     {
-      title: 'જવાબ અને આગળનું ઉદાહરણ',
-      text: '<b>જવાબ જુઓ</b> થી રૂઢિપ્રયોગ દેખાય છે અને <b>જવાબ છુપાવો</b> થી ફરી છુપાઈ જાય છે. <b>આગળનું ઉદાહરણ</b> થી આગળનું ચિત્ર આવે છે.',
-      target: () => unionRect([$('#answerBtn'), $('#nextBtn')]),
-      anim: (tok) => tapLoop(tok, () => [centre($('#nextBtn'))])
+      targets: ['#prev-btn', '#next-btn', '#reset-btn', '#sound-btn'],
+      title: 'બીજાં બટનો',
+      body: '«પાછળ» અને «આગળ» થી વસ્તુ બદલો, «ફરી શરૂ» થી નવી રમત શરૂ કરો અને અવાજ ચાલુ કે બંધ કરો.',
+      demo: 'none'
     }
   ];
 
-  /* ---------- card placement and rendering ---------- */
+  let idx = 0;
+  let token = 0;
+  let lastFocus = null;
+
+  function wait(ms, tok) {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => (tok === token ? resolve() : reject(new Error('cancel'))), ms);
+    });
+  }
+
+  function visible(el) {
+    if (!el) return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden';
+  }
+
+  function unionRect(selectors) {
+    const els = selectors.map((s) => $(s)).filter(visible);
+    if (!els.length) return null;
+    let l = Infinity; let t = Infinity; let r = -Infinity; let b = -Infinity;
+    els.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      l = Math.min(l, rect.left);
+      t = Math.min(t, rect.top);
+      r = Math.max(r, rect.right);
+      b = Math.max(b, rect.bottom);
+    });
+    return { left: l, top: t, right: r, bottom: b, width: r - l, height: b - t };
+  }
 
   function placeCard(rect) {
-    const m = 12; const gap = 18; const W = innerWidth; const H = innerHeight;
-    const cw = card.offsetWidth; const ch = card.offsetHeight;
-    let top; let left;
-    if (!rect) {
-      left = (W - cw) / 2;
-      top = (H - ch) / 2;
-    } else {
-      left = rect.left + rect.width / 2 - cw / 2;
-      if (rect.bottom + gap + ch <= H - m) top = rect.bottom + gap;
-      else if (rect.top - gap - ch >= m) top = rect.top - gap - ch;
-      else {
-        // no room above or below: sit beside the highlighted area
-        top = Math.min(H - ch - m, Math.max(m, rect.top + 20));
-        left = rect.left + rect.width / 2 < W / 2 ? rect.right + gap : rect.left - gap - cw;
-        if (left < m || left + cw > W - m) left = rect.left + rect.width / 2 < W / 2 ? W - cw - m - 16 : m + 16;
+    const cw = Math.min(440, window.innerWidth - 32);
+    const ch = card.offsetHeight || 220;
+    const gap = 22;
+    let left = window.innerWidth / 2 - cw / 2;
+    let top = window.innerHeight / 2 - ch / 2;
+
+    if (rect) {
+      /* Try right of target first, then left, then above, then below */
+      if (rect.right + gap + cw <= window.innerWidth - 16) {
+        left = rect.right + gap;
+        top = Math.min(Math.max(16, rect.top + rect.height / 2 - ch / 2), window.innerHeight - ch - 16);
+      } else if (rect.left - gap - cw >= 16) {
+        left = rect.left - gap - cw;
+        top = Math.min(Math.max(16, rect.top + rect.height / 2 - ch / 2), window.innerHeight - ch - 16);
+      } else if (rect.top - gap - ch >= 16) {
+        left = Math.min(Math.max(16, rect.left + rect.width / 2 - cw / 2), window.innerWidth - cw - 16);
+        top = rect.top - gap - ch;
+      } else {
+        left = Math.min(Math.max(16, rect.left + rect.width / 2 - cw / 2), window.innerWidth - cw - 16);
+        top = Math.min(window.innerHeight - ch - 16, Math.max(16, rect.bottom + gap));
       }
     }
-    card.style.left = `${Math.max(m, Math.min(W - cw - m, left))}px`;
-    card.style.top = `${Math.max(m, Math.min(H - ch - m, top))}px`;
+
+    card.style.left = `${left}px`;
+    card.style.top = `${top}px`;
   }
 
-  function go(index) {
-    stepIndex = index;
-    const tok = ++token;
-    clearDemo();
-    const step = steps[index];
-    const rect = step.target();
-    const pad = 10;
+  function spawnEl(cls, pt, html) {
+    const el = document.createElement('div');
+    el.className = cls;
+    el.style.left = `${pt.x}px`;
+    el.style.top = `${pt.y}px`;
+    el.innerHTML = html || '';
+    demo.appendChild(el);
+    return el;
+  }
+
+  function ripple(pt) {
+    const r = spawnEl('tour-ripple', pt);
+    setTimeout(() => r.remove(), 680);
+  }
+
+  async function runDemo(kind, tok) {
+    demo.innerHTML = '';
+    if (kind === 'none') return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    try {
+      while (tok === token) {
+        if (kind === 'drag') {
+          const objEl = $('#obj-card');
+          const tgtEl = document.querySelector('#sense-row .sense-btn:nth-child(2)') || $('#sense-row');
+          if (!visible(objEl) || !visible(tgtEl)) return;
+          const aR = objEl.getBoundingClientRect();
+          const bR = tgtEl.getBoundingClientRect();
+          const a = { x: aR.left + aR.width / 2, y: aR.top + aR.height / 2 };
+          const b = { x: bR.left + bR.width / 2, y: bR.top + bR.height / 2 };
+          const hand = spawnEl('tour-hand', a, HAND);
+          await wait(350, tok);
+          hand.classList.add('is-press');
+          ripple(a);
+          await wait(240, tok);
+          hand.animate(
+            [{ left: `${a.x}px`, top: `${a.y}px` }, { left: `${b.x}px`, top: `${b.y}px` }],
+            { duration: 950, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards' }
+          );
+          await wait(1000, tok);
+          hand.classList.remove('is-press');
+          ripple(b);
+          await wait(700, tok);
+          demo.innerHTML = '';
+          await wait(350, tok);
+        } else if (kind === 'tap') {
+          const btn = $('#answer-btn');
+          if (!visible(btn)) return;
+          const r = btn.getBoundingClientRect();
+          const pt = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+          const hand = spawnEl('tour-hand', { x: pt.x + 48, y: pt.y + 40 }, HAND);
+          hand.animate(
+            [{ left: `${pt.x + 48}px`, top: `${pt.y + 40}px` }, { left: `${pt.x}px`, top: `${pt.y}px` }],
+            { duration: 600, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards' }
+          );
+          await wait(650, tok);
+          hand.classList.add('is-press');
+          ripple(pt);
+          await wait(250, tok);
+          hand.classList.remove('is-press');
+          await wait(850, tok);
+          demo.innerHTML = '';
+          await wait(350, tok);
+        }
+      }
+    } catch (e) { /* cancelled */ }
+  }
+
+  function renderStep() {
+    token += 1;
+    const tok = token;
+    const step = STEPS[idx];
+    const tUI = (DATA && DATA.ui && DATA.ui.tour) || {};
+
+    stepEl.textContent = `${tUI.stepLabel || 'પગલું'} ${toGu(idx + 1)} / ${toGu(STEPS.length)}`;
+    titleEl.textContent = step.title;
+    bodyEl.textContent = step.body;
+
+    dotsEl.innerHTML = STEPS.map((_, i) => `<span class="tour-dot${i === idx ? ' is-active' : ''}"></span>`).join('');
+    prevBtn.textContent = tUI.prev || 'પાછળ';
+    prevBtn.disabled = idx === 0;
+    nextBtn.textContent = idx === STEPS.length - 1 ? (tUI.done || 'રમવાનું શરૂ કરો') : (tUI.next || 'આગળ');
+
+    const pad = 12;
+    const rect = unionRect(step.targets);
     if (rect) {
-      spot.hidden = false;
-      Object.assign(spot.style, {
-        left: `${rect.left - pad}px`, top: `${rect.top - pad}px`,
-        width: `${rect.width + pad * 2}px`, height: `${rect.height + pad * 2}px`
-      });
-    } else {
-      spot.hidden = true;
+      spot.style.left = `${Math.max(4, rect.left - pad)}px`;
+      spot.style.top = `${Math.max(4, rect.top - pad)}px`;
+      spot.style.width = `${Math.min(window.innerWidth - 8, rect.width + pad * 2)}px`;
+      spot.style.height = `${Math.min(window.innerHeight - 8, rect.height + pad * 2)}px`;
     }
-    $('#tourCount').textContent = TXT.step(index + 1, steps.length);
-    $('#tourTitle').textContent = step.title;
-    $('#tourText').innerHTML = step.text;
-    $('#tourBack').hidden = index === 0;
-    $('#tourNext').textContent = index === steps.length - 1 ? TXT.last : TXT.next;
-    $('#tourDots').innerHTML = steps.map((_, k) => `<i class="${k === index ? 'on' : ''}"></i>`).join('');
-    card.classList.remove('enter');
-    void card.offsetWidth;
-    card.classList.add('enter');
+
     placeCard(rect);
-    if (step.anim) step.anim(tok);
+    runDemo(step.demo, tok);
   }
 
-  function open() {
-    steps = STEPS;
-    opener = document.activeElement;
-    tour.classList.add('is-open', 'no-anim');
-    tour.setAttribute('aria-hidden', 'false');
-    go(0);
-    requestAnimationFrame(() => requestAnimationFrame(() => tour.classList.remove('no-anim')));
-    $('#tourNext').focus();
+  function openTour(startIdx) {
+    lastFocus = document.activeElement;
+    idx = typeof startIdx === 'number' ? startIdx : 0;
+    tour.hidden = false;
+    spot.style.transition = 'none';
+    card.style.transition = 'none';
+    renderStep();
+    requestAnimationFrame(() => {
+      spot.style.transition = '';
+      card.style.transition = '';
+    });
+    nextBtn.focus();
   }
 
-  function close() {
-    token++;
-    clearDemo();
-    tour.classList.remove('is-open');
-    tour.setAttribute('aria-hidden', 'true');
-    if (opener && document.body.contains(opener)) opener.focus();
+  function closeTour() {
+    token += 1;
+    demo.innerHTML = '';
+    tour.hidden = true;
+    if (lastFocus && typeof lastFocus.focus === 'function') {
+      lastFocus.focus();
+    } else {
+      helpBtn.focus();
+    }
   }
 
-  $('#tourSkip').addEventListener('click', close);
-  $('#tourBack').addEventListener('click', () => { if (stepIndex > 0) go(stepIndex - 1); });
-  $('#tourNext').addEventListener('click', () => (stepIndex < steps.length - 1 ? go(stepIndex + 1) : close()));
-  document.addEventListener('keydown', (event) => {
-    if (!tour.classList.contains('is-open')) return;
-    if (event.key === 'Escape') { event.stopImmediatePropagation(); close(); }
-    if (event.key === 'ArrowRight') $('#tourNext').click();
-    if (event.key === 'ArrowLeft') $('#tourBack').click();
-  }, true);
-  let resizeTimer;
+  helpBtn.addEventListener('click', openTour);
+  closeBtn.addEventListener('click', closeTour);
+  prevBtn.addEventListener('click', () => {
+    if (idx > 0) { idx -= 1; renderStep(); }
+  });
+  nextBtn.addEventListener('click', () => {
+    if (idx < STEPS.length - 1) { idx += 1; renderStep(); }
+    else closeTour();
+  });
+  tour.addEventListener('click', (e) => {
+    if (e.target === tour) closeTour();
+  });
   window.addEventListener('resize', () => {
-    if (!tour.classList.contains('is-open')) return;
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => go(stepIndex), 150);
+    if (!tour.hidden) renderStep();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (tour.hidden) return;
+    if (e.key === 'Escape') closeTour();
+    else if (e.key === 'ArrowRight' && idx < STEPS.length - 1) { idx += 1; renderStep(); }
+    else if (e.key === 'ArrowLeft' && idx > 0) { idx -= 1; renderStep(); }
   });
 
-  /* ---------- the help button, bottom left of the stage ---------- */
-
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'how-btn';
-  button.setAttribute('aria-label', 'મદદ: કેવી રીતે રમવું');
-  button.innerHTML = '<img src="assets/svg/help-btn.svg" alt=""><span aria-hidden="true">મદદ</span>';
-  button.addEventListener('click', open);
-  stageEl.appendChild(button);
+  window.wg268Tour = {
+    open: openTour,
+    close: closeTour,
+    goTo: (i) => {
+      idx = i;
+      if (tour.hidden) {
+        openTour(i);
+      } else {
+        spot.style.transition = 'none';
+        card.style.transition = 'none';
+        renderStep();
+      }
+    }
+  };
 }());
