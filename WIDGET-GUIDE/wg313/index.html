@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&ZeroWidthSpace;Float and Sink Lab&ZeroWidthSpace;</title>
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body id="float-and-sink-lab-widget">
+  <div class="container">
+    <div class="mainContainerOuter">
+      <div class="wdgetTitle">
+        <h2>&ZeroWidthSpace;Float and Sink Lab&ZeroWidthSpace;</h2>
+        <span id="versionId" class="versionText">b4_wg313_261223_01</span>
+      </div>
+
+      <div id="viewport">
+        <div id="stage">
+          <div id="main">
+            <section class="screen" id="home">
+              <p class="home-lead" id="homeLead"></p>
+              <p class="home-line" id="homeLine"></p>
+              <img class="home-art" src="assets/images/home-art.svg" alt="">
+              <button class="start-btn" id="startBtn" type="button"></button>
+            </section>
+
+            <section class="screen" id="lab" hidden>
+              <button class="home-btn" id="homeBtn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 4 23h6v19h11V30h6v12h11V23h6z"/></svg></button>
+              <p class="itext" id="itext"></p>
+
+              <div class="panel">
+                <div class="step" id="step1"><b>1</b><h3></h3><div class="pieces" id="pieces"></div></div>
+                <div class="step" id="step2"><b>2</b><h3></h3><div class="shapes" id="shapes"></div></div>
+                <div class="step" id="step3"><b>3</b><h3></h3><div class="guesses" id="guesses"></div></div>
+                <div class="step" id="step4"><b>4</b><h3></h3><p class="hint" id="hint"></p></div>
+              </div>
+              <button class="drop-btn" id="dropBtn" type="button"></button>
+
+              <div class="view" id="view">
+                <img class="bench" src="assets/images/bench.svg" alt="">
+                <img class="tank" src="assets/images/tank.svg" alt="">
+                <div class="piece" id="piece"><img id="pieceArt" src="assets/images/foil-sheet.svg" alt=""></div>
+                <div class="water"></div>
+                <img class="tank-front" src="assets/images/tank-front.svg" alt="">
+                <div id="effects"></div>
+                <div class="feedback" id="feedback" role="status"></div>
+              </div>
+              <p class="same"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 8v42M18 52h24M10 16h40M10 16 3 34h14zM50 16l-7 18h14z"/></svg><span id="same"></span></p>
+
+              <button class="pill help-btn" id="helpBtn" type="button"><img src="assets/images/help-icon.svg" alt="">Help</button>
+              <button class="pill log-btn" id="logBtn" type="button"></button>
+              <button class="pill insights-btn" id="insightsBtn" type="button"><img src="assets/images/insights-icon.svg" alt=""><span></span></button>
+            </section>
+          </div>
+
+          <div class="modal" id="logModal" hidden>
+            <div class="log-box" role="dialog" aria-modal="true" aria-labelledby="logTitle">
+              <h3 id="logTitle"></h3>
+              <button class="close-btn" data-close type="button"><img src="assets/images/close-pink.svg" alt=""></button>
+              <div id="logBody"></div>
+              <div class="log-nav">
+                <button class="page-btn" id="newerBtn" type="button"><img src="assets/images/prev-icon.svg" alt=""></button>
+                <span id="logPage"></span>
+                <button class="page-btn" id="olderBtn" type="button"><img src="assets/images/next-icon.svg" alt=""></button>
+              </div>
+              <button class="clear-btn" id="clearBtn" type="button"></button>
+            </div>
+          </div>
+
+          <div class="modal" id="insightsModal" hidden>
+            <div class="insights-box" role="dialog" aria-modal="true" aria-labelledby="insightsTitle">
+              <h3 id="insightsTitle"></h3>
+              <button class="close-btn close-btn--big" data-close type="button"><img src="assets/images/close-orange.svg" alt=""></button>
+              <div class="insights-text" id="insightsText"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tour" class="tour" aria-hidden="true">
+    <div id="tourSpot" class="tour-spot"></div>
+    <div id="tourDemo" class="tour-demo"></div>
+    <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <button id="tourSkip" class="tour-skip" type="button" aria-label="Close help">&times;</button>
+      <div id="tourCount" class="tour-count"></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="tour-nav">
+        <div id="tourDots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tourBack" class="tour-btn tour-btn--ghost" type="button">Back</button>
+          <button id="tourNext" class="tour-btn" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/content-data.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
+</body>
+</html>

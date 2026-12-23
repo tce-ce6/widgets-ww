@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const stage = $('#stage');
+  const homeBtn = $('#homeBtn');
   const helpBtn = $('#helpBtn');
 
   const PER_BOARD = 6;
@@ -38,6 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
      ========================================================================== */
 
   let deck = [];                                // pairs not yet played
+  let lastDealt = new Set();                    // first words of pairs dealt in the previous game
   const game = { step: 0, boards: [], sentences: [], index: 0, score: { match: 0, meaning: 0 } };
 
   const total = () => game.score.match + game.score.meaning;
@@ -45,8 +47,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /** Next 12 pairs as two boards. "now" and "time" never share a board. */
   const dealBoards = () => {
-    if (deck.length < PER_GAME) deck = shuffle(DATA.pairs);
+    if (deck.length < PER_GAME) {
+      if (lastDealt.size) {
+        const fresh = shuffle(DATA.pairs.filter((pair) => !lastDealt.has(pair.first)));
+        const rest = shuffle(DATA.pairs.filter((pair) => lastDealt.has(pair.first)));
+        deck = [...fresh, ...rest];
+      } else {
+        deck = shuffle(DATA.pairs);
+      }
+    }
     const dealt = deck.splice(0, PER_GAME);
+    lastDealt = new Set(dealt.map((pair) => pair.first));
     const boards = [dealt.slice(0, PER_BOARD), dealt.slice(PER_BOARD)];
     boards.some((board, i) => {
       const clash = board.filter((pair) => DATA.keepApart.includes(pair.first));
@@ -94,7 +105,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!on) screen.innerHTML = '';
     });
     const current = name === 'end' ? DATA.steps.length : game.step;
-    helpBtn.hidden = name === 'intro';          // no Help on the home screen
+    homeBtn.hidden = name === 'intro';
+    helpBtn.hidden = name === 'intro';          // no Home or Help on the home screen
     $('#points').hidden = name === 'intro' || name === 'end';
     $('#steps').hidden = name === 'intro';
     $('#steps').innerHTML = DATA.steps.map((label, i) => {
@@ -328,5 +340,12 @@ document.addEventListener('DOMContentLoaded', () => {
     focus($('#againBtn'));
   }
 
+  const goHome = () => {
+    deck = [];
+    renderIntro();
+    focus($('#startBtn'));
+  };
+
+  homeBtn.addEventListener('click', goHome);
   renderIntro();
 });

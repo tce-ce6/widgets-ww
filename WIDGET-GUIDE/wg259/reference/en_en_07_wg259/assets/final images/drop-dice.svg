@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 531.74 161.02">
+  <!-- Generator: Adobe Illustrator 31.0.0, SVG Export Plug-In . SVG Version: 2.1.5 Build 84)  -->
+  <defs>
+    <style>
+      .st0 {
+        stroke: #fff;
+        stroke-width: 3px;
+      }
+
+      .st0, .st1, .st2 {
+        fill: none;
+      }
+
+      .st1 {
+        stroke: #4e250d;
+        stroke-dasharray: 4 4;
+        stroke-width: 2px;
+      }
+
+      .st3 {
+        fill: #fff;
+      }
+
+      .st4 {
+        fill: #f2efed;
+      }
+
+      .st5 {
+        fill: #dcb39b;
+      }
+
+      .st6 {
+        fill: #4e250d;
+      }
+
+      .st7 {
+        fill: #a67a60;
+      }
+
+      .st8 {
+        fill: #0b2405;
+        isolation: isolate;
+        opacity: .54;
+      }
+    </style>
+  </defs>
+  <g id="Group_116">
+    <rect id="Rectangle_62-2" class="st8" x="7.93" y="28.61" width="512" height="125" rx="12" ry="12"/>
+    <rect id="Rectangle_61-2" class="st5" x="14.93" y="19.61" width="512" height="124" rx="12" ry="12"/>
+    <g id="Rectangle_60-2">
+      <rect class="st4" x="14.93" y="8.61" width="512" height="125" rx="12" ry="12"/>
+      <rect class="st0" x="16.43" y="10.11" width="509" height="122" rx="10.5" ry="10.5"/>
+    </g>
+    <path id="Path_9-2" class="st3" d="M271.42,124.14V18.48c0-.32.35-.57.78-.57h10.72c.43,0,.78.25.78.57v105.66c0,.31-.35.57-.78.57h-10.72c-.43,0-.78-.26-.78-.57"/>
+    <path id="Path_7-2" class="st5" d="M273.87,121.57V20.83c-.01-.29.21-.53.49-.55h6.7c.29.02.51.26.49.55v100.74c.02.28-.2.53-.49.54h-6.7c-.28-.01-.5-.26-.49-.54"/>
+    <path id="Path_8-2" class="st7" d="M281.92,121.57V20.83c-.05-.34-.36-.58-.7-.55h-3.94c.34-.03.65.21.7.55v100.74c-.05.34-.36.58-.7.54h3.94C281.56,122.15,281.87,121.91,281.92,121.57"/>
+    <g id="Group_106-2">
+      <path id="Rectangle_63-6" class="st6" d="M270.43,51.61h16c10.76,0,19.5,8.73,19.5,19.5h0c0,10.77-8.74,19.5-19.5,19.5h-16c-10.77,0-19.5-8.73-19.5-19.5h0C250.93,60.34,259.66,51.61,270.43,51.61Z"/>
+    </g>
+    <g id="Rectangle_64-2">
+      <rect class="st2" x="333.93" y="26.61" width="167" height="88" rx="13" ry="13"/>
+      <rect class="st1" x="334.93" y="27.61" width="165" height="86" rx="12" ry="12"/>
+    </g>
+  </g>
+</svg>

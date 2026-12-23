@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Personification Workshop: identify and swap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+  --bg:#EEF1FB; --surface:#FFFFFF; --ink:#1B2150; --soft:#4A5280; --line:#CDD3EE;
+  --mood:#5B4BC4; --mood-bg:#E4E0FA; --good:#1E7F4F; --good-bg:#D8F0E2; --bad:#B3261E; --bad-bg:#FBE3E0; --focus:#5B4BC4;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#14173A; --surface:#1E2350; --ink:#ECEFFF; --soft:#AEB5E6; --line:#343B7A;
+    --mood:#A89CFF; --mood-bg:#2E2C70; --good:#6BDB9E; --good-bg:#163F2D; --bad:#FF9C94; --bad-bg:#4A2327; --focus:#A89CFF;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#14173A; --surface:#1E2350; --ink:#ECEFFF; --soft:#AEB5E6; --line:#343B7A;
+  --mood:#A89CFF; --mood-bg:#2E2C70; --good:#6BDB9E; --good-bg:#163F2D; --bad:#FF9C94; --bad-bg:#4A2327; --focus:#A89CFF;
+}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 56px}
+.serif{font-family:Literata,Georgia,"Times New Roman",serif}
+h1{font-weight:800;font-size:clamp(1.9rem,6.5vw,2.8rem);line-height:1.05;letter-spacing:-.02em;margin:.1em 0 .35em}
+h2{font-weight:800;font-size:1.25rem;line-height:1.25;margin:0 0 .35em;letter-spacing:-.01em}
+h3{font-weight:800;font-size:1.05rem;margin:0 0 .3em}
+p{margin:0 0 .75em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+[tabindex="-1"]:focus{outline:none}
+.soft{color:var(--soft)}
+.lede{color:var(--soft);font-size:1.12rem;max-width:36em}
+
+.btn{font:inherit;font-weight:600;cursor:pointer;border:2px solid var(--ink);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:14px;min-height:48px}
+.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn[disabled]{opacity:.45;cursor:default;filter:none}
+.back{font:inherit;font-weight:600;background:none;border:0;color:var(--ink);cursor:pointer;padding:6px 0;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* hub */
+.cards{display:grid;gap:12px;margin:16px 0 26px}
+.card{display:flex;gap:14px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--ink);border-radius:18px;padding:14px 16px;cursor:pointer;width:100%;min-height:72px}
+.card:hover{box-shadow:5px 5px 0 var(--line)}
+.card .num{flex:none;width:54px;height:54px;border-radius:14px;background:var(--mood-bg);color:var(--mood);display:grid;place-items:center;font-weight:800;font-size:1.5rem}
+.card .tx{min-width:0}
+.card b{display:block;font-size:1.15rem;line-height:1.25}
+.card small{display:block;color:var(--soft);font-size:.92rem;line-height:1.35;margin-top:2px}
+.card .st{margin-left:auto;font-weight:600;font-size:.9rem;text-align:right;flex:none}
+.card .st.ok{color:var(--good)}
+.badge{display:inline-block;font-size:.8rem;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--mood-bg);color:var(--mood);margin-right:8px}
+
+/* level chrome */
+.lvhead{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin:2px 0 10px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.pill{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 12px;font-weight:600;font-size:.92rem}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.prog i{display:block;height:100%;background:var(--ink);border-radius:99px;transition:width .3s}
+.panel{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.panel p:last-child{margin-bottom:0}
+
+/* level 1: tapping words */
+.linebox{background:var(--surface);border:2px solid var(--ink);border-radius:18px;padding:14px 16px;box-shadow:5px 5px 0 var(--line);margin:0 5px 14px 0;font-family:Literata,Georgia,serif;font-size:clamp(1.2rem,4.5vw,1.5rem);line-height:2.3}
+.tok{font:inherit;color:inherit;background:none;border:0;border-bottom:2px dotted var(--line);padding:2px 3px;margin:0 1px;cursor:pointer;border-radius:4px}
+.tok:hover{background:var(--mood-bg)}
+.tok[aria-pressed="true"]{background:var(--mood-bg);border-bottom:2px solid var(--mood)}
+.tok.key{background:var(--good-bg);border-bottom:2px solid var(--good);text-decoration:underline wavy var(--good) 1.5px;text-underline-offset:6px;text-decoration-skip-ink:none}
+.tok.wrong{background:var(--bad-bg);border-bottom:2px dashed var(--bad)}
+.tok[disabled]{cursor:default}
+.msg{min-height:1.6em;color:var(--bad);font-weight:600;margin:0 0 10px}
+
+.fb{background:var(--surface);border:2px solid var(--ink);border-radius:18px;padding:14px 16px;margin-top:12px}
+.verdict{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.1rem;margin-bottom:6px}
+.verdict.good{color:var(--good)} .verdict.bad{color:var(--bad)}
+.verdict svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* stage + scenes */
+.stage{border-radius:20px;overflow:hidden;line-height:0;margin:10px 0 12px;border:2px solid var(--ink)}
+.stage svg{width:100%;height:auto;display:block}
+#bg,.fade,.wv path{transition:fill .7s ease}
+#face{transition:opacity .3s}
+.fade{transition:fill .7s ease,opacity .5s ease,transform .6s ease}
+.wvi{animation:wmove calc(var(--wd,6s) * var(--k,1)) linear infinite}
+@keyframes wmove{from{transform:translateX(0)}to{transform:translateX(-80px)}}
+.boat{transform-box:fill-box;transform-origin:50% 90%;animation:bob var(--bd,3s) ease-in-out infinite}
+@keyframes bob{0%,100%{transform:rotate(calc(var(--ba,3) * -1deg)) translateY(-1px)}50%{transform:rotate(calc(var(--ba,3) * 1deg)) translateY(2px)}}
+.hand{animation:spin var(--md,20s) linear infinite;transform-origin:130px 84px}
+.hh{animation-duration:calc(var(--md,20s) * 12)}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.pend{animation:swing var(--pd,3s) ease-in-out infinite;transform-origin:130px 140px}
+@keyframes swing{0%,100%{transform:rotate(calc(var(--pa,6) * -1deg))}50%{transform:rotate(calc(var(--pa,6) * 1deg))}}
+.house{transform-box:fill-box;transform-origin:50% 100%;transform:rotate(calc(var(--tilt,0) * 1deg));transition:transform .6s}
+.house.creak{animation:creak 2.6s ease-in-out infinite}
+.house.shake{animation:shake .16s linear infinite}
+@keyframes creak{0%,100%{transform:rotate(calc(var(--tilt,0) * 1deg - 1.1deg))}50%{transform:rotate(calc(var(--tilt,0) * 1deg + 1.1deg))}}
+@keyframes shake{0%,100%{transform:translateX(-2.2px) rotate(calc(var(--tilt,0) * 1deg))}50%{transform:translateX(2.2px) rotate(calc(var(--tilt,0) * 1deg))}}
+.lid{transform-box:fill-box;transform-origin:50% 0;transition:transform .5s ease}
+.pup,.brow{transition:opacity .4s ease}
+
+/* swap board */
+.sent{font-size:clamp(1.25rem,4.8vw,1.65rem);line-height:1.8;margin:4px 0 8px;min-height:2.9em}
+.slot{display:inline-block;padding:0 .45em;border:2px dashed var(--mood);border-radius:10px;background:var(--mood-bg);font-weight:600;line-height:1.35}
+.slot.pop{animation:pop .3s ease}
+@keyframes pop{from{transform:scale(.8)}to{transform:scale(1)}}
+.trayhint{font-size:.92rem;color:var(--soft);margin:0 0 6px}
+.tray{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.vcard{font:inherit;font-weight:600;font-size:1.02rem;border:2px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 16px;min-height:46px;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.vcard:hover{transform:translate(-1px,-1px)}
+.vcard[aria-disabled="true"]{opacity:.5;cursor:default;box-shadow:none}
+.vcard[aria-disabled="true"]:hover{transform:none}
+.cap{background:var(--surface);border-left:5px solid var(--mood);border-radius:0 14px 14px 0;padding:10px 14px;margin-bottom:14px;min-height:5.6em}
+.cap b.h{display:block}
+.cap .tg{display:block;color:var(--soft);font-size:.92rem;margin-top:4px}
+.meters{display:grid;gap:12px;margin-bottom:14px}
+.meter{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 14px 8px;transition:opacity .3s}
+.meter.off{opacity:.5}
+.mhead{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:.95rem}
+.mstat{font-weight:600;font-size:.88rem;color:var(--soft);text-align:right}
+.mstat.ok{color:var(--good)} .mstat.need{color:var(--bad)}
+.track{position:relative;height:12px;background:var(--line);border-radius:99px;margin:12px 0 6px}
+.band{position:absolute;top:-5px;bottom:-5px;border:2px dashed var(--good);background:var(--good-bg);border-radius:8px;opacity:.85}
+.base{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:var(--soft);border-radius:2px;z-index:1}
+.dot{position:absolute;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--ink);border:3px solid var(--surface);transition:left .55s cubic-bezier(.3,1.25,.5,1),background .3s;z-index:2}
+.meter.in .dot{background:var(--good)}
+.ends{display:flex;justify-content:space-between;font-size:.84rem;color:var(--soft)}
+.legend{font-size:.88rem;color:var(--soft);margin:-4px 0 14px}
+.actions{background:var(--surface);border:2px solid var(--ink);border-radius:18px;padding:14px 16px}
+.actions p{margin-bottom:.6em}
+.alts{color:var(--soft);font-size:.95rem}
+.pee p{margin-bottom:.5em}
+.pee b{font-weight:800}
+.warn{color:var(--bad);font-weight:600}
+
+/* justify + create */
+
+textarea.write{width:100%;font-family:Literata,Georgia,serif;font-size:1.02rem;line-height:1.5;padding:12px;border:2px solid var(--ink);border-radius:12px;background:var(--surface);color:var(--ink);min-height:110px;resize:vertical;margin-bottom:10px}
+.check{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px}
+.check li{display:flex;gap:8px}
+.check .ok{color:var(--good);font-weight:800}
+.check .no{color:var(--bad);font-weight:800}
+.mine{border-left:5px solid var(--ink);padding:4px 0 4px 14px;margin:0 0 10px;font-family:Literata,Georgia,serif}
+
+/* notebook + done */
+.sol{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
+.sol li{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.sol li p{margin:0 0 .4em}
+.sol li p:last-child{margin:0}
+.big{font-size:clamp(2.2rem,8vw,3.2rem);font-weight:800;letter-spacing:-.03em;line-height:1}
+.takeaway{font-family:Literata,Georgia,serif;font-size:1.08rem;line-height:1.65;border-left:5px solid var(--ink);padding:6px 0 6px 16px;margin:0 0 22px}
+
+@media (max-width:540px){ .card .st{display:none} }
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap"><main id="app"></main></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ================= helpers ================= */
+var app = document.getElementById("app");
+function $(sel, root){ return (root||document).querySelector(sel); }
+function reduced(){ return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+function mix(a,b,t){ return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t]; }
+function css(c){ return "rgb("+Math.round(c[0])+","+Math.round(c[1])+","+Math.round(c[2])+")"; }
+function clamp(x,a,b){ return Math.max(a, Math.min(b, x)); }
+function paint(sel, col){ var el=$(sel); if(el) el.style.fill = css(col); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function shuffle(a){ var b=a.slice(), i, j, t; for(i=b.length-1;i>0;i--){ j=Math.floor(Math.random()*(i+1)); t=b[i]; b[i]=b[j]; b[j]=t; } return b; }
+var TICK = "<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg>";
+var CROSS = "<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M6 6l12 12M18 6L6 18'/></svg>";
+
+/* ================= faces for blob-style spirits ================= */
+var FACES = {
+  none:"",
+  hush:"<path d='M45 48 q5 4 10 0 M65 48 q5 4 10 0' fill='none' stroke='#2E3158' stroke-width='2.4' stroke-linecap='round'/><circle cx='60' cy='60' r='2.8' fill='#2E3158'/>",
+  sneak:"<circle cx='51' cy='48' r='4' fill='#fff' stroke='#2E3158' stroke-width='1.6'/><circle cx='72' cy='48' r='4' fill='#fff' stroke='#2E3158' stroke-width='1.6'/><circle cx='53' cy='48' r='2' fill='#2E3158'/><circle cx='74' cy='48' r='2' fill='#2E3158'/><path d='M52 60 q9 4 17 -3' fill='none' stroke='#2E3158' stroke-width='2.2' stroke-linecap='round'/>",
+  cry:"<circle cx='50' cy='50' r='2.6' fill='#2E3158'/><circle cx='70' cy='50' r='2.6' fill='#2E3158'/><path d='M43 45 L55 41 M65 41 L77 45' stroke='#2E3158' stroke-width='2.2' stroke-linecap='round'/><path d='M52 64 q8 -7 16 0' fill='none' stroke='#2E3158' stroke-width='2.2' stroke-linecap='round'/><path d='M49 55 q-3 6 0 8 q3 -2 0 -8z M71 55 q-3 6 0 8 q3 -2 0 -8z' fill='#6FB6F2'/>",
+  warm:"<path d='M45 49 q5 5 10 0 M65 49 q5 5 10 0' fill='none' stroke='#2E3158' stroke-width='2.4' stroke-linecap='round'/><path d='M52 59 q8 7 16 0' fill='none' stroke='#2E3158' stroke-width='2.4' stroke-linecap='round'/><circle cx='43' cy='58' r='4' fill='#F2A9A0' opacity='.75'/><circle cx='77' cy='58' r='4' fill='#F2A9A0' opacity='.75'/>",
+  stern:"<circle cx='50' cy='49' r='2.6' fill='#2E3158'/><circle cx='70' cy='49' r='2.6' fill='#2E3158'/><path d='M43 41 L55 45 M65 45 L77 41' stroke='#2E3158' stroke-width='2.4' stroke-linecap='round'/><path d='M52 62 h16' stroke='#2E3158' stroke-width='2.4' stroke-linecap='round'/>",
+  roar:"<circle cx='50' cy='49' r='2.6' fill='#2E3158'/><circle cx='70' cy='49' r='2.6' fill='#2E3158'/><path d='M43 41 L55 45 M65 45 L77 41' stroke='#2E3158' stroke-width='2.4' stroke-linecap='round'/><ellipse cx='60' cy='62' rx='7' ry='8' fill='#2E3158'/>",
+  angry:"<circle cx='50' cy='49' r='2.6' fill='#2E3158'/><circle cx='70' cy='49' r='2.6' fill='#2E3158'/><path d='M43 40 L55 46 M65 46 L77 40' stroke='#2E3158' stroke-width='2.6' stroke-linecap='round'/><path d='M49 60 l4 6 l4 -6 l4 6 l4 -6 l4 6 l3 -6' fill='none' stroke='#2E3158' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/>",
+  sulk:"<path d='M44 49 h12 M64 49 h12' stroke='#2E3158' stroke-width='2.4' stroke-linecap='round'/><circle cx='51' cy='52' r='2' fill='#2E3158'/><circle cx='71' cy='52' r='2' fill='#2E3158'/><path d='M52 63 q8 -5 16 0' fill='none' stroke='#2E3158' stroke-width='2.2' stroke-linecap='round'/>",
+  hiss:"<path d='M44 48 l11 3 M76 48 l-11 3' stroke='#2E3158' stroke-width='2.6' stroke-linecap='round'/><path d='M50 61 q10 4 20 0' fill='none' stroke='#2E3158' stroke-width='2.2' stroke-linecap='round'/><path d='M55 62 l2 5 l2 -4 M63 63 l2 4 l2 -5' fill='#fff' stroke='#2E3158' stroke-width='1.2' stroke-linejoin='round'/>",
+  smirk:"<path d='M44 47 L55 50 M65 50 L76 47' stroke='#2E3158' stroke-width='2.4' stroke-linecap='round'/><circle cx='50' cy='52' r='2.4' fill='#2E3158'/><circle cx='70' cy='52' r='2.4' fill='#2E3158'/><path d='M50 61 q12 8 22 -5' fill='none' stroke='#2E3158' stroke-width='2.4' stroke-linecap='round'/>",
+  mock:"<path d='M45 50 q5 -6 10 0 M65 50 q5 -6 10 0' fill='none' stroke='#2E3158' stroke-width='2.4' stroke-linecap='round'/><path d='M48 58 q12 9 24 0z' fill='#2E3158'/><ellipse cx='60' cy='65' rx='4' ry='3.5' fill='#F08A9B'/>",
+  lazy:"<path d='M44 50 q6 3 12 0 M64 50 q6 3 12 0' fill='none' stroke='#2E3158' stroke-width='2.4' stroke-linecap='round'/><path d='M53 60 q7 4 14 0' fill='none' stroke='#2E3158' stroke-width='2.2' stroke-linecap='round'/>"
+};
+function setBlobFace(v){
+  var face = $("#face"); if(!face) return;
+  face.style.opacity = 0;
+  window.setTimeout(function(){ var f=$("#face"); if(f){ f.innerHTML = FACES[v.face] || ""; f.style.opacity = v.face==="none" ? 0 : 1; } }, reduced()?0:150);
+}
+var BLOB_BODY = "<g fill='#F7FBFF' stroke='#fff' stroke-width='2'><circle cx='60' cy='52' r='27'/><circle cx='38' cy='58' r='16'/><circle cx='84' cy='58' r='17'/><circle cx='50' cy='38' r='15'/><circle cx='72' cy='38' r='14'/></g><circle cx='60' cy='52' r='24' fill='#F7FBFF'/>";
+
+/* ================= scene 1: the sea ================= */
+function waveD(y, amp){
+  var d = "M0 "+y+" q20 "+(-amp).toFixed(1)+" 40 0", i;
+  for(i=0;i<15;i++){ d += " t40 0"; }
+  return d+" V212 H0 Z";
+}
+function seaSVG(){
+  return "<svg id='scene' viewBox='0 0 320 210' role='img' aria-label='A harbour with a lighthouse and a small boat. A foam spirit above the water changes with the verb in the sentence.'>"+
+    "<rect id='bg' width='320' height='210' style='fill:rgb(190,226,245)'/>"+
+    "<g><path d='M232 176 Q258 138 300 176Z' fill='#6A6F85'/><path d='M254 142 L259 88 L273 88 L278 142Z' fill='#F2F2F5'/><rect x='256' y='104' width='20' height='9' fill='#D9534F'/><rect x='254.5' y='122' width='23' height='9' fill='#D9534F'/><rect x='258' y='80' width='14' height='8' fill='#FFD76A'/><path d='M256 80 L265 70 L274 80Z' fill='#555B6E'/></g>"+
+    "<g class='wvi' style='--k:1.5'><path id='w1' d='"+waveD(124,6)+"' style='fill:rgb(64,150,196)'/></g>"+
+    "<g class='boat'><path d='M126 126 L174 126 L164 142 L136 142Z' fill='#8A5A3C'/><line x1='150' y1='126' x2='150' y2='94' stroke='#4A3626' stroke-width='2.4'/><path d='M152 96 L152 122 L174 122Z' fill='#F7F2E6'/><path d='M148 100 L148 122 L130 122Z' fill='#EFE6D2'/></g>"+
+    "<g class='wvi' style='--k:1.15'><path id='w2' d='"+waveD(138,8)+"' style='fill:rgb(46,128,178)'/></g>"+
+    "<g class='wvi' style='--k:.85'><path id='w3' d='"+waveD(156,10)+"' style='fill:rgb(30,104,160)'/></g>"+
+    "<g transform='translate(-2 34)'>"+BLOB_BODY+"<g id='face'></g></g>"+
+  "</svg>";
+}
+function seaApply(v){
+  var m=v.v[0]/100, sy=v.v[3]/100, e=v.v[2];
+  var sky = mix([190,226,245],[45,47,90],m);
+  sky = mix(sky,[150,163,190], sy*0.6*(1-m*0.5));
+  paint("#bg", sky);
+  paint("#w1", mix([64,150,196],[24,48,92],m));
+  paint("#w2", mix([46,128,178],[18,38,78],m));
+  paint("#w3", mix([30,104,160],[12,28,62],m));
+  $("#w1").setAttribute("d", waveD(124, 4+e*0.22));
+  $("#w2").setAttribute("d", waveD(138, 5+e*0.26));
+  $("#w3").setAttribute("d", waveD(156, 6+e*0.30));
+  var sc = $("#scene");
+  sc.style.setProperty("--wd", Math.max(1.6, 8-e*0.07).toFixed(2)+"s");
+  sc.style.setProperty("--ba", (1.5+e*0.12).toFixed(1));
+  sc.style.setProperty("--bd", Math.max(1.3, 3.4-e*0.022).toFixed(2)+"s");
+}
+
+/* ================= scene 2: time (a wall clock) ================= */
+function timeSVG(){
+  var ticks = "", i;
+  for(i=0;i<12;i++){ ticks += "<line x1='130' y1='40' x2='130' y2='46' stroke='#2E3158' stroke-width='2.2' stroke-linecap='round' transform='rotate("+(i*30)+" 130 84)'/>"; }
+  return "<svg id='scene' viewBox='0 0 320 210' role='img' aria-label='A wall clock in a room. The clock’s face changes with the verb in the sentence.'>"+
+    "<rect id='bg' width='320' height='210' style='fill:rgb(244,228,198)'/>"+
+    "<rect id='shade' width='320' height='210' fill='#0A0C24' opacity='0' style='transition:opacity .6s'/>"+
+    "<rect id='floor' y='170' width='320' height='40' style='fill:rgb(180,150,120)'/>"+
+    "<rect y='166' width='320' height='5' fill='rgba(0,0,0,.18)'/>"+
+    "<rect id='winsky' x='234' y='38' width='60' height='80' rx='3' style='fill:rgb(255,228,150)'/><path d='M264 38 V118 M234 78 H294' stroke='#fff' stroke-width='3'/><rect x='231' y='35' width='66' height='86' rx='5' fill='none' stroke='#6B4F3A' stroke-width='5'/>"+
+    "<g class='pend'><line x1='130' y1='140' x2='130' y2='172' stroke='#6B4F3A' stroke-width='2.4'/><circle cx='130' cy='176' r='8' fill='#C99B3C' stroke='#6B4F3A' stroke-width='2'/></g>"+
+    "<circle cx='130' cy='84' r='56' fill='#6B4F3A'/><circle cx='130' cy='84' r='50' fill='#FBF7EA'/>"+ticks+
+    "<g transform='translate(64 22.8) scale(1.1)'><g id='face'></g></g>"+
+    "<line class='hand hh' x1='130' y1='84' x2='130' y2='58' stroke='#2E3158' stroke-width='4.5' stroke-linecap='round'/>"+
+    "<line class='hand' x1='130' y1='84' x2='130' y2='44' stroke='#2E3158' stroke-width='3' stroke-linecap='round'/>"+
+    "<circle cx='130' cy='84' r='4.5' fill='#2E3158'/>"+
+  "</svg>";
+}
+function timeApply(v){
+  var m=v.v[0]/100, p=v.v[2], h=v.v[3]/100;
+  var wall = mix([244,228,198],[52,58,92],m);
+  paint("#bg", wall);
+  paint("#floor", mix(wall,[40,30,30],0.35));
+  paint("#winsky", mix([255,228,150],[24,28,64],m));
+  $("#shade").setAttribute("opacity", (h*0.34).toFixed(2));
+  var sc = $("#scene");
+  sc.style.setProperty("--md", clamp(26-p*0.245,1.4,26).toFixed(2)+"s");
+  sc.style.setProperty("--pd", clamp(3.4-p*0.024,0.9,3.4).toFixed(2)+"s");
+  sc.style.setProperty("--pa", (5+p*0.07).toFixed(1));
+}
+
+/* ================= scene 3: the old house (windows are eyes) ================= */
+function houseSVG(){
+  return "<svg id='scene' viewBox='0 0 320 210' role='img' aria-label='An old house whose windows act as eyes. Its look changes with the verb in the sentence.'>"+
+    "<rect id='bg' width='320' height='210' style='fill:rgb(250,224,190)'/>"+
+    "<circle id='moon' class='fade' cx='268' cy='44' r='16' fill='#F4EBC0' style='opacity:0'/>"+
+    "<path id='ground' d='M0 170 Q80 160 160 169 T320 166 L320 210 L0 210Z' style='fill:rgb(124,176,110)'/>"+
+    "<g id='trees' stroke-linecap='round' fill='none' stroke-width='4' style='stroke:rgb(90,70,60)'><path d='M36 176 V120 M36 140 L18 120 M36 130 L54 112'/><path d='M288 176 V126 M288 146 L304 128 M288 138 L272 122'/></g>"+
+    "<g id='house' class='house'>"+
+      "<rect id='wall' x='96' y='80' width='128' height='94' style='fill:rgb(231,208,170)'/>"+
+      "<rect id='chim' x='196' y='40' width='16' height='34' style='fill:rgb(140,90,80)'/>"+
+      "<path id='roof' d='M84 84 L160 30 L236 84Z' style='fill:rgb(168,84,70)'/>"+
+      "<rect id='wl' class='fade' x='111' y='95' width='34' height='34' rx='4' style='fill:rgb(255,214,120)'/>"+
+      "<rect id='wr' class='fade' x='175' y='95' width='34' height='34' rx='4' style='fill:rgb(255,214,120)'/>"+
+      "<circle id='pl' class='pup' cx='128' cy='113' r='6' fill='#1B1530' style='opacity:0'/><circle id='pr' class='pup' cx='192' cy='113' r='6' fill='#1B1530' style='opacity:0'/>"+
+      "<rect id='ll' class='lid fade' x='111' y='95' width='34' height='34' rx='4' style='fill:rgb(231,208,170);transform:scaleY(0)'/><rect id='lr' class='lid fade' x='175' y='95' width='34' height='34' rx='4' style='fill:rgb(231,208,170);transform:scaleY(0)'/>"+
+      "<path d='M128 95 V129 M111 112 H145 M192 95 V129 M175 112 H209' stroke='rgba(60,40,30,.55)' stroke-width='2'/>"+
+      "<line id='bl' class='brow' x1='108' y1='88' x2='148' y2='88' stroke='#2A1B1B' stroke-width='4' stroke-linecap='round' style='opacity:0'/><line id='br' class='brow' x1='172' y1='88' x2='212' y2='88' stroke='#2A1B1B' stroke-width='4' stroke-linecap='round' style='opacity:0'/>"+
+      "<path id='door' class='fade' d='M148 174 V152 a12 12 0 0 1 24 0 V174Z' style='fill:rgb(88,60,46)'/><circle cx='167' cy='163' r='1.9' fill='#C99B3C'/>"+
+    "</g>"+
+  "</svg>";
+}
+var HOUSE_FACE = {
+  beamed:   {lid:0,   pupil:0, glow:1,  red:0, brow:-2,   door:1, tilt:0, anim:""},
+  slumped:  {lid:.4,  pupil:0, glow:.1, red:0, brow:-6,   door:0, tilt:3, anim:""},
+  stood:    {lid:0,   pupil:0, glow:.3, red:0, brow:null, door:0, tilt:0, anim:""},
+  welcomed: {lid:0,   pupil:0, glow:1,  red:0, brow:-2,   door:1, tilt:0, anim:""},
+  dozed:    {lid:.7,  pupil:0, glow:.5, red:0, brow:0,    door:0, tilt:0, anim:""},
+  watched:  {lid:.3,  pupil:1, glow:.18,red:0, brow:3.5,  door:0, tilt:0, anim:""},
+  brooded:  {lid:.45, pupil:0, glow:.22,red:0, brow:-3,   door:0, tilt:0, anim:""},
+  sagged:   {lid:.4,  pupil:0, glow:.1, red:0, brow:-6,   door:0, tilt:3, anim:""},
+  groaned:  {lid:.3,  pupil:0, glow:.3, red:0, brow:-4,   door:0, tilt:0, anim:"creak"},
+  glared:   {lid:.5,  pupil:1, glow:1,  red:1, brow:7,    door:0, tilt:0, anim:""},
+  shuddered:{lid:0,   pupil:1, glow:.6, red:0, brow:-6,   door:0, tilt:0, anim:"shake"}
+};
+function setHouseFace(v, wallCol){
+  var p = HOUSE_FACE[v.id]; if(!p) return;
+  var dark=[58,52,86], warm=[255,214,120], red=[232,80,70];
+  var glow = mix(dark, p.red?red:warm, p.glow);
+  paint("#wl", glow); paint("#wr", glow);
+  $("#pl").style.opacity = p.pupil; $("#pr").style.opacity = p.pupil;
+  paint("#ll", wallCol); paint("#lr", wallCol);
+  $("#ll").style.transform = "scaleY("+p.lid+")"; $("#lr").style.transform = "scaleY("+p.lid+")";
+  var bl=$("#bl"), br=$("#br");
+  if(p.brow===null){ bl.style.opacity=0; br.style.opacity=0; }
+  else{
+    bl.style.opacity=.85; br.style.opacity=.85;
+    bl.setAttribute("y1", 88-p.brow); bl.setAttribute("y2", 88+p.brow);
+    br.setAttribute("y1", 88+p.brow); br.setAttribute("y2", 88-p.brow);
+  }
+  paint("#door", p.door ? [255,214,120] : [88,60,46]);
+  var h = $("#house");
+  h.classList.remove("creak","shake");
+  if(p.anim){ h.classList.add(p.anim); }
+  h.style.setProperty("--tilt", p.tilt);
+}
+function houseApply(v){
+  var m=v.v[0]/100, sy=v.v[3]/100;
+  var sky = mix([250,224,190],[38,34,72],m);
+  sky = mix(sky,[140,150,175], sy*0.5*(1-m*0.5));
+  paint("#bg", sky);
+  paint("#ground", mix([124,176,110],[30,48,40],m));
+  var wall = mix([231,208,170],[104,98,120],m);
+  paint("#wall", wall);
+  paint("#roof", mix([168,84,70],[58,46,68],m));
+  paint("#chim", mix([140,90,80],[50,42,60],m));
+  var tr = mix([90,70,60],[30,24,34],m); $("#trees").style.stroke = css(tr);
+  $("#moon").style.opacity = clamp((m*100-50)/50, 0, 1);
+  setHouseFace(v, wall);
+}
+
+/* ================= subjects (scene + verb bank) ================= */
+/* values: [mood, attitude, energy/pace, sympathy/control] on a 0 to 100 scale */
+var SUBJECTS = {
+sea:{
+  name:"The sea", lead:"The sea", thing:"the sea",
+  meters:[
+    {name:"Mood", left:"Calm", right:"Uneasy", up:"more uneasy", down:"calmer"},
+    {name:"Attitude", left:"Friendly", right:"Hostile", up:"more hostile", down:"friendlier"},
+    {name:"Energy", left:"Gentle", right:"Powerful", up:"more powerful", down:"gentler"},
+    {name:"Sympathy", left:"None", right:"Strong", up:"more sorrowful", down:"less sorrowful"}],
+  svg:seaSVG, apply:seaApply, setFace:setBlobFace,
+  verbs:[
+    {id:"murmured", w:"murmured", v:[12,3,8,5], face:"hush", tone:"soothing", con:"positive", act:"people murmur to comfort or reassure someone", effect:"the shore feels sheltered and soothed"},
+    {id:"sighed", w:"sighed", v:[30,0,18,70], face:"sulk", tone:"sorrowful", con:"negative", act:"people sigh when they are sad or weary", effect:"the sea seems weary and a little sad"},
+    {id:"lulled", w:"lulled", v:[4,0,6,8], face:"warm", tone:"tender", con:"positive", act:"people lull a baby by rocking it gently to sleep", effect:"the harbour feels safe, like a child being rocked"},
+    {id:"teased", w:"teased", v:[30,28,32,0], face:"smirk", tone:"playful", con:"mixed", act:"people tease by tempting and then pulling away", effect:"the sea feels mischievous rather than dangerous"},
+    {id:"hissed", w:"hissed", v:[66,72,38,0], face:"hiss", tone:"menacing", con:"negative", act:"angry people hiss through their teeth as a warning", effect:"the sea feels coldly threatening, a quiet menace rather than a roar"},
+    {id:"clawed", w:"clawed", v:[78,85,72,0], face:"angry", tone:"savage", con:"negative", act:"people claw at something they want to tear apart", effect:"the sea feels savage and grasping"},
+    {id:"pounded", w:"pounded", v:[72,78,90,0], face:"roar", tone:"violent", con:"negative", act:"people pound with their fists when they are furious", effect:"the sea feels violent and determined to break through"},
+    {id:"devoured", w:"devoured", v:[80,88,82,0], face:"angry", tone:"ravenous", con:"negative", act:"people devour food greedily, leaving nothing behind", effect:"the sea feels hungry and unstoppable, as if the beach were its meal"}
+  ]
+},
+time:{
+  name:"Time", lead:"Time", thing:"time",
+  meters:[
+    {name:"Mood", left:"Calm", right:"Uneasy", up:"more uneasy", down:"calmer"},
+    {name:"Attitude", left:"Friendly", right:"Hostile", up:"more hostile", down:"friendlier"},
+    {name:"Pace", left:"Slow", right:"Fast", up:"faster", down:"slower"},
+    {name:"Control", left:"In control", right:"Helpless", up:"more helpless", down:"less helpless"}],
+  svg:timeSVG, apply:timeApply, setFace:setBlobFace,
+  verbs:[
+    {id:"dawdled", w:"dawdled", v:[28,8,6,12], face:"lazy", tone:"carefree", con:"positive", act:"children dawdle when they are in no hurry", effect:"the hours feel slow and carefree"},
+    {id:"crept", w:"crept", v:[55,40,10,50], face:"sneak", s:["crept","creep"], tone:"tense", con:"negative", act:"people creep slowly and quietly, as if hoping not to be noticed", effect:"the minutes drag and feel tense and watchful"},
+    {id:"marched", w:"marched", v:[45,45,60,70], face:"stern", tone:"relentless", con:"negative", act:"soldiers march in steady rows and nothing stops them", effect:"time feels disciplined and unstoppable, so we feel helpless"},
+    {id:"sprinted", w:"sprinted", v:[40,25,92,70], face:"roar", tone:"breathless", con:"mixed", act:"people sprint flat out, giving everything to speed", effect:"the years rush past faster than we can follow"},
+    {id:"stole", w:"stole", v:[60,85,50,88], face:"smirk", s:["stole","steal","thief","theft"], tone:"bitter", con:"negative", act:"thieves steal what does not belong to them", effect:"time feels like a criminal, so the loss feels unfair"}
+  ]
+},
+house:{
+  name:"The old house", lead:"The old house", thing:"the old house",
+  meters:[
+    {name:"Mood", left:"Cosy", right:"Eerie", up:"more eerie", down:"cosier"},
+    {name:"Attitude", left:"Friendly", right:"Hostile", up:"more hostile", down:"friendlier"},
+    {name:"Energy", left:"Still", right:"Restless", up:"more restless", down:"stiller"},
+    {name:"Sympathy", left:"None", right:"Strong", up:"more sorrowful", down:"less sorrowful"}],
+  svg:houseSVG, apply:houseApply, setFace:function(){},
+  verbs:[
+    {id:"beamed", w:"beamed", v:[6,0,14,5], tone:"warm", con:"positive", act:"people beam with a wide, happy smile", effect:"the house feels bright, warm and glad of company"},
+    {id:"dozed", w:"dozed", v:[10,0,3,10], tone:"peaceful", con:"positive", act:"people doze when they are relaxed and half asleep", effect:"the house feels sleepy and at peace"},
+    {id:"watched", w:"watched", v:[75,45,18,0], tone:"ominous", con:"negative", act:"people watch when they are suspicious or waiting", effect:"the house seems to have eyes and a purpose, so we feel uneasy"},
+    {id:"brooded", w:"brooded", v:[60,35,10,30], tone:"gloomy", con:"negative", act:"people brood when they are lost in dark thoughts", effect:"the house feels heavy with memory and moody"},
+    {id:"sagged", w:"sagged", v:[44,0,16,88], tone:"forlorn", con:"negative", act:"people sag when they are worn out and discouraged", effect:"we feel sorry for it, as if it were weary and abandoned"},
+    {id:"slumped", w:"slumped", v:[46,0,18,70], tone:"forlorn", con:"negative", act:"people slump when they give up and sink down", effect:"the house looks defeated, though we pity it a little less"},
+    {id:"groaned", w:"groaned", v:[62,25,45,55], tone:"weary", con:"negative", act:"people groan in pain or complaint", effect:"the house feels old and in pain, creepy but also pitiable"},
+    {id:"glared", w:"glared", v:[78,92,20,0], tone:"hostile", con:"negative", act:"people glare when they are angry and want to warn others off", effect:"the house feels openly hostile"}
+  ]
+}};
+function verbOf(sub, id){ for(var i=0;i<sub.verbs.length;i++){ if(sub.verbs[i].id===id) return sub.verbs[i]; } return null; }
+function hits(v, targets){
+  var res = {all:true, per:{}};
+  Object.keys(targets).forEach(function(k){
+    var t = targets[k], val = v.v[Number(k)], ok = val>=t[0] && val<=t[1];
+    res.per[k] = ok ? "ok" : (val>t[1] ? "down" : "up");
+    if(!ok) res.all = false;
+  });
+  return res;
+}
+
+/* ================= level content ================= */
+var LEVELS = [
+  {id:1, tag:"Easy", name:"Identify", bloom:"Remember and understand", n:9, blurb:"Tap the personified phrase in each line. Some lines have none."},
+  {id:2, tag:"Medium", name:"Swap to fit", bloom:"Apply and analyse", n:6, blurb:"Swap in the verb that fits the writer’s goal. Use a hint if you get stuck."}
+];
+
+/* Level 1: [[required words]] {{optional words inside the phrase}} */
+var L1 = [
+  {type:"pers", sub:"sea", verb:"murmured", text:"The sea [[murmured]] {{to the shore}} as the last boats came in.",
+   why:"The sea isn’t a person, but murmuring is something people do to comfort someone. That borrowed human action makes the sea feel gentle."},
+  {type:"pers", sub:"time", verb:"stole", text:"Time [[stole]] {{the summer from us,}} and we hardly noticed.",
+   why:"Time can’t steal. Stealing is what a thief does, so time is given a human action, and the loss starts to feel unfair."},
+  {type:"pers", sub:"house", verb:"watched", text:"The old house [[watched]] {{us from behind its dark windows.}}",
+   why:"A house has no eyes, but watching is what a suspicious person does. The house seems aware of us."},
+  {type:"none", text:"The fisherman murmured to his daughter as the last boats came in.",
+   why:"A fisherman is a person, so murmuring is just an ordinary human action. Nothing non-human is being given human behaviour."},
+  {type:"pers", sub:"sea", verb:"pounded", text:"All night the sea [[pounded]] {{the harbour wall.}}",
+   why:"Pounding is what an angry person does with their fists. The sea is given fury."},
+  {type:"none", text:"The old house was built in 1932 and has twelve rooms.",
+   why:"This only states facts about the house. No human action or feeling is given to it."},
+  {type:"pers", sub:"time", verb:"sprinted", text:"Time [[sprinted]] {{by, and the years blurred.}}",
+   why:"People sprint; time can’t. The borrowed action makes the years seem to rush away from us."},
+  {type:"pers", sub:"house", verb:"sagged", text:"The old house [[sagged,]] {{tired of waiting for its family.}}",
+   why:"Sagging with tiredness is what a worn-out person does, so the house seems weary and abandoned."},
+  {type:"none", text:"The clock in the hall chimed ten and the children went upstairs.",
+   why:"A clock chiming is just a sound clocks make, and the children are people. Nothing non-human is given human behaviour."}
+];
+
+/* Level 2: swap to fit — fixed sentence frame; only the verb in the slot changes.
+   frame = text after the verb. draft = starting (wrong) verb; all of draft+tray fit the frame. */
+var L2 = [
+  {sub:"sea", frame:" at the shore.", draft:"pounded", tray:["murmured","sighed","hissed","clawed"], title:"A bedtime poem",
+   goal:"The writer wants the sea to feel soothing and safe, like a lullaby.", targets:{0:[0,25],2:[0,15]}, purpose:"make the sea feel soothing and safe"},
+  {sub:"sea", frame:" the little boat.", draft:"lulled", tray:["devoured","pounded","clawed","teased"], title:"A shipwreck story",
+   goal:"The writer wants the sea to feel ravenous and merciless, as if the boat were its meal.", targets:{1:[80,100],2:[75,100]}, purpose:"make the sea feel ravenous and merciless"},
+  {sub:"time", frame:" through the long afternoon.", draft:"stole", tray:["dawdled","crept","marched","sprinted"], title:"A memoir of a happy childhood",
+   goal:"The writer wants time to feel kind and unhurried.", targets:{0:[0,30],1:[0,15],2:[0,30]}, purpose:"make time feel kind and unhurried"},
+  {sub:"time", frame:" past the window.", draft:"stole", tray:["sprinted","marched","crept","dawdled"], title:"A poem about growing old",
+   goal:"The writer wants the years to rush past, leaving us helpless.", targets:{2:[80,100],3:[60,100]}, purpose:"show the years rushing past beyond our control"},
+  {sub:"house", frame:" on the hill.", draft:"brooded", tray:["beamed","dozed","watched","glared"], title:"A children’s story",
+   goal:"The writer wants the house to feel warm and safe.", targets:{0:[0,15],1:[0,10]}, purpose:"make the house feel warm and safe"},
+  {sub:"house", frame:" on the hill.", draft:"glared", tray:["sagged","slumped","brooded","groaned"], title:"A poem about an abandoned home",
+   goal:"The writer wants readers to feel sorry for the house.", targets:{3:[80,100]}, purpose:"make us feel sorry for the abandoned house"}
+];
+
+/* ================= state ================= */
+var S;
+function resetAll(){
+  S = {screen:"hub", lv:1, i:0, order:[], score:{1:0,2:0}, done:{1:0,2:0}, first1:0, notebook:[], it:null};
+}
+function ITEMS(){ return S.lv===1 ? L1 : L2; }
+function addScore(n){ S.score[S.lv] += n; var el=$("#score"); if(el) el.textContent = "Score "+S.score[S.lv]; }
+function focusHeading(){ var h=$("[data-focus]", app); if(h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); } }
+function sentenceOf(sub, v, frame){ return sub.lead+" "+v.w+frame; }
+function peeHTML(sub, v, purpose, frame){
+  return "<div class='pee'><p><b>Point.</b> The writer personifies "+sub.thing+" to "+purpose+".</p>"+
+    "<p><b>Evidence.</b> <span class='serif'>“"+sentenceOf(sub, v, frame)+"”</span></p>"+
+    "<p><b>Effect.</b> The verb “"+v.w+"” is a human action: "+v.act+", so "+v.effect+". The tone is "+v.tone+", and the verb has a "+v.con+" connotation.</p></div>";
+}
+function capHTML(v){
+  return "<b class='h'>“"+v.w+"” is a human action.</b>Because "+v.act+", "+v.effect+"."+"<span class='tg'>Tone: <b>"+v.tone+"</b>. Connotation: <b>"+v.con+"</b>.</span>";
+}
+
+/* ================= hub ================= */
+function entryHTML(e){
+  var sub = SUBJECTS[e.sub], v = verbOf(sub, e.verb), L = LEVELS[e.lv-1];
+  return "<li><h3>Level "+L.id+" · "+sub.name+": "+e.title+"</h3>"+peeHTML(sub, v, e.purpose, e.frame)+"</li>";
+}
+function notebookHTML(){
+  if(!S.notebook.length) return "";
+  return "<h2>Your analysis notebook</h2><p class='soft'>Each verb you lock in writes a Point, Evidence, Effect paragraph here.</p><ul class='sol'>"+S.notebook.map(entryHTML).join("")+"</ul>";
+}
+function renderHub(){
+  S.screen = "hub";
+  var cards = LEVELS.map(function(L){
+    var d = S.done[L.id], st = d===0 ? "Start" : (d>=L.n ? "Complete ✓ "+S.score[L.id]+" pts" : d+" of "+L.n+" done");
+    return "<button type='button' class='card' data-action='level' data-lv='"+L.id+"'><span class='num'>"+L.id+"</span>"+
+      "<span class='tx'><b><span class='badge'>"+L.tag+"</span>"+L.name+"</b><small>"+L.bloom+". "+L.blurb+"</small></span><span class='st"+(d>=L.n?" ok":"")+"'>"+st+"</span></button>";
+  }).join("");
+  app.innerHTML =
+    "<h1 data-focus>The Personification Workshop</h1>"+
+    "<p class='lede'>Climb two levels. First identify personification, then swap in the verb that fits a writer’s goal. You’ll meet three things brought to life: the sea, time and an old house.</p>"+
+    "<h2>Choose a level</h2><div class='cards'>"+cards+"</div>"+notebookHTML();
+  window.scrollTo(0,0); focusHeading();
+}
+
+/* ================= shared level chrome ================= */
+function head(){
+  var L = LEVELS[S.lv-1], pct = Math.round(S.done[S.lv]/L.n*100);
+  return "<button type='button' class='back' data-action='hub'>← All levels</button>"+
+    "<div class='lvhead'><span class='badge'>Level "+L.id+" · "+L.tag+"</span><b>"+L.name+"</b><span class='soft'>"+L.bloom+"</span></div>"+
+    "<div class='bar'><div class='soft'>Item "+(S.i+1)+" of "+L.n+"</div><span class='pill' id='score'>Score "+S.score[S.lv]+"</span></div>"+
+    "<div class='prog' role='progressbar' aria-label='Level progress' aria-valuemin='0' aria-valuemax='"+L.n+"' aria-valuenow='"+S.done[S.lv]+"'><i id='pbar' style='width:"+pct+"%'></i></div>";
+}
+function markDone(){
+  S.done[S.lv]++;
+  var L = LEVELS[S.lv-1], bar = $("#pbar"); if(bar) bar.style.width = Math.round(S.done[S.lv]/L.n*100)+"%";
+}
+function startLevel(lv){
+  S.lv = lv; S.i = 0; S.score[lv] = 0; S.done[lv] = 0; S.first1 = (lv===1 ? 0 : S.first1);
+  S.notebook = S.notebook.filter(function(e){ return e.lv!==lv; });
+  S.order = shuffle(ITEMS().map(function(_, k){ return k; }));
+  if(lv>1){ S.order = ITEMS().map(function(_, k){ return k; }); }
+  S.screen = "level"; renderItem();
+}
+function renderItem(){
+  if(S.lv===1) renderL1(); else startBoard();
+  window.scrollTo(0,0); focusHeading();
+}
+function nextItem(){
+  S.i++;
+  if(S.i >= LEVELS[S.lv-1].n){ renderDone(); } else { renderItem(); }
+}
+
+/* ================= level 1: identify ================= */
+function parseTokens(text){
+  var parts = text.split(/(\[\[.*?\]\]|\{\{.*?\}\})/), toks = [];
+  parts.forEach(function(p){
+    if(!p) return;
+    var kind = 0, inner = p;
+    if(p.indexOf("[[")===0){ kind = 1; inner = p.slice(2,-2); }
+    else if(p.indexOf("{{")===0){ kind = 2; inner = p.slice(2,-2); }
+    inner.split(/\s+/).forEach(function(w){ if(w) toks.push({t:w, k:kind}); });
+  });
+  return toks;
+}
+function renderL1(){
+  var item = L1[S.order[S.i]];
+  S.it = {item:item, tokens:parseTokens(item.text), sel:{}, attempts:0, answered:false};
+  app.innerHTML = head()+
+    "<div class='panel'><h2 data-focus>Spot the personification</h2><p>Tap the personified phrase. If there isn’t one, choose “No personification here”.</p></div>"+
+    "<div class='linebox' id='line' role='group' aria-label='The line'></div>"+
+    "<p class='msg' id='msg' role='status'></p>"+
+    "<div class='row' id='btns'><button type='button' class='btn' data-action='check1'>Check my answer</button><button type='button' class='btn ghost' data-action='none1'>No personification here</button></div>"+
+    "<div id='after'></div>";
+  drawTokens();
+}
+function drawTokens(){
+  var it = S.it, h = "";
+  it.tokens.forEach(function(t, i){
+    var cls = "tok", dis = it.answered ? " disabled" : "";
+    if(it.answered){
+      if(it.item.type==="pers" && t.k>0) cls += " key";
+      else if(it.sel[i]) cls += " wrong";
+    }
+    h += "<button type='button' class='"+cls+"' data-action='tok' data-i='"+i+"' aria-pressed='"+(it.sel[i]?"true":"false")+"'"+dis+">"+esc(t.t)+"</button> ";
+  });
+  $("#line").innerHTML = h;
+}
+function toggleTok(i){
+  var it = S.it; if(it.answered) return;
+  if(it.sel[i]) delete it.sel[i]; else it.sel[i] = true;
+  $("#msg").textContent = "";
+  drawTokens();
+  var el = app.querySelector(".tok[data-i='"+i+"']"); if(el) el.focus({preventScroll:true});
+}
+function check1(choice){
+  var it = S.it, item = it.item; if(it.answered) return;
+  var idx = Object.keys(it.sel).map(Number), toks = it.tokens, ok = false, hint = "";
+  if(choice==="check" && idx.length===0){ $("#msg").textContent = "Tap the phrase first, or choose “No personification here”."; return; }
+  if(item.type==="none"){
+    ok = (choice==="none");
+    if(!ok) hint = "Look at who is acting. If it’s a person, it isn’t personification.";
+  } else if(choice==="none"){
+    hint = "Look again: is something non-human doing something a person does?";
+  } else {
+    var missing = toks.some(function(t,i){ return t.k===1 && !it.sel[i]; });
+    var extra = idx.some(function(i){ return toks[i].k===0; });
+    ok = !missing && !extra;
+    if(extra) hint = "That includes words outside the personified phrase. Choose just the human action: the verb and what goes with it.";
+    else if(missing) hint = "Which verb is a human action being done by something that isn’t human?";
+  }
+  it.attempts++;
+  if(ok){ if(it.attempts===1) S.first1++; finish1(true, it.attempts===1 ? 10 : 5); }
+  else if(it.attempts>=2){ finish1(false, 0); }
+  else { it.sel = {}; drawTokens(); $("#msg").textContent = "Not quite. "+hint+" Try once more."; }
+}
+function finish1(ok, pts){
+  var it = S.it, item = it.item, sub = item.sub ? SUBJECTS[item.sub] : null, v = sub ? verbOf(sub, item.verb) : null;
+  it.answered = true; addScore(pts); markDone();
+  $("#msg").textContent = ""; $("#btns").style.display = "none";
+  drawTokens();
+  var h = "<div class='fb' id='fb' role='status' tabindex='-1'><p class='verdict "+(ok?"good":"bad")+"'>"+(ok?TICK:CROSS)+"<span>"+(ok?"Correct. +"+pts+" points":"Not this time. Here is the answer.")+"</span></p><p>"+item.why+"</p>";
+  if(v){
+    h += "<p class='soft'>Human action: <b>“"+v.w+"”</b>. Tone: <b>"+v.tone+"</b>. Here is what that verb does to the scene:</p><div class='stage'>"+sub.svg()+"</div>";
+  }
+  h += "<button type='button' class='btn' data-action='next'>"+(S.i===LEVELS[0].n-1?"See my results":"Next line")+"</button></div>";
+  $("#after").innerHTML = h;
+  if(v){ sub.apply(v); sub.setFace(v); }
+  var fb = $("#fb"); if(fb){ fb.scrollIntoView({block:"nearest", behavior: reduced()?"auto":"smooth"}); fb.focus({preventScroll:true}); }
+}
+
+/* ================= level 2: the swap board (fixed sentence frame) ================= */
+var HINTS = {
+  "A bedtime poem":"The harbour should feel calm and safe. Which action would a person do to comfort or soothe someone?",
+  "A memoir of a happy childhood":"Time should feel kind and in no hurry. Which action belongs to someone relaxed or caring?",
+  "A children’s story":"Think of a warm, safe home. Which action would a friendly host or a peaceful sleeper do?",
+  "A poem about growing old":"The years rush past and we can’t stop them. Which action is done at full speed?",
+  "A poem about an abandoned home":"We should feel sorry for the house. Which action shows someone worn out and discouraged?",
+  "A shipwreck story":"The brief says ravenous: the boat is the sea’s meal. Which action is about eating something up?"
+};
+function startBoard(){
+  var item = ITEMS()[S.order[S.i]], sub = SUBJECTS[item.sub];
+  S.it = {item:item, sub:sub, tray:shuffle(item.tray), slot:item.draft, swaps:0, attempts:0, stage:"swap", fitPts:0, hintShown:false, last:null, hint:(HINTS[item.title]||"")};
+  renderBoard();
+}
+function renderBoard(){
+  var item = S.it.item, sub = S.it.sub;
+  app.innerHTML = head()+
+    "<div class='panel'><h2 data-focus>"+item.title+"</h2><p>"+item.goal+"</p><p class='soft'>Tap a verb to swap it in.</p></div>"+
+    "<div class='stage'>"+sub.svg()+"</div>"+
+    "<p class='sent serif' id='sent' aria-live='polite'></p>"+
+    "<div class='tray' id='tray' role='group' aria-label='Verb cards'></div>"+
+    "<div class='actions' id='actions' aria-live='polite'></div>";
+  updateBoard(false);
+}
+function updateBoard(pop){
+  var it = S.it, sub = it.sub, v = verbOf(sub, it.slot);
+  $("#sent").innerHTML = sub.lead+" <span class='slot"+(pop?" pop":"")+"'>"+v.w+"</span>"+it.item.frame;
+  $("#tray").innerHTML = it.tray.map(function(id, i){
+    return "<button type='button' class='vcard' data-action='swap' data-i='"+i+"'"+(it.stage==="swap"?"":" aria-disabled='true'")+">"+verbOf(sub,id).w+"</button>";
+  }).join("");
+  sub.apply(v); sub.setFace(v);
+  drawFeedback(); 
+}
+function swapCard(i){
+  var it = S.it; if(it.stage!=="swap") return;
+  var tmp = it.tray[i]; it.tray[i] = it.slot; it.slot = tmp; it.swaps++;
+  evaluate();
+  updateBoard(true);
+  var b = $("#actions"); if(b && !b.hidden) b.scrollIntoView({block:"nearest", behavior: reduced()?"auto":"smooth"});
+}
+function evaluate(){
+  var it = S.it, v = verbOf(it.sub, it.slot), ok = hits(v, it.item.targets).all, pen = it.hintShown ? 2 : 0;
+  it.attempts++; it.last = {id:v.id, ok:ok};
+  if(!ok) return;
+  var b2 = it.attempts===1 ? 10 : (it.attempts===2 ? 6 : 3);
+  it.fitPts = Math.max(1, b2-pen); it.stage = "done"; addScore(it.fitPts); markDone();
+  S.notebook.push({lv:2, sub:it.item.sub, verb:v.id, title:it.item.title, purpose:it.item.purpose, frame:it.item.frame});
+}
+
+/* ----- feedback / actions panel ----- */
+function nextBtn(){
+  var last = S.i === LEVELS[S.lv-1].n-1;
+  return "<button type='button' class='btn' data-action='next'>"+(last?"See my results":"Next")+"</button>";
+}
+function altsText(it){
+  var sub = it.sub, item = it.item, cur = it.slot;
+  var pool = [it.slot].concat(it.tray);
+  var alts = pool.filter(function(id){ return id!==cur && hits(verbOf(sub,id), item.targets).all; }).map(function(id){ return "“"+verbOf(sub,id).w+"”"; });
+  return alts.length ? "Other verbs that would also work: "+alts.join(", ")+"." : "Only “"+verbOf(sub,cur).w+"” fits every requirement, so the exact action really matters.";
+}
+function drawFeedback(){
+  var box = $("#actions"); if(!box) return;
+  var it = S.it, v = verbOf(it.sub, it.slot), item = it.item, h = "";
+  if(!it.last){ box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  if(it.stage==="swap"){
+    var why = "“"+v.w+"” is a human action: "+v.act+", so "+v.effect+". That isn’t what this brief asks for.";
+    h = "<p class='verdict bad'>"+CROSS+"<span>Not quite.</span></p><p>"+why+" Swap in another verb.</p>";
+    if(it.hintShown){ h += "<p><b>Hint.</b> "+it.hint+"</p>"; }
+    else { h += "<button type='button' class='btn ghost' data-action='hint'>Show a hint</button>"; }
+    box.innerHTML = h; return;
+  }
+  box.innerHTML = "<p class='verdict good'>"+TICK+"<span>Correct. +"+it.fitPts+" points</span></p>"+peeHTML(it.sub, v, item.purpose, item.frame)+"<p class='alts'>"+altsText(it)+"</p>"+nextBtn();
+}
+
+/* ================= level complete ================= */
+function renderDone(){
+  S.screen = "done";
+  var L = LEVELS[S.lv-1], next = LEVELS[S.lv];
+  var detail = S.lv===1 ? "You found the personified phrase on your first try in <b>"+S.first1+" of "+L.n+"</b> lines."
+    : "You matched all "+L.n+" briefs by swapping in the right verb, and each one wrote a paragraph in your notebook.";
+  var takeaway = S.lv===1 ? "Personification needs two things: something that isn’t human, and a human action it performs. If a person is doing the action, it isn’t personification."
+    : "The same sentence, one word changed: a human verb brings its feeling with it, so the verb you choose steers how the reader feels.";
+  app.innerHTML =
+    "<button type='button' class='back' data-action='hub'>← All levels</button>"+
+    "<p class='soft'><span class='badge'>Level "+L.id+" · "+L.tag+"</span>"+L.name+" complete</p>"+
+    "<h1 data-focus>"+S.score[S.lv]+" points</h1>"+
+    "<p class='lede'>"+detail+"</p>"+
+    "<p class='takeaway'>"+takeaway+"</p>"+
+    "<div class='row'>"+(next?"<button type='button' class='btn' data-action='nextlevel'>Go to Level "+next.id+": "+next.name+"</button>":"<button type='button' class='btn' data-action='hub'>Back to all levels</button>")+
+    "<button type='button' class='btn ghost' data-action='replay'>Replay this level</button></div>"+
+    (S.notebook.length ? "<div style='margin-top:26px'>"+notebookHTML()+"</div>" : "");
+  window.scrollTo(0,0); focusHeading();
+}
+
+/* ================= events ================= */
+app.addEventListener("click", function(e){
+  var t = e.target.closest("[data-action]"); if(!t || !app.contains(t)) return;
+  var a = t.getAttribute("data-action"), i = Number(t.getAttribute("data-i"));
+  if(t.getAttribute("aria-disabled")==="true") return;
+  if(a==="hub"){ renderHub(); }
+  else if(a==="level"){ startLevel(Number(t.getAttribute("data-lv"))); }
+  else if(a==="nextlevel"){ startLevel(S.lv+1); }
+  else if(a==="replay"){ startLevel(S.lv); }
+  else if(a==="tok"){ toggleTok(i); }
+  else if(a==="check1"){ check1("check"); }
+  else if(a==="none1"){ check1("none"); }
+  else if(a==="next"){ nextItem(); }
+  else if(a==="swap"){ swapCard(i); }
+  else if(a==="hint"){ if(S.it){ S.it.hintShown = true; drawFeedback(); } }
+});
+
+resetAll(); renderHub();
+})();
+</script>
+</body>
+</html>

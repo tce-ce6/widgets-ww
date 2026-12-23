@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 200 112.26">
+  <defs>
+    <style>
+      .st0 {
+        fill: #fff;
+      }
+
+      .st0, .st1 {
+        isolation: isolate;
+      }
+
+      .st2 {
+        fill: #686fcd;
+      }
+    </style>
+  </defs>
+  <g id="Group_3220">
+    <path id="Rectangle_2" class="st2" d="M22,6h156c9.38,0,17,7.62,17,17v60H5V23C5,13.62,12.62,6,22,6Z"/>
+    <path id="Polygon_1" class="st2" d="M104,108l-16-28h32L104,108Z"/>
+  </g>
+</svg>

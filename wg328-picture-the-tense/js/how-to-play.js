@@ -123,25 +123,25 @@
     game: [
       {
         title: 'Read the comic',
-        text: 'Each panel is missing its verb. The <b>time word</b> in pink tells you when it happens.',
+        text: 'The time word in pink tells you when the action happens.',
         target: () => unionRect($$('.panel')),
         anim: (tok) => popLoop(tok, () => $$('.time')),
         when: playing
       },
       {
-        title: 'Click a verb',
-        text: 'Click a verb to pick it up. Click it again to put it back.',
+        title: 'Click a verb and its panel',
+        text: 'Click a verb to select it. Click it again to put it back. Then, click the panel where the verb fits and see the feedback.',
         target: () => unionRect(openTiles()),
         anim: (tok) => tapLoop(tok, () => openTiles().slice(0, 1).map(centre)),
         when: playing
       },
-      {
-        title: 'Click its panel',
-        text: 'Then click the panel where the verb fits. If it is wrong, look at the time word and try again.',
-        target: () => unionRect(openPanels()),
-        anim: (tok) => tapLoop(tok, () => openPanels().slice(0, 1).map(centre)),
-        when: playing
-      },
+      // {
+      //   title: 'Click its panel',
+      //   text: 'Then click the panel where the verb fits. If it is wrong, look at the time word and try again.',
+      //   target: () => unionRect(openPanels()),
+      //   anim: (tok) => tapLoop(tok, () => openPanels().slice(0, 1).map(centre)),
+      //   when: playing
+      // },
       {
         title: 'Collect the stars',
         text: 'You light up one star for each comic you finish. There are <b>10 comics</b>.',

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Livello_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 8000 7000">
+  <!-- Generator: Adobe Illustrator 30.8.2, SVG Export Plug-In . SVG Version: 2.1.4 Build 7)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #86e3f2;
+      }
+
+      .st1 {
+        fill: #6acce2;
+      }
+
+      .st2 {
+        fill: #5ecc1d;
+      }
+
+      .st3 {
+        fill: #76e230;
+      }
+
+      .st4 {
+        fill: #59b9c9;
+      }
+
+      .st5 {
+        fill: #55af1b;
+      }
+
+      .st6 {
+        fill: #4798a0;
+      }
+
+      .st7 {
+        fill: #264649;
+        opacity: .18;
+      }
+    </style>
+  </defs>
+  <rect class="st6" x="2973.65" y="969.28" width="2052.7" height="412.41" rx="47" ry="47"/>
+  <g>
+    <rect class="st1" x="3281.97" y="1381.69" width="1359.09" height="993.54"/>
+    <rect class="st0" x="3128.31" y="1381.69" width="153.67" height="993.54"/>
+    <rect class="st4" x="4641.07" y="1381.69" width="230.63" height="993.54"/>
+    <path class="st5" d="M4641.07,5205.89s-27.33,498.5-379.24,784.4c352.54-111.84,609.87-442.96,609.87-831.26v-2783.8h-230.63v2830.66Z"/>
+    <path class="st2" d="M4641.07,5205.89v-2830.66h-1359.09v2830.66s23.78,433.86,312.69,724.21c121.26,64.2,259.25,100.62,405.33,100.62h0c91.12,0,179.09-14.18,261.82-40.43,351.91-285.89,379.24-784.4,379.24-784.4Z"/>
+    <path class="st3" d="M3281.97,2375.23h-153.67v2783.8c0,333.35,189.64,624.56,466.36,771.07-288.92-290.34-312.69-724.21-312.69-724.21v-2830.66Z"/>
+  </g>
+  <rect class="st7" x="3128.31" y="1381.69" width="1743.39" height="271.82"/>
+</svg>
