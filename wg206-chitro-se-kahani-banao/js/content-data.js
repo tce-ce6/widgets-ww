@@ -4,21 +4,18 @@
 
   var UI = {
     title: "चित्रों से कहानी बनाओ",
-    version: "b4_wg206_261223_01",
+    version: "b4_wg206_261224_01",
     itext: "चित्र देखो। वाक्य सही जगह रखो।",
     bankLabel: "वाक्य",
-    helpLabel: "Help",
+    helpLabel: "मदद",
+    playStoryLabel: "पूरी कहानी सुनें",
+    stopStoryLabel: "कहानी रोकें",
     showAnswer: "उत्तर देखें",
     hideAnswer: "उत्तर छिपाएँ",
     nextExample: "अगला उदाहरण",
     playAgain: "फिर से खेलें",
-    celebrateTitle: "बिलकुल सही,",
-    celebrateSub: "बहुत बढ़िया काम",
-    finishTitle: "गतिविधि पूरी हुई!",
-    finishSubLines: [
-      "बहुत अच्छा! तुमने सातों",
-      "कहानियाँ देख लीं।"
-    ],
+    celebrateBanner: "बिलकुल सही, बहुत बढ़िया काम! पूरी कहानी सुनें या अगला उदाहरण देखें।",
+    finishBanner: "गतिविधि पूरी हुई! बहुत अच्छा, तुमने सातों कहानियाँ देख लीं।",
     speakAriaPrefix: "वाक्य सुनें: ",
     dropAriaEmpty: "चित्र {num} के लिए वाक्य रखने की जगह"
   };
