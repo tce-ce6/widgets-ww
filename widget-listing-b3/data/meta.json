@@ -385,7 +385,7 @@
       "author": "tce-ashishg"
     },
     "wg265-symbol-archery": {
-      "updatedAt": "2026-12-22T14:51:11+05:30",
+      "updatedAt": "2026-12-24T11:33:11+05:30",
       "author": "tce-ashishg"
     },
     "wg267-glucose-breakdown": {
@@ -525,7 +525,7 @@
       "author": "tce-ashishg"
     },
     "wg333-build-the-court": {
-      "updatedAt": "2026-12-22T18:37:43+05:30",
+      "updatedAt": "2026-12-24T11:33:11+05:30",
       "author": "tce-ashishg"
     },
     "wg335-apocharik-patr": {
@@ -538,6 +538,15 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-24T11:33:11+05:30",
+      "author": "tce-ashishg",
+      "message": "wg333 issues resolved",
+      "widgets": [
+        265,
+        333
+      ]
+    },
     {
       "date": "2026-12-23T18:36:52+05:30",
       "author": "tce-ashishg",
@@ -821,15 +830,6 @@
       "widgets": [
         275,
         320
-      ]
-    },
-    {
-      "date": "2026-12-15T19:03:29+05:30",
-      "author": "tce-ashishg",
-      "message": "wg251 started",
-      "widgets": [
-        251,
-        262
       ]
     }
   ]
