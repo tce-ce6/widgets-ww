@@ -224,7 +224,8 @@
         terrains: [
           { text: "Rocks", cx: 184, y: 276, w: 105 },
           { text: "Open sea", cx: 152, y: 584, w: 132 },
-          { text: "Mainland", cx: 1126, y: 649, w: 152 }
+          { text: "Mainland", cx: 1126, y: 649, w: 152 },
+          { text: "Sandy beach", cx: 542, y: 918, siegeY: 992, w: 172, hideOnSteps: [3, 4, 5, 6] }
         ],
         wallPath:
           "M355.87,414.93l48-30.93s44.8-38.4,50.13-40.53,92.8-18.14,92.8-18.14l53.33-16,98.14,16h51.2l108.8,58.67,29.86,16,29.87,52.27,28.8,49.06,5.33,62.94-5.33,64-21.33,34.13-21.34,51.2-16,27.73-55.46,40.54-33.07,22.4-77.87,18.13-46.93,8.53h-136.53s-19.2-11.73-26.67-8.53-107.73-46.93-107.73-46.93l-33.07-34.14-37.33-62.93-7.47-94.93-12.8-49.07,30.93-96L355.87,414.93Z",
@@ -263,7 +264,7 @@
             },
             opts: {
               A: "Along the rocky shore",
-              B: "Only facing the mainland",
+              B: "Only facing the Sandy beach",
               C: "Only facing the open sea"
             },
             fb: "Smart! Strong stone walls rise straight out of the sea, with no beach to land on.",
