@@ -369,7 +369,7 @@
       "author": "tce-ashishg"
     },
     "wg258-family-budget-identify-need-or-want": {
-      "updatedAt": "2026-12-23T16:20:38+05:30",
+      "updatedAt": "2026-12-24T12:56:50+05:30",
       "author": "tce-ashishg"
     },
     "wg259-word-dominoes": {
@@ -385,7 +385,7 @@
       "author": "tce-ashishg"
     },
     "wg265-symbol-archery": {
-      "updatedAt": "2026-12-24T11:33:11+05:30",
+      "updatedAt": "2026-12-24T12:56:50+05:30",
       "author": "tce-ashishg"
     },
     "wg267-glucose-breakdown": {
@@ -393,7 +393,7 @@
       "author": "tce-ashishg"
     },
     "wg268-my-body-gujrati": {
-      "updatedAt": "2026-12-22T15:56:09+05:30",
+      "updatedAt": "2026-12-24T12:56:50+05:30",
       "author": "tce-ashishg"
     },
     "wg272-near-or-far": {
@@ -413,7 +413,7 @@
       "author": "tce-ashishg"
     },
     "wg278-festivals-of-india": {
-      "updatedAt": "2026-12-23T16:20:38+05:30",
+      "updatedAt": "2026-12-24T12:56:50+05:30",
       "author": "tce-ashishg"
     },
     "wg280-stories-in-stone": {
@@ -481,7 +481,7 @@
       "author": "tce-ashishg"
     },
     "wg305-the-metaphor-lab": {
-      "updatedAt": "2026-12-23T16:20:38+05:30",
+      "updatedAt": "2026-12-24T12:56:50+05:30",
       "author": "tce-ashishg"
     },
     "wg307-chitra-dekh-kar-muhavare-banaye-gujrati": {
@@ -489,11 +489,11 @@
       "author": "tce-ashishg"
     },
     "wg309-skin-colour": {
-      "updatedAt": "2026-12-23T18:36:52+05:30",
+      "updatedAt": "2026-12-24T12:56:50+05:30",
       "author": "tce-ashishg"
     },
     "wg311-colour-wheel": {
-      "updatedAt": "2026-12-23T16:20:38+05:30",
+      "updatedAt": "2026-12-24T12:56:50+05:30",
       "author": "tce-ashishg"
     },
     "wg313-float-and-sink-lab": {
@@ -525,7 +525,7 @@
       "author": "tce-ashishg"
     },
     "wg333-build-the-court": {
-      "updatedAt": "2026-12-24T11:33:11+05:30",
+      "updatedAt": "2026-12-24T12:56:50+05:30",
       "author": "tce-ashishg"
     },
     "wg335-apocharik-patr": {
@@ -538,6 +538,21 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-24T12:56:50+05:30",
+      "author": "tce-ashishg",
+      "message": "all issues resolved",
+      "widgets": [
+        258,
+        265,
+        268,
+        278,
+        305,
+        309,
+        311,
+        333
+      ]
+    },
     {
       "date": "2026-12-24T12:01:57+05:30",
       "author": "ShyamsundarHait",
@@ -821,14 +836,6 @@
       "message": "Use PNG stage background asset",
       "widgets": [
         185
-      ]
-    },
-    {
-      "date": "2026-12-16T13:16:09+05:30",
-      "author": "ShyamsundarHait",
-      "message": "Polish widget styling and speed sentence advance",
-      "widgets": [
-        284
       ]
     }
   ]
