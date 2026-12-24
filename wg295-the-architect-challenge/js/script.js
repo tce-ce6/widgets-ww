@@ -715,13 +715,18 @@
 
     // 2. Terrain context pills
     var terrainG = svgEl("g", { class: "map-terrains" });
+    var isCombatView = state.phase === "siege" || state.phase === "report";
     site.terrains.forEach(function (t) {
+      if (state.phase === "plan" && Array.isArray(t.hideOnSteps) && t.hideOnSteps.indexOf(state.step) !== -1) {
+        return;
+      }
       var pw = t.w || 160;
+      var py = isCombatView && typeof t.siegeY === "number" ? t.siegeY : t.y;
       terrainG.appendChild(
         svgEl("rect", {
           class: "terrain-pill-rect",
           x: t.cx - pw / 2,
-          y: t.y - 20,
+          y: py - 20,
           width: pw,
           height: 40,
           rx: 20
@@ -730,7 +735,7 @@
       var tx = svgEl("text", {
         class: "terrain-pill-text",
         x: t.cx,
-        y: t.y
+        y: py
       });
       tx.textContent = t.text;
       terrainG.appendChild(tx);
