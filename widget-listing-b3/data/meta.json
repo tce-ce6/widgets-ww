@@ -469,7 +469,7 @@
       "author": "tce-ashishg"
     },
     "wg295-the-architect-challenge": {
-      "updatedAt": "2026-12-23T16:03:04+05:30",
+      "updatedAt": "2026-12-24T12:01:57+05:30",
       "author": "ShyamsundarHait"
     },
     "wg303-budget-set-a-saving-goal": {
@@ -538,6 +538,14 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-24T12:01:57+05:30",
+      "author": "ShyamsundarHait",
+      "message": "revuew sheet fixes",
+      "widgets": [
+        295
+      ]
+    },
     {
       "date": "2026-12-24T11:33:11+05:30",
       "author": "tce-ashishg",
@@ -821,15 +829,6 @@
       "message": "Polish widget styling and speed sentence advance",
       "widgets": [
         284
-      ]
-    },
-    {
-      "date": "2026-12-16T11:03:05+05:30",
-      "author": "tce-ashishg",
-      "message": "wg320 & wg275 issue resolved",
-      "widgets": [
-        275,
-        320
       ]
     }
   ]
