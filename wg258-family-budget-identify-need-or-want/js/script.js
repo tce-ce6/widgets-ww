@@ -48,9 +48,12 @@ document.addEventListener('DOMContentLoaded', () => {
      THE TASK
      ========================================================================== */
 
-  const setFeedback = (text, look = '') => {
-    $('#feedback').textContent = text;
-    $('#feedback').className = `feedback ${look}`;
+  const setFeedback = (text = '', look = '') => {
+    const fb = $('#feedback');
+    fb.hidden = !text;
+    fb.textContent = text;
+    fb.className = `feedback ${look}`.trim();
+    $('#doThis').hidden = Boolean(text);
   };
 
   const drawProgress = () => {
@@ -73,11 +76,11 @@ document.addEventListener('DOMContentLoaded', () => {
         <p class="reason" hidden></p>
       </article>`).join('');
     drawProgress();
-    setFeedback(task.feedback.start);
+    setFeedback();
     ['#revealBtn', '#checkBtn'].forEach((name) => { $(name).disabled = false; });
     nextBtn.textContent = task.skip;
     nextBtn.classList.remove('is-ready');
-    show('task', '#question');
+    show('task', '#doThis');
   };
 
   /** Mark one card: right, wrong, shown or nothing, with its reason. */
@@ -99,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
     press(index);
     mark(index, '');
     drawProgress();
-    setFeedback(task.feedback.start);
+    setFeedback();
   });
 
   const finishTask = (status) => {
@@ -195,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
     '#about': intro.about.map(({ title, text }) => `<div><h3>${title}</h3><p>${text}</p></div>`).join(''),
     '#exampleTitle': example.title, '#situationTitle': example.situationTitle, '#methodTitle': example.methodTitle, '#tasksBtn': example.start,
     '#situationText': example.situation.map((line) => `<p>${line}</p>`).join(''), '#methodSteps': list(example.method),
-    '#question': task.question, '#doThis': list(task.doThis), '#revealBtn': task.reveal, '#checkBtn': task.check,
+    '#doThis': list(task.doThis), '#revealBtn': task.reveal, '#checkBtn': task.check,
     '#progress': '<i></i>'.repeat(DATA.cards.length),
     '#endTitle': end.title, '#pointsTitle': end.pointsTitle, '#pointsList': list(end.points), '#thinkText': end.think, '#againBtn': end.again,
     '#insightsBtn span': DATA.insights.title, '#insightsTitle': DATA.insights.title,

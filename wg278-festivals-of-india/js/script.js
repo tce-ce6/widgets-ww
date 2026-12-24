@@ -42,6 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /** Show one screen: home, game or complete. The help tour also uses the steps wrong and solved. */
   const show = (screen, target) => {
     shownAt = performance.now();
+    if (screen !== 'complete') stopCompleteCelebration();
     stage.dataset.step = screen;
     document.body.dataset.screen = screen;
     ['home', 'game', 'complete'].forEach((id) => { $(`#${id}`).hidden = id !== screen; });
@@ -64,6 +65,29 @@ document.addEventListener('DOMContentLoaded', () => {
     if (calm.matches) return;
     const animation = lottieIn(holder, name, { autoplay: true });
     animation.addEventListener('complete', () => { animation.destroy(); });
+  };
+
+  let completeAnimations = [];
+  const stopCompleteCelebration = () => {
+    completeAnimations.forEach((animation) => animation.destroy());
+    completeAnimations = [];
+    ['#stars', '#completeConfettiLeft', '#completeConfettiRight'].forEach((sel) => {
+      const el = $(sel);
+      if (el) el.innerHTML = '';
+    });
+  };
+  const startCompleteCelebration = () => {
+    stopCompleteCelebration();
+    if (calm.matches) return;
+    [
+      ['#stars', 'stars'],
+      ['#completeConfettiLeft', 'confetti'],
+      ['#completeConfettiRight', 'confetti']
+    ].forEach(([selector, name]) => {
+      const el = $(selector);
+      if (!el) return;
+      completeAnimations.push(lottieIn(el, name, { loop: true, autoplay: true }));
+    });
   };
 
   /* Frames of the door animations: closed, open, and the end of the shower of stars. */
@@ -241,7 +265,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#completeTitle').textContent = state.done.size === Object.keys(doors).length ? complete.allDoors : finished;
     $('#completeText').textContent = fill(complete.text, { n: festivals.length });
     show('complete', '#completeTitle');
-    celebrate('#stars', 'stars');
+    startCompleteCelebration();
   });
 
   $('#againBtn').addEventListener('click', () => enterDoor(state.door));

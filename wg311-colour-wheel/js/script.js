@@ -93,19 +93,19 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   const turnWheel = () => $('#rotor').setAttribute('transform', `rotate(${state.angle.toFixed(1)} 260 260)`);
 
-  const paintPart = (index) => {
+  const paintPart = (index, keepFocus = false) => {
     if (state.spinning) return;
     state.parts[index] = state.paint;
     drawWheel();
     clearResult();
-    focus($(`[data-part="${index}"]`));
+    if (keepFocus) focus($(`[data-part="${index}"]`));
     say(DATA.say.part, { n: index + 1, paint: state.paint });
   };
-  $('#rotor').addEventListener('click', ({ target }) => { if (target.dataset.part) paintPart(Number(target.dataset.part)); });
+  $('#rotor').addEventListener('click', ({ target }) => { if (target.dataset.part) paintPart(Number(target.dataset.part), false); });
   $('#rotor').addEventListener('keydown', (event) => {
     if (event.key !== 'Enter' && event.key !== ' ') return;
     event.preventDefault();
-    if (!event.repeat) paintPart(Number(event.target.dataset.part));
+    if (!event.repeat && event.target.dataset.part) paintPart(Number(event.target.dataset.part), true);
   });
 
   const setParts = (parts) => {

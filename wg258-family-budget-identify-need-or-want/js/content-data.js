@@ -32,17 +32,15 @@ window.WIDGET_DATA = {
   },
 
   task: {
-    question: 'Is each situation a need or a want?',
     doThis: [
       'Read each situation. Every item appears twice, in two different situations.',
       'Tap Need or Want on every card.',
-      'Press “Check my answer”.'
+      'Press “Check answer”.'
     ],
-    reveal: 'Reveal answer', check: 'Check my answer', skip: 'Skip', finish: 'Finish',
+    reveal: 'Reveal answer', check: 'Check answer', skip: 'Skip', finish: 'Finish',
     answers: { need: 'Need', want: 'Want' },
     itIs: { need: 'This is a need.', want: 'This is a want.' },
     feedback: {
-      start: 'Tap an answer on every card, then check.',
       missing: 'Tag every card first. {n} to go.',
       wrongOne: '1 tag does not fit. The reason is on the card. Change and check again.',
       wrong: '{n} tags do not fit. The reason is on the card. Change and check again.',
