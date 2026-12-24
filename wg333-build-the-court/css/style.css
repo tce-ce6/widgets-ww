@@ -89,7 +89,7 @@ body.has-modal::before {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: #84ccfa;
+  background: #84ccfa url("../assets/svg/bg.svg") center bottom / cover no-repeat;
 }
 
 #stage {
@@ -100,16 +100,6 @@ body.has-modal::before {
   transform: scale(var(--s));
   transform-origin: center center;
   overflow: hidden;
-}
-
-.stage-bg {
-  position: absolute;
-  inset: 0;
-  width: 1920px;
-  height: 1080px;
-  object-fit: cover;
-  pointer-events: none;
-  z-index: 0;
 }
 
 /* Instruction line */
@@ -364,7 +354,7 @@ body.has-modal::before {
   position: absolute;
   left: 50%;
   bottom: 24px;
-  transform: translateX(-50%);
+  transform: translateX(calc(-50% + 15px));
   width: 555px;
   height: 52px;
   pointer-events: none;
@@ -382,9 +372,9 @@ body.has-modal::before {
 .banner-court-img {
   position: absolute;
   left: 50%;
-  bottom: 24px;
+  bottom: 20px;
   transform: translateX(-50%);
-  height: 172px;
+  height: 180px;
   width: auto;
   object-fit: contain;
   pointer-events: none;
@@ -539,13 +529,6 @@ body.has-modal::before {
   gap: 10px;
 }
 
-.floor-question {
-  margin: 0 0 2px;
-  font-size: 24px;
-  font-weight: 500;
-  color: #243040;
-}
-
 .opt-btn {
   width: 100%;
   min-height: 58px;
@@ -633,23 +616,21 @@ body.has-modal::before {
 
 .cel-stars {
   position: absolute;
-  width: 345px;
-  height: 225px;
-  object-fit: contain;
+  width: 440px;
+  height: 440px;
   pointer-events: none;
   z-index: 3;
 }
 
 .cel-stars-left {
-  left: 368px;
-  top: 204px;
-  transform: rotate(-8deg);
+  left: 230px;
+  top: 120px;
 }
 
 .cel-stars-right {
-  left: 1218px;
-  top: 320px;
-  transform: scaleX(-1) rotate(-8deg);
+  left: 1250px;
+  top: 210px;
+  transform: scaleX(-1);
 }
 
 .cel-actions {
@@ -709,6 +690,20 @@ body.has-modal::before {
 .lens-btn.is-active {
   background: #000000;
   color: #ffffff;
+  animation: lensBlink 1.2s ease-in-out infinite;
+}
+
+@keyframes lensBlink {
+  0%, 100% {
+    opacity: 1;
+    border-color: #000000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  50% {
+    opacity: 0.72;
+    border-color: #ffd54f;
+    box-shadow: 0 0 0 8px rgba(255, 213, 79, 0.55), 0 0 22px rgba(255, 213, 79, 0.75);
+  }
 }
 
 .lens-btn:focus-visible {
@@ -887,24 +882,6 @@ body.has-modal::before {
   font-weight: 700;
 }
 
-.modal-close {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  border: none;
-  background: rgba(255, 255, 255, 0.2);
-  color: #ffffff;
-  font-size: 24px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.modal-close:hover {
-  background: rgba(255, 255, 255, 0.35);
-}
-
 .help-modal-body {
   padding: 30px 42px 22px;
 }
@@ -930,7 +907,8 @@ body.has-modal::before {
   .cel-card,
   .help-modal,
   .opt-btn.is-wrong,
-  .compare-card-val {
+  .compare-card-val,
+  .lens-btn.is-active {
     animation: none !important;
   }
 }

@@ -17,9 +17,6 @@
 
   <main id="viewport">
     <div id="stage">
-      <!-- Sky, sunburst rays, grass hills & corner bushes from XD -->
-      <img class="stage-bg" src="assets/svg/bg.svg" alt="" aria-hidden="true" draggable="false">
-
       <!-- Instruction text -->
       <p id="itext" class="instruction-text">Tap a court to start building it.</p>
 
@@ -66,10 +63,8 @@
 
       <!-- SCREEN 2b: Court Built Celebration -->
       <section id="screen-celebrate" class="screen screen-celebrate" hidden aria-label="Court built celebration">
-        <img class="cel-stars cel-stars-left" src="assets/images/celebrations-stars.png" alt="" aria-hidden="true"
-          draggable="false">
-        <img class="cel-stars cel-stars-right" src="assets/images/celebrations-stars.png" alt="" aria-hidden="true"
-          draggable="false">
+        <div id="cel-stars-left" class="cel-stars cel-stars-left" aria-hidden="true"></div>
+        <div id="cel-stars-right" class="cel-stars cel-stars-right" aria-hidden="true"></div>
         <div id="cel-card" class="court-card cel-card">
           <div class="court-card-media">
             <img id="cel-img" src="" alt="" draggable="false">
@@ -110,7 +105,6 @@
         aria-labelledby="help-modal-title">
         <div class="help-modal-header">
           <h3 id="help-modal-title">How to Play — Build the Court</h3>
-          <button id="help-close" class="modal-close" type="button" aria-label="Close help">✕</button>
         </div>
         <div class="help-modal-body">
           <ol id="help-steps" class="help-steps"></ol>
@@ -122,6 +116,8 @@
     </div>
   </div>
 
+  <script src="js/lottie.min.js"></script>
+  <script src="js/lottie-data.js"></script>
   <script src="js/content-data.js"></script>
   <script src="js/script.js"></script>
 </body>

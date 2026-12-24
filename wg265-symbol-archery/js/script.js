@@ -566,9 +566,7 @@
       doneTimer = setTimeout(showDoneOverlay, 1600);
     } else {
       nextTimer = setTimeout(() => {
-        /* Keep green feedback visible until next drag? No, clear cleanly when next round loads
-           unless user already interrupted by dragging. */
-        if (phase === 'celebrate') loadRound(true);
+        if (phase === 'celebrate') loadRound(false);
       }, 3000);
     }
   }
