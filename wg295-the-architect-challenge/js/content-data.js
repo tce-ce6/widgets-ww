@@ -40,8 +40,8 @@
         instruction:
           "Plan a fort on this hilltop. Choose the best place for each of the seven parts, then face the siege.",
         readySub: "All seven parts have been placed on this hill fort.",
-        reportNote:
-          "Scouts report: Enemies march up from the plains along the main approach road.",
+        reportLead: "Scouts report:",
+        reportBody: "Enemies march up from the plains along the main approach road.",
         terrains: [
           { text: "Steep cliffs", cx: 636, y: 232, w: 156 },
           { text: "Forest", cx: 153, y: 470, w: 128 },
@@ -219,8 +219,8 @@
         instruction:
           "Plan a fort on this rocky island. Choose the best place for each of the seven parts, then face an attack from the sea.",
         readySub: "All seven parts have been placed on this coastal fort.",
-        reportNote:
-          "Lookouts report: Warships approach from the open sea with long-range cannons.",
+        reportLead: "Lookouts report:",
+        reportBody: "Warships approach from the open sea with long-range cannons.",
         terrains: [
           { text: "Rocks", cx: 184, y: 276, w: 105 },
           { text: "Open sea", cx: 152, y: 584, w: 132 },

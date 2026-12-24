@@ -101,10 +101,33 @@ button {
   cursor: pointer;
 }
 
-button:focus-visible,
-[tabindex]:focus-visible {
+:where(#stage) button:focus,
+:where(#stage) [tabindex]:focus {
+  outline: none;
+}
+
+body.using-keyboard button:focus-visible {
   outline: 3px solid var(--help-yellow);
   outline-offset: 3px;
+}
+
+.zone-btn,
+.zone-btn:focus,
+.zone-btn:focus-visible,
+.placed-tile,
+.placed-tile:focus,
+.placed-tile:focus-visible {
+  outline: none;
+}
+
+body.using-keyboard .zone-btn:focus-visible .zone-circle-badge {
+  stroke: var(--help-yellow);
+  stroke-width: 5px;
+}
+
+body.using-keyboard .placed-tile:focus-visible .placed-tile-rect {
+  stroke: var(--help-yellow);
+  stroke-width: 4px;
 }
 
 /* ---------------------------------------------------------------------- */
@@ -898,9 +921,14 @@ button:focus-visible,
   background: #1c1408;
   border: 1px solid var(--amber-strong);
   font-size: 20px;
+  font-weight: 400;
   line-height: 1.35;
   color: var(--amber-soft);
   margin-bottom: 14px;
+}
+
+.scout-report strong {
+  font-weight: 700;
 }
 
 .ready-actions {
