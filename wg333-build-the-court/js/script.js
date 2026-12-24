@@ -27,6 +27,8 @@
   const proceedWrap = $('proceed-wrap');
   const proceedBtn = $('proceed-btn');
   const celCard = $('cel-card');
+  const celStarsLeft = $('cel-stars-left');
+  const celStarsRight = $('cel-stars-right');
   const celImg = $('cel-img');
   const celTitle = $('cel-title');
   const celSub = $('cel-sub');
@@ -38,7 +40,6 @@
   const modalStage = $('modal-stage');
   const helpModal = $('help-modal');
   const helpSteps = $('help-steps');
-  const helpClose = $('help-close');
   const helpOk = $('help-ok');
 
   const TICK_SVG =
@@ -64,6 +65,8 @@
 
   let audioCtx = null;
   let lastFocus = null;
+  let celAnims = [];
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Stage Scaling ---------- */
   function scaleStage() {
@@ -140,7 +143,34 @@
   }
 
   /* ---------- Screen Switching ---------- */
+  function stopCelebrateAnims() {
+    celAnims.forEach((anim) => {
+      try { anim.destroy(); } catch (e) { /* ignore */ }
+    });
+    celAnims = [];
+    if (celStarsLeft) celStarsLeft.innerHTML = '';
+    if (celStarsRight) celStarsRight.innerHTML = '';
+  }
+
+  function playCelebrateAnims() {
+    stopCelebrateAnims();
+    if (!window.lottie || !window.CEL_STARS_ANIM) return;
+    [celStarsLeft, celStarsRight].forEach((container) => {
+      if (!container) return;
+      const anim = window.lottie.loadAnimation({
+        container,
+        renderer: 'svg',
+        loop: !reduceMotion,
+        autoplay: !reduceMotion,
+        animationData: JSON.parse(JSON.stringify(window.CEL_STARS_ANIM))
+      });
+      if (reduceMotion) anim.goToAndStop(48, true);
+      celAnims.push(anim);
+    });
+  }
+
   function showScreen(name) {
+    if (name !== 'celebrate') stopCelebrateAnims();
     state.screen = name;
     screenHome.hidden = name !== 'home';
     screenBuild.hidden = name !== 'build';
@@ -229,11 +259,6 @@
         const body = document.createElement('div');
         body.className = 'floor-body';
 
-        const q = document.createElement('p');
-        q.className = 'floor-question';
-        q.textContent = block.q;
-        body.appendChild(q);
-
         block.opts.forEach((optText, oi) => {
           const btn = document.createElement('button');
           btn.type = 'button';
@@ -313,6 +338,7 @@
 
     playCelebrate();
     showScreen('celebrate');
+    playCelebrateAnims();
   }
 
   /* ---------- Screen 3: Compare ---------- */
@@ -389,7 +415,6 @@
   compareBtn.addEventListener('click', () => openCompare(0));
   resetBtn.addEventListener('click', resetAll);
   helpBtn.addEventListener('click', openHelp);
-  helpClose.addEventListener('click', closeHelp);
   helpOk.addEventListener('click', closeHelp);
   modalStage.addEventListener('click', (e) => {
     if (e.target === modalStage && !helpModal.hidden) closeHelp();
