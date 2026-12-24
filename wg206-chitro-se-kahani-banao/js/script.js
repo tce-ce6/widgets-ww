@@ -15,20 +15,16 @@
   var storyCardsEl = document.getElementById("storyCards");
   var bankTabEl = document.getElementById("bankTab");
   var bankCardsEl = document.getElementById("bankCards");
+  var playStoryBtn = document.getElementById("playStoryBtn");
+  var playStoryLabel = document.getElementById("playStoryLabel");
   var showAnsBtn = document.getElementById("showAnsBtn");
   var nextBtn = document.getElementById("nextBtn");
+  var replayBtn = document.getElementById("replayBtn");
   var howBtn = document.getElementById("howBtn");
+  var helpTextEl = howBtn ? howBtn.querySelector(".help-text") : null;
+  var stageConfettiEl = document.getElementById("stageConfetti");
   var srLive = document.getElementById("srLive");
   var versionEl = document.getElementById("versionId");
-
-  var modalLayer = document.getElementById("modalLayer");
-  var modalStageWrap = document.getElementById("modalStageWrap");
-  var celebrateModal = document.getElementById("celebrateModal");
-  var celebrateLottieEl = document.getElementById("celebrateLottie");
-  var celebrateNextBtn = document.getElementById("celebrateNextBtn");
-  var finishModal = document.getElementById("finishModal");
-  var finishLottieEl = document.getElementById("finishLottie");
-  var finishReplayBtn = document.getElementById("finishReplayBtn");
 
   var state = {
     scale: 1,
@@ -36,17 +32,14 @@
     placed: [null, null, null, null],
     selectedSentIdx: null,
     revealed: false,
-    modalOpen: null,
-    lastFocusEl: null,
+    celebrated: false,
     celebrateTimer: null,
     shakeSlot: null,
     dragCleanup: null
   };
 
-  var lottiePlayers = {
-    celebrate: null,
-    finish: null
-  };
+  var confettiPlayer = null;
+  var activeConfettiKey = null;
 
   /* ---------------------------------------------------------------------- */
   /* Viewport Scaling (--s)                                                 */
@@ -66,27 +59,27 @@
       outerEl.style.width = w;
       outerEl.style.height = h;
     }
-    if (modalStageWrap) {
-      modalStageWrap.style.width = w;
-      modalStageWrap.style.height = h;
-    }
   }
 
   /* ---------------------------------------------------------------------- */
-  /* Audio Engine: MP3 Sentence Voice + Web Audio Synthesized Chimes        */
+  /* Audio Engine: Single-Clip MP3 + Auto-Combined Continuous Story Audio   */
   /* ---------------------------------------------------------------------- */
 
   var AudioFX = (function () {
     var ctx = null;
     var voiceEl = null;
+    var storyAudioEl = null;
     var activeBtn = null;
+    var isPlayingStory = false;
+    var seqActive = false;
+    var seqIdx = 0;
+    var seqStory = null;
+    var combinedCache = {}; // storyId -> { url: string | null, durations: number[], pending: Promise | null }
 
     function getCtx() {
       if (!ctx) {
         var Ctor = window.AudioContext || window.webkitAudioContext;
-        if (Ctor) {
-          ctx = new Ctor();
-        }
+        if (Ctor) ctx = new Ctor();
       }
       if (ctx && ctx.state === "suspended") {
         ctx.resume().catch(function () {});
@@ -125,7 +118,49 @@
       }
     }
 
+    function highlightCard(idx) {
+      if (!storyCardsEl) return;
+      var cards = storyCardsEl.querySelectorAll(".story-card");
+      for (var i = 0; i < cards.length; i++) {
+        cards[i].classList.toggle("is-audio-playing", idx === i);
+      }
+    }
+
+    function syncStoryButtonUI(playing) {
+      isPlayingStory = playing;
+      if (playStoryBtn) {
+        playStoryBtn.classList.toggle("is-playing", playing);
+        playStoryBtn.setAttribute("aria-pressed", playing ? "true" : "false");
+      }
+      if (playStoryLabel) {
+        playStoryLabel.textContent = playing ? UI.stopStoryLabel : UI.playStoryLabel;
+      }
+      if (!playing) {
+        highlightCard(-1);
+      }
+    }
+
+    function stopStoryAudio() {
+      seqActive = false;
+      seqStory = null;
+      seqIdx = 0;
+      if (storyAudioEl) {
+        try {
+          storyAudioEl.pause();
+          storyAudioEl.currentTime = 0;
+          storyAudioEl.ontimeupdate = null;
+          storyAudioEl.onended = null;
+          storyAudioEl.onerror = null;
+        } catch (err) {}
+      }
+      if ("speechSynthesis" in window && isPlayingStory) {
+        try { window.speechSynthesis.cancel(); } catch (err) {}
+      }
+      syncStoryButtonUI(false);
+    }
+
     function stopVoice() {
+      stopStoryAudio();
       if (voiceEl) {
         try {
           voiceEl.pause();
@@ -133,9 +168,7 @@
         } catch (err) {}
       }
       if ("speechSynthesis" in window) {
-        try {
-          window.speechSynthesis.cancel();
-        } catch (err) {}
+        try { window.speechSynthesis.cancel(); } catch (err) {}
       }
       clearActiveSpeaker();
     }
@@ -184,10 +217,231 @@
       }
     }
 
+    /* ----- PCM / WAV Combiner (HTTP/HTTPS) + Sequential Fallback (file://) ----- */
+    function encodeWav(buffers, gapSec) {
+      var sampleRate = buffers[0].sampleRate;
+      var channels = 1;
+      for (var c = 0; c < buffers.length; c++) {
+        if (buffers[c].numberOfChannels > channels) channels = Math.min(2, buffers[c].numberOfChannels);
+      }
+
+      var gapFrames = Math.round(gapSec * sampleRate);
+      var totalFrames = 0;
+      var segments = [];
+      for (var i = 0; i < buffers.length; i++) {
+        var buf = buffers[i];
+        var len = buf.length;
+        var startSec = totalFrames / sampleRate;
+        totalFrames += len;
+        var endSec = totalFrames / sampleRate;
+        segments.push({ start: startSec, end: endSec });
+        if (i < buffers.length - 1) totalFrames += gapFrames;
+      }
+
+      var dataBytes = totalFrames * channels * 2;
+      var out = new ArrayBuffer(44 + dataBytes);
+      var view = new DataView(out);
+
+      function writeStr(off, s) {
+        for (var k = 0; k < s.length; k++) view.setUint8(off + k, s.charCodeAt(k));
+      }
+
+      writeStr(0, "RIFF");
+      view.setUint32(4, 36 + dataBytes, true);
+      writeStr(8, "WAVE");
+      writeStr(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, channels, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * channels * 2, true);
+      view.setUint16(32, channels * 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, "data");
+      view.setUint32(40, dataBytes, true);
+
+      var offset = 44;
+      for (var b = 0; b < buffers.length; b++) {
+        var src = buffers[b];
+        var frames = src.length;
+        var srcCh = src.numberOfChannels;
+        for (var f = 0; f < frames; f++) {
+          for (var ch = 0; ch < channels; ch++) {
+            var s = src.getChannelData(Math.min(ch, srcCh - 1))[f];
+            var clamped = Math.max(-1, Math.min(1, s));
+            view.setInt16(offset, clamped < 0 ? clamped * 0x8000 : clamped * 0x7fff, true);
+            offset += 2;
+          }
+        }
+        if (b < buffers.length - 1) {
+          offset += gapFrames * channels * 2; // Already zero-initialized
+        }
+      }
+
+      return { blob: new Blob([out], { type: "audio/wav" }), segments: segments };
+    }
+
+    function prepareStoryAudio(story) {
+      if (!story) return Promise.resolve(null);
+      var entry = combinedCache[story.id];
+      if (entry && (entry.url || entry.fallback)) return Promise.resolve(entry);
+      if (entry && entry.pending) return entry.pending;
+
+      // file:// forbids fetch() across local files in browsers; use gapless <audio> chain cleanly
+      if (window.location.protocol === "file:" || typeof window.fetch !== "function") {
+        combinedCache[story.id] = { url: null, segments: null, fallback: true };
+        return Promise.resolve(combinedCache[story.id]);
+      }
+
+      var ac = getCtx();
+      if (!ac) {
+        combinedCache[story.id] = { url: null, segments: null, fallback: true };
+        return Promise.resolve(combinedCache[story.id]);
+      }
+
+      var pending = Promise.all(
+        story.audios.map(function (src) {
+          return window.fetch(src).then(function (res) {
+            if (!res.ok) throw new Error("Audio load failed: " + src);
+            return res.arrayBuffer();
+          });
+        })
+      )
+        .then(function (rawBuffers) {
+          return Promise.all(
+            rawBuffers.map(function (ab) {
+              return new Promise(function (resolve, reject) {
+                ac.decodeAudioData(ab.slice(0), resolve, reject);
+              });
+            })
+          );
+        })
+        .then(function (decoded) {
+          var encoded = encodeWav(decoded, 0.25);
+          var url = URL.createObjectURL(encoded.blob);
+          combinedCache[story.id] = {
+            url: url,
+            segments: encoded.segments,
+            fallback: false
+          };
+          return combinedCache[story.id];
+        })
+        .catch(function () {
+          combinedCache[story.id] = { url: null, segments: null, fallback: true };
+          return combinedCache[story.id];
+        });
+
+      combinedCache[story.id] = { url: null, segments: null, pending: pending };
+      return pending;
+    }
+
+    function playSequentialStep() {
+      if (!seqActive || !seqStory) return;
+      if (seqIdx >= 4) {
+        stopStoryAudio();
+        return;
+      }
+      highlightCard(seqIdx);
+      if (!storyAudioEl) {
+        storyAudioEl = new Audio();
+        storyAudioEl.preload = "auto";
+      }
+      storyAudioEl.ontimeupdate = null;
+      storyAudioEl.onended = function () {
+        if (!seqActive) return;
+        seqIdx++;
+        if (seqIdx < 4) {
+          window.setTimeout(playSequentialStep, 220);
+        } else {
+          stopStoryAudio();
+        }
+      };
+      storyAudioEl.onerror = function () {
+        if (!seqActive) return;
+        seqIdx++;
+        playSequentialStep();
+      };
+      storyAudioEl.src = seqStory.audios[seqIdx];
+      var p = storyAudioEl.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(function () {
+          seqIdx++;
+          playSequentialStep();
+        });
+      }
+    }
+
+    function playStory(story) {
+      getCtx();
+      if (isPlayingStory) {
+        stopStoryAudio();
+        return;
+      }
+      stopVoice();
+      syncStoryButtonUI(true);
+
+      prepareStoryAudio(story).then(function (entry) {
+        if (!isPlayingStory) return;
+        if (entry && entry.url) {
+          if (!storyAudioEl) {
+            storyAudioEl = new Audio();
+            storyAudioEl.preload = "auto";
+          }
+          storyAudioEl.src = entry.url;
+          storyAudioEl.ontimeupdate = function () {
+            if (!isPlayingStory || !entry.segments) return;
+            var t = storyAudioEl.currentTime;
+            var active = -1;
+            for (var i = 0; i < entry.segments.length; i++) {
+              if (t >= entry.segments[i].start && t <= entry.segments[i].end + 0.12) {
+                active = i;
+                break;
+              }
+            }
+            highlightCard(active);
+          };
+          storyAudioEl.onended = stopStoryAudio;
+          storyAudioEl.onerror = function () {
+            seqActive = true;
+            seqIdx = 0;
+            seqStory = story;
+            playSequentialStep();
+          };
+          var pr = storyAudioEl.play();
+          if (pr && typeof pr.catch === "function") {
+            pr.catch(function () {
+              seqActive = true;
+              seqIdx = 0;
+              seqStory = story;
+              playSequentialStep();
+            });
+          }
+        } else {
+          seqActive = true;
+          seqIdx = 0;
+          seqStory = story;
+          playSequentialStep();
+        }
+      });
+    }
+
+    function releaseCache() {
+      Object.keys(combinedCache).forEach(function (id) {
+        if (combinedCache[id] && combinedCache[id].url) {
+          URL.revokeObjectURL(combinedCache[id].url);
+        }
+      });
+    }
+
     return {
       unlock: getCtx,
       playVoice: playVoice,
       stopVoice: stopVoice,
+      prepareStoryAudio: prepareStoryAudio,
+      playStory: playStory,
+      isPlayingStory: function () { return isPlayingStory; },
+      releaseCache: releaseCache,
+      getCombinedEntry: function (storyId) { return combinedCache[storyId] || null; },
       tap: function () {
         playTones([460], 0, 0.06, 0.06, "sine");
       },
@@ -216,47 +470,37 @@
   }
 
   /* ---------------------------------------------------------------------- */
-  /* Lottie Celebration Players                                             */
+  /* Inline Stage Celebration Confetti Player                               */
   /* ---------------------------------------------------------------------- */
 
-  function ensureLottie(key, container, animData) {
-    if (!window.lottie || !animData || !container) return null;
-    if (!lottiePlayers[key]) {
-      lottiePlayers[key] = window.lottie.loadAnimation({
-        container: container,
+  function playStageConfetti(key) {
+    if (prefersReducedMotion() || !window.lottie || !stageConfettiEl) return;
+    var anims = window.ANIM_DATA || {};
+    var data = key === "burst" ? (anims.burst || anims.celebrate) : anims.celebrate;
+    if (!data) return;
+
+    if (confettiPlayer && activeConfettiKey !== key) {
+      confettiPlayer.destroy();
+      confettiPlayer = null;
+      stageConfettiEl.innerHTML = "";
+    }
+    if (!confettiPlayer) {
+      confettiPlayer = window.lottie.loadAnimation({
+        container: stageConfettiEl,
         renderer: "svg",
         loop: false,
         autoplay: false,
-        animationData: animData
+        animationData: data
       });
+      activeConfettiKey = key;
     }
-    return lottiePlayers[key];
+    confettiPlayer.setSpeed(1.2);
+    confettiPlayer.goToAndPlay(key === "burst" ? 14 : 18, true);
   }
 
-  function playModalConfetti(key) {
-    if (prefersReducedMotion()) return;
-    var anims = window.ANIM_DATA || {};
-    if (key === "celebrate") {
-      var p1 = ensureLottie("celebrate", celebrateLottieEl, anims.celebrate);
-      if (p1) {
-        p1.setSpeed(1.25);
-        p1.goToAndPlay(18, true);
-      }
-    } else if (key === "finish") {
-      var p2 = ensureLottie("finish", finishLottieEl, anims.burst || anims.celebrate);
-      if (p2) {
-        p2.setSpeed(1.2);
-        p2.goToAndPlay(14, true);
-      }
-    }
-  }
-
-  function stopModalConfetti() {
-    if (lottiePlayers.celebrate) {
-      lottiePlayers.celebrate.stop();
-    }
-    if (lottiePlayers.finish) {
-      lottiePlayers.finish.stop();
+  function stopStageConfetti() {
+    if (confettiPlayer) {
+      confettiPlayer.stop();
     }
   }
 
@@ -290,6 +534,35 @@
     }
   }
 
+  function updateStatusBannerAndFooter() {
+    var total = STORIES.length;
+    var isLast = state.storyIdx >= total - 1;
+    var solved = allCorrect();
+
+    if (solved && !state.revealed) {
+      iTextEl.textContent = isLast ? UI.finishBanner : UI.celebrateBanner;
+      iTextEl.classList.add("is-celebrate");
+    } else {
+      iTextEl.textContent = UI.itext;
+      iTextEl.classList.remove("is-celebrate");
+    }
+
+    if (playStoryBtn) {
+      playStoryBtn.hidden = !solved;
+    }
+
+    if (nextBtn) {
+      nextBtn.hidden = isLast;
+    }
+
+    if (replayBtn) {
+      replayBtn.hidden = !(isLast && solved);
+    }
+
+    showAnsBtn.textContent = state.revealed ? UI.hideAnswer : UI.showAnswer;
+    showAnsBtn.setAttribute("aria-pressed", state.revealed ? "true" : "false");
+  }
+
   function renderStory(focusTarget) {
     var story = currentStory();
     var total = STORIES.length;
@@ -298,9 +571,7 @@
     progressPill.textContent = num + " / " + total;
     progressPill.setAttribute("aria-label", "उदाहरण " + num + " / " + total);
 
-    showAnsBtn.textContent = state.revealed ? UI.hideAnswer : UI.showAnswer;
-    showAnsBtn.setAttribute("aria-pressed", state.revealed ? "true" : "false");
-
+    updateStatusBannerAndFooter();
     stageEl.classList.toggle("bank-has-selection", state.selectedSentIdx !== null);
 
     // Build 4 upper picture + drop-zone cards
@@ -434,7 +705,7 @@
   function bindCardPointerAndKey(selectBtn, bankCard, sentIdx) {
     selectBtn.addEventListener("pointerdown", function (e) {
       if (e.pointerType === "mouse" && e.button !== 0) return;
-      if (state.placed.indexOf(sentIdx) !== -1 || state.revealed || state.modalOpen) return;
+      if (state.placed.indexOf(sentIdx) !== -1 || state.revealed) return;
 
       e.preventDefault();
       AudioFX.unlock();
@@ -550,7 +821,6 @@
       function onUp(ev) {
         cleanupListeners();
         if (!dragging) {
-          // Clean tap/click toggles selection for tap-to-place
           selectBtn.focus({ preventScroll: true });
           toggleCardSelection(sentIdx);
           return;
@@ -564,24 +834,21 @@
           if (ghost) ghost.remove();
           bankCard.classList.remove("is-dragging-source");
           placeSentenceInSlot(targetSlotIdx, sentIdx);
-        } else {
-          // Glide ghost smoothly back to its bank slot
-          if (prefersReducedMotion()) {
-            if (ghost) ghost.remove();
+        } else if (prefersReducedMotion()) {
+          if (ghost) ghost.remove();
+          bankCard.classList.remove("is-dragging-source");
+        } else if (ghost) {
+          var g = ghost;
+          g.classList.add("is-returning");
+          requestAnimationFrame(function () {
+            g.style.left = cardRect.left + "px";
+            g.style.top = cardRect.top + "px";
+            g.style.opacity = "0.25";
+          });
+          window.setTimeout(function () {
+            g.remove();
             bankCard.classList.remove("is-dragging-source");
-          } else if (ghost) {
-            var g = ghost;
-            g.classList.add("is-returning");
-            requestAnimationFrame(function () {
-              g.style.left = cardRect.left + "px";
-              g.style.top = cardRect.top + "px";
-              g.style.opacity = "0.25";
-            });
-            window.setTimeout(function () {
-              g.remove();
-              bankCard.classList.remove("is-dragging-source");
-            }, 240);
-          }
+          }, 240);
         }
       }
 
@@ -595,7 +862,6 @@
       window.addEventListener("pointercancel", onCancel);
     });
 
-    // Keyboard activation (Enter / Space) when pointerdown wasn't used
     selectBtn.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
@@ -605,7 +871,7 @@
   }
 
   function toggleCardSelection(sentIdx) {
-    if (state.placed.indexOf(sentIdx) !== -1 || state.revealed || state.modalOpen) return;
+    if (state.placed.indexOf(sentIdx) !== -1 || state.revealed) return;
     AudioFX.tap();
     state.selectedSentIdx = state.selectedSentIdx === sentIdx ? null : sentIdx;
     syncSelectionStyles();
@@ -617,7 +883,7 @@
   function handleSlotClick(e) {
     var slotBtn = e.currentTarget;
     var slotIdx = Number(slotBtn.getAttribute("data-slot"));
-    if (state.revealed || state.modalOpen) return;
+    if (state.revealed) return;
     if (state.placed[slotIdx] === slotIdx) return;
 
     if (state.selectedSentIdx !== null) {
@@ -626,7 +892,6 @@
     }
 
     if (state.placed[slotIdx] !== null) {
-      // Return mistakenly placed sentence back to Sentence Bank
       var returnedSent = currentStory().sentences[state.placed[slotIdx]];
       state.placed[slotIdx] = null;
       AudioFX.tap();
@@ -657,15 +922,22 @@
 
     renderStory({ slot: slotIdx });
 
-    if (isRight && allCorrect()) {
+    if (isRight && allCorrect() && !state.celebrated) {
+      state.celebrated = true;
+      var story = currentStory();
+      var isLast = state.storyIdx === STORIES.length - 1;
+
+      // Automatically combine all 4 segments into one continuous audio file for this story
+      AudioFX.prepareStoryAudio(story);
+
+      // Show inline celebration directly on this screen (no modal/dark patch)
       state.celebrateTimer = window.setTimeout(function () {
         state.celebrateTimer = null;
-        if (state.storyIdx === STORIES.length - 1) {
-          openModal("finish");
-        } else {
-          openModal("celebrate");
-        }
-      }, 520);
+        AudioFX.celebrate();
+        playStageConfetti(isLast ? "burst" : "celebrate");
+        updateStatusBannerAndFooter();
+        announce(isLast ? UI.finishBanner : UI.celebrateBanner);
+      }, 280);
     }
   }
 
@@ -675,20 +947,23 @@
 
   function toggleAnswer() {
     AudioFX.stopVoice();
+    stopStageConfetti();
     if (state.celebrateTimer) {
       window.clearTimeout(state.celebrateTimer);
       state.celebrateTimer = null;
     }
-    if (state.modalOpen) closeModal(false);
 
     if (!state.revealed) {
       state.revealed = true;
+      state.celebrated = false;
       state.selectedSentIdx = null;
       state.placed = [0, 1, 2, 3];
       AudioFX.tap();
-      announce("सभी सही उत्तर दिखाए गए हैं।");
+      AudioFX.prepareStoryAudio(currentStory());
+      announce("सभी सही उत्तर दिखाए गए हैं। अब पूरी कहानी सुन सकते हैं।");
     } else {
       state.revealed = false;
+      state.celebrated = false;
       state.selectedSentIdx = null;
       state.placed = [null, null, null, null];
       AudioFX.tap();
@@ -699,17 +974,18 @@
 
   function loadStory(idx) {
     AudioFX.stopVoice();
+    stopStageConfetti();
     if (state.dragCleanup) state.dragCleanup();
     if (state.celebrateTimer) {
       window.clearTimeout(state.celebrateTimer);
       state.celebrateTimer = null;
     }
-    closeModal(false);
 
     state.storyIdx = idx;
     state.placed = [null, null, null, null];
     state.selectedSentIdx = null;
     state.revealed = false;
+    state.celebrated = false;
     state.shakeSlot = null;
 
     renderStory();
@@ -718,90 +994,31 @@
 
   function goToNextExample() {
     AudioFX.tap();
-    if (state.storyIdx >= STORIES.length - 1) {
-      openModal("finish");
-    } else {
+    if (state.storyIdx < STORIES.length - 1) {
       loadStory(state.storyIdx + 1);
     }
   }
 
-  /* ---------------------------------------------------------------------- */
-  /* Modals (Celebrate & Finish)                                            */
-  /* ---------------------------------------------------------------------- */
-
-  function openModal(type) {
-    AudioFX.stopVoice();
-    if (state.dragCleanup) state.dragCleanup();
-    state.lastFocusEl = document.activeElement;
-    state.modalOpen = type;
-
-    celebrateModal.hidden = type !== "celebrate";
-    finishModal.hidden = type !== "finish";
-    modalLayer.hidden = false;
-    document.body.classList.add("has-modal");
-
-    AudioFX.celebrate();
-    playModalConfetti(type);
-
-    var focusTarget = type === "finish" ? finishReplayBtn : celebrateNextBtn;
-    window.setTimeout(function () {
-      if (focusTarget) focusTarget.focus();
-    }, 40);
-  }
-
-  function closeModal(restoreFocus) {
-    if (!state.modalOpen && modalLayer.hidden) return;
-    stopModalConfetti();
-    celebrateModal.hidden = true;
-    finishModal.hidden = true;
-    modalLayer.hidden = true;
-    document.body.classList.remove("has-modal");
-    state.modalOpen = null;
-
-    if (restoreFocus && state.lastFocusEl && typeof state.lastFocusEl.focus === "function") {
-      state.lastFocusEl.focus();
-    }
-    state.lastFocusEl = null;
-  }
-
-  /* ---------------------------------------------------------------------- */
-  /* Event Wiring                                                           */
-  /* ---------------------------------------------------------------------- */
-
   function setupEvents() {
+    if (playStoryBtn) {
+      playStoryBtn.addEventListener("click", function () {
+        AudioFX.playStory(currentStory());
+      });
+    }
     showAnsBtn.addEventListener("click", toggleAnswer);
     nextBtn.addEventListener("click", goToNextExample);
 
-    celebrateNextBtn.addEventListener("click", function () {
-      AudioFX.tap();
-      loadStory(state.storyIdx + 1);
-    });
-
-    finishReplayBtn.addEventListener("click", function () {
-      AudioFX.tap();
-      loadStory(0);
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (!state.modalOpen) return;
-      if (e.key === "Escape") {
-        e.preventDefault();
-        closeModal(true);
-        return;
-      }
-      if (e.key === "Tab") {
-        var btn = state.modalOpen === "finish" ? finishReplayBtn : celebrateNextBtn;
-        if (btn) {
-          e.preventDefault();
-          btn.focus();
-        }
-      }
-    });
+    if (replayBtn) {
+      replayBtn.addEventListener("click", function () {
+        AudioFX.tap();
+        loadStory(0);
+      });
+    }
 
     window.addEventListener("resize", fitStage);
     window.addEventListener("orientationchange", fitStage);
+    window.addEventListener("beforeunload", AudioFX.releaseCache);
 
-    // Pause voice cleanly when opening Help tour
     if (howBtn) {
       howBtn.addEventListener("click", function () {
         AudioFX.stopVoice();
@@ -812,10 +1029,11 @@
   function init() {
     if (iTextEl) iTextEl.textContent = UI.itext;
     if (bankTabEl) bankTabEl.textContent = UI.bankLabel;
+    if (helpTextEl) helpTextEl.textContent = UI.helpLabel;
+    if (playStoryLabel) playStoryLabel.textContent = UI.playStoryLabel;
     if (versionEl) versionEl.textContent = UI.version;
     if (nextBtn) nextBtn.textContent = UI.nextExample;
-    if (celebrateNextBtn) celebrateNextBtn.textContent = UI.nextExample;
-    if (finishReplayBtn) finishReplayBtn.textContent = UI.playAgain;
+    if (replayBtn) replayBtn.textContent = UI.playAgain;
 
     fitStage();
     setupEvents();
@@ -824,7 +1042,21 @@
 
   window.WG206_APP = {
     fitStage: fitStage,
-    stopVoice: AudioFX.stopVoice
+    stopVoice: AudioFX.stopVoice,
+    getState: function () {
+      var s = currentStory();
+      var ce = AudioFX.getCombinedEntry(s.id);
+      return {
+        storyIdx: state.storyIdx,
+        placed: state.placed.slice(),
+        allCorrect: allCorrect(),
+        celebrated: state.celebrated,
+        playingStory: AudioFX.isPlayingStory(),
+        hasCombinedWavUrl: Boolean(ce && ce.url),
+        replayVisible: Boolean(replayBtn && !replayBtn.hidden),
+        playAudioVisible: Boolean(playStoryBtn && !playStoryBtn.hidden)
+      };
+    }
   };
 
   if (document.readyState === "loading") {

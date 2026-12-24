@@ -44,48 +44,29 @@
 
         <!-- Bottom action bar -->
         <div class="bottom-actions">
-          <button id="howBtn" class="help-btn" type="button" aria-label="मदद (Help)">
+          <button id="howBtn" class="help-btn" type="button" aria-label="मदद">
             <img class="help-icon" src="./assets/svg/help-icon.svg" alt="" aria-hidden="true">
-            <span class="help-text">Help</span>
+            <span class="help-text">मदद</span>
           </button>
 
-          <button id="showAnsBtn" class="btn-action btn-secondary" type="button" aria-pressed="false">उत्तर देखें</button>
-          <button id="nextBtn" class="btn-action btn-primary" type="button">अगला उदाहरण</button>
+          <div class="center-actions">
+            <button id="playStoryBtn" class="btn-action btn-story-audio" type="button" aria-pressed="false" hidden>
+              <img class="story-audio-icon" src="./assets/svg/speaker-icon.svg" alt="" aria-hidden="true">
+              <span id="playStoryLabel">पूरी कहानी सुनें</span>
+            </button>
+            <button id="showAnsBtn" class="btn-action btn-secondary" type="button" aria-pressed="false">उत्तर देखें</button>
+            <button id="nextBtn" class="btn-action btn-primary" type="button">अगला उदाहरण</button>
+          </div>
+
+          <button id="replayBtn" class="btn-action btn-primary replay-btn" type="button" hidden>फिर से खेलें</button>
         </div>
+
+        <!-- Inline stage celebration animation layer (replaces separate celebration modal) -->
+        <div class="confetti-layer" id="stageConfetti" aria-hidden="true"></div>
 
         <!-- Screen reader announcement region -->
         <div id="srLive" class="sr-only" aria-live="polite" aria-atomic="true"></div>
       </main>
-    </div>
-
-    <!-- Modal Overlay Layer (centered 1920x1080 modal stage scaled with --s) -->
-    <div class="modal-overlay" id="modalLayer" hidden>
-      <div class="modal-stage-wrap" id="modalStageWrap">
-        <div class="modal-stage" id="modalStage">
-          <!-- Per-story completion modal -->
-          <div class="modal-panel celebrate-modal" id="celebrateModal" role="dialog" aria-modal="true" aria-labelledby="celebrateHeading" hidden>
-            <div class="confetti-layer" id="celebrateLottie" aria-hidden="true"></div>
-            <div class="celebrate-card">
-              <h3 id="celebrateHeading" class="celebrate-title">बिलकुल सही,</h3>
-              <p class="celebrate-sub">बहुत बढ़िया काम</p>
-            </div>
-            <button id="celebrateNextBtn" class="btn-action btn-primary modal-action-btn" type="button">अगला उदाहरण</button>
-          </div>
-
-          <!-- Final 7/7 completion modal -->
-          <div class="modal-panel finish-modal" id="finishModal" role="dialog" aria-modal="true" aria-labelledby="finishHeading" hidden>
-            <div class="confetti-layer" id="finishLottie" aria-hidden="true"></div>
-            <div class="finish-card-wrap">
-              <img class="finish-card-bg" src="./assets/svg/final-card.svg" alt="" aria-hidden="true">
-              <div class="finish-copy">
-                <h3 id="finishHeading" class="finish-title">गतिविधि पूरी हुई!</h3>
-                <p class="finish-sub">बहुत अच्छा! तुमने सातों<br>कहानियाँ देख लीं।</p>
-              </div>
-            </div>
-            <button id="finishReplayBtn" class="btn-action btn-primary modal-action-btn finish-action-btn" type="button">फिर से खेलें</button>
-          </div>
-        </div>
-      </div>
     </div>
 
     <!-- Interactive Help Tour Layer -->

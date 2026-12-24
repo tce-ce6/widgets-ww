@@ -67,15 +67,18 @@
       }
     },
     {
-      title: "4. उत्तर देखें और आगे बढ़ें",
-      body: 'जरूरत हो तो "उत्तर देखें" दबाओ और अगली कहानी के लिए "अगला उदाहरण" दबाओ। चारों वाक्य सही होते ही बधाई मिलेगी!',
+      title: "4. पूरी कहानी सुनें और आगे बढ़ें",
+      body: 'जरूरत हो तो "उत्तर देखें" दबाओ। कहानी पूरी होने पर "पूरी कहानी सुनें" से एक साथ पूरी कहानी सुनो और "अगला उदाहरण" से आगे बढ़ो!',
       placement: "top",
       demoHtml: "",
       targets: function () {
-        return [
+        var list = [
           document.getElementById("showAnsBtn"),
-          document.getElementById("nextBtn")
+          document.getElementById("nextBtn"),
+          document.getElementById("playStoryBtn"),
+          document.getElementById("replayBtn")
         ];
+        return list.filter(function (el) { return el && !el.hidden; });
       }
     }
   ];
