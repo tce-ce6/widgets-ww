@@ -417,7 +417,7 @@
       "author": "tce-ashishg"
     },
     "wg280-stories-in-stone": {
-      "updatedAt": "2026-12-07T22:58:03+05:30",
+      "updatedAt": "2026-12-24T17:09:59+05:30",
       "author": "ShyamsundarHait"
     },
     "wg281-identifying-expenses-needs-or-wants": {
@@ -469,7 +469,7 @@
       "author": "tce-ashishg"
     },
     "wg295-the-architect-challenge": {
-      "updatedAt": "2026-12-24T15:01:17+05:30",
+      "updatedAt": "2026-12-24T17:09:59+05:30",
       "author": "ShyamsundarHait"
     },
     "wg303-budget-set-a-saving-goal": {
@@ -538,6 +538,15 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-24T17:09:59+05:30",
+      "author": "ShyamsundarHait",
+      "message": "wg295 fix and wg280 fixed",
+      "widgets": [
+        280,
+        295
+      ]
+    },
     {
       "date": "2026-12-24T15:14:54+05:30",
       "author": "ShyamsundarHait",
@@ -823,16 +832,6 @@
       "message": "wg281 issue resolved",
       "widgets": [
         281
-      ]
-    },
-    {
-      "date": "2026-12-17T11:37:21+05:30",
-      "author": "tce-ashishg",
-      "message": "wg244 issues resolved",
-      "widgets": [
-        227,
-        244,
-        320
       ]
     }
   ]
