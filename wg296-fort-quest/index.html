@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&ZeroWidthSpace;Fort Quest: Strongholds of the Marathas&ZeroWidthSpace;</title>
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body id="fort-quest-widget">
+  <div class="container">
+    <div class="mainContainerOuter">
+      <div class="wdgetTitle">
+        <h2>&ZeroWidthSpace;Fort Quest: Strongholds of the Marathas&ZeroWidthSpace;</h2>
+        <span id="versionId" class="versionText">b4_wg296_261224_01</span>
+      </div>
+
+      <div id="viewport">
+        <div class="home-bg" id="homeBg"><img src="assets/images/home.png" alt=""></div>
+        <div id="stage">
+          <div id="main">
+            <section id="home">
+              <p class="home-label" id="homeLabel"></p>
+              <h3 id="homeTitle"></h3>
+              <p class="home-text" id="homeText"></p>
+              <ul class="panels" id="panels"></ul>
+              <button class="btn" id="beginBtn" type="button"></button>
+              <p class="home-note" id="homeNote"></p>
+            </section>
+
+            <section id="explore" hidden>
+              <div id="map">
+                <img id="land" src="assets/images/map.svg" alt="">
+                <div id="signs"></div>
+              </div>
+              <div class="top-band"></div>
+              <p class="i-text" id="mapHint"></p>
+              <p class="progress" id="progress" role="status"></p>
+              <button class="whole-btn" id="wholeBtn" type="button" hidden><img src="assets/images/zoom-out.svg" alt=""><span></span></button>
+              <ul class="legend" id="legend"></ul>
+              <button class="home-btn" id="homeBtn" type="button"><img src="assets/images/home-btn.svg" alt=""></button>
+              <button class="help-btn" id="helpBtn" type="button"><img src="assets/images/help-icon.svg" alt=""><span></span></button>
+              <p class="disclaimer" id="disclaimer" hidden></p>
+
+              <div class="card" id="card" role="region">
+                <div class="photo"><img id="photo" src="assets/images/raigad.png" alt=""></div>
+                <b class="fort-number" id="fortNumber"></b>
+                <button class="close-btn" id="closeBtn" type="button"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M20 20l20 20M40 20L20 40"/></svg></button>
+                <div class="card-body">
+                  <h3 id="fortName" tabindex="-1"></h3>
+                  <p class="place" id="fortPlace"></p>
+                  <p class="clue" id="clue"></p>
+                  <p class="ask" id="ask"></p>
+                  <div class="types" id="types"></div>
+                  <p class="hint" id="hint" role="status" hidden></p>
+                  <div class="facts" id="facts" role="status" hidden></div>
+                  <div class="card-buttons" id="cardButtons" hidden>
+                    <button class="btn btn--dark" id="backBtn" type="button"></button>
+                    <button class="btn" id="nextBtn" type="button"></button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="modal" id="summary" hidden>
+            <div class="summary-box" role="dialog" aria-modal="true" aria-labelledby="summaryTitle">
+              <img class="summary-flag" src="assets/images/flag.svg" alt="">
+              <h3 id="summaryTitle"></h3>
+              <ul class="tiles" id="tiles"></ul>
+              <p class="summary-text" id="summaryText"></p>
+              <p class="summary-ask" id="summaryAsk"></p>
+              <div class="summary-buttons">
+                <button class="btn btn--dark" id="stayBtn" type="button"></button>
+                <button class="btn" id="toHomeBtn" type="button"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tour" class="tour" aria-hidden="true">
+    <div id="tourSpot" class="tour-spot"></div>
+    <div id="tourDemo" class="tour-demo"></div>
+    <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <button id="tourSkip" class="tour-skip" type="button" aria-label="Close help">&times;</button>
+      <div id="tourCount" class="tour-count"></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="tour-nav">
+        <div id="tourDots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tourBack" class="tour-btn tour-btn--ghost" type="button">Back</button>
+          <button id="tourNext" class="tour-btn" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/content-data.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
+</body>
+</html>
