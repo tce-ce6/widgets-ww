@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,12 +8,13 @@
   <link rel="stylesheet" href="./css/global_style.css">
   <link rel="stylesheet" href="./css/style.css">
 </head>
+
 <body id="colour-wheel-widget">
   <div class="container">
     <div class="mainContainerOuter">
       <div class="wdgetTitle">
         <h2>&ZeroWidthSpace;Colour Wheel&ZeroWidthSpace;</h2>
-        <span id="versionId" class="versionText">b4_wg311_261223_01</span>
+        <span id="versionId" class="versionText">b4_wg311_261224_01</span>
       </div>
 
       <div id="viewport">
@@ -29,15 +31,17 @@
             </section>
 
             <section id="lab" hidden>
-              <button class="home-btn" id="homeBtn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 4 23h6v19h11V30h6v12h11V23h6z"/></svg></button>
+              <button class="home-btn" id="homeBtn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M24 6 4 23h6v19h11V30h6v12h11V23h6z" />
+                </svg></button>
               <p class="mode-name" id="modeName"></p>
               <div id="play">
                 <svg class="wheel" id="wheel" viewBox="0 0 520 520" role="group">
-                  <circle cx="260" cy="260" r="260"/>
+                  <circle cx="260" cy="260" r="260" />
                   <g id="rotor"></g>
-                  <circle id="blend" cx="260" cy="260" r="249" opacity="0"/>
-                  <circle class="hub" cx="260" cy="260" r="25"/>
-                  <circle class="pin" cx="260" cy="260" r="11"/>
+                  <circle id="blend" cx="260" cy="260" r="249" opacity="0" />
+                  <circle class="hub" cx="260" cy="260" r="25" />
+                  <circle class="pin" cx="260" cy="260" r="11" />
                 </svg>
                 <button class="pill spin-btn" id="spinBtn" type="button"></button>
                 <button class="pill clear-btn" id="clearBtn" type="button"></button>
@@ -46,7 +50,8 @@
                   <p class="waiting" id="waiting"></p>
                   <div id="mixed" hidden>
                     <p class="mix"><i id="swatch"></i><b id="mixText"></b></p>
-                    <button class="why-btn" id="whyBtn" type="button" aria-expanded="false" aria-controls="whyText"></button>
+                    <button class="why-btn" id="whyBtn" type="button" aria-expanded="false"
+                      aria-controls="whyText"></button>
                     <p class="note" id="note"></p>
                     <p class="note note--why" id="whyText" hidden></p>
                   </div>
@@ -56,11 +61,13 @@
                   <p class="task-count" id="taskCount"></p>
                   <p class="task-goal" id="taskGoal" tabindex="-1"><i id="taskSwatch"></i><span></span></p>
                   <p class="task-rule" id="taskRule"></p>
-                  <button class="hint-btn" id="hintBtn" type="button" aria-expanded="false" aria-controls="hint"></button>
+                  <button class="hint-btn" id="hintBtn" type="button" aria-expanded="false"
+                    aria-controls="hint"></button>
                   <p class="hint" id="hint" hidden></p>
                 </div>
                 <div class="panel paints" id="paints">
-                  <h3></h3><p></p>
+                  <h3></h3>
+                  <p></p>
                   <div class="pots" id="pots"></div>
                 </div>
                 <div class="panel parts" id="parts">
@@ -80,17 +87,21 @@
                 <button class="pill free-btn" data-mode="free" type="button"></button>
               </div>
 
-              <button class="pill help-btn" id="helpBtn" type="button"><img src="assets/images/help-icon.svg" alt="">Help</button>
-              <button class="pill insights-btn" id="insightsBtn" type="button"><img src="assets/images/insights-icon.svg" alt=""><span></span></button>
+              <button class="pill help-btn" id="helpBtn" type="button"><img src="assets/images/help-icon.svg"
+                  alt="">Help</button>
+              <button class="pill insights-btn" id="insightsBtn" type="button"><img
+                  src="assets/images/insights-icon.svg" alt=""><span></span></button>
               <button class="pill free-btn switch-btn" id="toFree" data-mode="free" type="button"></button>
-              <button class="pill challenge-btn switch-btn" id="toChallenge" data-mode="challenge" type="button"></button>
+              <button class="pill challenge-btn switch-btn" id="toChallenge" data-mode="challenge"
+                type="button"></button>
             </section>
           </div>
 
           <div class="modal" id="insights" hidden>
             <div class="insights-box" role="dialog" aria-modal="true" aria-labelledby="insightsTitle">
               <h3 id="insightsTitle"></h3>
-              <button class="close-btn" id="closeBtn" type="button"><img src="assets/images/close-btn.svg" alt=""></button>
+              <button class="close-btn" id="closeBtn" type="button"><img src="assets/images/close-btn.svg"
+                  alt=""></button>
               <ul id="insightsList"></ul>
             </div>
           </div>
@@ -121,4 +132,5 @@
   <script src="./js/script.js"></script>
   <script src="./js/how-to-play.js"></script>
 </body>
+
 </html>

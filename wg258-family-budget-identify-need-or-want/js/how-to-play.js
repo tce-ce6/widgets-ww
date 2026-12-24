@@ -113,7 +113,7 @@
     task: [
       step('Read the card', 'Look at the situation, not just the item.', '[data-card="0"] .story'),
       step('Need or Want', 'Tap one on every card.', '[data-card="0"] .tags', '[data-card="0"] [data-tag="need"]', '[data-card="0"] [data-tag="want"]'),
-      step('Check my answer', 'Tap when every card has an answer.', '#checkBtn', '#checkBtn'),
+      step('Check answer', 'Tap when every card has an answer.', '#checkBtn', '#checkBtn'),
       step('Reveal answer', 'Tap to see the answers and the reasons.', '#revealBtn', '#revealBtn'),
       INSIGHTS
     ],

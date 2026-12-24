@@ -70,13 +70,12 @@ img { display: block; }
 .tasks-btn { position: absolute; right: 48px; bottom: 28px; width: 320px; height: 80px; background: #b814b2; border-radius: 40px; }
 
 /* ---------- the task ---------- */
-.question { position: absolute; left: 71px; top: 20px; color: #fff; font-size: 34px; line-height: 50px; white-space: nowrap; }
-.progress { position: absolute; right: 65px; top: 34px; display: flex; gap: 9px; }
-.progress i { width: 21px; height: 21px; background: #ffffff40; border: 2px solid #fff; }
-.progress .is-done { background: #ffe44d; }
-.do-this { position: absolute; left: 71px; top: 102px; color: #fff; font-size: 25px; font-style: italic; line-height: 32px; counter-reset: line; }
+.progress { position: absolute; right: 65px; top: 24px; display: flex; gap: 9px; }
+.progress i { width: 21px; height: 21px; background: #000; }
+.progress .is-done { background: #8bdf71; }
+.do-this { position: absolute; left: 50%; top: 102px; transform: translateX(-50%); width: max-content; color: #fff; font-size: 24px; font-style: italic; line-height: 30px; text-align: left; counter-reset: line; }
 .do-this li::before { content: counter(line) ". "; counter-increment: line; }
-.feedback { position: absolute; left: 975px; top: 100px; display: flex; align-items: center; justify-content: center; width: 880px; height: 98px; padding: 4px 20px; background: #fff; border: 3px solid #000; border-radius: 20px; font-size: 26px; font-weight: 500; line-height: 30px; text-align: center; }
+.feedback { position: absolute; left: 50%; top: 102px; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; width: 1020px; height: 92px; padding: 6px 28px; background: #fff; border: 3px solid #000; border-radius: 20px; font-size: 26px; font-weight: 500; line-height: 30px; text-align: center; }
 .feedback.is-warning { background: #ffe39a; }
 .feedback.is-wrong { background: #ffd8d8; border-color: #b81d1d; }
 .feedback.is-right { font-size: 25px; background: #bcfdc3; border-color: #126d00; }
@@ -108,9 +107,9 @@ img { display: block; }
 .card.is-shown .reason { font-size: 26px; line-height: 31px; text-wrap: balance; }
 .reason b { display: inline-block; }
 #task > .pill { position: absolute; top: 984px; }
-.reveal-btn { left: 640px; width: 280px; background: #9c27cf; }
-.check-btn { left: 944px; width: 330px; background: #07795f; }
-.next-btn { left: 1655px; width: 200px; background: #756a00; }
+.reveal-btn { left: 647px; width: 300px; background: #cf5fff; }
+.check-btn { left: 977px; width: 300px; background: #1ccea5; }
+.next-btn { left: 1655px; width: 200px; background: #cbbb2e; }
 .next-btn.is-ready { background: #0b78cf; animation: pulse 1.2s ease-in-out infinite; }
 
 /* ---------- last screen ---------- */

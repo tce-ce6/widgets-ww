@@ -353,6 +353,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const row = $('[aria-current]', list).parentNode;
     list.scrollTop = again ? row.offsetTop - list.clientHeight / 2 : 0;
     focus($('#childrenTitle'));
+    stage.dispatchEvent(new CustomEvent('wg309:cross'));
   });
 
   $('#list').addEventListener('click', ({ target }) => {
@@ -444,6 +445,7 @@ document.addEventListener('DOMContentLoaded', () => {
     closeChild();
     if (name === 'build') drawBuild();
     else drawCross();
+    stage.dispatchEvent(new CustomEvent('wg309:screen', { detail: { screen: name } }));
   };
   $('#restartBtn').addEventListener('click', () => (screen === 'build' ? restartBuild() : restartCross()));
   $('#goBtn').addEventListener('click', () => {
@@ -474,6 +476,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* A double tap must not reach the screen that has just appeared. Keyboard clicks have detail 0. */
   document.addEventListener('click', (event) => {
+    if (event.target.closest('#tour')) return;
     if (event.detail > 0 && performance.now() - shownAt < 500) {
       event.preventDefault();
       event.stopPropagation();

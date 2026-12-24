@@ -49,6 +49,10 @@
   let selected = false;
   let blinkDone = false;
   let advanceTimer = null;
+  let advanceToken = 0;
+  let activeUtterance = null;
+  let speechFallbackTimer = null;
+  let radioTimer = null;
   let ended = false;
   let audioCtx = null;
 
@@ -88,11 +92,32 @@
     return out;
   }
 
+  function stopFeedbackAudio() {
+    if (radioTimer !== null) {
+      clearTimeout(radioTimer);
+      radioTimer = null;
+    }
+    if (speechFallbackTimer !== null) {
+      clearTimeout(speechFallbackTimer);
+      speechFallbackTimer = null;
+    }
+    if (activeUtterance) {
+      activeUtterance.onend = null;
+      activeUtterance.onerror = null;
+      activeUtterance = null;
+    }
+    try {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    } catch (e) { /* ignore */ }
+  }
+
   function clearAdvanceTimer() {
+    advanceToken += 1;
     if (advanceTimer !== null) {
       clearTimeout(advanceTimer);
       advanceTimer = null;
     }
+    stopFeedbackAudio();
   }
 
   function stopBlink() {
@@ -217,39 +242,67 @@
     src.buffer = buf;
     src.connect(bp).connect(gain).connect(c.destination);
     src.start(t0);
-    setTimeout(() => { if (soundOn) tuneSound(); }, 350);
+    radioTimer = setTimeout(() => {
+      radioTimer = null;
+      if (soundOn) tuneSound();
+    }, 350);
   }
 
   const SOUND_MAP = {
-    bell: bellSound,
-    guitar: guitarSound,
-    tune: tuneSound,
-    radio: radioSound
+    bell: { fn: bellSound, dur: 1950 },
+    guitar: { fn: guitarSound, dur: 1750 },
+    tune: { fn: tuneSound, dur: 1100 },
+    radio: { fn: radioSound, dur: 1450 }
   };
 
   function playObjectSound(key) {
-    if (!soundOn) return;
-    const fn = SOUND_MAP[key];
-    if (!fn) {
+    if (!soundOn) return 0;
+    const entry = SOUND_MAP[key];
+    if (!entry) {
       chime();
-      return;
+      return 550;
     }
-    try { fn(); } catch (e) { /* ignore */ }
+    try { entry.fn(); } catch (e) { /* ignore */ }
+    return entry.dur;
   }
 
-  function speakGujarati(text) {
-    if (!soundOn || !('speechSynthesis' in window)) return;
+  function speakGujarati(text, onDone) {
+    if (!soundOn || !('speechSynthesis' in window)) return false;
     try {
       const voices = window.speechSynthesis.getVoices();
       const guVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('gu'));
-      if (!guVoice) return;
-      window.speechSynthesis.cancel();
+      if (!guVoice) return false;
+      stopFeedbackAudio();
       const utt = new SpeechSynthesisUtterance(text);
       utt.voice = guVoice;
       utt.lang = guVoice.lang;
       utt.rate = 0.9;
+      let finished = false;
+      const done = () => {
+        if (finished) return;
+        finished = true;
+        if (speechFallbackTimer !== null) {
+          clearTimeout(speechFallbackTimer);
+          speechFallbackTimer = null;
+        }
+        if (activeUtterance === utt) {
+          utt.onend = null;
+          utt.onerror = null;
+          activeUtterance = null;
+        }
+        if (typeof onDone === 'function') onDone();
+      };
+      activeUtterance = utt;
+      utt.onend = done;
+      utt.onerror = done;
+      if (typeof onDone === 'function') {
+        speechFallbackTimer = setTimeout(done, Math.max(5000, text.length * 160));
+      }
       window.speechSynthesis.speak(utt);
-    } catch (e) { /* ignore */ }
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
   try {
     if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
@@ -315,7 +368,7 @@
   function updateProgress(displayIndex, total) {
     counterText.textContent = `${toGuNum(displayIndex)} / ${toGuNum(total)}`;
     const pct = total > 0 ? Math.min(100, (displayIndex / total) * 100) : 0;
-    progressFill.style.width = `${Math.max(15, pct)}%`;
+    progressFill.style.width = `${Math.max(8, pct)}%`;
   }
 
   function buildQueue() {
@@ -450,15 +503,37 @@
       setBoyHalo(senseId);
       setFeedback(`✔ ${item.okFeedback}`, 'is-ok');
 
-      if (item.snd) {
-        playObjectSound(item.snd);
-      } else {
-        chime();
-        speakGujarati(item.okFeedback);
-      }
+      advanceToken += 1;
+      const tok = advanceToken;
+      const startedAt = Date.now();
+      const advanceAfter = (minElapsedMs) => {
+        if (tok !== advanceToken) return;
+        const waitMs = Math.max(350, minElapsedMs - (Date.now() - startedAt));
+        advanceTimer = setTimeout(() => {
+          if (tok === advanceToken) nextItem();
+        }, waitMs);
+      };
 
       updateBar();
-      advanceTimer = setTimeout(nextItem, item.snd ? 2600 : 2200);
+
+      if (!soundOn) {
+        advanceTimer = setTimeout(() => {
+          if (tok === advanceToken) nextItem();
+        }, 1800);
+      } else if (item.snd) {
+        const sndDur = playObjectSound(item.snd);
+        advanceTimer = setTimeout(() => {
+          if (tok === advanceToken) nextItem();
+        }, Math.max(2000, sndDur + 400));
+      } else {
+        chime();
+        const spoke = speakGujarati(item.okFeedback, () => advanceAfter(1500));
+        if (!spoke) {
+          advanceTimer = setTimeout(() => {
+            if (tok === advanceToken) nextItem();
+          }, 2200);
+        }
+      }
     } else {
       tried = true;
       buzz();
@@ -506,9 +581,13 @@
     soundIconOn.hidden = !soundOn;
     soundIconOff.hidden = soundOn;
     if (!soundOn) {
-      try {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      } catch (e) { /* ignore */ }
+      stopFeedbackAudio();
+      if (locked && !ended && advanceTimer === null) {
+        const tok = advanceToken;
+        advanceTimer = setTimeout(() => {
+          if (tok === advanceToken) nextItem();
+        }, 400);
+      }
     } else {
       chime();
     }

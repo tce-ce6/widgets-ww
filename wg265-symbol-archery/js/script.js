@@ -563,11 +563,11 @@
     updateCounter();
 
     if (deck.length === 0) {
-      doneTimer = setTimeout(showDoneOverlay, 1600);
+      doneTimer = setTimeout(showDoneOverlay, 4000);
     } else {
       nextTimer = setTimeout(() => {
         if (phase === 'celebrate') loadRound(false);
-      }, 3000);
+      }, 4000);
     }
   }
 
