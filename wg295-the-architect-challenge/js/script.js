@@ -228,6 +228,15 @@
 
     el.startOverBtn.addEventListener("click", resetAll);
 
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Tab" || e.key.indexOf("Arrow") === 0) {
+        document.body.classList.add("using-keyboard");
+      }
+    });
+    document.addEventListener("pointerdown", function () {
+      document.body.classList.remove("using-keyboard");
+    });
+
     window.addEventListener("resize", applyScale);
   }
 
@@ -493,7 +502,11 @@
     var site = D.SITES[state.siteId];
     var ch = state.choices[state.siteId];
     el.readySub.textContent = site.readySub;
-    el.scoutReport.textContent = site.reportNote;
+    el.scoutReport.innerHTML = "";
+    var reportLead = document.createElement("strong");
+    reportLead.textContent = site.reportLead + " ";
+    el.scoutReport.appendChild(reportLead);
+    el.scoutReport.appendChild(document.createTextNode(site.reportBody));
     el.readyList.innerHTML = "";
 
     site.steps.forEach(function (st, idx) {
@@ -832,7 +845,11 @@
         tile.appendChild(badge);
       }
 
+      tile.addEventListener("mousedown", function (e) {
+        e.preventDefault();
+      });
       tile.addEventListener("click", function () {
+        tile.blur();
         if (state.phase === "siege") return;
         stopTimers();
         if (state.phase === "report") {
@@ -934,7 +951,11 @@
       lt.textContent = letter;
       g.appendChild(lt);
 
+      g.addEventListener("mousedown", function (e) {
+        e.preventDefault();
+      });
       g.addEventListener("click", function () {
+        g.blur();
         chooseOption(letter);
       });
       g.addEventListener("keydown", function (e) {
