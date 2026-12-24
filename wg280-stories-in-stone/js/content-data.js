@@ -208,7 +208,7 @@ const POST = {
 };
 window.WIDGET_DATA = {
   title: 'A Journey to Sanchi and Bharhut',
-  version: 'b4_wg280_261207_02',
+  version: 'b4_wg280_261224_01',
   ui: {
     begin: 'Begin at Sanchi',
     back: 'Back',
@@ -290,11 +290,11 @@ window.WIDGET_DATA = {
     stands: 'It stands',
     crumbles: 'It crumbles',
     wrong: 'Not quite. Think again.',
-    done: 'The railing stands again. Words have appeared on the top stone!',
+    done: 'The railing stands again.',
     read: 'Read the stone',
     question: 'Who carved these words, and why carve them here?',
     reveal: 'Reveal',
-    answer: 'They record the names of donors: people who gave towards building the stupa.',
+    answer: 'They record the names of donors: people who contributed towards building the stupa.',
     reflection: 'Where do you see donors’ names written today?',
     final: 'Many hands built the stupa, and some of them signed it.',
   },
@@ -319,7 +319,7 @@ window.WIDGET_DATA = {
   tour: {
     intro: [
       ['Begin your trip', 'Tap Begin at Sanchi to visit the first stop.', '#begin'],
-      ['Choose a stop', 'Tap a stop in Your route to go directly to that activity.', '.vroute'],
+      ['Choose a stop', 'Use the route bar at the top to jump directly to any stop once you are ready.', '.trail'],
       [
         'Collect ticket punches',
         'Complete each of the five activities to punch your entry ticket.',
@@ -394,8 +394,8 @@ window.WIDGET_DATA = {
         '.verdicts',
       ],
       [
-        'Read the stone',
-        'After eight claims, reveal the donor inscription to complete this stop.',
+        'Complete the railing',
+        'Judge all eight claims correctly to rebuild the Bharhut railing and punch your ticket.',
         '#railing-art',
       ],
     ],

@@ -28,6 +28,7 @@
     screen: 0,
     visited: new Set([0]),
     punched: new Set(),
+    holesShown: new Set(),
     arrival: false,
     parts: new Set(),
     guide: new Set(),
@@ -59,6 +60,7 @@
     timers.push(setTimeout(run, reduce() ? Math.min(delay, 150) : delay));
   }
   function clearPending() {
+    for (const p of state.punched) state.holesShown.add(p);
     generation++;
     timers.forEach(clearTimeout);
     timers = [];
@@ -106,7 +108,11 @@
     el.classList.remove('animate');
     void el.offsetWidth;
     el.classList.add('animate');
-    later(() => (el.hidden = true), 1600);
+    later(() => {
+      state.holesShown.add(n);
+      syncChrome();
+    }, 2350);
+    later(() => (el.hidden = true), 2650);
   }
   function syncChrome() {
     $('#trail').innerHTML = SECTIONS.map(
@@ -116,7 +122,7 @@
     $$('#trail button').forEach((b) => (b.onclick = () => go(+b.dataset.stop)));
     $('#holes').innerHTML = STOPS.map(
       (s, i) =>
-        `<span class="hole ${state.punched.has(i) ? 'punched' : ''}" aria-label="${esc(s.h)}: ${state.punched.has(i) ? 'complete' : 'incomplete'}"><i aria-hidden="true"></i>${esc(s.h)}</span>`,
+        `<span class="hole ${state.holesShown.has(i) ? 'punched' : ''}" aria-label="${esc(s.h)}: ${state.holesShown.has(i) ? 'complete' : 'incomplete'}"><i aria-hidden="true"></i>${esc(s.h)}</span>`,
     ).join('');
     $('#backBtn').disabled = state.screen === 0;
     $('#nextBtn').hidden = state.screen === 6;
@@ -192,9 +198,8 @@
     } else trapFocus(e, $('#modalCard'));
   });
   function renderWelcome(host) {
-    host.innerHTML = `<div class="sec"><div class="visual scene">${image('intro.png', D.alt.intro)}</div><div class="side route-panel"><h2 class="q">${esc(D.ui.route)}</h2><ol class="vroute">${SECTIONS.map((s, i) => `<li><button type="button" data-route="${i}"><span class="dot ${i === 0 ? 'is-current' : ''}" aria-hidden="true"></span>${esc(s.name)}</button></li>`).join('')}</ol>${button(D.ui.begin, 'btn primary', 'begin')}<p class="ticket-note">${esc(D.ui.ticketNote)}</p></div></div>`;
+    host.innerHTML = `<div class="sec"><div class="visual scene">${image('intro.png', D.alt.intro)}</div><div class="side route-panel"><h2 class="q">${esc(D.ui.route)}</h2><ol class="vroute">${SECTIONS.map((s, i) => `<li><span class="route-step"><span class="dot ${i === 0 ? 'is-current' : ''}" aria-hidden="true"></span>${esc(s.name)}</span></li>`).join('')}</ol>${button(D.ui.begin, 'btn primary', 'begin')}<p class="ticket-note">${esc(D.ui.ticketNote)}</p></div></div>`;
     $('#begin').onclick = () => go(1);
-    $$('[data-route]', host).forEach((b) => (b.onclick = () => go(+b.dataset.route)));
   }
   function renderArrival(host) {
     const A = D.arrival;
@@ -228,11 +233,21 @@
     const remaining = () => CLUES.find((c) => !state.parts.has(c.p));
     host.innerHTML = `<div class="sec"><div class="visual" id="parts-art"></div><div class="side"><p class="counter" id="parts-counter"></p><div class="clue" id="parts-clue"></div><div class="chips">${['torana', 'upper', 'anda', 'lower', 'vedika'].map((p) => `<button type="button" class="chip2 ${state.parts.has(p) ? 'used' : ''}" data-part="${p}" aria-pressed="false">${esc(NAMES[p])}</button>`).join('')}</div><p class="keyboard-note">${esc(D.ui.keyboard)}</p><p class="fb" id="parts-feedback" role="status" aria-live="polite" hidden></p></div></div>`;
     const targetLayout = {
-      anda: [31, 27, 38, 33],
-      upper: [19, 59, 56, 12],
-      lower: [3, 84, 94, 6],
-      vedika: [10, 71, 80, 12],
-      torana: [42, 45, 16, 39],
+      lower: [[3, 83.3, 94, 6.2]],
+      anda: [[26.5, 11, 47, 46.5]],
+      upper: [
+        [20, 57, 21, 13.5],
+        [59, 57, 21, 13.5],
+      ],
+      vedika: [
+        [11.5, 69.5, 29.5, 13.5],
+        [59, 69.5, 29.5, 13.5],
+      ],
+      torana: [
+        [4.2, 46, 13, 37.5],
+        [41.2, 42, 17.5, 42],
+        [82.8, 46, 13, 37.5],
+      ],
     };
     const draw = (fresh) => {
       const view = $('#parts-art');
@@ -241,21 +256,22 @@
       );
       const overlay = document.createElement('div');
       overlay.className = 'stupa-targets';
-      for (const p of PARTS) {
-        const [l, t, w, h] = targetLayout[p];
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'part-target';
-        b.dataset.zone = p;
-        b.setAttribute('aria-label', NAMES[p]);
-        b.style.cssText = `left:${l}%;top:${t}%;width:${w}%;height:${h}%`;
-        b.onclick = (e) => {
-          if (selected) {
-            if (e.detail === 0) attempt(selected, p);
-            else drop(selected, e);
-          }
-        };
-        overlay.appendChild(b);
+      for (const p of ['lower', 'anda', 'upper', 'vedika', 'torana']) {
+        for (const [l, t, w, h] of targetLayout[p]) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'part-target';
+          b.dataset.zone = p;
+          b.setAttribute('aria-label', NAMES[p]);
+          b.style.cssText = `left:${l}%;top:${t}%;width:${w}%;height:${h}%`;
+          b.onclick = (e) => {
+            if (selected) {
+              if (e.detail === 0) attempt(selected, p);
+              else drop(selected, e);
+            }
+          };
+          overlay.appendChild(b);
+        }
       }
       view.appendChild(overlay);
     };
@@ -269,6 +285,7 @@
     function select(p) {
       selected = p;
       $$('.chip2', host).forEach((b) => {
+        b.classList.remove('wrong');
         b.classList.toggle('selected', b.dataset.part === p);
         b.setAttribute('aria-pressed', String(b.dataset.part === p));
       });
@@ -294,6 +311,7 @@
       draw(p);
       if (state.parts.size === 5) punch(1);
       const chip = $(`[data-part="${p}"]`, host);
+      $$('.chip2', host).forEach((b) => b.classList.remove('wrong', 'selected'));
       chip.classList.add('used');
       chip.setAttribute('aria-pressed', 'false');
       feedback('#parts-feedback', fmt(D.parts.right, { part: NAMES[p] }), true);
@@ -309,15 +327,11 @@
         r = svg.getBoundingClientRect();
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
         return;
-      const x = ((e.clientX - r.left) / r.width) * 800,
-        y = ((e.clientY - r.top) / r.height) * 470;
       const hit = document
         .elementsFromPoint(e.clientX, e.clientY)
         .map((el) => el.closest?.('[data-zone]'))
         .find(Boolean);
-      const zone = hit?.dataset.zone;
-      const inOwn = ZONES[p].some(([l, t, r, b]) => x >= l && x <= r && y >= t && y <= b);
-      attempt(p, inOwn ? p : zone);
+      attempt(p, hit?.dataset.zone || '');
     }
     draw();
     clue();
@@ -444,7 +458,8 @@
     );
   }
   function gateway(fresh = -1) {
-    return `<div class="gateway">${image('gateway-base.png', D.alt.gateway, 'gateway-base')}${[0, 1, 2, 3].map((i) => `<div class="gateway-slot ${i === fresh ? 'carved' : i === state.workshop.length ? 'active' : ''}" style="left:${15.45 + i * 18.2}%">${state.workshop[i] ? image(D.assets[state.workshop[i]], ICON_NAME[state.workshop[i]]) : ''}${i === fresh ? Array.from({ length: 12 }, (_, k) => `<i class="dust" style="--dx:${(k - 6) * 10}px;--dy:${30 + k * 4}px;animation-delay:${k * 20}ms"></i>`).join('') : ''}</div>`).join('')}</div>`;
+    const slotLeft = [17.7, 34.7, 52.1, 68.9];
+    return `<div class="gateway">${image('gateway-base.png', D.alt.gateway, 'gateway-base')}${[0, 1, 2, 3].map((i) => `<div class="gateway-slot ${i === fresh ? 'carved' : ''}" style="left:${slotLeft[i]}%">${state.workshop[i] ? image(D.assets[state.workshop[i]], ICON_NAME[state.workshop[i]]) : ''}${i === fresh ? Array.from({ length: 12 }, (_, k) => `<i class="dust" style="--dx:${(k - 6) * 10}px;--dy:${30 + k * 4}px;animation-delay:${k * 20}ms"></i>`).join('') : ''}</div>`).join('')}</div>`;
   }
   function renderWorkshop(host) {
     let busy = false;
@@ -458,7 +473,7 @@
         return;
       }
       const order = ORDERS[n];
-      side.innerHTML = `<p class="counter">${esc(fmt(D.workshop.counter, { n: n + 1 }))}</p><div class="order">${esc(order.req)}</div><div class="picopts">${order.opts.map((k) => `<button type="button" class="picopt" data-carving="${k}">${image(D.assets[k], '')}<span>${esc(ICON_NAME[k])}</span></button>`).join('')}</div><p class="fb" id="workshop-feedback" role="status" aria-live="polite" hidden></p>`;
+      side.innerHTML = `<p class="counter">${esc(fmt(D.workshop.counter, { n: n + 1 }))}</p><div class="order">${esc(order.req)}</div><div class="picopts">${order.opts.map((k) => `<button type="button" class="picopt" data-carving="${k}"><span class="picopt-img">${image(D.assets[k], '')}</span><span class="picopt-label">${esc(ICON_NAME[k])}</span></button>`).join('')}</div><p class="fb" id="workshop-feedback" role="status" aria-live="polite" hidden></p>`;
       $$('[data-carving]', side).forEach(
         (b) =>
           (b.onclick = () => {
@@ -492,70 +507,37 @@
     draw();
   }
   function renderRailing(host) {
-    let busy = false;
     host.innerHTML = `<div class="sec"><div class="visual" id="railing-art"></div><div class="side" id="railing-side"></div></div>`;
     const draw = (fresh = -1) =>
-      ($('#railing-art').innerHTML = art(railSVG(state.railing, fresh, state.railing === 8)));
-    const finish = () => {
-      draw();
-      $('#railing-side').innerHTML =
-        `<h2 class="q">${esc(D.railing.done)}</h2>${state.donor ? `<p class="fb good" role="status">${esc(D.railing.final)}</p>` : button(D.railing.read, 'btn primary', 'read-stone')}`;
-      if ($('#read-stone')) $('#read-stone').onclick = readStone;
-    };
-    const show = () => {
-      busy = false;
-      if (state.railing === 8) return finish();
+      ($('#railing-art').innerHTML = railSVG(state.railing, fresh, state.railing === 8));
+    const show = (prevFb = null) => {
+      if (state.railing === 8) {
+        draw();
+        $('#railing-side').innerHTML =
+          `<h2 class="q">${esc(D.railing.done)}</h2>${prevFb ? `<p class="fb good" role="status">${esc(prevFb)}</p>` : ''}`;
+        punch(4);
+        return;
+      }
       const c = CLAIMS[state.railing];
       $('#railing-side').innerHTML =
-        `<p class="counter">${esc(fmt(D.railing.counter, { n: state.railing + 1 }))}</p><div class="claim">${esc(c.c)}</div><div class="row verdicts">${button(D.railing.stands, 'btn tf', 'stands')}${button(D.railing.crumbles, 'btn tf', 'crumbles')}</div><p class="fb" id="railing-feedback" role="status" aria-live="polite" hidden></p>`;
-      const answer = (v) => {
-        if (busy) return;
+        `<p class="counter">${esc(fmt(D.railing.counter, { n: state.railing + 1 }))}</p><div class="claim">${esc(c.c)}</div><div class="row verdicts">${button(D.railing.stands, 'btn tf', 'stands')}${button(D.railing.crumbles, 'btn tf', 'crumbles')}</div><p class="fb ${prevFb ? 'good' : ''}" id="railing-feedback" role="status" aria-live="polite"${prevFb ? '' : ' hidden'}>${prevFb ? esc(prevFb) : ''}</p>`;
+      const answer = (v, btn) => {
         if (v !== c.t) {
+          btn.classList.add('wrong');
           $('.claim', host).classList.remove('shake');
           void $('.claim', host).offsetWidth;
           $('.claim', host).classList.add('shake');
           feedback('#railing-feedback', D.railing.wrong, false);
           return;
         }
-        busy = true;
-        $('#stands').disabled = true;
-        $('#crumbles').disabled = true;
-        feedback(
-          '#railing-feedback',
-          (c.t ? D.railing.stands : D.railing.crumbles) + '. ' + c.why,
-          true,
-        );
-        $('.claim', host).classList.add(c.t ? 'stand' : 'crumble');
+        const okFb = (c.t ? D.railing.stands : D.railing.crumbles) + '. ' + c.why;
         state.railing++;
         draw(state.railing - 1);
-        later(show, 3300);
+        show(okFb);
       };
-      $('#stands').onclick = () => answer(true);
-      $('#crumbles').onclick = () => answer(false);
+      $('#stands').onclick = () => answer(true, $('#stands'));
+      $('#crumbles').onclick = () => answer(false, $('#crumbles'));
     };
-    function readStone() {
-      let revealed = false;
-      openModal(
-        `<div class="stone-closeup">${art(railSVG(8, -1, true).replace('viewBox="0 0 1000 560"', 'viewBox="60 240 880 90"'))}</div><h2 id="modalTitle">${esc(D.railing.question)}</h2><div id="donor-content">${button(D.railing.reveal, 'btn primary', 'reveal-donor')}</div>${button(D.ui.close, 'btn quiet', 'close-stone')}`,
-        () => {
-          $('#reveal-donor').onclick = () => {
-            revealed = true;
-            $('#donor-content').innerHTML =
-              `<p class="fb good">${esc(D.railing.answer)}</p><p class="q" style="margin-top:20px">${esc(D.railing.reflection)}</p>`;
-            $('#close-stone').focus();
-          };
-          $('#close-stone').onclick = () => closeModal();
-        },
-        () => {
-          if (revealed) {
-            state.donor = true;
-            finish();
-            punch(4);
-            $('#nextBtn').focus();
-          } else $('#read-stone')?.focus();
-        },
-      );
-    }
     draw();
     show();
   }
@@ -563,7 +545,7 @@
     host.innerHTML = `<div class="cards2">${['Sanchi', 'Bharhut']
       .map((place) => {
         const slug = place.toLowerCase();
-        return `<button type="button" class="pcard" aria-label="${esc(fmt(D.alt.postcard, { place }))}" aria-pressed="false"><span class="pin"><span class="face f">${image('postcard-' + slug + '.png', fmt(D.alt.postcard, { place }))}<span class="postcard-front-caption">${esc(fmt(D.alt.postcard, { place }))}</span></span><span class="face b" aria-hidden="true"><span class="msg"><span class="postcard-heading">${esc(fmt(D.alt.postcard, { place }))}</span>${POST[place].map((t) => `<span class="postcard-fact">&bull; ${t}</span>`).join('')}</span><span class="addr"><span class="stampwrap">${image('stamp-' + slug + '.png', '')}<span class="postmark">${place}</span></span><span><span class="address-line">${esc(D.ui.to)}</span><span class="address-line">${esc(D.ui.from)}</span></span></span></span></span><span class="hint">${esc(D.ui.flip)}</span></button>`;
+        return `<button type="button" class="pcard" data-place="${slug}" aria-label="${esc(fmt(D.alt.postcard, { place }))}" aria-pressed="false"><span class="pin"><span class="face f"><span class="postcard-front-img">${image('postcard-' + slug + '.png', fmt(D.alt.postcard, { place }))}</span><span class="postcard-front-caption">Greetings from ${place.toUpperCase()}</span></span><span class="face b" aria-hidden="true"><span class="msg"><span class="postcard-heading">${esc(fmt(D.alt.postcard, { place }).replace('!', place === 'Bharhut' ? '!' : ''))}</span>${POST[place].map((t) => `<span class="postcard-fact"><span class="bdot" aria-hidden="true">&bull;</span><span class="btxt">${esc(t)}</span></span>`).join('')}</span><span class="addr"><span class="stampwrap">${image('stamp-' + slug + '.png', '')}<span class="postmark">${place}</span></span><span><span class="address-line">${esc(D.ui.to)}</span><span class="address-line">${esc(D.ui.from)}</span></span></span></span></span><span class="hint">${esc(D.ui.flip)}</span></button>`;
       })
       .join(
         '',
@@ -585,6 +567,7 @@
           $('#reset-confirm').onclick = () => {
             closeModal(false);
             state.punched.clear();
+            state.holesShown.clear();
             state.visited.clear();
             state.visited.add(0);
             state.arrival = false;
@@ -717,17 +700,18 @@
     if (p === 'torana') return torana(400, 1) + torana(62, 0.78) + torana(738, 0.78);
   }
   function buildStupa(built, opts = {}) {
-    let svg = `<svg viewBox="0 0 800 470" preserveAspectRatio="none" role="img" aria-label="${esc(opts.label || D.alt.stupa)}"><rect width="800" height="470" fill="#35280e"/><image href="./assets/svg/stupa-outline.svg" width="800" height="470"/>`;
-    for (const part of PARTS) {
-      if (!built.has(part)) continue;
-      const zones = ZONES[part]
-        .map(
-          ([x1, y1, x2, y2]) =>
-            `<rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}"/>`,
-        )
-        .join('');
-      svg += `<defs><clipPath id="lit-${part}">${zones}</clipPath></defs><g class="part on ${opts.fresh === part ? 'flashon' : ''}" clip-path="url(#lit-${part})"><image href="./assets/svg/stupa-illuminated.svg" width="800" height="470"/></g>`;
+    const SV = window.STUPA_VECTOR;
+    let svg = `<svg viewBox="0 0 800 470" preserveAspectRatio="none" role="img" aria-label="${esc(opts.label || D.alt.stupa)}"><rect width="800" height="470" fill="#35280e"/><g transform="${SV.transform}">`;
+    for (const [part, content] of SV.chunks) {
+      if (part === 'outline') {
+        svg += content;
+      } else {
+        const isOn = built.has(part);
+        const cls = `spart p-${part}${isOn ? ' on' : ''}${opts.fresh === part ? ' flashon' : ''}`;
+        svg += `<g class="${cls}" fill="${isOn ? '#fff47b' : '#f5f5f5'}">${content}</g>`;
+      }
     }
+    svg += '</g>';
     if (opts.labels)
       for (const part of PARTS)
         if (built.has(part)) {
@@ -737,35 +721,30 @@
     return svg + '</svg>';
   }
   function railSVG(n, fresh, done) {
-    let s = `<svg viewBox="0 0 1000 560" role="img" aria-label="${D.alt.railing}">${defs}<rect width="1000" height="560" fill="var(--surface)"/><rect y="500" width="1000" height="60" fill="var(--surface-2)"/><g opacity=".3">${stupaMini(500, 470, 2.4)}</g>`;
-    s += `<rect x="60" y="470" width="880" height="30" rx="4" fill="var(--stone-lo)" ${S} stroke-width="2"/>`;
-    const X = (k) => 110 + k * 111;
-    for (let k = 0; k < 7; k++)
-      if (k + 1 < n) {
-        for (const y of [335, 385, 435])
-          s += `<rect x="${X(k) + 24}" y="${y - 8}" width="63" height="16" rx="8" fill="var(--stone-hi)" ${S} stroke-width="1.5" class="${fresh === k + 1 ? 'rise' : ''}" style="transform-box:fill-box"/>`;
-      }
+    // Stage coords 1147 x 721 aligned to XD Web 1920 - 18..21
+    const baseX = 77;
+    const unitW = 124;
+    const totalW = unitW * 8;
+    const yTop = 310;
+    const copingH = 47;
+    const yBar = 357;
+    const pillarH = 220;
+    const yPlinth = 577;
+    const plinthH = 24;
+    const unitH = 291;
+    let ghosts = '';
+    let units = '';
     for (let k = 0; k < 8; k++) {
-      const x = X(k);
+      const ux = baseX + k * unitW;
+      const px = ux + 63;
       if (k < n) {
-        s += `<g class="${fresh === k ? 'rise' : ''}" style="transform-box:fill-box" filter="url(#relief)"><rect x="${x - 24}" y="300" width="48" height="170" fill="var(--stone-hi)" ${S} stroke-width="2"/><circle cx="${x}" cy="385" r="18" fill="var(--stone)" ${S} stroke-width="2"/><circle cx="${x}" cy="385" r="7" fill="var(--stone-hi)" ${S} stroke-width="1.5"/>${[
-          0, 1, 2, 3, 4, 5, 6, 7,
-        ]
-          .map((i) => {
-            const t = (i * Math.PI) / 4;
-            return `<circle cx="${(x + Math.cos(t) * 12.5).toFixed(1)}" cy="${(385 + Math.sin(t) * 12.5).toFixed(1)}" r="3" fill="var(--stone-hi)"/>`;
-          })
-          .join(
-            '',
-          )}<path d="M${x - 16} 300 A16 16 0 0 0 ${x + 16} 300 M${x - 16} 470 A16 16 0 0 1 ${x + 16} 470" fill="none" stroke="var(--carve)" stroke-width="2"/></g>`;
-      } else
-        s += `<rect x="${x - 24}" y="300" width="48" height="170" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="8 6"/>`;
+        units += `<div class="rail-unit ${fresh === k ? 'rise' : ''}" style="left:${((ux / 1147) * 100).toFixed(3)}%;top:${((yTop / 721) * 100).toFixed(3)}%;width:${((unitW / 1147) * 100).toFixed(3)}%;height:${((unitH / 721) * 100).toFixed(3)}%"><img src="./assets/images/railing-pillar-01.png" alt="" draggable="false"></div>`;
+      } else {
+        ghosts += `<rect x="${ux}" y="${yTop}" width="${unitW}" height="${copingH}" fill="#b07c48" fill-opacity="0.45"/><rect x="${ux}" y="${yPlinth}" width="${unitW}" height="${plinthH}" fill="#b07c48" fill-opacity="0.45"/><rect x="${px}" y="${yBar}" width="61" height="${pillarH}" fill="#b07c48" fill-opacity="0.52"/><rect x="${px}" y="${yBar}" width="61" height="${pillarH}" fill="none" stroke="#ffdc4e" stroke-width="3.5" stroke-dasharray="5 5"/>`;
+      }
     }
-    if (done)
-      s += `<g class="rise" style="transform-box:fill-box"><rect x="70" y="262" width="860" height="46" rx="20" fill="var(--stone)" ${S} stroke-width="2"/>${inscription(110, 285, 780)}</g>`;
-    else
-      s += `<rect x="70" y="262" width="860" height="46" rx="20" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="8 6"/>`;
-    return s + '</svg>';
+    const frameRects = n < 8 ? `<rect x="${baseX}" y="${yTop}" width="${totalW}" height="${copingH}" fill="none" stroke="#ffdc4e" stroke-width="3.5" stroke-dasharray="5 5"/><rect x="${baseX}" y="${yPlinth}" width="${totalW}" height="${plinthH}" fill="none" stroke="#ffdc4e" stroke-width="3.5" stroke-dasharray="5 5"/>` : '';
+    return `<div class="rail-stage" role="img" aria-label="${esc(D.alt.railing)}"><img class="rail-bg-stupa" src="./assets/svg/stupa-outline.svg" alt="" aria-hidden="true" draggable="false"><svg class="rail-guides" viewBox="0 0 1147 721" preserveAspectRatio="none">${ghosts}${frameRects}</svg>${units}</div>`;
   }
 
   go(0);
