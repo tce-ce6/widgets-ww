@@ -348,7 +348,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   /** The end of Forge: the report on all the modes. */
   const openFinal = () => {
-    const { final, notPlayed, copy, restart } = DATA.report;
+    const { final, notPlayed, restart } = DATA.report;
     show('report', 'final');
     $('#report').className = 'panel is-final';
     $('#reportTitle').innerHTML = fill(final, rankNow());
@@ -357,24 +357,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const run = state.finished[mode];
       return `<p>${modes[mode].tab}<b>${run ? `${run.score}/${run.all}` : notPlayed}</b></p>`;
     }).join('');
-    $('#reportButtons').innerHTML = button('copy', copy) + button('restart', restart, 'is-purple');
+    $('#reportButtons').innerHTML = button('restart', restart, 'is-purple');
     focus($('#reportTitle'));
   };
 
-  const copyResult = (copyBtn) => {
-    const { copyText, copied } = DATA.report;
-    const scores = MARKED.filter((mode) => state.finished[mode]).map((mode) => `${modes[mode].tab} ${state.finished[mode].score}/${state.finished[mode].all}`);
-    // a hidden text box works on a page opened from a folder too
-    const box = document.createElement('textarea');
-    box.value = `${fill(copyText, rankNow())}\n${scores.join(' · ')}`;
-    box.className = 'sr-only';
-    stage.append(box);
-    box.select();
-    document.execCommand('copy');
-    box.remove();
-    copyBtn.textContent = copied;
-    focus(copyBtn);
-  };
   $('#reportButtons').addEventListener('click', ({ target }) => {
     const { do: action } = target.dataset;
     if (action === 'onward') {
@@ -382,8 +368,6 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (action === 'again') {
       newRun(state.mode);
       openMode(state.mode);
-    } else if (action === 'copy') {
-      copyResult(target);
     } else if (action === 'restart') {
       MARKED.forEach(newRun);
       state.finished = {};

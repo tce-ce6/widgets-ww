@@ -98,68 +98,54 @@ body.has-modal::before {
   z-index: 0;
 }
 
-/* Instruction line */
-.instruction-text {
-  position: absolute;
-  top: 100px;
-  left: 0;
-  right: 0;
-  margin: 0;
-  text-align: center;
-  font-size: 26px;
-  font-weight: 500;
-  color: #ffffff;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-  z-index: 5;
-  pointer-events: none;
-}
-
 /* Top-right progress badge & bar (XD Group 7359) */
 .progress-box {
   position: absolute;
-  top: 34px;
+  top: 20px;
   right: 36px;
-  height: 48px;
+  height: auto;
   display: flex;
+  flex-direction: column;
   align-items: center;
+  gap: 8px;
   z-index: 22;
 }
 
 .counter-text {
   position: relative;
-  z-index: 2;
-  min-width: 122px;
-  height: 48px;
-  padding: 0 22px 0 20px;
+  min-width: 112px;
+  height: 40px;
+  padding: 3px 20px 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   background: #059884;
   color: #ffffff;
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 700;
-  border-radius: 24px;
+  line-height: 1;
+  border-radius: 20px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
   white-space: nowrap;
 }
 
 .progress-track {
   position: relative;
-  z-index: 1;
   width: 242px;
-  height: 44px;
-  margin-left: -26px;
-  padding: 4px 5px 4px 6px;
+  height: 34px;
+  margin-left: 0;
+  padding: 4px;
   background: #07595a;
-  border: 6px solid #00ae96;
-  border-radius: 24px;
+  border: 4px solid #00ae96;
+  border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .progress-fill {
   height: 100%;
-  width: 14%;
+  width: 8%;
   background: linear-gradient(90deg, #0fd9bd 0%, #52ffe6 100%);
   border-radius: 14px;
   transition: width 0.38s cubic-bezier(0.3, 0.9, 0.3, 1);
@@ -204,6 +190,7 @@ body.has-modal::before {
   display: block;
 }
 
+.boy-hex,
 .boy-halos {
   overflow: visible;
 }
@@ -240,9 +227,9 @@ body.has-modal::before {
 .play-area {
   position: absolute;
   left: 454px;
-  top: 159px;
+  top: 136px;
   width: 1433px;
-  height: 804px;
+  height: 827px;
   background: var(--teal-panel);
   border-radius: 33px;
   z-index: 4;
@@ -258,7 +245,7 @@ body.has-modal::before {
 /* Question Pill overlapping top edge of object card (XD Group 7336) */
 .question-pill {
   position: absolute;
-  top: 12px;
+  top: 10px;
   left: 50%;
   transform: translateX(-50%);
   min-width: 603px;
@@ -284,10 +271,10 @@ body.has-modal::before {
 /* Object Card (XD Rectangle 58 + Group 7342) */
 .obj-card {
   position: absolute;
-  left: 315.5px;
-  top: 56px;
-  width: 802px;
-  height: 414px;
+  left: 286.5px;
+  top: 52px;
+  width: 860px;
+  height: 432px;
   background: #ffffff;
   border: 5px dashed var(--cyan-border);
   border-radius: 25px;
@@ -295,7 +282,7 @@ body.has-modal::before {
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  padding: 46px 28px 18px;
+  padding: 40px 20px 14px;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
   cursor: grab;
   touch-action: none;
@@ -361,14 +348,14 @@ body.has-modal::before {
   align-items: center;
   justify-content: center;
   min-height: 0;
-  padding: 6px 12px;
+  padding: 0;
 }
 
 .obj-visual img {
-  max-width: 560px;
-  max-height: 266px;
+  max-width: 660px;
+  max-height: 312px;
   width: auto;
-  height: auto;
+  height: 100%;
   object-fit: contain;
   pointer-events: none;
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.1));
@@ -395,8 +382,8 @@ body.has-modal::before {
   position: fixed;
   left: 0;
   top: 0;
-  width: 802px;
-  height: 414px;
+  width: 860px;
+  height: 432px;
   transform: translate(-50%, -50%) scale(calc(var(--s) * 0.62));
   transform-origin: center center;
   pointer-events: none;
@@ -410,7 +397,7 @@ body.has-modal::before {
 /* One-line Feedback Pill (XD Group 7349) */
 .feedback-pill {
   position: absolute;
-  top: 486px;
+  top: 500px;
   left: 50%;
   transform: translateX(-50%);
   min-width: 460px;
@@ -467,9 +454,9 @@ body.has-modal::before {
 .sense-row {
   position: absolute;
   left: 56px;
-  top: 560px;
+  top: 574px;
   width: 1321px;
-  height: 223px;
+  height: 232px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -560,11 +547,11 @@ body.has-modal::before {
 .sense-img {
   position: relative;
   z-index: 2;
-  height: 122px;
-  max-width: 168px;
+  height: 134px;
+  max-width: 184px;
   width: auto;
   object-fit: contain;
-  margin-top: 8px;
+  margin-top: 4px;
   mix-blend-mode: multiply;
   filter: brightness(1.05) contrast(1.06);
   pointer-events: none;
@@ -703,6 +690,8 @@ body.has-modal::before {
   color: #ffffff;
   font-size: 32px;
   font-weight: 600;
+  line-height: 1;
+  text-align: center;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -738,8 +727,20 @@ body.has-modal::before {
 }
 
 .btn-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-size: 26px;
   line-height: 1;
+}
+
+.ctrl-btn .btn-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1;
+  padding-top: 4px;
 }
 
 /* Help pill (XD Group 7357) */
@@ -748,11 +749,15 @@ body.has-modal::before {
   top: 18px;
   width: 176px;
   height: 70px;
-  padding: 0 22px 0 12px;
+  padding: 0 18px 0 12px;
   background: #0d0d0d;
   border: 2px solid rgba(255, 255, 255, 0.18);
   justify-content: flex-start;
-  gap: 16px;
+  gap: 6px;
+}
+
+.btn-help .btn-label {
+  flex: 1;
 }
 
 .help-badge {
@@ -969,6 +974,8 @@ body.has-modal::before {
   border: none;
   border-radius: 999px;
   padding: 10px 22px;
+  padding-top: 13px;
+  line-height: 1;
   font-size: 17px;
   font-weight: 700;
 }

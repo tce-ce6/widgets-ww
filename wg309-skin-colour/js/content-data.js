@@ -63,7 +63,7 @@ window.WIDGET_DATA = {
       'The <b>27 possible genotypes</b> give only <b>seven shades</b>, from aabbcc (<b>lightest</b>) to AABBCC (<b>darkest</b>).',
       'Parents with an <b>intermediate shade</b> (AaBbCc) can have children of <b>any shade</b>, from the lightest to the darkest.',
       'For AaBbCc × AaBbCc, the <b>64 boxes</b> of the checkerboard fall into seven shades in the ratio <b>1 : 6 : 15 : 20 : 15 : 6 : 1</b>.',
-      'The ratio gives the <b>chance</b> for each child. It is <b>always the same for the same parents</b>, but a real family with only a few children may not match it exactly.',
+      'The ratio shows how <b>likely</b> each shade is for <b>one child</b>. A real family with only a few children may not follow it exactly.',
       'The <b>environment</b>, such as exposure to sunlight, also affects polygenic traits.'
     ]
   }

@@ -113,7 +113,7 @@ b, em { color: #965800; font-style: italic; font-weight: 500; }
 :is(.spot-board, .options) button:hover:not(:disabled) { background: #fff; }
 .board .is-right { background: #ceffb9; border-color: #0b7e06; }
 .board .is-wrong { background: #ffe0e0; border-color: #c71717; animation: shake .4s; }
-.feedback { text-wrap: balance; width: fit-content; max-width: 1500px; min-height: 82px; margin: 24px auto 0; padding: 14px 40px; background: #ceffb9; border: 3px solid #0b7e06; border-radius: 17px; font-size: 32px; line-height: 44px; animation: pop .3s ease; }
+.feedback { width: fit-content; max-width: 1460px; min-height: 82px; margin: 24px auto 0; padding: 14px 40px; background: #ceffb9; border: 3px solid #0b7e06; border-radius: 17px; font-size: 32px; line-height: 44px; animation: pop .3s ease; }
 .feedback strong { color: #0a6b05; }
 .feedback.is-wrong { background: #ffe0e0; border-color: #c71717; }
 .feedback.is-wrong strong { color: #a80404; }

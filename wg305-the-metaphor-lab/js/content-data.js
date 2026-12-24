@@ -133,8 +133,7 @@ window.WIDGET_DATA = {
   report: {
     score: 'Score {n} of {all}', title: '{n} out of {all}',
     perfect: 'Clean sweep — every line read correctly.', good: 'Nicely done. Replay for the ones that slipped, or move on.', again: 'Replay this',
-    final: 'Your run so far — rank <span>{rank}</span>', notPlayed: 'not played', copy: 'Copy result', copied: 'Copied!', restart: 'Start over',
-    copyText: 'Metaphor Lab — {n}/{all} overall, rank: {rank}',
+    final: 'Your run so far — rank <span>{rank}</span>', notPlayed: 'not played', restart: 'Start over',
     /* from: the lowest per cent for the rank */
     ranks: [
       { from: 90, name: 'Master of Metaphor' }, { from: 70, name: 'Metaphor Maker' },

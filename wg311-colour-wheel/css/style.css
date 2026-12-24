@@ -48,13 +48,13 @@ img { display: block; }
 #home .challenge-btn { left: 986px; }
 
 /* ---------- the wheel ---------- */
-.home-btn { position: absolute; left: 27px; top: 27px; width: 84px; height: 84px; background: #fdcd02; border-radius: 50%; }
+.home-btn { position: absolute; left: 27px; top: 27px; z-index: 2; width: 84px; height: 84px; background: #fdcd02; border-radius: 50%; }
 .home-btn svg { display: block; width: 56px; margin: 0 auto; fill: #222; }
-.mode-name { position: absolute; left: 245px; top: 38px; width: 202px; height: 60px; background: #6b6565; border-radius: 30px; font-size: 28px; font-weight: 500; line-height: 60px; text-align: center; }
+.mode-name { position: absolute; left: 245px; top: 38px; z-index: 2; width: 202px; height: 60px; background: #6b6565; border-radius: 30px; font-size: 28px; font-weight: 500; line-height: 60px; text-align: center; }
 .wheel { position: absolute; left: 86px; top: 109px; width: 520px; height: 520px; overflow: visible; }
-.part { stroke: #000; stroke-width: 8; cursor: pointer; }
+.part { stroke: #000; stroke-width: 8; cursor: pointer; outline: none; }
 .part:hover { filter: brightness(1.12); }
-.part:focus-visible { outline: none; stroke: #ffee7b; stroke-width: 12; }
+.part:focus, .part:focus-visible { outline: none; }
 .is-spinning .part { stroke: #000; stroke-width: 8; pointer-events: none; }
 #blend { pointer-events: none; }
 .hub { fill: #b98b0e; stroke: #4a3606; stroke-width: 4; }

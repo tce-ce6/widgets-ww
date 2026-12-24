@@ -226,7 +226,7 @@ window.WIDGET_DATA = {
       label: 'What is its special power?',
       supreme: 'Grant Special Leave to appeal any judgment in India',
       high: 'Superintendence over all subordinate courts in its territory',
-      district: 'Disputes can be resolved through a Lok Adalat before reaching here'
+      district: 'Enable disputes to be resolved through a Lok Adalat'
     }
   ],
   helpSteps: [

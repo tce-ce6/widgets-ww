@@ -17,11 +17,14 @@
   let token = 0;
   let steps = [];
   let opener = null;
+  let tourMode = 'help'; // 'help' | 'guide' | 'afterCross'
+  const seenGuides = { build: false, cross: false, afterCross: false };
+  const tourFull = $('#tourFull');
 
   const wait = (ms, tok) => new Promise((resolve, reject) =>
     setTimeout(() => tok === token ? resolve() : reject(new Error('cancel')), ms));
 
-  const shown = (el) => el && !el.disabled && !el.closest('[hidden], .is-used');
+  const shown = (el) => el && !el.closest('[hidden], .is-used');
 
   /** Box around every visible match, so a row of items is framed tightly. */
   const rectOf = (selector) => {
@@ -100,67 +103,103 @@
     anim: taps.length ? tapAll(taps) : null
   });
 
-  const RESTART = step('Restart', 'This takes this screen back to the beginning.', '#restartBtn', '#restartBtn');
-  const INSIGHT = step('Insight', 'Tap to read the main points.', '#insightBtn', '#insightBtn');
-  const SHADES = step('Genotypes and their shades', 'Each genotype you make is added under its shade. “Show all” fills in every genotype.', '#shadesHead', '#showBtn');
+  const RESTART = step('Restart', 'Press <b>“Restart”</b> to take this screen back to the beginning.', '#restartBtn', '#restartBtn');
+  const INSIGHT = step('Insight', 'Press <b>“Insight”</b> to read the main points.', '#insightBtn', '#insightBtn');
+  const SHADES = step('Genotypes and their shades', 'Each genotype you make is added under its shade. <b>“Show all”</b> fills in every genotype.', '#shadesHead > *', '#showBtn');
 
   /** The genes that still need something: 'gene A and gene C'. */
   const listOf = (genes) => genes.map((gene) => `gene ${gene}`).join(', ').replace(/, ([^,]*)$/, ' and $1');
 
-  /** What to do next on the first screen. */
+  /** What to do next on the first screen (only the next step, no Restart/Insight). */
   const nextInBuild = () => {
     const picked = $('.token[aria-pressed="true"]')?.dataset.allele;
     const emptyIn = (gene) => $$(`[data-gene="${gene}"] .place:not(.is-full)`).length;
     const open = ['A', 'B', 'C'].filter(emptyIn);
     const { found, most, left } = stage.dataset;
-    if (found === '27') return [step('All found', 'You found all 27 genotypes. Press “Go to The Polygenic Cross” to cross two parents.', '#wellDone', '#goBtn')];
+    if (found === '27') return [step('All found', 'You found all 27 genotypes. Press <b>“Go to The Polygenic Cross”</b> to cross two parents.', '#wellDone', '#goBtn')];
     if (picked) {
       const gene = picked.toUpperCase();
       const text = emptyIn(gene) ? `Now tap an empty gene ${gene} place.` : `Now tap a gene ${gene} place to replace its allele.`;
-      return [step('Tap a place', `You picked ${picked}. ${text}`, `.gene[data-gene="${gene}"]`, `[data-place="${gene}1"]`), SHADES];
+      return [step('Tap a place', `You picked ${picked}. ${text}`, `.gene[data-gene="${gene}"]`, `[data-place="${gene}1"]`)];
     }
     if (!$('.place.is-full')) {
       return [
         step('Pick an allele', 'Pick an allele here. Capital letters add pigment. Small letters add none.', '#tray', '.token'),
-        step('Fill the places', 'Drag it into an empty place of its own gene. Each gene needs two alleles.', '.gene', '.place'),
-        SHADES
+        step('Fill the places', 'Drag it into an empty place of its own gene. Each gene needs two alleles.', '.gene', '.place')
       ];
     }
-    if (open.length > 1) return [step('Fill the places', `Fill the empty places for ${listOf(open)}. Each gene needs two alleles, capital or small.`, '.gene', '.token', '.place:not(.is-full)'), SHADES];
+    if (open.length > 1) return [step('Fill the places', `Fill the empty places for ${listOf(open)}. Each gene needs two alleles, capital or small.`, '.gene', '.token', '.place:not(.is-full)')];
     if (open.length) {
       const [gene] = open;
       const pair = `${gene} or ${gene.toLowerCase()}`;
       const text = emptyIn(gene) === 2 ? `Fill the two gene ${gene} places. Drag ${pair} into them.` : `Fill the empty gene ${gene} place. Drag ${pair} into it.`;
-      return [step('Fill the places', text, `.gene[data-gene="${gene}"]`, `[data-allele="${gene}"]`, `[data-gene="${gene}"] .place:not(.is-full)`), SHADES];
+      return [step('Fill the places', text, `.gene[data-gene="${gene}"]`, `[data-allele="${gene}"]`, `[data-gene="${gene}"] .place:not(.is-full)`)];
     }
-    if (!$('#seeBtn').disabled) return [step('See shade', 'All six places are filled. Press “See shade” to colour the hand.', '#seeBtn', '#seeBtn'), SHADES];
+    if (!$('#seeBtn').disabled) return [step('See shade', 'All six places are filled. Press <b>“See shade”</b> to colour the hand.', '#seeBtn', '#seeBtn')];
     return [
-      step('Make a new genotype', 'Drag a new allele onto a filled place to make a new genotype. Then press “See shade”.', '.gene', '.token', '.place'),
-      step('Still to find', `You have found ${found} of 27 genotypes. Each empty box is a genotype still to find. The ${most} shade has the most left: ${left}.`, '#shadesHead')
+      step('Make a new genotype', 'Drag a new allele onto a filled place to make a new genotype. Then press <b>“See shade”</b>.', '.gene', '.token', '.place'),
+      step('Still to find', `You have found ${found} of 27 genotypes. Each empty box is a genotype still to find. The ${most} shade has the most left: ${left}.`, '#shadesHead > *')
     ];
   };
 
-  /** What to do next on the second screen. */
+  /** What to do next on the second screen (only the next step, no Restart/Insight). */
   const nextInCross = () => {
     for (const n of [1, 2]) {
       const missing = $$(`#parent${n} .options`).filter((row) => !$('[aria-pressed="true"]', row)).map((row) => row.getAttribute('aria-label').slice(-1));
       if (missing.length) return [step(`Parent ${n}`, `Choose Parent ${n}’s genotype. Pick an option for ${listOf(missing)}.`, `#parent${n}`, `#parent${n} .option`)];
     }
-    if (!$('#crossBtn').disabled) return [step('Make the cross', 'Both parents are set. Press “Make the cross” to see all their possible children.', '#crossBtn', '#crossBtn')];
+    if (!$('#crossBtn').disabled) return [step('Make the cross', 'Both parents are set. Press <b>“Make the cross”</b> to see all their possible children.', '#crossBtn', '#crossBtn')];
     const { done } = stage.dataset;
     return [
       !done.includes('box') && step('All possible children', 'Tap any box to see that child’s skin shade.', '#children header', '#board button'),
       !done.includes('bar') && step('Ratio of each shade', 'Tap a bar to highlight the boxes of that shade in the checkerboard.', '#ratio header', '#bars button:not(:disabled)'),
       !done.includes('row') && $$('#list li').length > 1 && step('Crosses you have made', 'Tap a row in the list to see that cross again.', '#crosses header', '#list li:last-child button'),
-      step('A new cross', 'Change one or both parents’ genotypes, then press “Make the cross” for a new cross.', '#parent1', '#parent1 .option[aria-pressed="false"]')
+      step('A new cross', 'Change one or both parents’ genotypes, then press <b>“Make the cross”</b> for a new cross.', '#parent1, #parent2', '#parent1 .option[aria-pressed="false"]', '#parent2 .option[aria-pressed="false"]')
     ].filter(Boolean);
   };
 
-  /* Steps for what is on screen now. */
+  /* Contextual Help steps (next-step tips only). */
   const STEPS = {
-    get build() { return [...nextInBuild(), RESTART, INSIGHT]; },
-    get cross() { return [...nextInCross(), RESTART, INSIGHT]; }
+    get build() { return nextInBuild(); },
+    get cross() { return nextInCross(); }
   };
+
+  /* Complete screen guides opened automatically on first visit and from "Full guide". */
+  const fullGuideFor = (screenName) => {
+    if (screenName === 'build') {
+      return [
+        step('Pick an allele', 'Pick an allele here. Capital letters add pigment. Small letters add none.', '#tray', '.token'),
+        step('Fill the places', 'Drag alleles into the empty places for Gene A, Gene B and Gene C. Each gene needs two alleles.', '.gene', '.token', '.place'),
+        step('See shade', 'Once all six places are filled, press <b>“See shade”</b> to colour the hand.', '#seeBtn', '#seeBtn'),
+        SHADES,
+        step('Switch screens', 'Press <b>“Build a Genotype”</b> or <b>“The Polygenic Cross”</b> to switch screens at any time.', '#tabs'),
+        RESTART,
+        INSIGHT
+      ];
+    }
+    if (screenName === 'cross') {
+      const resultsVisible = !$('#children').hidden;
+      return [
+        step('Parent 1', 'Choose Parent 1’s genotype by picking one option for Gene A, Gene B and Gene C.', '#parent1', '#parent1 .option'),
+        step('Parent 2', 'Choose Parent 2’s genotype by picking one option for Gene A, Gene B and Gene C.', '#parent2', '#parent2 .option'),
+        step('Make the cross', 'When both parents are set, press <b>“Make the cross”</b> to see all their possible children.', '#crossBtn', '#crossBtn'),
+        resultsVisible && step('All possible children', 'Tap any box to see that child’s skin shade.', '#children header', '#board button'),
+        resultsVisible && step('Ratio of each shade', 'Tap a bar to highlight the boxes of that shade in the checkerboard.', '#ratio header', '#bars button:not(:disabled)'),
+        resultsVisible && step('Crosses you have made', 'Tap a row in the list to see that cross again.', '#crosses header', '#list button'),
+        resultsVisible && step('A new cross', 'Change one or both parents’ genotypes, then press <b>“Make the cross”</b> for a new cross.', '#parent1, #parent2', '#parent1 .option[aria-pressed="false"]', '#parent2 .option[aria-pressed="false"]'),
+        RESTART,
+        INSIGHT
+      ].filter(Boolean);
+    }
+    return [];
+  };
+
+  /* Short 3-step guide shown automatically after the first cross. */
+  const AFTER_CROSS = [
+    step('All possible children', 'Tap any box to see that child’s skin shade.', '#children header', '#board button'),
+    step('Ratio of each shade', 'Tap a bar to highlight the boxes of that shade in the checkerboard.', '#ratio header', '#bars button:not(:disabled)'),
+    step('Crosses you have made', 'Every cross you make is saved here. Tap a row to see that cross again, or change the parents and press <b>“Make the cross”</b> for a new cross.', '#crosses header', '#list button')
+  ];
 
   const currentSteps = () => (STEPS[stage.dataset.step] || []).filter((item) => item.target());
 
@@ -227,6 +266,7 @@
     $('#tourCount').textContent = `Step ${index + 1} / ${steps.length}`;
     $('#tourTitle').textContent = step.title;
     $('#tourText').innerHTML = step.text;
+    tourFull.hidden = !(tourMode === 'help' && index === steps.length - 1);
     $('#tourBack').hidden = index === 0;
     $('#tourNext').textContent = index === steps.length - 1 ? 'Got it' : 'Next';
     $('#tourDots').innerHTML = steps.map((_, i) => `<i class="${i === index ? 'on' : ''}"></i>`).join('');
@@ -237,15 +277,29 @@
     if (step.anim && !reduceMotion) step.anim(tok);
   }
 
-  function open() {
-    steps = currentSteps();
+  function openWith(list, mode) {
+    steps = list.filter((item) => item.target());
     if (!steps.length) return;
+    tourMode = mode;
     opener = document.activeElement;
     tour.classList.add('is-open', 'no-anim');
     tour.setAttribute('aria-hidden', 'false');
     stage.inert = true;
     go(0);
     requestAnimationFrame(() => requestAnimationFrame(() => tour.classList.remove('no-anim')));
+    $('#tourNext').focus({ preventScroll: true });
+  }
+
+  function open() {
+    openWith(currentSteps(), 'help');
+  }
+
+  function openFullGuide() {
+    const list = fullGuideFor(stage.dataset.step);
+    if (!list.length) return;
+    tourMode = 'guide';
+    steps = list.filter((item) => item.target());
+    go(0);
     $('#tourNext').focus({ preventScroll: true });
   }
 
@@ -258,7 +312,29 @@
     if (opener && document.body.contains(opener)) opener.focus({ preventScroll: true });
   }
 
+  stage.addEventListener('wg309:screen', ({ detail }) => {
+    const name = detail && detail.screen;
+    if ((name !== 'build' && name !== 'cross') || seenGuides[name]) return;
+    seenGuides[name] = true;
+    requestAnimationFrame(() => {
+      if (stage.dataset.step === name && !tour.classList.contains('is-open')) {
+        openWith(fullGuideFor(name), 'guide');
+      }
+    });
+  });
+
+  stage.addEventListener('wg309:cross', () => {
+    if (seenGuides.afterCross) return;
+    seenGuides.afterCross = true;
+    requestAnimationFrame(() => {
+      if (stage.dataset.step === 'cross' && !tour.classList.contains('is-open')) {
+        openWith(AFTER_CROSS, 'afterCross');
+      }
+    });
+  });
+
   $('#helpBtn').addEventListener('click', open);
+  tourFull.addEventListener('click', openFullGuide);
   $('#tourSkip').addEventListener('click', close);
   $('#tourBack').addEventListener('click', () => {
     if (stepIndex > 0) go(stepIndex - 1);

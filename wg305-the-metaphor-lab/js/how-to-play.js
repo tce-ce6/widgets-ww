@@ -147,7 +147,6 @@
     ],
     final: [
       step('Your scores', 'See how you did in each activity.', '#reportTitle'),
-      step('Copy result', 'Tap to copy your scores.', '[data-do="copy"]', '[data-do="copy"]'),
       step('Start over', 'Tap to play everything again.', '[data-do="restart"]', '[data-do="restart"]')
     ]
   };
