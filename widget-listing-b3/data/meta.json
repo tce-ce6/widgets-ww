@@ -337,7 +337,7 @@
       "author": "tce-ashishg"
     },
     "wg249-the-long-profile-expedition": {
-      "updatedAt": "2026-12-21T18:51:42+05:30",
+      "updatedAt": "2026-12-28T15:25:13+05:30",
       "author": "tce-ashishg"
     },
     "wg250-varno-se-sabad-banaye-gujrati": {
@@ -377,11 +377,15 @@
       "author": "tce-ashishg"
     },
     "wg261-fact-check-desk": {
-      "updatedAt": "2026-12-23T12:04:40+05:30",
+      "updatedAt": "2026-12-24T18:09:17+05:30",
       "author": "tce-ashishg"
     },
     "wg262-linear-inequalities-in-real-life": {
       "updatedAt": "2026-12-15T19:03:29+05:30",
+      "author": "tce-ashishg"
+    },
+    "wg264-ocean-currents-warm-and-cold": {
+      "updatedAt": "2026-12-24T17:36:15+05:30",
       "author": "tce-ashishg"
     },
     "wg265-symbol-archery": {
@@ -401,7 +405,7 @@
       "author": "tce-ashishg"
     },
     "wg274-the-personification-workshop": {
-      "updatedAt": "2026-12-23T16:20:38+05:30",
+      "updatedAt": "2026-12-28T12:50:56+05:30",
       "author": "tce-ashishg"
     },
     "wg275-chiku-ke-gajar": {
@@ -413,11 +417,11 @@
       "author": "tce-ashishg"
     },
     "wg278-festivals-of-india": {
-      "updatedAt": "2026-12-24T12:56:50+05:30",
+      "updatedAt": "2026-12-28T12:50:56+05:30",
       "author": "tce-ashishg"
     },
     "wg280-stories-in-stone": {
-      "updatedAt": "2026-12-07T22:58:03+05:30",
+      "updatedAt": "2026-12-24T17:09:59+05:30",
       "author": "ShyamsundarHait"
     },
     "wg281-identifying-expenses-needs-or-wants": {
@@ -464,16 +468,24 @@
       "updatedAt": "2026-12-18T13:24:46+05:30",
       "author": "tce-ashishg"
     },
+    "wg294-right-against-exploitation": {
+      "updatedAt": "2026-12-28T12:50:56+05:30",
+      "author": "tce-ashishg"
+    },
     "wg295-a-architects-challenge-maratha-forts": {
       "updatedAt": "2026-12-23T16:20:38+05:30",
       "author": "tce-ashishg"
     },
     "wg295-the-architect-challenge": {
-      "updatedAt": "2026-12-24T15:01:17+05:30",
+      "updatedAt": "2026-12-24T17:09:59+05:30",
       "author": "ShyamsundarHait"
     },
+    "wg296-fort-quest": {
+      "updatedAt": "2026-12-24T17:36:15+05:30",
+      "author": "tce-ashishg"
+    },
     "wg303-budget-set-a-saving-goal": {
-      "updatedAt": "2026-12-23T16:14:47+05:30",
+      "updatedAt": "2026-12-28T10:13:53+05:30",
       "author": "tce-ashishg"
     },
     "wg304-spin-a-simile": {
@@ -489,7 +501,7 @@
       "author": "tce-ashishg"
     },
     "wg309-skin-colour": {
-      "updatedAt": "2026-12-24T12:56:50+05:30",
+      "updatedAt": "2026-12-28T10:13:53+05:30",
       "author": "tce-ashishg"
     },
     "wg311-colour-wheel": {
@@ -528,8 +540,12 @@
       "updatedAt": "2026-12-24T12:56:50+05:30",
       "author": "tce-ashishg"
     },
+    "wg334-kahani-main-raang-bhare": {
+      "updatedAt": "2026-12-24T17:36:15+05:30",
+      "author": "tce-ashishg"
+    },
     "wg335-apocharik-patr": {
-      "updatedAt": "2026-12-23T12:04:40+05:30",
+      "updatedAt": "2026-12-28T12:50:56+05:30",
       "author": "tce-ashishg"
     },
     "wg999-awg-test-maths-g1": {
@@ -538,6 +554,61 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-28T15:25:13+05:30",
+      "author": "tce-ashishg",
+      "message": "wg249 issues resolved",
+      "widgets": [
+        249
+      ]
+    },
+    {
+      "date": "2026-12-28T12:50:56+05:30",
+      "author": "tce-ashishg",
+      "message": "wg335 issue resolved",
+      "widgets": [
+        274,
+        278,
+        294,
+        335
+      ]
+    },
+    {
+      "date": "2026-12-28T10:13:53+05:30",
+      "author": "tce-ashishg",
+      "message": "wg303 issues resolved",
+      "widgets": [
+        303,
+        309
+      ]
+    },
+    {
+      "date": "2026-12-24T18:09:17+05:30",
+      "author": "tce-ashishg",
+      "message": "wg261 issue resolved",
+      "widgets": [
+        261
+      ]
+    },
+    {
+      "date": "2026-12-24T17:36:15+05:30",
+      "author": "tce-ashishg",
+      "message": "wg264 completed",
+      "widgets": [
+        264,
+        296,
+        334
+      ]
+    },
+    {
+      "date": "2026-12-24T17:09:59+05:30",
+      "author": "ShyamsundarHait",
+      "message": "wg295 fix and wg280 fixed",
+      "widgets": [
+        280,
+        295
+      ]
+    },
     {
       "date": "2026-12-24T15:14:54+05:30",
       "author": "ShyamsundarHait",
@@ -777,62 +848,6 @@
       "message": "Update BG.svg",
       "widgets": [
         185
-      ]
-    },
-    {
-      "date": "2026-12-18T16:42:36+05:30",
-      "author": "ShyamsundarHait",
-      "message": "Update amino acid widget styling",
-      "widgets": [
-        185
-      ]
-    },
-    {
-      "date": "2026-12-18T13:24:46+05:30",
-      "author": "tce-ashishg",
-      "message": "multiple issues resolved",
-      "widgets": [
-        240,
-        251,
-        254,
-        281,
-        290,
-        292,
-        307
-      ]
-    },
-    {
-      "date": "2026-12-17T19:05:39+05:30",
-      "author": "tce-ashishg",
-      "message": "wg281 issues resolved",
-      "widgets": [
-        281
-      ]
-    },
-    {
-      "date": "2026-12-17T16:50:29+05:30",
-      "author": "tce-ashishg",
-      "message": "wg240 loading issue resolved",
-      "widgets": [
-        240
-      ]
-    },
-    {
-      "date": "2026-12-17T15:04:46+05:30",
-      "author": "tce-ashishg",
-      "message": "wg281 issue resolved",
-      "widgets": [
-        281
-      ]
-    },
-    {
-      "date": "2026-12-17T11:37:21+05:30",
-      "author": "tce-ashishg",
-      "message": "wg244 issues resolved",
-      "widgets": [
-        227,
-        244,
-        320
       ]
     }
   ]

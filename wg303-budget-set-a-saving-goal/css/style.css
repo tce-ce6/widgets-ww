@@ -40,7 +40,7 @@ img { display: block; }
 /* ---------- shared: labels and buttons ---------- */
 .step-name { position: absolute; left: 41px; top: 18px; z-index: 1; height: 55px; padding: 0 25px; background: #0d7564; border-radius: 13px; color: #fffa73; font-size: 30px; line-height: 55px; }
 [data-step="intro"] .step-name { left: 92px; top: 133px; }
-[data-step="end"] .step-name { left: 787px; top: 150px; }
+[data-step="end"] .step-name { left: 50%; top: 136px; transform: translateX(-50%); }
 .progress { position: absolute; left: 1562px; top: 18px; z-index: 1; display: flex; align-items: center; gap: 14px; width: 317px; height: 55px; padding: 0 20px; background: #225a00; border-radius: 13px; color: #fffa73; font-size: 30px; white-space: nowrap; }
 .progress span { margin-right: 6px; }
 .progress i { width: 18px; height: 18px; background: #4f8a2a; border-radius: 50%; }
@@ -87,8 +87,9 @@ img { display: block; }
 .start-btn { position: absolute; left: 872px; top: 990px; width: 177px; }
 
 /* ---------- task 1: goal cards ---------- */
-.goals-title { position: absolute; left: 0; top: 98px; width: 1920px; color: #04382b; font-size: 42px; line-height: 60px; text-align: center; }
-.cards { position: absolute; left: 36px; top: 166px; display: grid; grid-template-columns: repeat(3, 610px); gap: 8px 9px; }
+.goals-title { position: absolute; left: 0; top: 96px; width: 1920px; color: #04382b; font-size: 38px; line-height: 44px; text-align: center; }
+.i-text { position: absolute; left: 0; top: 144px; width: 1920px; color: #04382b; font-size: 28px; font-style: italic; font-weight: 400; line-height: 34px; text-align: center; }
+.cards { position: absolute; left: 36px; top: 188px; display: grid; grid-template-columns: repeat(3, 610px); gap: 8px 9px; }
 .card { position: relative; height: 340px; padding: 24px 24px 0 268px; background: #ebecbe; border: 4px solid #29814a; border-radius: 30px; text-align: center; }
 .card::after { content: ""; position: absolute; inset: 4px; border: 2px dashed #a4a66d; border-radius: 24px; pointer-events: none; }
 .card.is-right { border: 11px solid #007404; padding: 17px 17px 0 261px; }
@@ -112,7 +113,7 @@ img { display: block; }
 .feedback.is-info { background: #00fff7; }
 .feedback.is-right { background: #3cee66; }
 .feedback.is-wrong { background: #b32a00; border-color: #ffd1c2; color: #fff; }
-#goalsFeedback { position: absolute; left: 50%; top: 891px; transform: translateX(-50%); white-space: nowrap; }
+#goalsFeedback { position: absolute; left: 50%; top: 894px; transform: translateX(-50%); white-space: nowrap; }
 
 /* ---------- tasks 2 to 4: the plan ---------- */
 #plan::before, #end::before { content: ""; position: absolute; inset: -3000px; background: #fff; }
@@ -144,6 +145,7 @@ img { display: block; }
 .chip { display: flex; flex-direction: column; justify-content: center; height: 76px; padding-left: 20px; background: #00701a; border-radius: 13px; color: #fff; font-size: 25px; font-weight: 500; line-height: 31px; }
 .chip.is-late { background: #c10000; }
 .chip.is-out { background: #5c5c5c; }
+.plan-itext { margin: 10px 20px 2px; color: #001149; font-size: 27px; font-style: italic; font-weight: 400; line-height: 32px; text-align: center; }
 .chart { position: relative; display: flex; flex: 1; gap: 5px; min-height: 0; margin: 8px 150px 0 20px; }
 .month { display: flex; flex: 1; flex-direction: column; text-align: center; }
 .month p { font-size: 24px; line-height: 28px; }
@@ -160,7 +162,7 @@ img { display: block; }
 .dots i { width: 24px; height: 24px; border-radius: 50%; }
 .line { position: absolute; inset: 0 -130px 58px 0; pointer-events: none; }
 .line p { position: absolute; left: 0; right: 0; height: 0; padding-left: calc(100% - 122px); border-top: 3px dashed #17690c; color: #17690c; font-size: 24px; font-weight: 500; line-height: 28px; }
-.chart-foot { display: grid; grid-template-columns: 690px 1fr; align-items: center; gap: 14px; height: 136px; padding: 0 16px 8px 20px; font-size: 24px; line-height: 30px; }
+.chart-foot { display: grid; grid-template-columns: 690px 1fr; align-items: center; gap: 14px; height: 124px; padding: 0 16px 8px 20px; font-size: 24px; line-height: 30px; }
 .legend span { display: inline-flex; align-items: center; gap: 10px; margin-right: 28px; white-space: nowrap; }
 .legend i { width: 34px; height: 16px; }
 .chart-foot .feedback { justify-self: end; max-width: 1096px; padding: 8px 22px; font-size: 25px; line-height: 29px; }
@@ -175,16 +177,16 @@ img { display: block; }
 .play-again-btn { position: absolute; left: 795px; top: 990px; width: 283px; }
 
 /* ---------- Insights ---------- */
-.modal { position: absolute; inset: -3000px; z-index: 40; background: rgb(0 0 0 / 80%); }
+.modal { position: absolute; inset: -3000px; z-index: 40; display: flex; align-items: center; justify-content: center; padding-top: 64px; background: rgb(0 0 0 / 80%); }
 .has-modal .wdgetTitle { opacity: .4; }
-.insights-box { position: absolute; left: 3164px; top: 3112px; width: 1583px; height: 940px; padding: 34px 60px; background: #fff; border: 6px solid #e2a500; border-radius: 16px; animation: pop .3s ease; }
-.do-this { display: flex; align-items: center; gap: 22px; height: 142px; padding: 0 24px; background: #feffda; border: 1px solid #707070; border-radius: 18px; }
-.do-this > b { padding: 0 16px; background: #ffe4bb; border-radius: 7px; font-size: 30px; line-height: 60px; white-space: nowrap; }
-.do-this ol { display: grid; grid-template-columns: 1fr 1.25fr 1.1fr; gap: 22px; }
-.do-this li { position: relative; padding-left: 46px; font-size: 24px; line-height: 29px; counter-increment: line; }
-.do-this li::before { content: counter(line); position: absolute; left: 0; top: 0; width: 36px; height: 36px; background: #125f00; border-radius: 50%; color: #fff; line-height: 36px; text-align: center; }
+.insights-box { position: relative; width: 1583px; padding: 24px 36px; background: #fff; border: 6px solid #e2a500; border-radius: 16px; animation: pop .3s ease; }
+.do-this { display: flex; align-items: center; gap: 22px; padding: 16px 24px; background: #feffda; border: 1px solid #707070; border-radius: 18px; }
+.do-this > b { padding: 0 16px; background: #ffe4bb; border-radius: 7px; font-size: 30px; line-height: 54px; white-space: nowrap; }
+.do-this ol { display: grid; grid-template-columns: 1fr 1.25fr 1.1fr; align-items: start; gap: 22px; flex: 1; }
+.do-this li { position: relative; padding-left: 44px; font-size: 24px; line-height: 30px; counter-increment: line; }
+.do-this li::before { content: counter(line); position: absolute; left: 0; top: 0; width: 32px; height: 32px; background: #125f00; border-radius: 50%; color: #fff; font-size: 20px; font-weight: 700; line-height: 32px; text-align: center; }
 #terms { width: 100%; margin-top: 18px; background: #feffda; border: 1px solid #707070; border-radius: 18px; border-spacing: 0; overflow: hidden; font-size: 28px; line-height: 34px; text-align: left; }
-#terms :is(th, td) { padding: 10px 24px; border-bottom: 1px solid #9b9b9b; font-weight: 400; }
+#terms :is(th, td) { padding: 9px 24px; border-bottom: 1px solid #9b9b9b; font-weight: 400; vertical-align: middle; }
 #terms th:first-child { width: 270px; border-right: 1px solid #9b9b9b; font-weight: 500; white-space: nowrap; }
 #terms thead th:nth-child(n) { background: #ffe4bb; font-size: 30px; font-weight: 700; }
 #terms tbody tr:last-child > * { border-bottom: 0; }

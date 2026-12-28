@@ -148,7 +148,7 @@
 .course,
 .sea {
   position: absolute;
-  top: 713px;
+  top: 676px;
   width: 227px;
   color: #10422c;
   font-size: 25px;
@@ -169,8 +169,8 @@
 
 .divider {
   position: absolute;
-  top: 667px;
-  height: 207px;
+  top: 635px;
+  height: 239px;
   border-left: 3px dashed #2a3a3a;
 }
 
@@ -458,21 +458,6 @@
 .tool--insight img { left: 26px; top: 7px; width: 56px; }
 .tool--help img { left: 12px; top: 10px; width: 51px; }
 
-.count {
-  position: absolute;
-  right: 6px;
-  top: -16px;
-  height: 34px;
-  padding: 0 12px;
-  background: #fff;
-  border: 3px solid #f7901e;
-  border-radius: 17px;
-  color: #7a3b00;
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 29px;
-}
-
 /* ---------- cards over the map ---------- */
 .card {
   position: absolute;
@@ -601,16 +586,16 @@
 .board {
   position: absolute;
   left: 50%;
-  bottom: 109px;
+  bottom: 102px;
   z-index: 7;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   width: max-content;
   min-width: 1229px;
   max-width: 1731px;
-  padding: 18px 30px 22px;
+  padding: 14px 30px 18px;
   transform: translateX(-50%);
   background: var(--board);
   border: 6px solid var(--teal);
@@ -621,13 +606,13 @@
 .board.is-empty { visibility: hidden; }
 
 #stage .prompt {
-  font-size: 30px;
-  line-height: 38px;
+  font-size: 28px;
+  line-height: 35px;
   text-wrap: balance;
 }
 
 /* once answered, the clue shrinks to one line so the board does not cover the delta */
-#stage .prompt.is-solved { font-size: 27px; white-space: nowrap; }
+#stage .prompt.is-solved { font-size: 25px; white-space: nowrap; }
 
 [data-screen="build"] .board { width: 1229px; }
 
@@ -638,21 +623,22 @@
 .cards {
   display: flex;
   justify-content: center;
-  gap: 35px;
+  gap: 32px;
+  margin-top: 8px;
 }
 
 [data-screen="build"] .cards { gap: 26px; }
 
 #long-profile-widget .option {
   position: relative;
-  min-width: 195px;
-  height: 70px;
-  padding: 0 24px;
+  min-width: 175px;
+  height: 56px;
+  padding: 0 22px;
   background: #5261c7;
   border: 3px solid #255780;
-  border-radius: 35px;
+  border-radius: 28px;
   color: #fff;
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 700;
   letter-spacing: 0.02em;
   line-height: 1;
@@ -717,13 +703,26 @@
 .mark--wrong::before { left: 18px; top: 9px; width: 6px; height: 24px; transform: rotate(45deg); }
 .mark--wrong::after { left: 18px; top: 9px; width: 6px; height: 24px; transform: rotate(-45deg); }
 
+/* compact tick/cross badges on Phase 1/2 option buttons so they stay clear of the feedback panel */
+.option .mark {
+  right: -8px;
+  top: -13px;
+  width: 36px;
+  height: 36px;
+}
+
+.option .mark--right::before { left: 8px; top: 16px; width: 5px; height: 10px; }
+.option .mark--right::after { left: 17px; top: 7px; width: 5px; height: 18px; }
+.option .mark--wrong::before,
+.option .mark--wrong::after { left: 14px; top: 7px; width: 5px; height: 19px; }
+
 #stage .feedback {
-  padding: 8px 28px;
+  padding: 7px 26px;
   background: #b3f9b8;
   border: 3px dashed #065610;
   border-radius: 25px;
-  font-size: 26px;
-  line-height: 33px;
+  font-size: 24px;
+  line-height: 31px;
 }
 
 #stage .feedback.is-bad {
@@ -906,29 +905,27 @@
 
 #stage .insight-panel h3 { font-size: 34px; font-weight: 700; line-height: 44px; }
 #stage .insight-panel p { margin-top: 12px; font-size: 30px; line-height: 40px; }
-#stage #insightList { margin-top: 34px; }
+#stage #insightList { margin-top: 24px; }
 
 #stage #insightList li {
   position: relative;
   padding-left: 30px;
-  font-size: 29px;
-  line-height: 58px;
-  white-space: nowrap;
+  font-size: 25px;
+  line-height: 46px;
+  white-space: normal;
+  margin-bottom: 10px;
 }
 
 #stage #insightList li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 23px;
+  top: 17px;
   width: 13px;
   height: 13px;
   background: #e2a500;
   border-radius: 50%;
 }
-
-#stage #insightList .is-locked { color: #666; font-style: italic; }
-#stage #insightList .is-locked::before { background: #bbb; }
 
 #long-profile-widget .close-btn {
   position: absolute;

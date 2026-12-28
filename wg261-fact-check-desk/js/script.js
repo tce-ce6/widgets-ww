@@ -201,7 +201,6 @@ document.addEventListener('DOMContentLoaded', () => {
     press($$('.answer'), button);
     if (!first) return;
     $('#page').src = `${IMG}/page-extended.svg`;
-    $('#lines').classList.add('is-open');
     $$('.line').forEach((line) => { line.disabled = false; });
     $('#next').innerHTML = `
       <p class="proof">${DATA.play.proof}</p>
@@ -247,7 +246,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     stopSpeaking();
     $$('.answer, .line').forEach((button) => { button.disabled = true; button.classList.remove('is-new'); });
-    $('#lines').classList.remove('is-open');
     $('#page').src = `${IMG}/page-normal.svg`;
 
     if (finished) {

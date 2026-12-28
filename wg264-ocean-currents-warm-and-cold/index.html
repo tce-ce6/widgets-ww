@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&ZeroWidthSpace;Ocean Currents: Warm and Cold&ZeroWidthSpace;</title>
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body id="ocean-currents-widget">
+  <div class="container">
+    <div class="mainContainerOuter">
+      <div class="wdgetTitle">
+        <h2>&ZeroWidthSpace;Ocean Currents: Warm and Cold&ZeroWidthSpace;</h2>
+        <span id="versionId" class="versionText">b4_wg264_261224_01</span>
+      </div>
+
+      <div id="viewport">
+        <img class="bg" id="homeBg" src="assets/images/intro.png" alt="">
+        <img class="bg bg--play" id="playBg" src="assets/images/act-bg.svg" alt="" hidden>
+        <div id="stage">
+          <p class="sr-only" id="announcer" role="status"></p>
+          <div id="main">
+            <section id="home">
+              <div class="home-card">
+                <p id="definition"></p>
+                <p class="i-text" id="homeHint"></p>
+                <button class="btn btn--enter" id="enterBtn" type="button"></button>
+              </div>
+            </section>
+
+            <section id="play" hidden>
+              <nav class="tabs" id="tabs">
+                <p class="i-text"><span></span><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M0 8h29M22 1l7 7-7 7"/></svg></p>
+                <button type="button" data-tab="explore"></button>
+                <button type="button" data-tab="drift"></button>
+                <button type="button" data-tab="detective"></button>
+              </nav>
+              <p class="world-name" id="worldName"></p>
+              <button class="home-btn" id="homeBtn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 4 23h6v19h11V30h6v12h11V23h6z"/></svg></button>
+
+              <div class="map" id="map" role="group" tabindex="0">
+                <canvas id="mapBase"></canvas>
+                <canvas id="mapLive"></canvas>
+                <div class="zones" id="zones"></div>
+                <div class="map-tools" id="mapTools">
+                  <button type="button" id="zoomInBtn"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M14 25h22M25 14v22"/></svg></button>
+                  <button type="button" id="zoomOutBtn"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M14 25h22"/></svg></button>
+                  <button type="button" id="centreBtn"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M14 25h7M29 25h7M25 14v7M25 29v7"/><circle cx="25" cy="25" r="4.5"/></svg></button>
+                  <button type="button" id="fullBtn" aria-pressed="false"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M11 17h28v16H11z"/></svg></button>
+                </div>
+                <p class="toast" id="toast" role="status" hidden></p>
+              </div>
+              <p class="map-note" id="mapNote"></p>
+              <ul class="legend" id="legend"></ul>
+
+              <div class="panel" id="panel">
+                <h3 id="panelTitle" tabindex="-1"></h3>
+                <p class="i-text" id="panelHint"></p>
+                <div class="panel-body" id="panelBody"></div>
+              </div>
+              <div class="actions" id="actions"></div>
+
+              <button class="pill help-btn" id="helpBtn" type="button"><img src="assets/images/help-icon.svg" alt="">Help</button>
+              <button class="pill insights-btn" id="insightsBtn" type="button"><img src="assets/images/insights-icon.svg" alt=""><span></span></button>
+              <button class="pill again-btn" id="againBtn" type="button"></button>
+            </section>
+          </div>
+
+          <div class="modal" id="popup" hidden>
+            <div class="popup-box" id="popupBox" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+              <h3 id="popupTitle"></h3>
+              <div id="popupText"></div>
+              <div class="popup-buttons" id="popupButtons"></div>
+            </div>
+          </div>
+          <div class="modal" id="insights" hidden>
+            <div class="insights-box" role="dialog" aria-modal="true" aria-label="Insights">
+              <ol id="insightsList"></ol>
+              <p class="insights-tag"><img src="assets/images/insights-icon.svg" alt=""><span></span></p>
+              <button class="close-btn" id="closeBtn" type="button"><img src="assets/images/close-btn.svg" alt=""></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tour" class="tour" aria-hidden="true">
+    <div id="tourSpot" class="tour-spot"></div>
+    <div id="tourDemo" class="tour-demo"></div>
+    <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <button id="tourSkip" class="tour-skip" type="button" aria-label="Close help">&times;</button>
+      <div id="tourCount" class="tour-count"></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="tour-nav">
+        <div id="tourDots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tourBack" class="tour-btn tour-btn--ghost" type="button">Back</button>
+          <button id="tourNext" class="tour-btn" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/map-data.js"></script>
+  <script src="./js/map.js"></script>
+  <script src="./js/content-data.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
+</body>
+</html>

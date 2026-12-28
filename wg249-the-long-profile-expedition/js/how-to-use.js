@@ -119,6 +119,12 @@
   const openOptions = () => $$('#cards .option:not(:disabled)');
   const tapOn = (selector) => (tok) => tapLoop(tok, () => [$(selector)].filter(visible).map(centre));
 
+  const PHASES = (current) => ({
+    title: 'Three phases of the expedition',
+    text: `This expedition has <b>3 phases</b>: <b>Phase 1</b> (The Descent), <b>Phase 2</b> (Build the Basin), and <b>Phase 3</b> (Field Cases &amp; The Rule). ${current}`,
+    target: () => unionRect([$('#phaseTag')]),
+    anim: null
+  });
   const SKIP = {
     title: 'Skip or restart',
     text: '<b>Skip this lap</b> moves you to the next part, but you will not earn its badge. <b>Restart</b> takes you back to the start.',
@@ -126,8 +132,8 @@
     anim: null
   };
   const INSIGHTS = {
-    title: 'Your landform notebook',
-    text: 'Each landform you pin unlocks its meaning here. Tap <b>Insights</b> to read them at any time.',
+    title: 'Insights',
+    text: 'Tap <b>Insights</b> any time to read what each river landform means.',
     target: () => unionRect([$('#insightBtn')]),
     anim: tapOn('#insightBtn')
   };
@@ -138,6 +144,7 @@
 
   const STEPS = {
     descent: [
+      PHASES('You are in <b>Phase 1</b>.'),
       {
         title: 'Ride the river',
         text: 'The boat sails from the source to the sea and stops at <b>nine landforms</b>. A ring on the map marks the one you need to name.',
@@ -171,7 +178,7 @@
     phase2: [
       {
         title: 'Build the basin',
-        text: 'Read what happens next, then tap <b>Start building</b>.',
+        text: 'You have reached <b>Phase 2 of 3</b> (Build the Basin). Read what happens next, then tap <b>Start building</b>.',
         target: () => unionRect([$('#buildBtn')]),
         anim: tapOn('#buildBtn')
       },
@@ -179,6 +186,7 @@
     ],
 
     build: [
+      PHASES('You are in <b>Phase 2</b>.'),
       {
         title: 'Pick a landform',
         text: 'Tap a tile to select it. Tap it again to put it back.',
@@ -212,6 +220,7 @@
     ],
 
     cases: [
+      PHASES('You are in <b>Phase 3</b> — Field Cases.'),
       {
         ...QUIZ_OPTIONS,
         title: 'Tap the best answer',
@@ -228,6 +237,7 @@
     ],
 
     gate: [
+      PHASES('You are in <b>Phase 3</b> — The Rule.'),
       {
         ...QUIZ_OPTIONS,
         title: 'Finish the rule',

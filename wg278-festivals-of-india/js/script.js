@@ -122,6 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const goHome = () => {
     const { door } = state;
+    if (state.done.size === Object.keys(doors).length) state.done.clear();
     drawHome();
     show('home', `[data-door="${door}"]`);
   };
@@ -184,15 +185,33 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#feedback').hidden = !text;
     $('#feedback').className = `feedback ${look}`.trim();
     $('#feedbackText').textContent = text;
+    $('#replayBtn').hidden = look !== 'is-right';
     $('#nextBtn').hidden = look !== 'is-right';
+  };
+
+  const buildParts = (festival) => {
+    if (festival.earlyParts && festival.lastPart !== undefined) {
+      const early = shuffle(festival.earlyParts);
+      const third = [0, 1, 2, 3].find((part) => !early.includes(part) && part !== festival.lastPart);
+      return [...early, third, festival.lastPart];
+    }
+    if (festival.lastPart !== undefined) {
+      const rest = shuffle([0, 1, 2, 3].filter((part) => part !== festival.lastPart));
+      if (festival.firstPart) {
+        const start = rest.find((part) => festival.firstPart.includes(part));
+        if (start !== undefined) return [start, ...rest.filter((part) => part !== start), festival.lastPart];
+      }
+      return [...rest, festival.lastPart];
+    }
+    const parts = shuffle([0, 1, 2, 3]);
+    const start = festival.firstPart ? parts.find((part) => festival.firstPart.includes(part)) : parts[0];
+    return [start, ...parts.filter((part) => part !== start)];
   };
 
   const startFestival = () => {
     const { festivals } = doors[state.door];
     const festival = current();
-    const parts = shuffle([0, 1, 2, 3]);
-    const start = festival.firstPart ? parts.find((part) => festival.firstPart.includes(part)) : parts[0];
-    state.parts = [start, ...parts.filter((part) => part !== start)];
+    state.parts = buildParts(festival);
     state.clues = 0;
     state.solved = false;
 
@@ -268,6 +287,7 @@ document.addEventListener('DOMContentLoaded', () => {
     startCompleteCelebration();
   });
 
+  $('#replayBtn').addEventListener('click', startFestival);
   $('#againBtn').addEventListener('click', () => enterDoor(state.door));
   $('#backBtn').addEventListener('click', goHome);
   $('#homeBtn').addEventListener('click', goHome);
@@ -330,7 +350,7 @@ document.addEventListener('DOMContentLoaded', () => {
     button.addEventListener('click', () => openDoor(door));
   });
   const words = {
-    '#bars': '<i></i><i></i><i></i><i></i>', '#question': game.question, '#againBtn': complete.again, '#gotBtn': complete.gotIt,
+    '#bars': '<i></i><i></i><i></i><i></i>', '#question': game.question, '#replayBtn': game.replay, '#againBtn': complete.again, '#gotBtn': complete.gotIt,
     '#insightBtn span': game.insights, '.insights-box .insights-btn span': game.insights
   };
   Object.keys(words).forEach((selector) => { $(selector).innerHTML = words[selector]; });
