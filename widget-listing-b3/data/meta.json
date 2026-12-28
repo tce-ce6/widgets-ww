@@ -421,7 +421,7 @@
       "author": "tce-ashishg"
     },
     "wg280-stories-in-stone": {
-      "updatedAt": "2026-12-24T17:09:59+05:30",
+      "updatedAt": "2026-12-28T18:10:37+05:30",
       "author": "ShyamsundarHait"
     },
     "wg281-identifying-expenses-needs-or-wants": {
@@ -554,6 +554,14 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-28T18:10:37+05:30",
+      "author": "ShyamsundarHait",
+      "message": "fixed",
+      "widgets": [
+        280
+      ]
+    },
     {
       "date": "2026-12-28T15:25:13+05:30",
       "author": "tce-ashishg",
@@ -840,14 +848,6 @@
         254,
         315,
         320
-      ]
-    },
-    {
-      "date": "2026-12-18T16:42:43+05:30",
-      "author": "ShyamsundarHait",
-      "message": "Update BG.svg",
-      "widgets": [
-        185
       ]
     }
   ]
