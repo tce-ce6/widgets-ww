@@ -79,7 +79,7 @@ window.WIDGET_DATA = {
     parts: 'Parts on the wheel', rainbow: 'Rainbow colours', tries: 'Try these',
     result: 'What your eyes see', waiting: 'Spin the wheel to find out.', why: 'Why does this happen?',
     showHint: 'Show a hint', hideHint: 'Hide the hint', next: 'Next challenge', finish: 'Finish',
-    finished: 'You finished all the challenges!', again: 'Play again', insights: 'Insights', close: 'Close'
+    finished: 'You finished all the challenges!', finishedSub: 'You mixed all 10 target colours!', again: 'Play again', insights: 'Insights', close: 'Close'
   },
   /* {…} is filled in by the widget */
   text: {

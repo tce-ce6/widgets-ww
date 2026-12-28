@@ -65,14 +65,14 @@
                     aria-controls="hint"></button>
                   <p class="hint" id="hint" hidden></p>
                 </div>
+                <div class="panel parts" id="parts">
+                  <h3></h3>
+                  <div class="chips" id="partChips"></div>
+                </div>
                 <div class="panel paints" id="paints">
                   <h3></h3>
                   <p></p>
                   <div class="pots" id="pots"></div>
-                </div>
-                <div class="panel parts" id="parts">
-                  <h3></h3>
-                  <div class="chips" id="partChips"></div>
                 </div>
                 <div class="panel tries" id="tries">
                   <h3></h3>
@@ -82,9 +82,14 @@
                 <button class="pill next-btn" id="nextBtn" type="button" hidden></button>
               </div>
               <div class="panel finish" id="finish" hidden>
+                <img class="finish-wheel" src="assets/images/home-wheel.svg" alt="">
                 <h3 id="finishText"></h3>
-                <button class="pill again-btn" id="againBtn" type="button"></button>
-                <button class="pill free-btn" data-mode="free" type="button"></button>
+                <p class="finish-sub" id="finishSub"></p>
+                <div class="finish-actions">
+                  <button class="pill again-btn" id="againBtn" type="button"></button>
+                  <button class="pill free-btn" data-mode="free" type="button"></button>
+                  <button class="pill finish-home-btn" id="finishHomeBtn" type="button"></button>
+                </div>
               </div>
 
               <button class="pill help-btn" id="helpBtn" type="button"><img src="assets/images/help-icon.svg"
