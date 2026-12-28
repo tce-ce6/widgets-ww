@@ -405,7 +405,7 @@
       "author": "tce-ashishg"
     },
     "wg274-the-personification-workshop": {
-      "updatedAt": "2026-12-23T16:20:38+05:30",
+      "updatedAt": "2026-12-28T12:50:56+05:30",
       "author": "tce-ashishg"
     },
     "wg275-chiku-ke-gajar": {
@@ -417,7 +417,7 @@
       "author": "tce-ashishg"
     },
     "wg278-festivals-of-india": {
-      "updatedAt": "2026-12-24T12:56:50+05:30",
+      "updatedAt": "2026-12-28T12:50:56+05:30",
       "author": "tce-ashishg"
     },
     "wg280-stories-in-stone": {
@@ -466,6 +466,10 @@
     },
     "wg292-simile-forge": {
       "updatedAt": "2026-12-18T13:24:46+05:30",
+      "author": "tce-ashishg"
+    },
+    "wg294-right-against-exploitation": {
+      "updatedAt": "2026-12-28T12:50:56+05:30",
       "author": "tce-ashishg"
     },
     "wg295-a-architects-challenge-maratha-forts": {
@@ -541,7 +545,7 @@
       "author": "tce-ashishg"
     },
     "wg335-apocharik-patr": {
-      "updatedAt": "2026-12-23T12:04:40+05:30",
+      "updatedAt": "2026-12-28T12:50:56+05:30",
       "author": "tce-ashishg"
     },
     "wg999-awg-test-maths-g1": {
@@ -550,6 +554,17 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-28T12:50:56+05:30",
+      "author": "tce-ashishg",
+      "message": "wg335 issue resolved",
+      "widgets": [
+        274,
+        278,
+        294,
+        335
+      ]
+    },
     {
       "date": "2026-12-28T10:13:53+05:30",
       "author": "tce-ashishg",
@@ -833,20 +848,6 @@
       "message": "Update amino acid widget styling",
       "widgets": [
         185
-      ]
-    },
-    {
-      "date": "2026-12-18T13:24:46+05:30",
-      "author": "tce-ashishg",
-      "message": "multiple issues resolved",
-      "widgets": [
-        240,
-        251,
-        254,
-        281,
-        290,
-        292,
-        307
       ]
     }
   ]
