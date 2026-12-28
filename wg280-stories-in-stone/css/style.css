@@ -735,7 +735,7 @@ body.has-modal::before {
   background: #ffbd4511;
 }
 .part-target:hover {
-  background: #fff47b0a;
+  background: transparent;
 }
 .guide {
   position: relative;
