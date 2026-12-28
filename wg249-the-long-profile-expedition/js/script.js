@@ -213,14 +213,10 @@
   /* ---------- insight notebook ---------- */
   function unlock(id) {
     S.unlocked[id] = true;
-    renderInsight();
   }
   function renderInsight() {
-    const n = Object.keys(S.unlocked).length;
-    $('insightCount').textContent = `${n}/${STOPS.length}`;
-    $('insightBtn').setAttribute('aria-label', `Insights, ${n} of ${STOPS.length} unlocked`);
+    $('insightBtn').setAttribute('aria-label', 'Insights');
     $('insightList').replaceChildren(...STOPS.map((s) => {
-      if (!S.unlocked[s.id]) return make('li', 'is-locked', 'Locked. Pin this landform on the map to unlock it.');
       const li = make('li');
       li.append(make('b', '', `${s.name}: `), s.def);
       return li;
@@ -447,6 +443,18 @@
     btn.classList.add(right ? 'is-right' : 'is-wrong');
     mark(btn, right);
     if (!right) {
+      const wrongs = [...$('quizOptions').children].filter((b) => b.classList.contains('is-wrong')).length;
+      if (wrongs >= GATE.opts.length - 1) {
+        const rightBtn = $('quizOptions').children[GATE.right];
+        rightBtn.classList.add('is-right');
+        mark(rightBtn, true);
+        [...$('quizOptions').children].forEach((b) => { b.disabled = true; });
+        showFeedback($('quizFeedback'), false, ['Not quite. ', 'bold'], `${GATE.fb[i]} `, ['The right ending is: ', 'bold'], `“${GATE.opts[GATE.right]}”`);
+        $('skipBtn').disabled = true;
+        $('quizNext').disabled = false;
+        focus($('quizNext'));
+        return;
+      }
       showFeedback($('quizFeedback'), false, ['Not quite. ', 'bold'], `${GATE.fb[i]} Try again.`);
       focus($('quizOptions').querySelector('button:not(:disabled)'));
       return;
