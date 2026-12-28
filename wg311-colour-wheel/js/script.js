@@ -346,7 +346,7 @@ document.addEventListener('DOMContentLoaded', () => {
     pickPaint(DATA.firstPaint);
     if (free) {
       setParts([WHITE, WHITE]);
-      focus($('#pots [aria-pressed="true"]'));
+      focus($('#partChips [aria-pressed="true"]'));
     } else {
       loadChallenge(0);
       focus($('#taskGoal'));
@@ -366,6 +366,10 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#lab').hidden = true;
   };
   $('#homeBtn').addEventListener('click', () => {
+    openHome();
+    focus($('#home [data-mode]'));
+  });
+  $('#finishHomeBtn').addEventListener('click', () => {
     openHome();
     focus($('#home [data-mode]'));
   });
@@ -410,8 +414,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const words = {
     '#homeTitle': DATA.home.title, '#clearBtn': labels.clear, '#resultTitle': labels.result, '#waiting': labels.waiting,
     '#whyBtn': labels.why, '#whyText': text.why, '#paints h3': labels.paints, '#paints p': labels.paintsHelp,
-    '#parts h3': labels.parts, '#tries h3': labels.tries, '#finishText': labels.finished, '#againBtn': labels.again,
-    '#insightsBtn span': labels.insights, '#insightsTitle': labels.insights
+    '#parts h3': labels.parts, '#tries h3': labels.tries, '#finishText': labels.finished, '#finishSub': labels.finishedSub,
+    '#againBtn': labels.again, '#finishHomeBtn': labels.home, '#insightsBtn span': labels.insights, '#insightsTitle': labels.insights
   };
   Object.keys(words).forEach((selector) => { $(selector).textContent = words[selector]; });
   $('#homeLines').innerHTML = DATA.home.lines;

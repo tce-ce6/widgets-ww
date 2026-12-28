@@ -108,9 +108,9 @@
   /* Steps by what is on screen. A step whose target is not there is left out. */
   const STEPS = {
     free: [
+      step('Parts on the wheel', 'Choose how many parts the wheel has.', '#partChips button', '#partChips button:nth-child(2)'),
       PAINT,
       WHEEL,
-      step('Parts on the wheel', 'Choose how many parts the wheel has.', '#partChips button', '#partChips button:nth-child(2)'),
       step('Try these', 'Tap one to paint the whole wheel.', '#tryChips button', '#tryChips button'),
       SPIN,
       SEE
@@ -126,6 +126,7 @@
     finish: [
       step('Play again', 'Do all the challenges again.', '#againBtn', '#againBtn'),
       step('Free play', 'Mix any colours you like.', '#finish .free-btn', '#finish .free-btn'),
+      step('Home', 'Return to the home screen.', '#finishHomeBtn', '#finishHomeBtn'),
       step('Insights', 'Read why the colours mix.', '#insightsBtn', '#insightsBtn')
     ]
   };

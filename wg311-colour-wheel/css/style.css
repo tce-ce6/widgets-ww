@@ -78,7 +78,7 @@ img { display: block; }
 /* ---------- panels ---------- */
 .panel { position: absolute; left: 704px; width: 1179px; padding: 14px 47px 0; background: #464646; border-radius: 20px; }
 .panel h3 { font-size: 33px; line-height: 46px; }
-.paints { top: 109px; height: 316px; }
+.paints { top: 308px; height: 316px; }
 [data-step="challenge"] .paints { top: 452px; }
 .paints p { font-size: 30px; line-height: 44px; }
 .pots { display: flex; justify-content: space-between; margin: 20px -14px 0; }
@@ -87,7 +87,7 @@ img { display: block; }
 .pots button:hover:not(:disabled) { background: #575757; }
 .pots [aria-pressed="true"] { background: #242424; border-color: #fff; transform: translateY(-8px); }
 .pots button:disabled { opacity: .5; }
-.parts { top: 442px; height: 182px; }
+.parts { top: 109px; height: 182px; }
 .tries { top: 640px; height: 290px; }
 .chips { display: flex; flex-wrap: wrap; gap: 17px 22px; margin-top: 12px; }
 .chips button { display: flex; align-items: center; gap: 16px; height: 80px; padding: 0 24px 0 16px; background: #252525; border: 2px solid #9a9a9a; border-radius: 20px; font-size: 27px; font-weight: 500; white-space: nowrap; }
@@ -105,11 +105,30 @@ img { display: block; }
 .feedback { position: absolute; left: 704px; top: 790px; display: flex; align-items: center; justify-content: center; width: 1179px; height: 152px; padding: 0 60px; background: #a9ffbd; border: 3px solid #1f8f3a; border-radius: 20px; color: #000; font-size: 34px; line-height: 46px; text-align: center; animation: pop .3s ease; }
 .feedback.is-wrong { background: #ffdada; border-color: #e53935; }
 .next-btn { left: 1270px; top: 975px; width: 280px; background: #c52a90; animation: pulse 1.2s ease-in-out infinite; }
-.finish { top: 109px; height: 322px; }
-.finish h3 { margin-top: 56px; font-size: 58px; font-weight: 500; line-height: 80px; }
-.finish .pill { top: 212px; width: 202px; }
-.finish .again-btn { left: 47px; background: #2e8b32; }
-.finish .free-btn { left: 280px; }
+.finish {
+  left: 50%;
+  top: 515px;
+  width: 1080px;
+  height: auto;
+  padding: 44px 60px 48px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 3px solid #6b6565;
+  box-shadow: 0 18px 42px rgb(0 0 0 / 45%);
+}
+.finish-wheel { width: 150px; height: 150px; }
+.finish h3 { margin-top: 22px; color: #ffff7e; font-size: 52px; font-weight: 500; line-height: 64px; }
+.finish-sub { margin-top: 10px; color: #e6e6e6; font-size: 28px; line-height: 38px; }
+.finish-actions { display: flex; align-items: center; justify-content: center; gap: 28px; margin-top: 38px; }
+.finish .pill { position: static; width: 220px; height: 70px; }
+.finish .again-btn { background: #2e8b32; }
+.finish .finish-home-btn { background: #2487b5; }
+[data-step="finish"] .mode-name { display: none; }
+[data-step="finish"] .help-btn { left: 730px; }
+[data-step="finish"] .insights-btn { left: 938px; }
 
 /* ---------- bottom buttons and Insights ---------- */
 .help-btn { left: 704px; top: 975px; justify-content: flex-start; gap: 16px; width: 176px; padding-left: 12px; background: #fdcd02; color: #000; font-size: 35px; }
