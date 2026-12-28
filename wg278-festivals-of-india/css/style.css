@@ -102,9 +102,10 @@ body:not([data-screen="home"]) #stage::before { content: ""; position: absolute;
 .options button { position: relative; height: 62px; background: #ffdd00; border: 3px solid #dd8b00; border-radius: 10px; color: #000; font-size: 30px; font-weight: 500; text-align: center; white-space: nowrap; }
 .options .is-wrong { background: #ffdcdc; border-color: #c50000; color: #a30000; text-decoration: line-through; animation: shake .35s ease; }
 .options .is-right { background: #d4febe; border-color: #00640a; color: #00490a; }
-.feedback { position: absolute; left: 706px; top: 748px; display: flex; align-items: center; justify-content: center; gap: 40px; width: 953px; height: 118px; background: #ffdcdc; border: 3px dashed #c50000; border-radius: 20px; color: #a80000; font-size: 30px; font-weight: 500; line-height: 38px; }
-.feedback.is-right { background: #d4febe; border-color: #00640a; color: #00640a; animation: glow 1s ease; }
-.next-btn { width: 270px; background: #c8410f; animation: pulse 1.2s ease-in-out infinite; }
+.feedback { position: absolute; left: 706px; top: 748px; display: flex; align-items: center; justify-content: center; gap: 18px; width: 953px; height: 118px; padding: 0 24px; background: #ffdcdc; border: 3px dashed #c50000; border-radius: 20px; color: #a80000; font-size: 28px; font-weight: 500; line-height: 36px; text-align: center; }
+.feedback.is-right { background: #d4febe; border-color: #00640a; color: #00490a; animation: glow 1s ease; }
+.replay-btn { flex: none; padding: 0 28px; min-width: 148px; background: var(--main); }
+.next-btn { flex: none; padding: 0 28px; min-width: 244px; background: #c8410f; animation: pulse 1.2s ease-in-out infinite; }
 
 /* ---------- a door is finished ---------- */
 .complete { position: absolute; inset: 0; }

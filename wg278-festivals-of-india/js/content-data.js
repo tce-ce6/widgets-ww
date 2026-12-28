@@ -1,7 +1,8 @@
 /* All the text of Festivals of India (wg278). Change it here, not in script.js.
    picture is a file name in assets/images (without .png). Text in {…} is filled in by the widget.
    firstPart: the parts of the picture that may open with clue 1 (0 top left, 1 top right, 2 bottom left,
-   3 bottom right). It keeps the face of a deity or holy figure hidden at clue 1. Without it any part may open first. */
+   3 bottom right). earlyParts: parts that open on clues 1 and 2. lastPart: the part kept hidden until
+   the festival is solved (after clue 3). Without these any part may open first. */
 window.WIDGET_DATA = {
   home: {
     text: ['Pick a door: National, Religious, or Harvest festivals.', 'Read the clues and name the festival. Each clue reveals more of the picture related to the festival.'],
@@ -15,7 +16,7 @@ window.WIDGET_DATA = {
     caption: 'A new part of the picture opens with each clue.', fullCaption: 'Here is the full picture.',
     question: 'Which festival is it?', clue: 'Clue {n}: {text}',
     wrong: 'Not this one. Here is another clue.', wrongLast: 'Not this one. Read the clues again and try once more.',
-    right: 'Well done! It’s {name}.', next: 'Next festival', last: 'Finish this door'
+    right: 'Well done! It’s {name}.', replay: 'Replay', next: 'Next festival', last: 'Finish this door'
   },
 
   complete: { allDoors: 'You opened all three doors!', text: 'You found all {n} festivals.', again: 'Play this door again', gotIt: 'Got it' },
@@ -80,7 +81,7 @@ window.WIDGET_DATA = {
           ]
         },
         {
-          name: 'Dussehra', picture: 'dussehra',
+          name: 'Dussehra', picture: 'dussehra', earlyParts: [2, 3], lastPart: 1,
           clues: [
             'This festival celebrates the victory of good over evil.',
             'People watch plays that show stories from the Ramayana.',
@@ -96,7 +97,7 @@ window.WIDGET_DATA = {
           ]
         },
         {
-          name: 'Christmas', picture: 'christmas',
+          name: 'Christmas', picture: 'christmas', lastPart: 0,
           clues: [
             'This festival celebrates a special birth in the winter season.',
             'People decorate fir trees and sing carols.',
@@ -104,7 +105,7 @@ window.WIDGET_DATA = {
           ]
         },
         {
-          name: 'Guru Nanak Jayanti', picture: 'guru-nanak-jayanti', firstPart: [1, 2, 3],
+          name: 'Guru Nanak Jayanti', picture: 'guru-nanak-jayanti', lastPart: 0,
           clues: [
             'People visit gurdwaras and take part in prayers and celebrations.',
             'Gurdwaras organise a free community meal called langar to celebrate the birth of the first Sikh Guru.',
@@ -178,7 +179,7 @@ window.WIDGET_DATA = {
       },
       festivals: [
         {
-          name: 'Makar Sankranti', picture: 'makar-sankranti',
+          name: 'Makar Sankranti', picture: 'makar-sankranti', earlyParts: [2, 3], lastPart: 1,
           clues: [
             'This festival is celebrated in January to mark the arrival of longer days.',
             'People prepare sweets using sesame seeds and jaggery.',
@@ -186,7 +187,7 @@ window.WIDGET_DATA = {
           ]
         },
         {
-          name: 'Pongal', picture: 'pongal',
+          name: 'Pongal', picture: 'pongal', earlyParts: [2, 3], lastPart: 0,
           clues: [
             'This harvest festival is celebrated with joy in Tamil Nadu.',
             'Cows and bulls are decorated and honoured.',

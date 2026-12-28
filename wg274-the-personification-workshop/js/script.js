@@ -16,6 +16,8 @@
   const hubCards = $('hub-cards');
   const levelShell = $('level-shell');
   const lvRibbon = $('lv-ribbon');
+  const lvRibbonBg = $('lv-ribbon-bg');
+  const lvRibbonNum = $('lv-ribbon-num');
   const lvTag = $('lv-tag');
   const lvName = $('lv-name');
   const lvBloom = $('lv-bloom');
@@ -375,7 +377,8 @@
   function updateLevelChrome() {
     const L = DATA.levels[state.lv - 1];
     lvRibbon.dataset.lv = String(L.id);
-    lvRibbon.textContent = String(L.id);
+    if (lvRibbonBg) lvRibbonBg.src = `assets/svg/ribbon-${L.id}.svg`;
+    if (lvRibbonNum) lvRibbonNum.textContent = String(L.id);
     lvTag.textContent = L.tag;
     lvName.textContent = L.name;
     lvBloom.textContent = L.bloom;
@@ -413,8 +416,7 @@
       card.className = 'hub-card';
       card.dataset.lv = String(L.id);
       card.innerHTML =
-        `<span class="card-ribbon" aria-hidden="true">${L.id}</span>` +
-        `<span class="hub-ribbon-fold" aria-hidden="true"></span>` +
+        `<span class="card-ribbon" aria-hidden="true"><img class="ribbon-bg" src="assets/svg/ribbon-${L.id}.svg" alt="" draggable="false"><span class="ribbon-num">${L.id}</span></span>` +
         `<span class="hub-badge">${L.tag}</span>` +
         `<div class="hub-title-row"><h2 class="hub-title">${L.name}</h2><img class="hub-icon" src="${icon}" alt="" aria-hidden="true"></div>` +
         `<p class="hub-blurb">${L.bloom}.<br>${L.shortBlurb}</p>` +
