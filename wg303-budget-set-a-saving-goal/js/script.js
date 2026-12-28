@@ -48,8 +48,9 @@ document.addEventListener('DOMContentLoaded', () => {
     $$('#progress i').forEach((dot, i) => { dot.className = i === state.task ? 'is-now' : `is-${state.dots[i] || 'todo'}`; });
   };
   const setFeedback = (box, text, look = '') => {
+    box.hidden = !text;
     box.textContent = text;
-    box.className = `feedback ${look}`;
+    box.className = look ? `feedback ${look}` : 'feedback';
   };
 
   /* ==========================================================================
@@ -89,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ${types.map((type) => `<button type="button" data-answer="${type}" aria-pressed="false">${DATA.answers[type]}</button>`).join('')}
         </div>
       </article>`).join('');
-    setFeedback($('#goalsFeedback'), DATA.goalsFeedback.start);
+    setFeedback($('#goalsFeedback'), '');
     ['#goalsReveal', '#goalsCheck'].forEach((name) => { $(name).hidden = false; });
     $('#goalsNew').hidden = true;
     $('#goalsNext').textContent = labels.skip;
@@ -105,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
     state.cards[Number(element.dataset.card)].answer = button.dataset.answer;
     $$('[data-answer]', element).forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
     element.classList.remove('is-right', 'is-wrong');
-    setFeedback($('#goalsFeedback'), DATA.goalsFeedback.start);
+    setFeedback($('#goalsFeedback'), '');
   });
 
   const finishGoals = (status, text, look) => {
@@ -238,7 +239,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#situation').innerHTML = goals.reduce((line, { name }, i) => line.replace(name, `<span class="name-${i + 1}">${name}</span>`), text);
     $('#freeMoney').innerHTML = `${labels.freeMoney} <b>${rupees(free)}</b>`;
     drawPlan();
-    setFeedback($('#planFeedback'), DATA.planFeedback.start);
+    setFeedback($('#planFeedback'), '');
     ['#planReveal', '#planCheck'].forEach((name) => { $(name).hidden = false; });
     $('#planNext').textContent = labels.skip;
     $('#planNext').className = 'btn skip-btn';
@@ -257,7 +258,7 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (name === 'saves') goal.amount += by * DATA.amountStep;
     else goal.on = !goal.on;
     drawPlan();
-    setFeedback($('#planFeedback'), DATA.planFeedback.start);
+    setFeedback($('#planFeedback'), '');
     // the row was drawn again: keep the focus on the same control
     const row = $(`[data-goal="${index}"]`);
     const same = name ? $(`[data-stepper="${name}"] [data-by="${by}"]`, row) : $('.toggle', row);
@@ -377,6 +378,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const words = {
     '#stepName': labels.step, '#savingTitle': intro.saving.title, '#savingText': intro.saving.text, '#questionsTitle': intro.title,
     '#formula': intro.formula, '#exampleText': intro.example, '#fitsText': intro.fits, '#startBtn': labels.start, '#goalsTitle': labels.goalsTitle,
+    '#goalsItext': DATA.goalsFeedback.start, '#planItext': DATA.planFeedback.start,
     '#goalsReveal': labels.reveal, '#goalsCheck': labels.check, '#goalsNew': labels.newSet, '#planReveal': labels.reveal, '#planCheck': labels.check,
     '#chartNote': labels.chartNote, '#pointsTitle': points.title, '#againBtn': labels.again, '#insightsBtn span': labels.insights,
     '#insightsTitle': labels.insights, '#doThis': labels.doThis
