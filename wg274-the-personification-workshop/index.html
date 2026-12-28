@@ -34,7 +34,10 @@
       <!-- LEVEL SHELL: Shared Top Bar + Level 1 / Level 2 -->
       <section id="level-shell" class="screen level-shell" hidden aria-label="Active level">
         <div class="level-bar">
-          <div id="lv-ribbon" class="lv-ribbon" data-lv="1">1</div>
+          <div id="lv-ribbon" class="lv-ribbon" data-lv="1">
+            <img id="lv-ribbon-bg" class="ribbon-bg" src="assets/svg/ribbon-1.svg" alt="" aria-hidden="true" draggable="false">
+            <span id="lv-ribbon-num" class="ribbon-num">1</span>
+          </div>
           <div id="lv-meta" class="lv-meta">
             <span id="lv-tag" class="lv-tag">Easy</span>
             <span class="lv-sep" aria-hidden="true">–</span>
@@ -156,7 +159,8 @@
       <!-- Level Complete Modal -->
       <div id="complete-modal" class="modal complete-modal" hidden role="dialog" aria-modal="true" aria-labelledby="complete-points">
         <div class="complete-ribbon" aria-hidden="true">
-          <img src="assets/svg/icon-trophy.svg" alt="" draggable="false">
+          <img class="complete-ribbon-bg" src="assets/svg/ribbon-trophy.svg" alt="" draggable="false">
+          <img class="complete-trophy" src="assets/svg/icon-trophy.svg" alt="" draggable="false">
         </div>
         <div class="complete-body">
           <p id="complete-badge" class="complete-badge"></p>
