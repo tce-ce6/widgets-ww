@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,12 +8,13 @@
   <link rel="stylesheet" href="./css/global_style.css">
   <link rel="stylesheet" href="./css/style.css">
 </head>
+
 <body id="fort-quest-widget">
   <div class="container">
     <div class="mainContainerOuter">
       <div class="wdgetTitle">
         <h2>&ZeroWidthSpace;Fort Quest: Strongholds of the Marathas&ZeroWidthSpace;</h2>
-        <span id="versionId" class="versionText">b4_wg296_261224_01</span>
+        <span id="versionId" class="versionText">b4_wg296_261229_01</span>
       </div>
 
       <div id="viewport">
@@ -36,16 +38,20 @@
               <div class="top-band"></div>
               <p class="i-text" id="mapHint"></p>
               <p class="progress" id="progress" role="status"></p>
-              <button class="whole-btn" id="wholeBtn" type="button" hidden><img src="assets/images/zoom-out.svg" alt=""><span></span></button>
+              <button class="whole-btn" id="wholeBtn" type="button" hidden><img src="assets/images/zoom-out.svg"
+                  alt=""><span></span></button>
               <ul class="legend" id="legend"></ul>
               <button class="home-btn" id="homeBtn" type="button"><img src="assets/images/home-btn.svg" alt=""></button>
-              <button class="help-btn" id="helpBtn" type="button"><img src="assets/images/help-icon.svg" alt=""><span></span></button>
+              <button class="help-btn" id="helpBtn" type="button"><img src="assets/images/help-icon.svg"
+                  alt=""><span></span></button>
               <p class="disclaimer" id="disclaimer" hidden></p>
 
               <div class="card" id="card" role="region">
                 <div class="photo"><img id="photo" src="assets/images/raigad.png" alt=""></div>
                 <b class="fort-number" id="fortNumber"></b>
-                <button class="close-btn" id="closeBtn" type="button"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M20 20l20 20M40 20L20 40"/></svg></button>
+                <button class="close-btn" id="closeBtn" type="button"><svg viewBox="0 0 60 60" aria-hidden="true">
+                    <path d="M20 20l20 20M40 20L20 40" />
+                  </svg></button>
                 <div class="card-body">
                   <h3 id="fortName" tabindex="-1"></h3>
                   <p class="place" id="fortPlace"></p>
@@ -72,6 +78,7 @@
               <p class="summary-ask" id="summaryAsk"></p>
               <div class="summary-buttons">
                 <button class="btn btn--dark" id="stayBtn" type="button"></button>
+                <button class="btn btn--restart" id="restartBtn" type="button"></button>
                 <button class="btn" id="toHomeBtn" type="button"></button>
               </div>
             </div>
@@ -103,4 +110,5 @@
   <script src="./js/script.js"></script>
   <script src="./js/how-to-play.js"></script>
 </body>
+
 </html>

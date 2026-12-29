@@ -41,6 +41,7 @@ window.WIDGET_DATA = {
     tiles: { hill: ['5', 'hill forts'], coastal: ['2', 'coastal forts'], land: ['1', 'land fort'] },
     question: 'Most of these forts sit on hills.<br>Why would the Marathas prefer hilltops?',
     stay: 'Stay on the map',
+    restart: 'Restart',
     home: 'Back to home'
   },
 
@@ -116,7 +117,7 @@ window.WIDGET_DATA = {
     { text: 'Andhra Pradesh', at: [1038, 742], kind: 'state', show: 'near' },
     { text: 'Karnataka', at: [842, 755], kind: 'state', show: 'full' },
     { text: 'Karnataka', at: [775, 560], kind: 'state', show: 'near' },
-    { text: 'Kerala', at: [864, 1008], kind: 'state' },
+    { text: 'Keralam', at: [864, 1008], kind: 'state' },
     { text: 'Tamil Nadu', at: [950, 975], kind: 'state', show: 'full' },
     { text: 'Tamil Nadu', at: [985, 890], kind: 'state', show: 'near' },
     { text: 'Odisha', at: [1404, 215], kind: 'state' },

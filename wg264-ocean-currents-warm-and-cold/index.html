@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,12 +8,13 @@
   <link rel="stylesheet" href="./css/global_style.css">
   <link rel="stylesheet" href="./css/style.css">
 </head>
+
 <body id="ocean-currents-widget">
   <div class="container">
     <div class="mainContainerOuter">
       <div class="wdgetTitle">
         <h2>&ZeroWidthSpace;Ocean Currents: Warm and Cold&ZeroWidthSpace;</h2>
-        <span id="versionId" class="versionText">b4_wg264_261224_01</span>
+        <span id="versionId" class="versionText">b4_wg264_261229_01</span>
       </div>
 
       <div id="viewport">
@@ -31,23 +33,36 @@
 
             <section id="play" hidden>
               <nav class="tabs" id="tabs">
-                <p class="i-text"><span></span><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M0 8h29M22 1l7 7-7 7"/></svg></p>
+                <p class="i-text"><span></span><svg viewBox="0 0 32 16" aria-hidden="true">
+                    <path d="M0 8h29M22 1l7 7-7 7" />
+                  </svg></p>
                 <button type="button" data-tab="explore"></button>
                 <button type="button" data-tab="drift"></button>
                 <button type="button" data-tab="detective"></button>
               </nav>
               <p class="world-name" id="worldName"></p>
-              <button class="home-btn" id="homeBtn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 4 23h6v19h11V30h6v12h11V23h6z"/></svg></button>
+              <button class="home-btn" id="homeBtn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M24 6 4 23h6v19h11V30h6v12h11V23h6z" />
+                </svg></button>
 
               <div class="map" id="map" role="group" tabindex="0">
                 <canvas id="mapBase"></canvas>
                 <canvas id="mapLive"></canvas>
                 <div class="zones" id="zones"></div>
                 <div class="map-tools" id="mapTools">
-                  <button type="button" id="zoomInBtn"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M14 25h22M25 14v22"/></svg></button>
-                  <button type="button" id="zoomOutBtn"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M14 25h22"/></svg></button>
-                  <button type="button" id="centreBtn"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M14 25h7M29 25h7M25 14v7M25 29v7"/><circle cx="25" cy="25" r="4.5"/></svg></button>
-                  <button type="button" id="fullBtn" aria-pressed="false"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M11 17h28v16H11z"/></svg></button>
+                  <button type="button" id="zoomInBtn"><svg viewBox="0 0 50 50" aria-hidden="true">
+                      <path d="M14 25h22M25 14v22" />
+                    </svg></button>
+                  <button type="button" id="zoomOutBtn"><svg viewBox="0 0 50 50" aria-hidden="true">
+                      <path d="M14 25h22" />
+                    </svg></button>
+                  <button type="button" id="centreBtn"><svg viewBox="0 0 50 50" aria-hidden="true">
+                      <path d="M14 25h7M29 25h7M25 14v7M25 29v7" />
+                      <circle cx="25" cy="25" r="4.5" />
+                    </svg></button>
+                  <button type="button" id="fullBtn" aria-pressed="false"><svg viewBox="0 0 50 50" aria-hidden="true">
+                      <path d="M11 17h28v16H11z" />
+                    </svg></button>
                 </div>
                 <p class="toast" id="toast" role="status" hidden></p>
               </div>
@@ -61,8 +76,10 @@
               </div>
               <div class="actions" id="actions"></div>
 
-              <button class="pill help-btn" id="helpBtn" type="button"><img src="assets/images/help-icon.svg" alt="">Help</button>
-              <button class="pill insights-btn" id="insightsBtn" type="button"><img src="assets/images/insights-icon.svg" alt=""><span></span></button>
+              <button class="pill help-btn" id="helpBtn" type="button"><img src="assets/images/help-icon.svg"
+                  alt="">Help</button>
+              <button class="pill insights-btn" id="insightsBtn" type="button"><img
+                  src="assets/images/insights-icon.svg" alt=""><span></span></button>
               <button class="pill again-btn" id="againBtn" type="button"></button>
             </section>
           </div>
@@ -78,7 +95,8 @@
             <div class="insights-box" role="dialog" aria-modal="true" aria-label="Insights">
               <ol id="insightsList"></ol>
               <p class="insights-tag"><img src="assets/images/insights-icon.svg" alt=""><span></span></p>
-              <button class="close-btn" id="closeBtn" type="button"><img src="assets/images/close-btn.svg" alt=""></button>
+              <button class="close-btn" id="closeBtn" type="button"><img src="assets/images/close-btn.svg"
+                  alt=""></button>
             </div>
           </div>
         </div>
@@ -110,4 +128,5 @@
   <script src="./js/script.js"></script>
   <script src="./js/how-to-play.js"></script>
 </body>
+
 </html>

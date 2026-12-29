@@ -237,7 +237,6 @@ document.addEventListener('DOMContentLoaded', () => {
     state.plan = goals.map(({ plan: [start, amount] }) => ({ on: true, start, amount }));
     // each goal's name gets the colour of its row and its bars
     $('#situation').innerHTML = goals.reduce((line, { name }, i) => line.replace(name, `<span class="name-${i + 1}">${name}</span>`), text);
-    $('#freeMoney').innerHTML = `${labels.freeMoney} <b>${rupees(free)}</b>`;
     drawPlan();
     setFeedback($('#planFeedback'), '');
     ['#planReveal', '#planCheck'].forEach((name) => { $(name).hidden = false; });
@@ -348,8 +347,6 @@ document.addEventListener('DOMContentLoaded', () => {
     focus($('#insightsBtn'));
   };
   $('#insightsBtn').addEventListener('click', () => {
-    const lines = /^(plan|end)/.test(stage.dataset.step) ? DATA.doThis.plan : DATA.doThis.goals;
-    $('#doThisList').innerHTML = lines.map((line) => `<li>${line}</li>`).join('');
     insights.hidden = false;
     $('#main').inert = true;
     document.body.classList.add('has-modal');
@@ -381,7 +378,7 @@ document.addEventListener('DOMContentLoaded', () => {
     '#goalsItext': DATA.goalsFeedback.start, '#planItext': DATA.planFeedback.start,
     '#goalsReveal': labels.reveal, '#goalsCheck': labels.check, '#goalsNew': labels.newSet, '#planReveal': labels.reveal, '#planCheck': labels.check,
     '#chartNote': labels.chartNote, '#pointsTitle': points.title, '#againBtn': labels.again, '#insightsBtn span': labels.insights,
-    '#insightsTitle': labels.insights, '#doThis': labels.doThis
+    '#insightsTitle': labels.insights
   };
   Object.keys(words).forEach((selector) => { $(selector).innerHTML = words[selector]; });
   const [income, expenses, freeMoney] = intro.saving.sum;

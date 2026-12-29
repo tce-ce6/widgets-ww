@@ -17,13 +17,13 @@ window.WIDGET_DATA = {
   labels: {
     step: 'Step 2 of budgeting', task: 'Task {n} of 4', start: 'Start', goalsTitle: 'Is each goal clear?', goal: 'Goal {n}',
     reveal: 'Reveal answer', check: 'Check my answer', skip: 'Skip', next: 'Next', finish: 'Finish', newSet: 'Try another set', again: 'Play again',
-    freeMoney: 'Free money each month (income minus expenses)', line: 'Free money<br>{money}',
+    line: 'Free money<br>{money}',
     needed: '{money}, needed within {n} months', nice: 'nice to have', inPlan: 'In plan', leftOut: 'Left out',
     starts: 'Starts in', month: 'Month {n}', saves: 'Saves each month',
     ready: 'Ready in month {n}', onTime: 'On time', late: 'Too late', notInPlan: 'Not in plan',
     chartNote: 'Months. A dot under a month shows when that goal is needed.',
     earlier: 'Start one month earlier', later: 'Start one month later', less: 'Save less each month', more: 'Save more each month',
-    insights: 'Insights', close: 'Close', doThis: 'Do this', term: 'Term', definition: 'Definition'
+    insights: 'Insights', close: 'Close', term: 'Term', definition: 'Definition'
   },
 
   /* ---------- Task 1: six goal cards, made from these parts ---------- */
@@ -153,18 +153,6 @@ window.WIDGET_DATA = {
   },
 
   /* ---------- Insights pop-up and the last screen ---------- */
-  doThis: {
-    goals: [
-      'Each card is a goal someone wrote down.',
-      'A clear goal says what the money is for, how much is needed and by when.',
-      'Tap the answer that fits each card, then press Check my answer.'
-    ],
-    plan: [
-      'For each goal, tap + and - to choose the month it starts and the amount saved each month.',
-      'Every goal must be ready within its time, and a month’s total saving cannot go above the free money.',
-      'Press Check my answer.'
-    ]
-  },
   terms: [
     ['Saving', 'Keeping part of your money aside instead of spending all of it.'],
     ['Savings goal', 'Something you save for, with an amount and a time by which you need it.'],

@@ -324,6 +324,25 @@
     stage.dataset.step = 'home';
     focus($('#beginBtn'));
   };
+  const resetActivity = () => {
+    closeSummary();
+    cancelAnimationFrame(flight);
+    land.style.willChange = '';
+    explored.clear();
+    current = null;
+    area = null;
+    finished = false;
+    card.classList.remove('is-open');
+    $('#disclaimer').hidden = true;
+    Object.assign(camera, FULL);
+    setNear(false);
+    refresh();
+    draw();
+    showHome(false);
+    setStep();
+    focus(bubbles[0]);
+  };
+  $('#restartBtn').addEventListener('click', resetActivity);
   $('#homeBtn').addEventListener('click', openHome);
   $('#toHomeBtn').addEventListener('click', () => {
     closeSummary();
@@ -354,7 +373,7 @@
   const words = {
     '#homeLabel': home.label, '#homeTitle': home.title, '#homeText': home.text, '#beginBtn': home.begin, '#homeNote': DATA.disclaimer, '#disclaimer': DATA.disclaimer,
     '#mapHint': map.hint, '#wholeBtn span': map.whole, '#helpBtn span': map.help, '#ask': text.question, '#backBtn': text.back,
-    '#summaryTitle': end.title, '#summaryText': end.text, '#stayBtn': end.stay, '#toHomeBtn': end.home
+    '#summaryTitle': end.title, '#summaryText': end.text, '#stayBtn': end.stay, '#restartBtn': end.restart, '#toHomeBtn': end.home
   };
   Object.entries(words).forEach(([selector, line]) => { $(selector).textContent = line; });
   $('#homeBtn').setAttribute('aria-label', map.home);

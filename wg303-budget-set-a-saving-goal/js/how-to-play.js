@@ -100,12 +100,14 @@
     anim: taps.length ? tapAll(taps) : null
   });
 
-  const INSIGHTS = step('Insights', 'Tap for what to do and what each word means.', '#insightsBtn', '#insightsBtn');
+  const TASKS = (text) => step('Four tasks to complete', text, '#progress');
+  const INSIGHTS = step('Insights', 'Tap <b>Insights</b> any time to read what each word means.', '#insightsBtn', '#insightsBtn');
   const CHECK = step('Check my answer', 'Tap to check. You can also see the answer or skip.', '.actions button:not([hidden])', '.actions button:nth-child(2)');
 
   /* Steps by what is on screen. A step whose target is not there is left out. */
   const STEPS = {
     goals: [
+      TASKS('There are <b>4 tasks</b> in total: <b>Task 1</b> (spot clear goals) and <b>Tasks 2–4</b> (plan monthly savings). Complete each task in order.'),
       step('Read the goal', 'Each card is a goal someone wrote.', '[data-card="0"] .quote'),
       step('Is it clear?', 'Tap the answer that fits the card.', '[data-card="0"] .answers', '[data-card="0"] .answers button:nth-child(2)'),
       CHECK,
@@ -114,9 +116,11 @@
     'goals-done': [
       step('Read why', 'The right answer and the reason are here.', '[data-card="0"] .reason'),
       step('Try another set', 'Tap for six new goals.', '#goalsNew', '#goalsNew'),
-      step('Next', 'Go to the next task.', '#goalsNext', '#goalsNext')
+      step('Next', 'Move on to <b>Task 2 of 4</b> to start setting a savings plan.', '#goalsNext', '#goalsNext')
     ],
     plan: [
+      TASKS('There are <b>4 tasks</b> in total. In <b>Tasks 2–4</b>, adjust each goal’s start month and monthly saving so every must-have goal is ready on time within free money.'),
+      step('Read the task', 'Read the family’s goals and monthly free money here before adjusting the plan.', '#situation'),
       step('In plan or left out', 'Tap to keep a goal or leave it out.', '[data-goal="0"] .toggle', '[data-goal="0"] .toggle'),
       step('Starts in', 'Tap − or + to change the start month.', '[data-goal="0"] [data-stepper="starts"]', '[data-goal="0"] [data-stepper="starts"] [data-by="1"]'),
       step('Saves each month', 'Tap − or + to change the amount.', '[data-goal="0"] [data-stepper="saves"]', '[data-goal="0"] [data-stepper="saves"] [data-by="1"]'),
