@@ -455,6 +455,14 @@
       openPopup(right ? words.right : words.wrong, `${chose(`${question.options[choice]}`)}<p>${question.why}</p>`, `is-small ${right ? '' : 'is-wrong'}`,
         [[labels.continue, () => focus(actions.lastElementChild)]]);
     }));
+    const cluesBtn = button(labels.viewClues, () => openPopup(
+      labels.clues.replace(':', ''),
+      `<p class="chips"><span>${item.name}</span></p><ol class="popup-clues">${item.clues.map((clue, i) => `<li><b>${i + 1}.</b>${clue}</li>`).join('')}</ol>`,
+      'is-info',
+      [[labels.close, back]]
+    ), 'btn--plain');
+    cluesBtn.id = 'cluesBtn';
+    actions.append(cluesBtn);
     if (!answered) {
       actions.append(button(labels.showAnswer, () => openPopup(labels.answer, `<p><b>${question.options[question.answer]}</b></p><p>${question.why}</p>`, 'is-small is-info', [[labels.close, back]]), 'btn--answer'));
     } else if (index < item.questions.length - 1) {

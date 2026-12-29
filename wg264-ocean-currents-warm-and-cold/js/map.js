@@ -450,6 +450,8 @@ window.createOceanMap = ({ box, base, live, onMove, onArrive }) => {
         const [x, y] = placeOn(bottle.current, n / bottle.current.count);
         if (Math.hypot(x - bottle.at[0], y - bottle.at[1]) <= nearest + .6) { bottle.part = n / bottle.current.count; break; }
       }
+      bottle.at = placeOn(bottle.current, bottle.part);
+      bottle.trail = [bottle.at];
     }
     bottles.push(bottle);
     dirty = true;

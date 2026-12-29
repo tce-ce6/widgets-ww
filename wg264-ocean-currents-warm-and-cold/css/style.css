@@ -169,6 +169,11 @@ img { display: block; }
 .popup-box.is-wrong { background: #ffdfdf; border-color: #dc6161; }
 .popup-box.is-wrong h3 { color: #850000; }
 .popup-box.is-info { background: #fffeec; border-color: #188db8; }
+.popup-box .chips { margin-bottom: 18px; }
+.popup-clues { color: #000; font-size: 26px; line-height: 36px; }
+.popup-clues li { position: relative; margin-top: 12px; padding-left: 38px; }
+.popup-clues li:first-child { margin-top: 0; }
+.popup-clues li b { position: absolute; left: 0; color: var(--hint); }
 .popup-buttons { position: absolute; left: 0; right: 0; bottom: -28px; display: flex; justify-content: center; gap: 40px; }
 .popup-buttons .btn { height: 54px; border-radius: 27px; }
 .insights-box { position: absolute; left: 3123px; top: 3077px; width: 1676px; height: 946px; background: #000216; border: 4px solid #f7901e; border-radius: 20px; color: #fff; }

@@ -11,7 +11,7 @@ window.WIDGET_DATA = {
     zoomIn: 'Zoom in', zoomOut: 'Zoom out', centre: 'Show the whole view', full: 'Large map', small: 'Small map', map: 'World map of ocean currents',
     showAnswer: 'Show Answer', checkAnswer: 'Check Answer', nextQuestion: 'Next question', nextCase: 'Next case', continue: 'Continue',
     tryAgain: 'Try Again', playAgain: 'Play again', finish: 'Finish', toDetective: 'Next: Ocean detective', toWorld: 'Next: World current map', startAgain: 'Start again',
-    showNames: 'Show current names', hideNames: 'Hide current names', chose: 'You chose:', answer: 'Answer', warm: 'Warm', cold: 'Cold', clues: 'Clues:'
+    showNames: 'Show current names', hideNames: 'Hide current names', chose: 'You chose:', answer: 'Answer', warm: 'Warm', cold: 'Cold', clues: 'Clues:', viewClues: 'View Clues'
   },
 
   notes: {
