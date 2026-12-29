@@ -48,6 +48,7 @@ img { display: block; }
 /* ---------- shared ---------- */
 .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; height: 69px; padding: 0 28px; background: #ffa020; border: 2px solid #ffa020; border-radius: 35px; color: #000; font-size: 30px; font-weight: 500; white-space: nowrap; }
 .btn--dark { background: #000; color: #ffb04a; }
+.btn--restart { background: #a80000; border-color: #a80000; color: #fff; }
 :focus-visible { outline: 4px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 3px #000; }
 :focus:not(:focus-visible) { outline: none; }
 
@@ -63,7 +64,7 @@ img { display: block; }
 .panels li:nth-child(3) { width: 372px; }
 .panels b { display: block; margin-bottom: 4px; white-space: nowrap; }
 #home .btn { position: absolute; left: 154px; top: 942px; width: 274px; }
-.home-note { position: absolute; left: 154px; top: 1032px; color: #ddd; font-size: 24px; line-height: 32px; }
+.home-note { position: absolute; left: 154px; top: 1034px; color: #cfcfcf; font-size: 18px; line-height: 24px; }
 
 /* ---------- map ---------- */
 #map { position: absolute; inset: 0; }
@@ -99,7 +100,10 @@ img { display: block; }
 .bubble.is-done i { animation: none; opacity: 0; }
 .pin b { background: #000; }
 .pin i { opacity: 0; }
+.pin:not(.is-done) i { opacity: 1; animation: ring 1.8s ease-out infinite; }
+.pin:not(.is-done) b { box-shadow: 0 0 18px 2px rgb(255 155 78 / 85%); }
 .pin span { left: 84px; top: 27px; }
+.pin.is-done i { animation: none; opacity: 0; }
 .pin.is-open { z-index: 3; }
 .pin.is-open i { opacity: 1; animation: ring 1.4s ease-out infinite; }
 .pin.is-hill b { background: #a11212; border-color: #fff; color: #fff; }
@@ -168,7 +172,8 @@ img { display: block; }
 .tiles b { position: absolute; left: 63px; top: -30px; width: 60px; height: 60px; background: #5e1206; border: 4px solid #ff9b4e; border-radius: 50%; color: #ffb27a; font-size: 32px; line-height: 52px; }
 .summary-text { margin: 18px auto 0; width: 720px; font-size: 26px; line-height: 35px; }
 .summary-ask { margin: 18px auto 0; width: 640px; padding: 16px 20px; background: #ec9f77; border-radius: 10px; font-size: 28px; font-weight: 500; line-height: 38px; }
-.summary-buttons { position: absolute; left: 0; right: 0; bottom: 28px; display: flex; justify-content: center; gap: 40px; }
+.summary-buttons { position: absolute; left: 0; right: 0; bottom: 28px; display: flex; justify-content: center; gap: 20px; }
+.summary-buttons .btn { height: 64px; padding: 0 26px; font-size: 27px; }
 
 @media (hover: hover) { :is(.btn, .whole-btn, .help-btn, .home-btn, .close-btn, .bubble b, .pin b):hover { filter: brightness(1.14); } .types button:hover:not(:disabled) { border-color: #ffac2e; } }
 

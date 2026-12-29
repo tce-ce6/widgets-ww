@@ -175,7 +175,14 @@
     ]
   };
 
-  const currentSteps = () => (STEPS[stage.dataset.step] || []).filter((item) => item.target());
+  const LARGE_STEPS = [
+    MAP,
+    step('Exit full screen', 'Tap this button to return to the side panel.', '#fullBtn', '#fullBtn'),
+    step('Insights', 'Tap to read key facts about ocean currents.', '#insightsBtn', '#insightsBtn')
+  ];
+
+  const currentSteps = () => (stage.classList.contains('is-large') ? LARGE_STEPS : (STEPS[stage.dataset.step] || []))
+    .filter((item) => item.target());
 
   function placeCard(rect) {
     const margin = 12;

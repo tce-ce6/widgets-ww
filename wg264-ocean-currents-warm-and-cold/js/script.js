@@ -89,7 +89,7 @@
 
   const setLarge = (on) => {
     stage.classList.toggle('is-large', on);
-    ['#tabs', '#panel', '#actions', '#mapNote', '#helpBtn', '#insightsBtn', '#homeBtn'].forEach((selector) => { $(selector).hidden = on; });
+    ['#tabs', '#panel', '#actions', '#mapNote', '#homeBtn'].forEach((selector) => { $(selector).hidden = on; });
     const full = $('#fullBtn');
     full.setAttribute('aria-pressed', on);
     full.setAttribute('aria-label', on ? labels.small : labels.full);
@@ -148,7 +148,7 @@
   insights.addEventListener('click', (event) => { if (event.target === insights) closeInsights(); });
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
-    closeInsights();
+    if (!insights.hidden) { closeInsights(); return; }
     if (!popup.hidden) $('#popupButtons').firstElementChild.click();
     else if (stage.classList.contains('is-large')) setLarge(false);
   });
