@@ -100,16 +100,16 @@
     anim: taps.length ? tapAll(taps) : null
   });
 
-  const HOME = step('Home', 'Go back to the first screen. Your work is kept.', '#homeBtn', '#homeBtn');
-  const MAP = step('The map', 'Drag to move it. Use the buttons or two fingers to zoom.', '#mapTools', '#zoomInBtn', '#centreBtn');
-  const TABS = step('Three activities', 'Tap a tab to open it.', '#tabs button', '#tabs button:nth-of-type(2)');
+  const HOME = step('Home', 'Go back to the first screen.', '#homeBtn', '#homeBtn');
+  const MAP = step('The map', 'Use the buttons or two fingers to zoom.', '#mapTools', '#zoomInBtn', '#centreBtn');
+  const TABS = step('Three activities', 'Tap a tab to open an activity.', '#tabs button', '#tabs button:nth-of-type(2)');
   const SHOW = step('Show the answer', 'Tap to see the answer and why.', '#actions .btn--answer', '#actions .btn--answer');
   const GO = step('Go on', 'Tap when you are ready.', '#actions .btn:last-child', '#actions .btn:last-child');
 
   /* Steps by what is on screen. A step whose target is not there is left out. */
   const STEPS = {
     explore: [
-      step('Show the currents', 'Tap to show or hide them on the map.', '.toggles', '.toggles button:nth-child(1)', '.toggles button:nth-child(2)'),
+      step('Show the currents', 'Tap to show or hide the currents on the map.', '.toggles', '.toggles button:nth-child(1)', '.toggles button:nth-child(2)'),
       step('Show the names', 'Tap to see the name of each current.', '.toggles button:nth-child(3)', '.toggles button:nth-child(3)'),
       MAP,
       TABS,
@@ -153,6 +153,7 @@
     quiz: [
       step('Read the question', 'Use the clues you have read.', '.quiz h4'),
       step('Choose', 'Tap the answer you think is right.', '.quiz .options', '.quiz .options button:nth-child(1)'),
+      step('View clues', 'Tap to read the clues for this case again.', '#cluesBtn', '#cluesBtn'),
       SHOW,
       HOME
     ],
