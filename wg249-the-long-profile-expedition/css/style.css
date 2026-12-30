@@ -894,33 +894,36 @@
 
 .insight-panel {
   position: relative;
-  width: 1625px;
-  height: 790px;
-  margin-top: 80px;
-  padding: 44px 62px 0;
+  width: fit-content;
+  max-width: 1460px;
+  height: auto;
+  margin-top: 24px;
+  padding: 42px 60px 44px;
   background: #fff;
   border: 6px solid #e2a500;
   border-radius: 16px;
 }
 
-#stage .insight-panel h3 { font-size: 34px; font-weight: 700; line-height: 44px; }
-#stage .insight-panel p { margin-top: 12px; font-size: 30px; line-height: 40px; }
-#stage #insightList { margin-top: 24px; }
+#stage .insight-panel h3 { font-size: 34px; font-weight: 700; line-height: 44px; text-align: center; }
+#stage .insight-panel p { margin-top: 10px; font-size: 28px; line-height: 38px; text-align: center; }
+#stage #insightList { width: fit-content; max-width: 100%; margin: 26px auto 0; }
 
 #stage #insightList li {
   position: relative;
   padding-left: 30px;
   font-size: 25px;
-  line-height: 46px;
+  line-height: 40px;
   white-space: normal;
   margin-bottom: 10px;
 }
+
+#stage #insightList li:last-child { margin-bottom: 0; }
 
 #stage #insightList li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 17px;
+  top: 14px;
   width: 13px;
   height: 13px;
   background: #e2a500;
