@@ -357,7 +357,7 @@
       "author": "tce-nitinc"
     },
     "wg254-the-six-tastes": {
-      "updatedAt": "2026-12-18T17:18:01+05:30",
+      "updatedAt": "2026-12-30T16:14:58+05:30",
       "author": "tce-ashishg"
     },
     "wg255-a-journey-to-the-ocean-floor": {
@@ -558,6 +558,14 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-30T16:14:58+05:30",
+      "author": "tce-ashishg",
+      "message": "wg254 issues resolved",
+      "widgets": [
+        254
+      ]
+    },
     {
       "date": "2026-12-30T16:01:52+05:30",
       "author": "tce-ashishg",
@@ -839,16 +847,6 @@
       "message": "Fix category selection in compare mode",
       "widgets": [
         185
-      ]
-    },
-    {
-      "date": "2026-12-22T14:51:11+05:30",
-      "author": "tce-ashishg",
-      "message": "wg265 completed",
-      "widgets": [
-        265,
-        267,
-        268
       ]
     }
   ]
