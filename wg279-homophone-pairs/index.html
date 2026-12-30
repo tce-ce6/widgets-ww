@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&ZeroWidthSpace;Homophone Pairs&ZeroWidthSpace;</title>
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body id="homophone-pairs-widget">
+  <div class="container">
+    <div class="mainContainerOuter">
+      <div class="wdgetTitle">
+        <h2>&ZeroWidthSpace;Homophone Pairs&ZeroWidthSpace;</h2>
+        <span id="versionId" class="versionText">b4_wg279_261230_01</span>
+      </div>
+
+      <div id="viewport">
+        <img class="bg" src="./assets/svg/bg.svg" alt="">
+
+        <div id="stage" data-screen="intro">
+          <div id="topBar" class="top-bar" hidden>
+            <div id="roundBadge" class="round-badge"></div>
+            <div id="stepTabs" class="step-tabs" aria-label="Activity steps">
+              <span class="step-tab" data-step="match">Match</span>
+              <span class="step-tab" data-step="sentences">Sentences</span>
+            </div>
+          </div>
+
+          <section id="screen-intro" class="screen is-active" data-screen="intro">
+            <div class="frame frame--intro">
+              <h1 id="introHeading" class="intro-heading"></h1>
+              <div class="example-pair" id="examplePair"></div>
+              <p id="introItext" class="intro-itext"></p>
+              <button id="startBtn" class="pill-btn pill-btn--start" type="button"></button>
+            </div>
+          </section>
+
+          <section id="screen-match" class="screen" data-screen="match" hidden>
+            <div class="frame frame--play">
+              <p id="matchItext" class="match-itext"></p>
+              <div id="matchGrid" class="match-grid"></div>
+              <p id="matchLive" class="sr-only" role="status" aria-live="polite"></p>
+            </div>
+            <button id="matchNextBtn" class="pill-btn pill-btn--orange match-next" type="button" hidden></button>
+          </section>
+
+          <section id="screen-sentences" class="screen" data-screen="sentences" hidden>
+            <div class="frame frame--play">
+              <div id="sentenceDots" class="sentence-dots" aria-hidden="true"></div>
+              <div id="sentenceStrip" class="sentence-strip">
+                <p id="sentenceText" class="sentence-text"></p>
+              </div>
+              <div id="sentenceOpts" class="sentence-opts"></div>
+              <p id="sentenceLive" class="sr-only" role="status" aria-live="polite"></p>
+            </div>
+            <button id="sentenceNextBtn" class="pill-btn pill-btn--blue sentence-next" type="button" hidden></button>
+          </section>
+
+          <section id="screen-results" class="screen" data-screen="results" hidden>
+            <div class="frame frame--results">
+              <div id="recapGrid" class="recap-grid"></div>
+              <div class="results-side">
+                <div id="trophyAnim" class="trophy-anim" aria-hidden="true"></div>
+                <h2 id="resultsHeading" class="results-heading"></h2>
+                <p id="resultsSubtitle" class="results-subtitle"></p>
+                <button id="playAgainBtn" class="pill-btn pill-btn--orange results-btn" type="button"></button>
+              </div>
+            </div>
+          </section>
+
+          <button id="helpBtn" class="help-btn" type="button" aria-label="Help" hidden>
+            <img src="./assets/images/help-btn.svg" alt="">
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tour" class="tour" aria-hidden="true">
+    <div id="tourSpot" class="tour-spot"></div>
+    <div id="tourDemo" class="tour-demo"></div>
+    <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <button id="tourSkip" class="tour-skip" type="button" aria-label="Close help">&times;</button>
+      <div id="tourCount" class="tour-count"></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="tour-nav">
+        <div id="tourDots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tourBack" class="tour-btn tour-btn--ghost" type="button">Back</button>
+          <button id="tourNext" class="tour-btn" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/lottie.min.js"></script>
+  <script src="./js/anim-data.js"></script>
+  <script src="./js/content-data.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
+</body>
+
+</html>
