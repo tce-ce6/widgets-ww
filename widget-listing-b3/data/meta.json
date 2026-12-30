@@ -337,7 +337,7 @@
       "author": "tce-ashishg"
     },
     "wg249-the-long-profile-expedition": {
-      "updatedAt": "2026-12-30T16:01:52+05:30",
+      "updatedAt": "2026-12-30T16:33:41+05:30",
       "author": "tce-ashishg"
     },
     "wg250-varno-se-sabad-banaye-gujrati": {
@@ -558,6 +558,14 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-30T16:33:41+05:30",
+      "author": "tce-ashishg",
+      "message": "wg249 issues resolved",
+      "widgets": [
+        249
+      ]
+    },
     {
       "date": "2026-12-30T16:14:58+05:30",
       "author": "tce-ashishg",
@@ -839,14 +847,6 @@
       "widgets": [
         259,
         268
-      ]
-    },
-    {
-      "date": "2026-12-22T15:27:41+05:30",
-      "author": "Shyamsunder Hait",
-      "message": "Fix category selection in compare mode",
-      "widgets": [
-        185
       ]
     }
   ]
