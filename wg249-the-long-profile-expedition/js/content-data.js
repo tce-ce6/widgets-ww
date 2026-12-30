@@ -143,7 +143,6 @@ window.WIDGET_DATA = {
     title: 'Rule Gate · The Final Question',
     q: 'As the river flows from highland to lowland, it stops cutting downwards and starts...',
     opts: [
-      '...flowing backwards towards its source.',
       '...dropping the material it has been carrying.',
       '...getting tired and drying up.',
       '...cutting downwards even faster.'
