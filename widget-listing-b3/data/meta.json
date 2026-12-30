@@ -385,7 +385,7 @@
       "author": "tce-ashishg"
     },
     "wg264-ocean-currents-warm-and-cold": {
-      "updatedAt": "2026-12-29T12:16:50+05:30",
+      "updatedAt": "2026-12-29T15:29:41+05:30",
       "author": "tce-ashishg"
     },
     "wg265-symbol-archery": {
@@ -421,8 +421,8 @@
       "author": "tce-ashishg"
     },
     "wg280-stories-in-stone": {
-      "updatedAt": "2026-12-28T18:10:37+05:30",
-      "author": "ShyamsundarHait"
+      "updatedAt": "2026-12-29T15:50:37+05:30",
+      "author": "Shyamsunder Hait"
     },
     "wg281-identifying-expenses-needs-or-wants": {
       "updatedAt": "2026-12-18T13:24:46+05:30",
@@ -554,6 +554,22 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-29T15:50:37+05:30",
+      "author": "Shyamsunder Hait",
+      "message": "Add shadows to ticket and punch elements",
+      "widgets": [
+        280
+      ]
+    },
+    {
+      "date": "2026-12-29T15:29:41+05:30",
+      "author": "tce-ashishg",
+      "message": "wg264 issues resolved",
+      "widgets": [
+        264
+      ]
+    },
     {
       "date": "2026-12-29T12:16:50+05:30",
       "author": "tce-ashishg",
@@ -828,24 +844,6 @@
       "widgets": [
         249,
         328
-      ]
-    },
-    {
-      "date": "2026-12-21T12:42:07+05:30",
-      "author": "tce-ashishg",
-      "message": "wg327 and wg227 issue resolved",
-      "widgets": [
-        227,
-        290,
-        327
-      ]
-    },
-    {
-      "date": "2026-12-18T18:22:45+05:30",
-      "author": "ShyamsundarHait",
-      "message": "wg209 xd matched",
-      "widgets": [
-        209
       ]
     }
   ]

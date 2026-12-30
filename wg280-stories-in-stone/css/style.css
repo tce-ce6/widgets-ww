@@ -1918,6 +1918,17 @@ body[data-theme='dark'] #fixbox .sub {
   mask:url('../assets/svg/ticket-cut-mask.svg') center/100% 100% no-repeat;
   border:0;border-radius:0;
 }
+.ticket-shadow{
+  flex-shrink:0;
+  filter:drop-shadow(4px 6px 8px rgba(0, 0, 0, 0.5));
+}
+.punch-shadow{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:5;
+  filter:drop-shadow(5px 8px 10px rgba(0, 0, 0, 0.55));
+}
 .punch{background:#ffff36;color:#7c1b03;box-shadow:none;padding-left:40px;padding-right:40px}
 
 /* Small completion ticket: inset frame, perforation dividers and star bands. */
