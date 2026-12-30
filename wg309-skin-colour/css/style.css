@@ -181,10 +181,10 @@ h3 {
 .i-text {
   position: absolute;
   left: 50%;
-  top: 99px;
+  top: 80px;
   height: 48px;
   padding: 0 15px;
-  background: #fffbe6;
+  /* background: #fffbe6; */
   border-radius: 24px;
   font-size: 28px;
   font-style: italic;
