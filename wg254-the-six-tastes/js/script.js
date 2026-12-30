@@ -183,10 +183,9 @@
   }
 
   function setReply(text, mood) {
-    const face = `./assets/svg/grandma${mood === 'smile' ? '' : `-${mood}`}.svg`;
+    const face = `./assets/svg/grandma-${mood === 'smile' ? 'hmm' : mood}.svg`;
     $('reply').dataset.mood = mood;
     $('replyFace').src = face;
-    $('orderFace').src = mood === 'hmm' ? './assets/svg/grandma.svg' : face;
     $('replyText').innerHTML = `<span class="sr-only">Grandma says: </span>${text}`;
     fitText($('replyText'), 18);
   }
