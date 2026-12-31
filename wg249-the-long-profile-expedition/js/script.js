@@ -27,7 +27,7 @@
     screen: 'stages',
     stop: 0, tries: 0, awaiting: false, firstTry: {}, missed: {}, unlocked: {},
     tiles: [], selected: null, placed: {}, refusals: 0,
-    caseIdx: 0, caseResults: [], gateCorrect: false,
+    caseIdx: 0, caseResults: [], gateCorrect: false, gateAnswered: false,
     skipped: {}, badges: {}
   });
   const casesCorrect = () => S.caseResults.filter(Boolean).length;
@@ -429,39 +429,27 @@
   function openGate() {
     show('gate');
     S.skipped.gate = false;
+    S.gateAnswered = false;
+    S.gateCorrect = false;
     fill($('quizPrompt'), ['Phase 3. ', 'dark'], `Field cases done: ${casesCorrect()} of ${CASES.length}. One rule remains.`);
     $('quizTitle').textContent = GATE.title;
     fill($('quizQuestion'), 'One rule ties every landform on this map together:', make('br'), `“${GATE.q}”`);
     quizReset('Collect your record');
     $('quizNext').className = 'pill pill--brown';
-    optionButtons(GATE.opts, answerGate);
+    optionButtons(shuffle(GATE.opts), answerGate);
   }
   function answerGate(option, btn) {
+    if (S.gateAnswered) return;
+    S.gateAnswered = true;
     const i = GATE.opts.indexOf(option);
     const right = i === GATE.right;
-    btn.disabled = true;
-    btn.classList.add(right ? 'is-right' : 'is-wrong');
-    mark(btn, right);
-    if (!right) {
-      const wrongs = [...$('quizOptions').children].filter((b) => b.classList.contains('is-wrong')).length;
-      if (wrongs >= GATE.opts.length - 1) {
-        const rightBtn = $('quizOptions').children[GATE.right];
-        rightBtn.classList.add('is-right');
-        mark(rightBtn, true);
-        [...$('quizOptions').children].forEach((b) => { b.disabled = true; });
-        showFeedback($('quizFeedback'), false, ['Not quite. ', 'bold'], `${GATE.fb[i]} `, ['The right ending is: ', 'bold'], `“${GATE.opts[GATE.right]}”`);
-        $('skipBtn').disabled = true;
-        $('quizNext').disabled = false;
-        focus($('quizNext'));
-        return;
-      }
-      showFeedback($('quizFeedback'), false, ['Not quite. ', 'bold'], `${GATE.fb[i]} Try again.`);
-      focus($('quizOptions').querySelector('button:not(:disabled)'));
-      return;
-    }
-    S.gateCorrect = true;
-    showFeedback($('quizFeedback'), true, GATE.fb[i]);
-    [...$('quizOptions').children].forEach((b) => { b.disabled = true; });
+    S.gateCorrect = right;
+    [...$('quizOptions').children].forEach((b) => {
+      b.disabled = true;
+      if (b.textContent === GATE.opts[GATE.right]) { b.classList.add('is-right'); mark(b, true); }
+    });
+    if (!right) { btn.classList.add('is-wrong'); mark(btn, false); }
+    showFeedback($('quizFeedback'), right, [right ? 'Correct. ' : 'Not quite. ', 'bold'], GATE.fb[i]);
     $('skipBtn').disabled = true;
     $('quizNext').disabled = false;
     focus($('quizNext'));
