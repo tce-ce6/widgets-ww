@@ -149,8 +149,7 @@ window.WIDGET_DATA = {
     ],
     right: 0,
     fb: [
-      'Rivers only flow one way: downhill.',
-      'Correct. Cutting high up, dropping low down. That one rule built every landform on this map.',
+      'Cutting high up, dropping low down. That one rule built every landform on this map.',
       'Rivers do not tire. They slow down, and slow water must drop its load.',
       'Look at your own map: the gorge is up in the highland, the flat silt is all down here.'
     ]

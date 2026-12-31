@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Map Scale Explorer</title>
+  <link rel="stylesheet" href="css/global_style.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="stage-outer" class="stage-outer">
+    <div id="stage-root" class="stage-root" role="application" aria-label="Map Scale Explorer">
+      <!-- Background topographic texture -->
+      <img src="assets/svg/bg.svg" alt="" class="stage-bg" aria-hidden="true" draggable="false" />
+
+      <!-- Top Title Pill -->
+      <header class="widget-header" aria-label="Widget Title">
+        <div class="header-pill">
+          <h1 class="header-title">Map Scale Explorer</h1>
+        </div>
+      </header>
+
+      <!-- Version Tag -->
+      <span id="versionId" class="versionText" aria-hidden="true">b4_wg322_261231_01</span>
+
+      <!-- Main Screen Container -->
+      <main id="app-main" class="app-main">
+        <!-- HOME / INITIAL SCREEN -->
+        <section id="screen-home" class="screen active" aria-label="Home screen">
+          <div class="desk-shelf" aria-hidden="true">
+            <div class="desk-top"></div>
+            <div class="desk-edge"></div>
+          </div>
+
+          <div class="home-card">
+            <div class="home-question-pill">
+              <h2>How much ground does the map stand for?</h2>
+            </div>
+
+            <div class="home-demo-strip" aria-label="Three ways to write the same map scale">
+              <img src="assets/svg/folded-map.svg" alt="" class="home-folded-map" aria-hidden="true" draggable="false" />
+              <div class="home-demo-item">
+                <span class="home-demo-text">1 cm = 500 m</span>
+              </div>
+              <div class="home-demo-divider" aria-hidden="true"></div>
+              <div class="home-demo-item home-demo-bar" id="homeDemoBar">
+                <!-- Populated by script.js with crisp bar scale SVG -->
+              </div>
+              <div class="home-demo-divider" aria-hidden="true"></div>
+              <div class="home-demo-item">
+                <span class="home-demo-text">1 : 50,000</span>
+              </div>
+            </div>
+
+            <p class="itext home-itext">Tap any section to enter and explore.</p>
+
+            <div class="home-actions">
+              <button type="button" id="btnGoUnderstand" class="home-cta cta-understand" data-nav="understand">
+                <img src="assets/svg/icon-understand.svg" alt="" class="cta-icon" aria-hidden="true" draggable="false" />
+                <span class="cta-label">Understand<br />the Scales</span>
+              </button>
+              <button type="button" id="btnGoExplore" class="home-cta cta-explore" data-nav="picker">
+                <img src="assets/svg/icon-explore.svg" alt="" class="cta-icon" aria-hidden="true" draggable="false" />
+                <span class="cta-label">Explore Different<br />Situations</span>
+              </button>
+            </div>
+          </div>
+
+          <img src="assets/svg/globe.svg" alt="" class="home-globe" aria-hidden="true" draggable="false" />
+        </section>
+
+        <!-- SCREEN 1: UNDERSTAND THE SCALES -->
+        <section id="screen-understand" class="screen" aria-label="Understand the Scales">
+          <div class="understand-card">
+            <nav class="scale-tabs" role="tablist" aria-label="Scale types">
+              <button type="button" role="tab" class="scale-tab tab-statement active" data-scale="statement" aria-selected="true">
+                Statement scale
+              </button>
+              <button type="button" role="tab" class="scale-tab tab-graphical" data-scale="graphical" aria-selected="false">
+                Graphical scale
+              </button>
+              <button type="button" role="tab" class="scale-tab tab-rf" data-scale="rf" aria-selected="false">
+                Representative Fraction (RF)
+              </button>
+            </nav>
+
+            <div id="uQuestionBox" class="u-question-box">
+              <p id="uItext" class="itext u-itext">Tap the numbers below to fill the blank.</p>
+              <div id="uGiven" class="u-given"></div>
+              <div id="uSentence" class="u-sentence"></div>
+              <div id="uConfetti" class="confetti-layer" aria-hidden="true"></div>
+            </div>
+
+            <div class="u-mid-zone">
+              <div id="uFeedback" class="u-feedback" role="status" aria-live="polite" hidden>
+                <span id="uFeedbackText" class="u-feedback-text"></span>
+                <button type="button" id="uFeedbackClose" class="popup-close-btn" aria-label="Close feedback">&times;</button>
+              </div>
+              <div id="uInfoRow" class="u-info-row">
+                <div id="uWayStrip" class="u-way-strip" hidden></div>
+                <div id="uAnswerPill" class="u-answer-pill" hidden></div>
+              </div>
+            </div>
+
+            <div id="uKeypad" class="u-keypad" role="group" aria-label="Number tiles">
+              <button type="button" class="num-tile" data-key="7">7</button>
+              <button type="button" class="num-tile" data-key="8">8</button>
+              <button type="button" class="num-tile" data-key="9">9</button>
+              <button type="button" class="num-tile" data-key="4">4</button>
+              <button type="button" class="num-tile" data-key="5">5</button>
+              <button type="button" class="num-tile" data-key="6">6</button>
+              <button type="button" class="num-tile" data-key="1">1</button>
+              <button type="button" class="num-tile" data-key="2">2</button>
+              <button type="button" class="num-tile" data-key="3">3</button>
+              <button type="button" class="num-tile" data-key="." aria-label="Decimal point">.</button>
+              <button type="button" class="num-tile" data-key="0">0</button>
+              <button type="button" class="num-tile tile-del" data-key="del" aria-label="Delete">
+                <img src="assets/svg/backspace-icon.svg" alt="" class="tile-del-icon" aria-hidden="true" draggable="false" />
+              </button>
+            </div>
+
+            <div class="u-action-bar">
+              <div class="u-action-left">
+                <button type="button" id="uCheckBtn" class="pill-btn btn-green">Check</button>
+                <button type="button" id="uShowAnsBtn" class="pill-btn btn-outline-green" aria-pressed="false">Show answer</button>
+                <div id="uBlankToggle" class="u-blank-toggle" hidden>
+                  <button type="button" id="uSelFirstBtn" class="pill-btn btn-blank-sel active" data-blank-sel="a" aria-pressed="true">1st blank</button>
+                  <button type="button" id="uSelSecondBtn" class="pill-btn btn-blank-sel" data-blank-sel="b" aria-pressed="false">2nd blank</button>
+                </div>
+              </div>
+              <div class="u-action-right">
+                <button type="button" id="uNextBtn" class="pill-btn btn-pink">Next</button>
+                <button type="button" id="uNewScaleBtn" class="pill-btn btn-blue">New scale</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCREEN 2: EXPLORE CASE PICKER -->
+        <section id="screen-picker" class="screen" aria-label="Explore different situations">
+          <div class="desk-shelf" aria-hidden="true">
+            <div class="desk-top"></div>
+            <div class="desk-edge"></div>
+          </div>
+
+          <div class="picker-heading">
+            <h2>Explore different situations</h2>
+            <p class="itext picker-itext">Tap a case to solve.</p>
+          </div>
+
+          <div class="picker-card" id="pickerCard">
+            <!-- Populated by script.js -->
+          </div>
+
+          <img src="assets/svg/globe.svg" alt="" class="picker-globe" aria-hidden="true" draggable="false" />
+        </section>
+
+        <!-- SCREEN 3: CASE ACTIVITY -->
+        <section id="screen-case" class="screen" aria-label="Case activity">
+          <div class="case-top-grid">
+            <!-- Left Panel -->
+            <div class="case-left" id="caseLeft">
+              <div id="caseTab" class="case-tab">
+                <h2 id="caseTitle" class="case-title">Measure the trail</h2>
+              </div>
+              <div id="caseStoryBox" class="case-story-box">
+                <p id="caseStory" class="case-story"></p>
+                <p class="itext case-itext">Need to measure? Tap Show ruler. Drag it to move it, and drag the dark circle to turn it.</p>
+
+                <div id="caseFeedback" class="case-popup" role="status" aria-live="polite" hidden>
+                  <button type="button" id="caseFeedbackClose" class="popup-close-circle" aria-label="Close feedback">&times;</button>
+                  <div id="caseFeedbackText" class="case-popup-text"></div>
+                </div>
+
+                <div id="caseAnswerPopup" class="case-popup popup-answer" role="region" aria-label="Answer explanation" hidden>
+                  <button type="button" id="caseAnswerClose" class="popup-close-circle answer-close" aria-label="Close answer">&times;</button>
+                  <div id="caseAnswerText" class="case-popup-text"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Map Stage -->
+            <div class="case-stage-wrap">
+              <div id="mapStage" class="map-stage" aria-label="Interactive map area">
+                <div id="mapFigs" class="map-figs"></div>
+                <div id="cConfetti" class="confetti-layer" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Dock -->
+          <div class="case-dock">
+            <div id="caseOptions" class="case-options" role="group" aria-label="Answer options"></div>
+            <div class="case-controls">
+              <div class="case-controls-left">
+                <button type="button" id="btnAllCases" class="pill-btn btn-teal">All cases</button>
+                <button type="button" id="btnToggleRuler" class="pill-btn btn-blue" aria-pressed="false">Show ruler</button>
+                <button type="button" id="btnCaseShowAns" class="pill-btn btn-outline-green" aria-pressed="false">Show answer</button>
+              </div>
+              <div class="case-controls-right">
+                <button type="button" id="btnNextCase" class="pill-btn btn-pink">Next case</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Global Bottom-Left Dock (hidden on Home) -->
+      <nav id="globalDock" class="global-dock" aria-label="Global navigation" hidden>
+        <button type="button" id="homeBtn" class="global-home-btn" aria-label="Home">
+          <img src="assets/svg/home-icon.svg" alt="" class="home-icon-img" aria-hidden="true" draggable="false" />
+        </button>
+        <button type="button" id="helpBtn" class="global-help-btn" aria-label="Help">
+          <img src="assets/svg/help-icon.svg" alt="" class="help-icon-img" aria-hidden="true" draggable="false" />
+          <span class="help-label">Help</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Full-viewport Help Tour Overlay (kept outside scaled stage) -->
+  <div id="htp-overlay" class="htp-overlay" role="dialog" aria-modal="true" aria-labelledby="htp-title" hidden>
+    <div id="htp-spotlight" class="htp-spotlight" aria-hidden="true"></div>
+    <div id="htp-card" class="htp-card">
+      <div class="htp-header">
+        <h3 id="htp-title" class="htp-title">Help</h3>
+        <button type="button" id="htp-close" class="htp-close" aria-label="Close help">&times;</button>
+      </div>
+      <p id="htp-body" class="htp-body"></p>
+      <div class="htp-footer">
+        <span id="htp-step-count" class="htp-step-count"></span>
+        <div class="htp-nav-btns">
+          <button type="button" id="htp-prev" class="htp-btn htp-btn-sec">Back</button>
+          <button type="button" id="htp-next" class="htp-btn htp-btn-pri">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/lottie.min.js"></script>
+  <script src="js/anim-data.js"></script>
+  <script src="js/content-data.js"></script>
+  <script src="js/how-to-play.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
