@@ -56,23 +56,13 @@ img { display: block; }
 .about p { margin-top: 6px; font-size: 30px; line-height: 40px; }
 .start-btn { position: absolute; left: 1420px; top: 800px; width: 209px; height: 93px; background: #0b78cf; border-radius: 47px; animation: pulse 1.4s ease-in-out infinite; }
 
-/* ---------- worked example ---------- */
-.sheet { position: absolute; left: 90px; top: 122px; width: 1740px; height: 836px; padding: 28px 48px; background: #fff; border: 3px solid #000; border-radius: 20px; }
-.sheet h3 { font-size: 36px; line-height: 48px; }
-.situation { position: absolute; left: 48px; top: 96px; width: 650px; height: 700px; padding: 30px 36px; background: #f2ffe1; border-radius: 33px; font-size: 30px; line-height: 40px; }
-.situation img { width: 130px; margin: 0 auto 10px; }
-.situation h4 { font-size: 30px; line-height: 40px; text-align: center; }
-.situation p { margin-top: 24px; }
-.method { position: absolute; left: 740px; top: 96px; width: 940px; font-size: 28px; line-height: 38px; }
-.method h4 { font-size: 30px; line-height: 40px; }
-.method li { position: relative; margin-top: 12px; padding-left: 52px; counter-increment: line; }
-.method li::before { content: counter(line); position: absolute; left: 0; top: 1px; width: 36px; height: 36px; background: #54743e; border-radius: 50%; color: #fff; font-size: 24px; font-weight: 700; line-height: 36px; text-align: center; }
-.tasks-btn { position: absolute; right: 48px; bottom: 28px; width: 320px; height: 80px; background: #b814b2; border-radius: 40px; }
-
 /* ---------- the task ---------- */
 .progress { position: absolute; right: 65px; top: 24px; display: flex; gap: 9px; }
-.progress i { width: 21px; height: 21px; background: #000; }
-.progress .is-done { background: #8bdf71; }
+.progress i { width: 21px; height: 21px; background: #000; border-radius: 3px; }
+.progress .is-tagged { background: #ffd94a; }
+.progress .is-right { background: #8bdf71; }
+.progress .is-wrong { background: #ff5c5c; }
+.progress .is-shown { background: #7ec4ff; }
 .do-this { position: absolute; left: 50%; top: 102px; transform: translateX(-50%); width: max-content; color: #fff; font-size: 24px; font-style: italic; line-height: 30px; text-align: left; counter-reset: line; }
 .do-this li::before { content: counter(line) ". "; counter-increment: line; }
 .feedback { position: absolute; left: 50%; top: 102px; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; width: 1020px; height: 92px; padding: 6px 28px; background: #fff; border: 3px solid #000; border-radius: 20px; font-size: 26px; font-weight: 500; line-height: 30px; text-align: center; }

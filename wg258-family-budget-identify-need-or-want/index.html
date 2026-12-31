@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,12 +8,13 @@
   <link rel="stylesheet" href="./css/global_style.css">
   <link rel="stylesheet" href="./css/style.css">
 </head>
+
 <body id="need-or-want-widget">
   <div class="container">
     <div class="mainContainerOuter">
       <div class="wdgetTitle">
         <h2>&ZeroWidthSpace;Need or Want? It Depends&ZeroWidthSpace;</h2>
-        <span id="versionId" class="versionText">b4_wg258_261223_01</span>
+        <span id="versionId" class="versionText">b4_wg258_261231_01</span>
       </div>
 
       <div id="viewport">
@@ -23,22 +25,6 @@
               <p class="income" id="income"></p>
               <div class="about" id="about"></div>
               <button class="pill start-btn" id="startBtn" type="button"></button>
-            </section>
-
-            <section id="example" hidden>
-              <div class="sheet">
-                <h3 id="exampleTitle" tabindex="-1"></h3>
-                <div class="situation">
-                  <img src="assets/images/bus.svg" alt="">
-                  <h4 id="situationTitle"></h4>
-                  <div id="situationText"></div>
-                </div>
-                <div class="method">
-                  <h4 id="methodTitle"></h4>
-                  <ol id="methodSteps"></ol>
-                </div>
-                <button class="pill tasks-btn" id="tasksBtn" type="button"></button>
-              </div>
             </section>
 
             <section id="task" hidden>
@@ -58,20 +44,26 @@
                 <h4 id="pointsTitle"></h4>
                 <ul id="pointsList"></ul>
               </div>
-              <div class="think"><p id="thinkText"></p><p id="score"></p></div>
+              <div class="think">
+                <p id="thinkText"></p>
+                <p id="score"></p>
+              </div>
               <button class="pill again-btn" id="againBtn" type="button"></button>
             </section>
 
             <div class="bottom">
-              <button class="pill help-btn" id="helpBtn" type="button"><img src="assets/images/help-icon.svg" alt="">Help</button>
-              <button class="pill insights-btn" id="insightsBtn" type="button"><img src="assets/images/insights-icon.svg" alt=""><span></span></button>
+              <button class="pill help-btn" id="helpBtn" type="button"><img src="assets/images/help-icon.svg"
+                  alt="">Help</button>
+              <button class="pill insights-btn" id="insightsBtn" type="button"><img
+                  src="assets/images/insights-icon.svg" alt=""><span></span></button>
             </div>
           </div>
 
           <div class="modal" id="insights" hidden>
             <div class="insights-box" role="dialog" aria-modal="true" aria-labelledby="insightsTitle">
               <h3 class="sr-only" id="insightsTitle"></h3>
-              <button class="close-btn" id="closeBtn" type="button"><img src="assets/images/close-btn.svg" alt=""></button>
+              <button class="close-btn" id="closeBtn" type="button"><img src="assets/images/close-btn.svg"
+                  alt=""></button>
               <dl id="terms"></dl>
             </div>
           </div>
@@ -102,4 +94,5 @@
   <script src="./js/script.js"></script>
   <script src="./js/how-to-play.js"></script>
 </body>
+
 </html>

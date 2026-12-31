@@ -11,26 +11,6 @@ window.WIDGET_DATA = {
     start: 'Start'
   },
 
-  example: {
-    title: 'A worked example: the same item in two situations',
-    situationTitle: 'The situation',
-    situation: [
-      'Roy’s school is 4 km from home, and there is no bus on his route.',
-      '<b>Situation A:</b> Roy has no way to get to school. A bicycle for ₹3,500 would solve it.',
-      '<b>Situation B:</b> Roy already has a working bicycle and asks for a new racing bicycle for ₹9,000.'
-    ],
-    methodTitle: 'How to work it out',
-    method: [
-      'Read the situation first, not just the name of the item. Here the item is a bicycle in both cases.',
-      'Ask one question: is it essential for health, safety, education or earning?',
-      'In Situation A, Roy cannot reach school without it. It is essential for education, so it is a need.',
-      'In Situation B, a working bicycle already does the job. Nothing essential is missing, so the racing bicycle is a want.',
-      'Look for the same pattern on every card: a broken thing the family depends on is a need to fix, while something that already works and is only being replaced or upgraded is a want.',
-      'Ask who earns with it. A tool the family uses to earn money can be a need.'
-    ],
-    start: 'Start the tasks'
-  },
-
   task: {
     doThis: [
       'Read each situation. Every item appears twice, in two different situations.',
@@ -85,9 +65,9 @@ window.WIDGET_DATA = {
       'Spending that helps a person earn money, such as a tool used for work, can be a need.'
     ],
     think: 'Think of something at home that is a need for one person but a want for another. What makes the difference?',
-    solved: 'Solved on your own: 1 of 1.',
-    shown: 'Solved on your own: 0 of 1. Answers revealed: 1.',
-    skipped: 'Solved on your own: 0 of 1.',
+    solved: 'Solved on your own: {solved} of {total}.',
+    shown: 'Solved on your own: {solved} of {total}. Answers revealed: {revealed} of {total}.',
+    skipped: 'Solved on your own: {solved} of {total}.',
     again: 'Start again'
   },
 
