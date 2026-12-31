@@ -369,7 +369,7 @@
       "author": "tce-ashishg"
     },
     "wg258-family-budget-identify-need-or-want": {
-      "updatedAt": "2026-12-24T12:56:50+05:30",
+      "updatedAt": "2026-12-31T15:05:53+05:30",
       "author": "tce-ashishg"
     },
     "wg259-word-dominoes": {
@@ -552,12 +552,30 @@
       "updatedAt": "2026-12-28T12:50:56+05:30",
       "author": "tce-ashishg"
     },
+    "wg346-konsa-wagh-gujrati": {
+      "updatedAt": "2026-12-31T15:05:53+05:30",
+      "author": "tce-ashishg"
+    },
+    "wg347-jurisdiction-the-supreme-court": {
+      "updatedAt": "2026-12-31T15:05:53+05:30",
+      "author": "tce-ashishg"
+    },
     "wg999-awg-test-maths-g1": {
       "updatedAt": "2026-11-19T17:36:49+05:30",
       "author": "tce-nitinc"
     }
   },
   "commits": [
+    {
+      "date": "2026-12-31T15:05:53+05:30",
+      "author": "tce-ashishg",
+      "message": "wg258 issue resolved",
+      "widgets": [
+        258,
+        346,
+        347
+      ]
+    },
     {
       "date": "2026-12-31T12:14:41+05:30",
       "author": "tce-ashishg",
@@ -847,14 +865,6 @@
         325,
         326,
         335
-      ]
-    },
-    {
-      "date": "2026-12-22T18:37:43+05:30",
-      "author": "tce-ashishg",
-      "message": "wg333 completed",
-      "widgets": [
-        333
       ]
     }
   ]
