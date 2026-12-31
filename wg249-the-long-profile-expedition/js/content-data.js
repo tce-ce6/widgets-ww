@@ -147,7 +147,7 @@ window.WIDGET_DATA = {
       '...getting tired and drying up.',
       '...cutting downwards even faster.'
     ],
-    right: 1,
+    right: 0,
     fb: [
       'Rivers only flow one way: downhill.',
       'Correct. Cutting high up, dropping low down. That one rule built every landform on this map.',

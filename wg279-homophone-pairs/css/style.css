@@ -608,10 +608,11 @@ h1, h2, p {
 }
 
 .sentence-strip {
-  width: 1440px;
+  width: fit-content;
+  max-width: 1440px;
   min-height: 121px;
   margin: 162px auto 0;
-  padding: 20px 42px;
+  padding: 20px 52px;
   border-radius: 25px;
   background: #fff;
   display: flex;

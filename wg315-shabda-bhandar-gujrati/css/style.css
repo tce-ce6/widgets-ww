@@ -185,7 +185,8 @@ svg * {
 
 /* shabda style  */
 #gameArea {
-  margin: 100px auto 0 auto;
+  padding-top: 145px;
+  margin: 0 auto;
   max-width: 1090px;
 }
 
