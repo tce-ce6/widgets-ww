@@ -29,6 +29,7 @@ svg * {
 
 #tambola-wrapper .container::after {
   content: "";
+  background-image: url("../assets/bg.png");
   background-color: #000;
   background-size: cover;
   background-position: center;
@@ -139,7 +140,7 @@ svg * {
   width: var(--bg-w);
   height: var(--bg-h);
   left: calc((100vw - var(--bg-w)) / 2);
-  top: calc((100vh - var(--bg-h)) / 2);
+  top: 0;
   pointer-events: none;
   z-index: 2;
 }

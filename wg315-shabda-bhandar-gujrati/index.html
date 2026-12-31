@@ -15,7 +15,7 @@
     <div class="mainContainerOuter">
       <div class="wdgetTitle">
         <h2>એક શબ્દ કહો</h2>
-        <span id="versionId" class="versionText">b4_wg315_261214_01</span>
+        <span id="versionId" class="versionText">b4_wg315_261231_01</span>
       </div>
       <div class="svg-container" id="svg-container">
         <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
@@ -27,7 +27,7 @@
                   <path id="Vector" d="M1920 0H0V1080H1920V0Z" fill="white" />
                 </g>
               </mask>
-              <rect id="backdrop" x="0" y="0" width="1920" height="1080" fill="rgba(0,0,0,.3)"/>
+              <rect id="backdrop" x="0" y="0" width="1920" height="1080" fill="rgba(0,0,0,.3)" />
               <g mask="url(#mask0_5016_123)">
                 <g id="Web 1920 â€“ 1">
                   <foreignObject x="0" y="0" width="1920" height="1000" style="overflow: visible;">
@@ -68,55 +68,56 @@
                             <div id="correct-confeti"></div>
                             <div class="img-reveal placeholder" id="correctImg">
                               <img id="role-image" src="./assets/image/badhai.svg" alt="">
-                              </div>
-                              <div class="word-reveal" id="correctWord"></div>
                             </div>
-                          </div>
-
-                          <div class="result-overlay result-wrong" id="wrongOverlay">
-                            <div class="wrong-icon-big">
-                              
-                            </div>
-                            <div class="wrong-text">ખોટો જવાબ!</div>
-                            <div class="wrong-sub" id="wrongSub">ફરીથી પ્રયત્ન કરો</div>
+                            <div class="word-reveal" id="correctWord"></div>
                           </div>
                         </div>
 
-                        <div class="btn-row" id="btnRow" style="display:none"></div>
+                        <div class="result-overlay result-wrong" id="wrongOverlay">
+                          <div class="wrong-icon-big">
+
+                          </div>
+                          <div class="wrong-text">ખોટો જવાબ!</div>
+                          <div class="wrong-sub" id="wrongSub">ફરીથી પ્રયત્ન કરો</div>
+                        </div>
                       </div>
 
-                      <div id="endScreen" class="hidden game-end">
-                        <div class="end-title">રમત પૂરી થઈ!</div>
-                        <button class="btn-replay" onclick="restartGame()">
-                          ફરીથી રમો
-                        </button>
-                      </div>
-
+                      <div class="btn-row" id="btnRow" style="display:none"></div>
                     </div>
-                  </foreignObject>
-                  <foreignObject id="help-btn-wrapper" x="40" y="971" width="176" height="70" style="cursor:pointer" class="hidden">
-                    <button id="help-btn" class="help-btn" type="button" aria-label="મદદ: આ રમત કેવી રીતે રમવી">
-                      <span class="help-q" aria-hidden="true">?</span>
-                      <span class="help-label">મદદ</span>
-                    </button>
-                  </foreignObject>
 
-                </g>
-              </g>
-            </g>
-          </g>
+                    <div id="endScreen" class="hidden game-end">
+                      <div class="end-title">રમત પૂરી થઈ!</div>
+                      <button class="btn-replay" onclick="restartGame()">
+                        ફરીથી રમો
+                      </button>
+                    </div>
 
-        </svg>
       </div>
-      
+      </foreignObject>
+      <foreignObject id="help-btn-wrapper" x="40" y="971" width="176" height="70" style="cursor:pointer" class="hidden">
+        <button id="help-btn" class="help-btn" type="button" aria-label="મદદ: આ રમત કેવી રીતે રમવી">
+          <span class="help-q" aria-hidden="true">?</span>
+          <span class="help-label">મદદ</span>
+        </button>
+      </foreignObject>
+
+      </g>
+      </g>
+      </g>
+      </g>
+
+      </svg>
     </div>
+
+  </div>
   </div>
 
   <div id="tour" class="tour" aria-hidden="true">
     <div id="tourSpot" class="tour-spot"></div>
     <div id="tourDemo" class="tour-demo"></div>
     <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
-      <button id="tourSkip" class="tour-skip" type="button" aria-label="બંધ કરો"><span aria-hidden="true" style=" position: absolute; top: 2px; right: 10px;">&times;</span></button>
+      <button id="tourSkip" class="tour-skip" type="button" aria-label="બંધ કરો"><span aria-hidden="true"
+          style=" position: absolute; top: 2px; right: 10px;">&times;</span></button>
       <div id="tourCount" class="tour-count"></div>
       <h2 id="tourTitle"></h2>
       <p id="tourText"></p>

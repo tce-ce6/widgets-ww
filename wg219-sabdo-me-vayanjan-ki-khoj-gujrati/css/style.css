@@ -19,12 +19,23 @@ svg * {
   background-color: #fff !important;
 }
 
+html,
+body {
+  overflow: hidden;
+}
+
 #vyanjan-wrapper .container {
   border: none;
   height: 100vh;
   width: 100vw;
   position: relative;
+  overflow: hidden;
   user-select: none !important;
+}
+
+#vyanjan-wrapper .mainContainerOuter,
+#vyanjan-wrapper .svg-container {
+  overflow: hidden;
 }
 
 #vyanjan-wrapper ul {
@@ -32,14 +43,14 @@ svg * {
   margin: 0;
   padding: 0;
   position: absolute;
-    top: -120px;
+  top: -120px;
 }
 
 #vyanjan-wrapper .container::after {
   content: "";
   background-image: url("../assets/bg.png");
   background-color: #000;
-  background-size: 100% 100%;
+  background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   height: 100%;
@@ -209,15 +220,22 @@ svg * {
   object-fit: cover;
 }
 
-.card-wrapper {
+.right-col {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+#vyanjan-wrapper ul.card-wrapper {
   margin: 0;
   padding: 0;
   list-style-type: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  row-gap: 0px;
-  /* justify-content: space-between; */
+  display: grid;
+  grid-template-columns: repeat(3, 331px);
+  gap: 0 10px;
+  width: auto;
+  top: -120px;
+  left: 0;
 }
 
 .card-wrapper li {

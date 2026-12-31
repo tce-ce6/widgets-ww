@@ -270,21 +270,25 @@ body {
   color: var(--pick-ink) !important;
   font-size: 35px !important;
   line-height: 71px;
+  touch-action: manipulation;
   transition: transform .08s;     /* colour changes at once, so the chosen answer shows straight away */
 }
 
 .pick[data-v="1"] { left: 1316px; width: 158px; }
 .pick[data-v="0"] { left: 1520px; width: 171px; }
 
-.pick:hover:not(:disabled) {
-  background: #e6fdff !important;
+@media (hover: hover) {
+  .pick:hover:not(:disabled):not(.sel) {
+    background: #e6fdff !important;
+  }
 }
 
 .pick:active:not(:disabled) {
   transform: translateY(2px);
 }
 
-.pick.sel {
+.pick.sel,
+.pick.sel:hover:not(:disabled) {
   background: var(--pick-on) !important;
 }
 
@@ -341,6 +345,7 @@ body {
   font-size: 35px !important;
   line-height: 93px;
   white-space: nowrap;
+  touch-action: manipulation;
   transition: transform .08s, filter .15s, opacity .15s;
 }
 
