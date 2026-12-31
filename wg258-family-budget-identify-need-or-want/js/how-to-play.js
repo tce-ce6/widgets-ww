@@ -104,14 +104,9 @@
 
   /* Steps by what is on screen. A step whose target is not there is left out. */
   const STEPS = {
-    example: [
-      step('Read the situation', 'Here is one item in two situations.', '#situationTitle'),
-      step('How to work it out', 'Follow these steps for every card.', '#methodTitle'),
-      step('Start the tasks', 'Tap when you are ready.', '#tasksBtn', '#tasksBtn'),
-      INSIGHTS
-    ],
     task: [
-      step('Read the card', 'Look at the situation, not just the item.', '[data-card="0"] .story'),
+      step('Need or want?', 'Check the situation, not the item. If it is essential for health, safety, education or earning, it is a need. If what you have already works, an upgrade is a want.', '[data-card="0"] .story'),
+      step('Progress', 'Each square tracks one card: yellow when tagged, green when right, red when wrong, and blue when revealed.', '#progress'),
       step('Need or Want', 'Tap one on every card.', '[data-card="0"] .tags', '[data-card="0"] [data-tag="need"]', '[data-card="0"] [data-tag="want"]'),
       step('Check answer', 'Tap when every card has an answer.', '#checkBtn', '#checkBtn'),
       step('Reveal answer', 'Tap to see the answers and the reasons.', '#revealBtn', '#revealBtn'),

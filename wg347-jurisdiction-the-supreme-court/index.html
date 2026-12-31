@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&ZeroWidthSpace;Jurisdiction: The Supreme Court&ZeroWidthSpace;</title>
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body id="jurisdiction-sc-widget" data-screen="intro">
+  <div class="container">
+    <div class="mainContainerOuter">
+      <div class="wdgetTitle">
+        <h2>&ZeroWidthSpace;Jurisdiction: The Supreme Court&ZeroWidthSpace;</h2>
+        <span id="versionId" class="versionText">b4_wg347_261231_01</span>
+      </div>
+
+      <div id="bgLayer" class="bg-layer" aria-hidden="true">
+        <div class="bg-intro">
+          <img class="bg-intro-img" src="./assets/images/supreme-court.png" alt="">
+          <div class="bg-intro-band"></div>
+        </div>
+        <img class="bg-case" src="./assets/svg/bg-court.svg" alt="">
+      </div>
+
+      <div id="viewport">
+        <div id="stage" data-screen="intro">
+          <!-- Screen 1: Launch / Intro -->
+          <section id="screen-intro" class="screen is-active" data-screen="intro">
+            <p id="introItext" class="intro-itext"></p>
+
+            <div class="juris-tabs" id="jurisTabs" role="tablist" aria-label="Jurisdictions"></div>
+
+            <div id="jurisDesc" class="juris-desc" role="region" aria-live="polite" hidden>
+              <span id="jurisCaret" class="juris-caret" aria-hidden="true"></span>
+              <p id="jurisDescText"></p>
+            </div>
+
+            <button id="beginBtn" class="pill-btn begin-btn" type="button"></button>
+          </section>
+
+          <!-- Screen 2: Case Activity -->
+          <section id="screen-case" class="screen" data-screen="case" hidden>
+            <div id="casePill" class="case-pill"></div>
+            <p id="caseItext" class="case-itext"></p>
+
+            <div id="sceneCard" class="scene-card">
+              <div class="scene-img-wrap">
+                <img id="sceneImg" src="./assets/images/a1.png" alt="">
+              </div>
+              <p id="sceneCaption" class="scene-caption"></p>
+            </div>
+
+            <div id="caseFile" class="case-file">
+              <div class="cf-tab" aria-hidden="true"></div>
+              <div class="cf-body">
+                <div class="cf-header">
+                  <div class="cf-title-group">
+                    <img class="cf-icon" src="./assets/svg/case-icon.svg" alt="">
+                    <div>
+                      <h3 class="cf-title">Case File</h3>
+                      <p class="cf-sub">Supreme Court of India</p>
+                    </div>
+                  </div>
+                  <div class="cf-seal" aria-hidden="true">SC<br>IND</div>
+                </div>
+                <div id="cfFields" class="cf-fields"></div>
+              </div>
+            </div>
+
+            <div id="chipPanel" class="chip-panel">
+              <div id="chipGrid" class="chip-grid"></div>
+            </div>
+
+            <button id="resetBtn" class="pill-btn reset-btn" type="button">Reset</button>
+            <p id="caseLive" class="sr-only" role="status" aria-live="polite"></p>
+          </section>
+
+          <button id="helpBtn" class="help-btn" type="button" aria-label="Help">
+            <img src="./assets/svg/icon-help.svg" alt="">
+            <span>Help</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="modal-layer">
+        <div id="modal-stage">
+          <div id="setCompleteModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="setCompleteTitle" hidden>
+            <div class="complete-wrap">
+              <div id="setConfetti" class="set-confetti" aria-hidden="true"></div>
+              <img class="complete-stars" src="./assets/svg/stars.svg" alt="">
+              <div class="complete-card">
+                <div class="complete-inner">
+                  <h3 id="setCompleteTitle" class="complete-title"></h3>
+                  <p id="setCompleteMsg" class="complete-msg"></p>
+                  <div class="complete-btns">
+                    <button id="tryHarderBtn" class="complete-btn complete-btn--harder" type="button"></button>
+                    <button id="startAgainBtn" class="complete-btn complete-btn--again" type="button"></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tour" class="tour" aria-hidden="true">
+    <div id="tourSpot" class="tour-spot"></div>
+    <div id="tourDemo" class="tour-demo"></div>
+    <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <button id="tourSkip" class="tour-skip" type="button" aria-label="Close help"><span aria-hidden="true">&times;</span></button>
+      <div id="tourCount" class="tour-count"></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="tour-nav">
+        <div id="tourDots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tourBack" class="tour-btn tour-btn--ghost" type="button">Back</button>
+          <button id="tourNext" class="tour-btn" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/lottie.min.js"></script>
+  <script src="./js/anim-data.js"></script>
+  <script src="./js/content-data.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
+</body>
+
+</html>

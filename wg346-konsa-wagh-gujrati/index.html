@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="gu">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>&ZeroWidthSpace;કયું વાદ્ય વાગે?&ZeroWidthSpace;</title>
+  <link rel="stylesheet" href="./css/global_style.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body id="konsa-vadya-widget">
+  <div class="container">
+    <div class="mainContainerOuter">
+      <div class="wdgetTitle">
+        <h2>&ZeroWidthSpace;કયું વાદ્ય વાગે?&ZeroWidthSpace;</h2>
+        <span id="versionId" class="versionText">b4_wg346_261231_01</span>
+      </div>
+
+      <div id="viewport">
+        <img class="bg" src="./assets/svg/bg.svg" alt="">
+
+        <div id="stage" data-screen="play">
+          <div id="progressBar" class="progress-bar" aria-hidden="true"></div>
+
+          <p id="itext" class="itext"></p>
+
+          <div class="shelf" aria-hidden="true"></div>
+
+          <div id="ear" class="ear">
+            <span class="ring" aria-hidden="true"></span>
+            <span class="ring ring-2" aria-hidden="true"></span>
+            <button id="listenBtn" class="listen-btn" type="button" aria-label="અવાજ ફરી સાંભળો">
+              <img src="./assets/svg/btn-sound.svg" alt="">
+            </button>
+          </div>
+
+          <div id="board" class="board">
+            <button id="zInst" class="zone zone-inst" type="button" aria-label="વાદ્યનું ખાનું"></button>
+            <span id="vageText" class="vage-text">વાગે</span>
+            <button id="zWord" class="zone zone-word" type="button" aria-label="અવાજનું ખાનું"></button>
+            <div id="boardConfetti" class="board-confetti" aria-hidden="true"></div>
+          </div>
+
+          <div id="birdBox" class="bird-box" aria-hidden="true"></div>
+
+          <div id="pics" class="pics"></div>
+
+          <div id="optsDock" class="opts-dock">
+            <div id="opts" class="opts"></div>
+          </div>
+
+          <button id="ansBtn" class="pill-btn ans-btn" type="button"></button>
+          <button id="nextBtn" class="pill-btn next-btn" type="button"></button>
+
+          <button id="helpBtn" class="help-btn" type="button" aria-label="મદદ">
+            <img src="./assets/images/help-btn.svg" alt="">
+            <span class="help-label">મદદ</span>
+          </button>
+
+          <div id="finaleConfetti" class="finale-confetti" aria-hidden="true"></div>
+          <p id="liveRegion" class="sr-only" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="rotate" class="rotate-overlay" hidden>
+    <div>
+      <span class="rotate-icon" aria-hidden="true">↻</span>
+      <p id="rotateText">ફોન આડો કરો</p>
+    </div>
+  </div>
+
+  <div id="tour" class="tour" aria-hidden="true">
+    <div id="tourSpot" class="tour-spot"></div>
+    <div id="tourDemo" class="tour-demo"></div>
+    <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <button id="tourSkip" class="tour-skip" type="button" aria-label="મદદ બંધ કરો"><span aria-hidden="true">&times;</span></button>
+      <div id="tourCount" class="tour-count"></div>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="tour-nav">
+        <div id="tourDots" class="tour-dots"></div>
+        <div class="tour-btns">
+          <button id="tourBack" class="tour-btn tour-btn--ghost" type="button">પાછળ</button>
+          <button id="tourNext" class="tour-btn" type="button">આગળ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/lottie.js"></script>
+  <script src="./js/anim-data.js"></script>
+  <script src="./js/content-data.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/how-to-play.js"></script>
+</body>
+
+</html>

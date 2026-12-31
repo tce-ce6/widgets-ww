@@ -2,7 +2,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   const DATA = window.WIDGET_DATA;
-  const { intro, example, task, end } = DATA;
+  const { intro, task, end } = DATA;
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const stage = $('#stage');
@@ -32,15 +32,15 @@ document.addEventListener('DOMContentLoaded', () => {
      STATE AND SCREENS
      ========================================================================== */
 
-  // tags: the answer tapped on each card. status: playing, solved, shown (the answers were revealed) or skipped.
-  const state = { cards: [], tags: [], status: 'playing' };
+  // tags: the answer tapped on each card. results: checked/revealed state per card. status: playing, solved, shown or skipped.
+  const state = { cards: [], tags: [], results: [], revealed: 0, status: 'playing' };
   let shownAt = -Infinity;
 
-  /** Show one screen: intro, example, task or end. The help tour also uses the step task-done. */
+  /** Show one screen: intro, task or end. The help tour also uses the step task-done. */
   const show = (screen, target) => {
     shownAt = performance.now();
     stage.dataset.step = screen;
-    ['intro', 'example', 'task', 'end'].forEach((id) => { $(`#${id}`).hidden = id !== screen; });
+    ['intro', 'task', 'end'].forEach((id) => { $(`#${id}`).hidden = id !== screen; });
     if (target) focus($(target));
   };
 
@@ -57,12 +57,17 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const drawProgress = () => {
-    $$('#progress i').forEach((square, i) => square.classList.toggle('is-done', i < state.tags.filter(Boolean).length));
+    $$('#progress i').forEach((square, i) => {
+      const status = state.results[i];
+      square.className = status ? `is-${status}` : (state.tags[i] ? 'is-tagged' : '');
+    });
   };
 
   const startTask = () => {
     state.cards = shuffle(DATA.cards);
     state.tags = state.cards.map(() => '');
+    state.results = state.cards.map(() => '');
+    state.revealed = 0;
     state.status = 'playing';
     $('#cards').innerHTML = state.cards.map(({ item, price, picture, text }, i) => `
       <article class="card" data-card="${i}" aria-label="${item}, ${price}">
@@ -99,6 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!button) return;
     const index = Number(button.closest('.card').dataset.card);
     state.tags[index] = button.dataset.tag;
+    state.results[index] = '';
     press(index);
     mark(index, '');
     drawProgress();
@@ -125,8 +131,10 @@ document.addEventListener('DOMContentLoaded', () => {
     state.cards.forEach(({ answer, hint }, i) => {
       const right = state.tags[i] === answer;
       if (!right) wrong += 1;
+      state.results[i] = right ? 'right' : 'wrong';
       mark(i, right ? 'right' : 'wrong', right ? '' : `${hint} <b>${itIs[answer]}</b>`);
     });
+    drawProgress();
     if (wrong) {
       setFeedback(wrong === 1 ? feedback.wrongOne : fill(feedback.wrong, { n: wrong }), 'is-wrong');
       return;
@@ -136,18 +144,32 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   $('#revealBtn').addEventListener('click', () => {
+    let revealed = 0;
     state.cards.forEach(({ answer, why }, i) => {
+      if (state.results[i] === 'right') return;
+      revealed += 1;
       state.tags[i] = answer;
+      state.results[i] = 'shown';
       press(i);
       mark(i, 'shown', why);
     });
+    state.revealed = revealed;
     drawProgress();
     setFeedback(task.feedback.shown, 'is-info');
     finishTask('shown');
   });
 
   nextBtn.addEventListener('click', () => {
-    $('#score').textContent = { solved: end.solved, shown: end.shown, playing: end.skipped }[state.status];
+    const total = state.cards.length;
+    if (state.status === 'solved') {
+      $('#score').textContent = fill(end.solved, { solved: total, total });
+    } else if (state.status === 'shown') {
+      const solved = state.results.filter((r) => r === 'right').length;
+      $('#score').textContent = fill(end.shown, { solved, revealed: state.revealed, total });
+    } else {
+      const solved = state.cards.filter((c, i) => state.tags[i] === c.answer).length;
+      $('#score').textContent = fill(end.skipped, { solved, total });
+    }
     show('end', '#endTitle');
   });
 
@@ -155,8 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
      THE OTHER SCREENS
      ========================================================================== */
 
-  $('#startBtn').addEventListener('click', () => show('example', '#exampleTitle'));
-  $('#tasksBtn').addEventListener('click', startTask);
+  $('#startBtn').addEventListener('click', startTask);
   $('#againBtn').addEventListener('click', () => show('intro', '#startBtn'));
 
   const insights = $('#insights');
@@ -196,8 +217,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const words = {
     '#income': intro.income, '#startBtn': intro.start,
     '#about': intro.about.map(({ title, text }) => `<div><h3>${title}</h3><p>${text}</p></div>`).join(''),
-    '#exampleTitle': example.title, '#situationTitle': example.situationTitle, '#methodTitle': example.methodTitle, '#tasksBtn': example.start,
-    '#situationText': example.situation.map((line) => `<p>${line}</p>`).join(''), '#methodSteps': list(example.method),
     '#doThis': list(task.doThis), '#revealBtn': task.reveal, '#checkBtn': task.check,
     '#progress': '<i></i>'.repeat(DATA.cards.length),
     '#endTitle': end.title, '#pointsTitle': end.pointsTitle, '#pointsList': list(end.points), '#thinkText': end.think, '#againBtn': end.again,
