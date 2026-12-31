@@ -181,11 +181,11 @@
       "author": "ShyamsundarHait"
     },
     "wg207-i-aur-ee-kee-maatra-mein-antar-gujrati": {
-      "updatedAt": "2026-11-25T16:50:52+05:30",
+      "updatedAt": "2026-12-31T12:14:41+05:30",
       "author": "tce-ashishg"
     },
     "wg208-u-aur-oo-kee-maatra-mein-antar-gujrati": {
-      "updatedAt": "2026-11-25T16:50:52+05:30",
+      "updatedAt": "2026-12-31T12:14:41+05:30",
       "author": "tce-ashishg"
     },
     "wg209-poppulation-density-simulator": {
@@ -229,7 +229,7 @@
       "author": "tce-nitinc"
     },
     "wg219-sabdo-me-vayanjan-ki-khoj-gujrati": {
-      "updatedAt": "2026-11-25T16:50:52+05:30",
+      "updatedAt": "2026-12-31T12:14:41+05:30",
       "author": "tce-ashishg"
     },
     "wg220-access-to-justice-pli": {
@@ -269,7 +269,7 @@
       "author": "tce-ashishg"
     },
     "wg231-choose-the-correct-spelling-gujrati": {
-      "updatedAt": "2026-11-25T18:23:02+05:30",
+      "updatedAt": "2026-12-31T12:14:41+05:30",
       "author": "tce-ashishg"
     },
     "wg232-sentence-construction-gujrati": {
@@ -277,11 +277,11 @@
       "author": "tce-ashishg"
     },
     "wg233-sabdo-me-vayanjan-ki-khoj-gujrati": {
-      "updatedAt": "2026-11-25T18:23:02+05:30",
+      "updatedAt": "2026-12-31T12:14:41+05:30",
       "author": "tce-ashishg"
     },
     "wg234-taali-ya-farar-gujrati": {
-      "updatedAt": "2026-12-18T17:18:01+05:30",
+      "updatedAt": "2026-12-31T12:14:41+05:30",
       "author": "tce-ashishg"
     },
     "wg236-road-signs": {
@@ -337,7 +337,7 @@
       "author": "tce-ashishg"
     },
     "wg249-the-long-profile-expedition": {
-      "updatedAt": "2026-12-30T16:33:41+05:30",
+      "updatedAt": "2026-12-31T12:14:41+05:30",
       "author": "tce-ashishg"
     },
     "wg250-varno-se-sabad-banaye-gujrati": {
@@ -421,7 +421,7 @@
       "author": "tce-ashishg"
     },
     "wg279-homophone-pairs": {
-      "updatedAt": "2026-12-30T12:03:01+05:30",
+      "updatedAt": "2026-12-31T12:14:41+05:30",
       "author": "tce-ashishg"
     },
     "wg280-stories-in-stone": {
@@ -517,11 +517,11 @@
       "author": "tce-ashishg"
     },
     "wg315-shabda-bhandar-gujrati": {
-      "updatedAt": "2026-12-18T17:18:01+05:30",
+      "updatedAt": "2026-12-31T12:14:41+05:30",
       "author": "tce-ashishg"
     },
     "wg320-chiku-ke-gajar-gujrati": {
-      "updatedAt": "2026-12-18T17:18:01+05:30",
+      "updatedAt": "2026-12-31T12:14:41+05:30",
       "author": "tce-ashishg"
     },
     "wg325-mungfali-ki-dawat": {
@@ -558,6 +558,23 @@
     }
   },
   "commits": [
+    {
+      "date": "2026-12-31T12:14:41+05:30",
+      "author": "tce-ashishg",
+      "message": "gujrati widgets issues resolved",
+      "widgets": [
+        207,
+        208,
+        219,
+        231,
+        233,
+        234,
+        249,
+        279,
+        315,
+        320
+      ]
+    },
     {
       "date": "2026-12-30T16:33:41+05:30",
       "author": "tce-ashishg",
@@ -838,15 +855,6 @@
       "message": "wg333 completed",
       "widgets": [
         333
-      ]
-    },
-    {
-      "date": "2026-12-22T15:56:09+05:30",
-      "author": "tce-ashishg",
-      "message": "wg268 completed",
-      "widgets": [
-        259,
-        268
       ]
     }
   ]
